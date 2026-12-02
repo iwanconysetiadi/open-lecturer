@@ -26,7 +26,8 @@
     "searchPlaceholder": "Cari atau tanya Nora…",
     "planPrompt": "Bantu saya merencanakan pekerjaan ini: ",
     "grillMePrompt": "Tantang asumsi saya dan uji rencana ini: ",
-    "noraName": "Nora"
+    "noraName": "Nora",
+    "noraRole": "Asisten ruang kerja"
   },
   "projects": {
     "subtitle": "Proyek mengelompokkan percakapan, file, dan pekerjaan studio.",

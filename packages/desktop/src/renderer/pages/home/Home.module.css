@@ -146,9 +146,9 @@
 
 .composerHeading {
   display: flex;
-  height: 40px;
+  height: 52px;
   align-items: center;
-  gap: 9px;
+  gap: 10px;
   border-bottom: 1px solid var(--workspace-line, var(--border-base));
   background: color-mix(in srgb, var(--primary) 4%, var(--bg-base));
   padding-inline: 16px;
@@ -159,12 +159,12 @@
 
 .noraIcon {
   display: inline-flex;
-  width: 24px;
-  height: 24px;
+  width: 36px;
+  height: 36px;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  border-radius: 7px;
+  border-radius: 50%;
   background: color-mix(in srgb, var(--primary) 10%, var(--bg-base));
   color: var(--primary);
 }
@@ -173,12 +173,43 @@
   display: block;
   width: 100%;
   height: 100%;
-  border-radius: 7px;
+  border-radius: 50%;
   object-fit: cover;
 }
 
 .noraAvatarEmoji {
   line-height: 1;
+}
+
+.noraIdentity {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+}
+
+.noraName {
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.noraDivider {
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 400;
+  opacity: 0.5;
+}
+
+.noraRole {
+  overflow: hidden;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .composer :global(.arco-textarea-wrapper),

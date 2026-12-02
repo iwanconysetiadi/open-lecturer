@@ -26,7 +26,8 @@
     "searchPlaceholder": "Rechercher ou demander à Nora…",
     "planPrompt": "Aidez-moi à planifier ce travail : ",
     "grillMePrompt": "Remettez en question mes hypothèses et testez ce plan : ",
-    "noraName": "Nora"
+    "noraName": "Nora",
+    "noraRole": "Assistant d'espace de travail"
   },
   "projects": {
     "subtitle": "Les projets regroupent conversations, fichiers et travail en studio.",

@@ -26,7 +26,8 @@
     "searchPlaceholder": "Search or Ask Nora...",
     "planPrompt": "Help me plan this work: ",
     "grillMePrompt": "Challenge my assumptions and stress-test this plan: ",
-    "noraName": "Nora"
+    "noraName": "Nora",
+    "noraRole": "Workspace assistant"
   },
   "projects": {
     "subtitle": "Projects group conversations, files, and studio work.",

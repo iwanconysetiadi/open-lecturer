@@ -26,7 +26,8 @@
     "searchPlaceholder": "Suchen oder Nora fragen…",
     "planPrompt": "Helfen Sie mir, diese Arbeit zu planen: ",
     "grillMePrompt": "Hinterfragen Sie meine Annahmen und testen Sie diesen Plan: ",
-    "noraName": "Nora"
+    "noraName": "Nora",
+    "noraRole": "Arbeitsbereichs-Assistent"
   },
   "projects": {
     "subtitle": "Projekte bündeln Gespräche, Dateien und Studioarbeit.",

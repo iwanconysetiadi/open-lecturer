@@ -26,7 +26,8 @@
     "searchPlaceholder": "搜索或询问 Nora……",
     "planPrompt": "帮我规划这项工作：",
     "grillMePrompt": "质疑我的假设并压力测试这个计划：",
-    "noraName": "Nora"
+    "noraName": "Nora",
+    "noraRole": "工作区助手"
   },
   "projects": {
     "subtitle": "项目汇集对话、文件和工作室工作。",

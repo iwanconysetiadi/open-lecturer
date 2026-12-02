@@ -26,7 +26,8 @@
     "searchPlaceholder": "Ara veya Nora'ya sor…",
     "planPrompt": "Bu işi planlamama yardım et: ",
     "grillMePrompt": "Varsayımlarımı sorgula ve bu planı stres testine sok: ",
-    "noraName": "Nora"
+    "noraName": "Nora",
+    "noraRole": "Çalışma alanı asistanı"
   },
   "projects": {
     "subtitle": "Projeler konuşmaları, dosyaları ve stüdyo çalışmalarını bir araya getirir.",

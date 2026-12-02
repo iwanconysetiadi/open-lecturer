@@ -241,9 +241,15 @@ const Home: React.FC = () => {
           <div className={styles.composer}>
             <div className={styles.composerHeading}>
               <span className={styles.noraIcon} aria-hidden='true'>
-                <NoraAvatar size={24} />
+                <NoraAvatar size={36} />
               </span>
-              <span>{t('workspace.home.noraName')}</span>
+              <span className={styles.noraIdentity}>
+                <span className={styles.noraName}>{t('workspace.home.noraName')}</span>
+                <span className={styles.noraDivider} aria-hidden='true'>
+                  |
+                </span>
+                <span className={styles.noraRole}>{t('workspace.home.noraRole')}</span>
+              </span>
             </div>
             <Input.TextArea
               id='home-nora-input'
