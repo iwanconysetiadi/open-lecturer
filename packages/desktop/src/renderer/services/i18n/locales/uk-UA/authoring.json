@@ -1,0 +1,39 @@
+{
+  "writing": {
+    "documents": "Документи",
+    "newDocument": "Новий документ",
+    "documentTitle": "Назва документа",
+    "outline": "План",
+    "preview": "Перегляд",
+    "references": "Джерела",
+    "insertCitation": "Вставити посилання",
+    "wordCount": "{{count}} слів",
+    "noDocuments": "Документів ще немає. Створіть документ, щоб почати.",
+    "noReferences": "Джерел не знайдено.",
+    "zoteroHint": "Підключіть Zotero, щоб вставляти посилання.",
+    "emptyPreview": "Немає що переглядати.",
+    "copyLatex": "Копіювати LaTeX"
+  },
+  "review": {
+    "document": "Документ",
+    "pastedText": "Вставлений текст",
+    "pastePlaceholder": "Вставте текст для перевірки…",
+    "findings": "Зауваження",
+    "addFinding": "Додати зауваження",
+    "noFindings": "Зауважень ще немає. Додайте одне, щоб почати перевірку.",
+    "severity": "Важливість",
+    "location": "Місце",
+    "evidence": "Доказ",
+    "suggestion": "Пропозиція",
+    "status": "Статус",
+    "open": "Відкрито",
+    "resolved": "Вирішено",
+    "discuss": "Обговорити з Risa",
+    "selectDocument": "Вибрати документ",
+    "pastedSource": "Вставлений текст",
+    "info": "Інформація",
+    "warning": "Попередження",
+    "error": "Помилка",
+    "emptyDocument": "Документ не вибрано."
+  }
+}

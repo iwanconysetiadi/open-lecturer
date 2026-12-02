@@ -1,0 +1,39 @@
+{
+  "writing": {
+    "documents": "Documents",
+    "newDocument": "New document",
+    "documentTitle": "Document title",
+    "outline": "Outline",
+    "preview": "Preview",
+    "references": "References",
+    "insertCitation": "Insert citation",
+    "wordCount": "{{count}} words",
+    "noDocuments": "No documents yet. Create one to start writing.",
+    "noReferences": "No references found.",
+    "zoteroHint": "Connect Zotero to insert references.",
+    "emptyPreview": "Nothing to preview yet.",
+    "copyLatex": "Copy LaTeX"
+  },
+  "review": {
+    "document": "Document",
+    "pastedText": "Pasted text",
+    "pastePlaceholder": "Paste the text you want to review…",
+    "findings": "Findings",
+    "addFinding": "Add finding",
+    "noFindings": "No findings yet. Add one to start the review.",
+    "severity": "Severity",
+    "location": "Location",
+    "evidence": "Evidence",
+    "suggestion": "Suggestion",
+    "status": "Status",
+    "open": "Open",
+    "resolved": "Resolved",
+    "discuss": "Discuss with Risa",
+    "selectDocument": "Select a document",
+    "pastedSource": "Pasted text",
+    "info": "Info",
+    "warning": "Warning",
+    "error": "Error",
+    "emptyDocument": "No document selected."
+  }
+}

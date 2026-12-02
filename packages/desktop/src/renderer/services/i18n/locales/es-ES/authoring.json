@@ -1,0 +1,39 @@
+{
+  "writing": {
+    "documents": "Documentos",
+    "newDocument": "Nuevo documento",
+    "documentTitle": "Título del documento",
+    "outline": "Esquema",
+    "preview": "Vista previa",
+    "references": "Referencias",
+    "insertCitation": "Insertar cita",
+    "wordCount": "{{count}} palabras",
+    "noDocuments": "Aún no hay documentos. Crea uno para empezar a escribir.",
+    "noReferences": "No se encontraron referencias.",
+    "zoteroHint": "Conecta Zotero para insertar referencias.",
+    "emptyPreview": "Nada que previsualizar todavía.",
+    "copyLatex": "Copiar LaTeX"
+  },
+  "review": {
+    "document": "Documento",
+    "pastedText": "Texto pegado",
+    "pastePlaceholder": "Pega el texto que quieres revisar…",
+    "findings": "Hallazgos",
+    "addFinding": "Añadir hallazgo",
+    "noFindings": "Aún no hay hallazgos. Añade uno para empezar la revisión.",
+    "severity": "Gravedad",
+    "location": "Ubicación",
+    "evidence": "Evidencia",
+    "suggestion": "Sugerencia",
+    "status": "Estado",
+    "open": "Abierto",
+    "resolved": "Resuelto",
+    "discuss": "Discutir con Risa",
+    "selectDocument": "Seleccionar documento",
+    "pastedSource": "Texto pegado",
+    "info": "Información",
+    "warning": "Advertencia",
+    "error": "Error",
+    "emptyDocument": "Ningún documento seleccionado."
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "writing": {
+    "documents": "Belgeler",
+    "newDocument": "Yeni belge",
+    "documentTitle": "Belge başlığı",
+    "outline": "Ana hat",
+    "preview": "Önizleme",
+    "references": "Kaynaklar",
+    "insertCitation": "Atıf ekle",
+    "wordCount": "{{count}} kelime",
+    "noDocuments": "Henüz belge yok. Yazmaya başlamak için bir belge oluşturun.",
+    "noReferences": "Kaynak bulunamadı.",
+    "zoteroHint": "Atıf eklemek için Zotero'yu bağlayın.",
+    "emptyPreview": "Önizlenecek içerik yok.",
+    "copyLatex": "LaTeX'i kopyala"
+  },
+  "review": {
+    "document": "Belge",
+    "pastedText": "Yapıştırılan metin",
+    "pastePlaceholder": "İncelemek istediğiniz metni yapıştırın…",
+    "findings": "Bulgular",
+    "addFinding": "Bulgu ekle",
+    "noFindings": "Henüz bulgu yok. İncelemeye başlamak için bir bulgu ekleyin.",
+    "severity": "Önem",
+    "location": "Konum",
+    "evidence": "Kanıt",
+    "suggestion": "Öneri",
+    "status": "Durum",
+    "open": "Açık",
+    "resolved": "Çözüldü",
+    "discuss": "Risa ile tartış",
+    "selectDocument": "Belge seç",
+    "pastedSource": "Yapıştırılan metin",
+    "info": "Bilgi",
+    "warning": "Uyarı",
+    "error": "Hata",
+    "emptyDocument": "Belge seçilmedi."
+  }
+}

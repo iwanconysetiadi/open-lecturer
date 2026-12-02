@@ -1,0 +1,39 @@
+{
+  "writing": {
+    "documents": "اسناد",
+    "newDocument": "سند جدید",
+    "documentTitle": "عنوان سند",
+    "outline": "طرح کلی",
+    "preview": "پیش‌نمایش",
+    "references": "منابع",
+    "insertCitation": "درج ارجاع",
+    "wordCount": "{{count}} واژه",
+    "noDocuments": "هنوز سندی نیست. برای شروع نوشتن یکی بسازید.",
+    "noReferences": "منبعی یافت نشد.",
+    "zoteroHint": "برای درج ارجاع Zotero را متصل کنید.",
+    "emptyPreview": "هنوز چیزی برای پیش‌نمایش نیست.",
+    "copyLatex": "کپی LaTeX"
+  },
+  "review": {
+    "document": "سند",
+    "pastedText": "متن چسبانده‌شده",
+    "pastePlaceholder": "متنی را که می‌خواهید بازبینی کنید بچسبانید…",
+    "findings": "یافته‌ها",
+    "addFinding": "افزودن یافته",
+    "noFindings": "هنوز یافته‌ای نیست. برای شروع بازبینی یکی اضافه کنید.",
+    "severity": "شدت",
+    "location": "مکان",
+    "evidence": "شواهد",
+    "suggestion": "پیشنهاد",
+    "status": "وضعیت",
+    "open": "باز",
+    "resolved": "حل‌شده",
+    "discuss": "بحث با Risa",
+    "selectDocument": "انتخاب سند",
+    "pastedSource": "متن چسبانده‌شده",
+    "info": "اطلاعات",
+    "warning": "هشدار",
+    "error": "خطا",
+    "emptyDocument": "سندی انتخاب نشده است."
+  }
+}

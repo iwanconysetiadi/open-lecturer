@@ -1,0 +1,39 @@
+{
+  "writing": {
+    "documents": "Documents",
+    "newDocument": "Nouveau document",
+    "documentTitle": "Titre du document",
+    "outline": "Plan",
+    "preview": "Aperçu",
+    "references": "Références",
+    "insertCitation": "Insérer une citation",
+    "wordCount": "{{count}} mots",
+    "noDocuments": "Aucun document pour l'instant. Créez-en un pour commencer à écrire.",
+    "noReferences": "Aucune référence trouvée.",
+    "zoteroHint": "Connectez Zotero pour insérer des références.",
+    "emptyPreview": "Rien à prévisualiser pour l’instant.",
+    "copyLatex": "Copier LaTeX"
+  },
+  "review": {
+    "document": "Document",
+    "pastedText": "Texte collé",
+    "pastePlaceholder": "Collez le texte à réviser…",
+    "findings": "Constats",
+    "addFinding": "Ajouter un constat",
+    "noFindings": "Aucun constat pour l’instant. Ajoutez-en un pour commencer la révision.",
+    "severity": "Gravité",
+    "location": "Emplacement",
+    "evidence": "Preuve",
+    "suggestion": "Suggestion",
+    "status": "Statut",
+    "open": "Ouvert",
+    "resolved": "Résolu",
+    "discuss": "Discuter avec Risa",
+    "selectDocument": "Sélectionner un document",
+    "pastedSource": "Texte collé",
+    "info": "Info",
+    "warning": "Avertissement",
+    "error": "Erreur",
+    "emptyDocument": "Aucun document sélectionné."
+  }
+}

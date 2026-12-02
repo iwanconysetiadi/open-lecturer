@@ -20,6 +20,7 @@ import settings from './settings.json';
 import zotero from './zotero.json';
 import workspace from './workspace.json';
 import studio from './studio.json';
+import authoring from './authoring.json';
 
 /** Indonesian translations; missing individual keys use the English fallback. */
 export default {
@@ -45,4 +46,5 @@ export default {
   zotero,
   workspace,
   studio,
+  authoring,
 };

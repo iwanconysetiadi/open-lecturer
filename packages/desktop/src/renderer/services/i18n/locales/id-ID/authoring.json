@@ -1,0 +1,39 @@
+{
+  "writing": {
+    "documents": "Dokumen",
+    "newDocument": "Dokumen baru",
+    "documentTitle": "Judul dokumen",
+    "outline": "Kerangka",
+    "preview": "Pratinjau",
+    "references": "Referensi",
+    "insertCitation": "Sisipkan kutipan",
+    "wordCount": "{{count}} kata",
+    "noDocuments": "Belum ada dokumen. Buat satu untuk mulai menulis.",
+    "noReferences": "Tidak ada referensi ditemukan.",
+    "zoteroHint": "Hubungkan Zotero untuk menyisipkan referensi.",
+    "emptyPreview": "Belum ada yang bisa dipratinjau.",
+    "copyLatex": "Salin LaTeX"
+  },
+  "review": {
+    "document": "Dokumen",
+    "pastedText": "Teks tempel",
+    "pastePlaceholder": "Tempel teks yang ingin ditinjau…",
+    "findings": "Temuan",
+    "addFinding": "Tambah temuan",
+    "noFindings": "Belum ada temuan. Tambah satu untuk memulai tinjauan.",
+    "severity": "Tingkat keparahan",
+    "location": "Lokasi",
+    "evidence": "Bukti",
+    "suggestion": "Saran",
+    "status": "Status",
+    "open": "Terbuka",
+    "resolved": "Selesai",
+    "discuss": "Diskusikan dengan Risa",
+    "selectDocument": "Pilih dokumen",
+    "pastedSource": "Teks tempel",
+    "info": "Info",
+    "warning": "Peringatan",
+    "error": "Kesalahan",
+    "emptyDocument": "Tidak ada dokumen dipilih."
+  }
+}

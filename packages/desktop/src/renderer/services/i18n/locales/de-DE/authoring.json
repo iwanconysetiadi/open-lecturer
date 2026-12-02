@@ -1,0 +1,39 @@
+{
+  "writing": {
+    "documents": "Dokumente",
+    "newDocument": "Neues Dokument",
+    "documentTitle": "Dokumenttitel",
+    "outline": "Gliederung",
+    "preview": "Vorschau",
+    "references": "Quellen",
+    "insertCitation": "Zitat einfügen",
+    "wordCount": "{{count}} Wörter",
+    "noDocuments": "Noch keine Dokumente. Erstellen Sie eines, um zu schreiben.",
+    "noReferences": "Keine Quellen gefunden.",
+    "zoteroHint": "Verbinden Sie Zotero, um Quellen einzufügen.",
+    "emptyPreview": "Noch nichts zur Vorschau.",
+    "copyLatex": "LaTeX kopieren"
+  },
+  "review": {
+    "document": "Dokument",
+    "pastedText": "Eingefügter Text",
+    "pastePlaceholder": "Fügen Sie den zu prüfenden Text ein…",
+    "findings": "Befunde",
+    "addFinding": "Befund hinzufügen",
+    "noFindings": "Noch keine Befunde. Fügen Sie einen hinzu, um die Prüfung zu starten.",
+    "severity": "Schweregrad",
+    "location": "Ort",
+    "evidence": "Beleg",
+    "suggestion": "Vorschlag",
+    "status": "Status",
+    "open": "Offen",
+    "resolved": "Gelöst",
+    "discuss": "Mit Risa besprechen",
+    "selectDocument": "Dokument auswählen",
+    "pastedSource": "Eingefügter Text",
+    "info": "Info",
+    "warning": "Warnung",
+    "error": "Fehler",
+    "emptyDocument": "Kein Dokument ausgewählt."
+  }
+}

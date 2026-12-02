@@ -1,0 +1,39 @@
+{
+  "writing": {
+    "documents": "文件",
+    "newDocument": "新增文件",
+    "documentTitle": "文件標題",
+    "outline": "大綱",
+    "preview": "預覽",
+    "references": "參考文獻",
+    "insertCitation": "插入引用",
+    "wordCount": "{{count}} 字",
+    "noDocuments": "還沒有文件。新增一個開始寫作。",
+    "noReferences": "沒有找到參考文獻。",
+    "zoteroHint": "連接 Zotero 以插入參考文獻。",
+    "emptyPreview": "暫無可預覽內容。",
+    "copyLatex": "複製 LaTeX"
+  },
+  "review": {
+    "document": "文件",
+    "pastedText": "貼上文字",
+    "pastePlaceholder": "貼上你想審閱的文字……",
+    "findings": "發現",
+    "addFinding": "新增發現",
+    "noFindings": "還沒有發現。新增一個開始審閱。",
+    "severity": "嚴重程度",
+    "location": "位置",
+    "evidence": "證據",
+    "suggestion": "建議",
+    "status": "狀態",
+    "open": "待處理",
+    "resolved": "已解決",
+    "discuss": "與 Risa 討論",
+    "selectDocument": "選擇文件",
+    "pastedSource": "貼上文字",
+    "info": "資訊",
+    "warning": "警告",
+    "error": "錯誤",
+    "emptyDocument": "未選擇文件。"
+  }
+}

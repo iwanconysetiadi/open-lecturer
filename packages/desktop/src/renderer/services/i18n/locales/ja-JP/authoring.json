@@ -1,0 +1,39 @@
+{
+  "writing": {
+    "documents": "文書",
+    "newDocument": "新規文書",
+    "documentTitle": "文書タイトル",
+    "outline": "アウトライン",
+    "preview": "プレビュー",
+    "references": "参考文献",
+    "insertCitation": "引用を挿入",
+    "wordCount": "{{count}} 語",
+    "noDocuments": "まだ文書がありません。作成して執筆を始めましょう。",
+    "noReferences": "参考文献が見つかりません。",
+    "zoteroHint": "引用を挿入するには Zotero を接続してください。",
+    "emptyPreview": "プレビューする内容がありません。",
+    "copyLatex": "LaTeX をコピー"
+  },
+  "review": {
+    "document": "文書",
+    "pastedText": "貼り付けたテキスト",
+    "pastePlaceholder": "レビューするテキストを貼り付けてください…",
+    "findings": "指摘",
+    "addFinding": "指摘を追加",
+    "noFindings": "まだ指摘がありません。追加してレビューを始めましょう。",
+    "severity": "重要度",
+    "location": "位置",
+    "evidence": "根拠",
+    "suggestion": "提案",
+    "status": "状態",
+    "open": "未対応",
+    "resolved": "解決済み",
+    "discuss": "Risa と相談",
+    "selectDocument": "文書を選択",
+    "pastedSource": "貼り付けたテキスト",
+    "info": "情報",
+    "warning": "警告",
+    "error": "エラー",
+    "emptyDocument": "文書が選択されていません。"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "writing": {
+    "documents": "문서",
+    "newDocument": "새 문서",
+    "documentTitle": "문서 제목",
+    "outline": "개요",
+    "preview": "미리보기",
+    "references": "참고문헌",
+    "insertCitation": "인용 삽입",
+    "wordCount": "{{count}} 단어",
+    "noDocuments": "아직 문서가 없습니다. 만들어 작성을 시작하세요.",
+    "noReferences": "참고문헌이 없습니다.",
+    "zoteroHint": "인용을 삽입하려면 Zotero를 연결하세요.",
+    "emptyPreview": "미리볼 내용이 없습니다.",
+    "copyLatex": "LaTeX 복사"
+  },
+  "review": {
+    "document": "문서",
+    "pastedText": "붙여넣은 텍스트",
+    "pastePlaceholder": "검토할 텍스트를 붙여넣으세요…",
+    "findings": "발견 사항",
+    "addFinding": "발견 사항 추가",
+    "noFindings": "아직 발견 사항이 없습니다. 추가하여 검토를 시작하세요.",
+    "severity": "심각도",
+    "location": "위치",
+    "evidence": "근거",
+    "suggestion": "제안",
+    "status": "상태",
+    "open": "열림",
+    "resolved": "해결됨",
+    "discuss": "Risa와 논의",
+    "selectDocument": "문서 선택",
+    "pastedSource": "붙여넣은 텍스트",
+    "info": "정보",
+    "warning": "경고",
+    "error": "오류",
+    "emptyDocument": "선택된 문서가 없습니다."
+  }
+}

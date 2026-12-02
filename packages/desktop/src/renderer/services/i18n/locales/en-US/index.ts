@@ -25,6 +25,7 @@ import pet from './pet.json';
 import zotero from './zotero.json';
 import workspace from './workspace.json';
 import studio from './studio.json';
+import authoring from './authoring.json';
 
 export default {
   common,
@@ -49,4 +50,5 @@ export default {
   zotero,
   workspace,
   studio,
+  authoring,
 };

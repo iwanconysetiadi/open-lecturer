@@ -1,0 +1,39 @@
+{
+  "writing": {
+    "documents": "Документы",
+    "newDocument": "Новый документ",
+    "documentTitle": "Название документа",
+    "outline": "План",
+    "preview": "Предпросмотр",
+    "references": "Источники",
+    "insertCitation": "Вставить ссылку",
+    "wordCount": "{{count}} слов",
+    "noDocuments": "Документов пока нет. Создайте документ, чтобы начать.",
+    "noReferences": "Источники не найдены.",
+    "zoteroHint": "Подключите Zotero, чтобы вставлять ссылки.",
+    "emptyPreview": "Нечего просматривать.",
+    "copyLatex": "Копировать LaTeX"
+  },
+  "review": {
+    "document": "Документ",
+    "pastedText": "Вставленный текст",
+    "pastePlaceholder": "Вставьте текст для проверки…",
+    "findings": "Замечания",
+    "addFinding": "Добавить замечание",
+    "noFindings": "Замечаний пока нет. Добавьте одно, чтобы начать проверку.",
+    "severity": "Важность",
+    "location": "Место",
+    "evidence": "Доказательство",
+    "suggestion": "Предложение",
+    "status": "Статус",
+    "open": "Открыто",
+    "resolved": "Решено",
+    "discuss": "Обсудить с Risa",
+    "selectDocument": "Выбрать документ",
+    "pastedSource": "Вставленный текст",
+    "info": "Информация",
+    "warning": "Предупреждение",
+    "error": "Ошибка",
+    "emptyDocument": "Документ не выбран."
+  }
+}

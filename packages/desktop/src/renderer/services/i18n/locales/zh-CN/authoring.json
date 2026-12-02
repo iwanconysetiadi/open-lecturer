@@ -1,0 +1,39 @@
+{
+  "writing": {
+    "documents": "文档",
+    "newDocument": "新建文档",
+    "documentTitle": "文档标题",
+    "outline": "大纲",
+    "preview": "预览",
+    "references": "参考文献",
+    "insertCitation": "插入引用",
+    "wordCount": "{{count}} 字",
+    "noDocuments": "还没有文档。新建一个开始写作。",
+    "noReferences": "没有找到参考文献。",
+    "zoteroHint": "连接 Zotero 以插入参考文献。",
+    "emptyPreview": "暂无可预览内容。",
+    "copyLatex": "复制 LaTeX"
+  },
+  "review": {
+    "document": "文档",
+    "pastedText": "粘贴文本",
+    "pastePlaceholder": "粘贴你想审阅的文本……",
+    "findings": "发现",
+    "addFinding": "添加发现",
+    "noFindings": "还没有发现。添加一个开始审阅。",
+    "severity": "严重程度",
+    "location": "位置",
+    "evidence": "证据",
+    "suggestion": "建议",
+    "status": "状态",
+    "open": "待处理",
+    "resolved": "已解决",
+    "discuss": "与 Risa 讨论",
+    "selectDocument": "选择文档",
+    "pastedSource": "粘贴文本",
+    "info": "信息",
+    "warning": "警告",
+    "error": "错误",
+    "emptyDocument": "未选择文档。"
+  }
+}

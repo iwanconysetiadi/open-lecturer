@@ -13,8 +13,8 @@ const ProjectsPage = React.lazy(() => import('@renderer/pages/projects'));
 const ProjectDetail = React.lazy(() => import('@renderer/pages/projects/ProjectDetail'));
 const ResearchPage = React.lazy(() => import('@renderer/pages/workspaces/ResearchPage'));
 const TeachingPage = React.lazy(() => import('@renderer/pages/workspaces/TeachingPage'));
-const WritingPage = React.lazy(() => import('@renderer/pages/workspaces/WritingPage'));
-const ReviewPage = React.lazy(() => import('@renderer/pages/workspaces/ReviewPage'));
+const WritingWorkspace = React.lazy(() => import('@renderer/pages/writing'));
+const ReviewWorkspace = React.lazy(() => import('@renderer/pages/review'));
 const LatexStudio = React.lazy(() => import('@renderer/pages/latex'));
 const PresentationStudio = React.lazy(() => import('@renderer/pages/presentation'));
 const FigureStudio = React.lazy(() => import('@renderer/pages/figure'));
@@ -92,8 +92,8 @@ const PanelRoute: React.FC<{ layout: React.ReactElement }> = ({ layout }) => {
           <Route path={ROUTE_PATHS.projectDetail} element={withRouteFallback(ProjectDetail)} />
           <Route path={ROUTE_PATHS.research} element={withRouteFallback(ResearchPage)} />
           <Route path={ROUTE_PATHS.teaching} element={withRouteFallback(TeachingPage)} />
-          <Route path={ROUTE_PATHS.writing} element={withRouteFallback(WritingPage)} />
-          <Route path={ROUTE_PATHS.review} element={withRouteFallback(ReviewPage)} />
+          <Route path={ROUTE_PATHS.writing} element={withRouteFallback(WritingWorkspace)} />
+          <Route path={ROUTE_PATHS.review} element={withRouteFallback(ReviewWorkspace)} />
           <Route path={ROUTE_PATHS.latex} element={withRouteFallback(LatexStudio)} />
           <Route path={ROUTE_PATHS.presentation} element={withRouteFallback(PresentationStudio)} />
           <Route path={ROUTE_PATHS.figure} element={withRouteFallback(FigureStudio)} />
