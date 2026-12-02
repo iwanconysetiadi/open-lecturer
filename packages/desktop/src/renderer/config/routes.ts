@@ -46,7 +46,7 @@ export const ROUTE_STATUS: Record<RouteId, CapabilityStatus> = {
   scientificData: 'ready',
   figure: 'planned',
   latex: 'partial',
-  presentation: 'planned',
+  presentation: 'partial',
   references: 'partial',
   assistants: 'ready',
   teams: 'planned',

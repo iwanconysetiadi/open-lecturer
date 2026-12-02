@@ -13,5 +13,32 @@
     "compileFailed": "Kompilasi gagal.",
     "error": "Kesalahan",
     "warning": "Peringatan"
+  },
+  "presentation": {
+    "description": "Buat dek dari kerangka, edit slide dan catatan, presentasikan, dan ekspor ke PDF.",
+    "deckTitle": "Judul dek",
+    "audience": "Audiens",
+    "slides": "Slide",
+    "addSlide": "Tambah slide",
+    "removeSlide": "Hapus slide",
+    "moveUp": "Naikkan",
+    "moveDown": "Turunkan",
+    "slideTitle": "Judul slide",
+    "content": "Konten (satu poin per baris)",
+    "notes": "Catatan pembicara",
+    "layout": "Tata letak",
+    "layouts": {
+      "title": "Judul",
+      "content": "Konten",
+      "section": "Bagian"
+    },
+    "preview": "Pratinjau",
+    "present": "Presentasikan",
+    "exportPdf": "Ekspor PDF",
+    "exporting": "Mengekspor…",
+    "exportFailed": "Ekspor gagal.",
+    "emptyDeck": "Tambahkan slide untuk memulai.",
+    "slideCount": "{{count}} slide",
+    "exitPresent": "Keluar dari presentasi"
   }
 }

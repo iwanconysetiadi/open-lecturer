@@ -13,5 +13,32 @@
     "compileFailed": "La compilación falló.",
     "error": "Error",
     "warning": "Advertencia"
+  },
+  "presentation": {
+    "description": "Crea una presentación a partir de un esquema, edita diapositivas y notas, preséntala y exporta a PDF.",
+    "deckTitle": "Título de la presentación",
+    "audience": "Audiencia",
+    "slides": "Diapositivas",
+    "addSlide": "Añadir diapositiva",
+    "removeSlide": "Eliminar diapositiva",
+    "moveUp": "Subir",
+    "moveDown": "Bajar",
+    "slideTitle": "Título de la diapositiva",
+    "content": "Contenido (un punto por línea)",
+    "notes": "Notas del presentador",
+    "layout": "Diseño",
+    "layouts": {
+      "title": "Título",
+      "content": "Contenido",
+      "section": "Sección"
+    },
+    "preview": "Vista previa",
+    "present": "Presentar",
+    "exportPdf": "Exportar PDF",
+    "exporting": "Exportando…",
+    "exportFailed": "La exportación falló.",
+    "emptyDeck": "Añade una diapositiva para empezar.",
+    "slideCount": "{{count}} diapositiva(s)",
+    "exitPresent": "Salir de la presentación"
   }
 }

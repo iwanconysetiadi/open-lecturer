@@ -13,5 +13,32 @@
     "compileFailed": "Compilation failed.",
     "error": "Error",
     "warning": "Warning"
+  },
+  "presentation": {
+    "description": "Build a deck from an outline, edit slides and notes, present it, and export a PDF.",
+    "deckTitle": "Deck title",
+    "audience": "Audience",
+    "slides": "Slides",
+    "addSlide": "Add slide",
+    "removeSlide": "Remove slide",
+    "moveUp": "Move up",
+    "moveDown": "Move down",
+    "slideTitle": "Slide title",
+    "content": "Content (one bullet per line)",
+    "notes": "Speaker notes",
+    "layout": "Layout",
+    "layouts": {
+      "title": "Title",
+      "content": "Content",
+      "section": "Section"
+    },
+    "preview": "Preview",
+    "present": "Present",
+    "exportPdf": "Export PDF",
+    "exporting": "Exporting…",
+    "exportFailed": "Export failed.",
+    "emptyDeck": "Add a slide to start.",
+    "slideCount": "{{count}} slide(s)",
+    "exitPresent": "Exit presentation"
   }
 }

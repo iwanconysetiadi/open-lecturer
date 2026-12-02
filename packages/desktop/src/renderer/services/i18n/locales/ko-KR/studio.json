@@ -13,5 +13,32 @@
     "compileFailed": "컴파일 실패.",
     "error": "오류",
     "warning": "경고"
+  },
+  "presentation": {
+    "description": "개요에서 덱을 만들고 슬라이드와 노트를 편집하고 발표한 뒤 PDF로 내보냅니다.",
+    "deckTitle": "덱 제목",
+    "audience": "대상",
+    "slides": "슬라이드",
+    "addSlide": "슬라이드 추가",
+    "removeSlide": "슬라이드 삭제",
+    "moveUp": "위로",
+    "moveDown": "아래로",
+    "slideTitle": "슬라이드 제목",
+    "content": "내용 (줄마다 항목 하나)",
+    "notes": "발표자 노트",
+    "layout": "레이아웃",
+    "layouts": {
+      "title": "제목",
+      "content": "내용",
+      "section": "섹션"
+    },
+    "preview": "미리보기",
+    "present": "발표",
+    "exportPdf": "PDF 내보내기",
+    "exporting": "내보내는 중…",
+    "exportFailed": "내보내기 실패.",
+    "emptyDeck": "슬라이드를 추가하여 시작하세요.",
+    "slideCount": "슬라이드 {{count}}개",
+    "exitPresent": "발표 종료"
   }
 }

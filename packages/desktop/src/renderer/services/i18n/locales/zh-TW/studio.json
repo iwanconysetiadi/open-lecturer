@@ -13,5 +13,32 @@
     "compileFailed": "編譯失敗。",
     "error": "錯誤",
     "warning": "警告"
+  },
+  "presentation": {
+    "description": "從大綱建立簡報，編輯投影片和備註，進行簡報並匯出 PDF。",
+    "deckTitle": "簡報標題",
+    "audience": "受眾",
+    "slides": "投影片",
+    "addSlide": "新增投影片",
+    "removeSlide": "刪除投影片",
+    "moveUp": "上移",
+    "moveDown": "下移",
+    "slideTitle": "投影片標題",
+    "content": "內容（每行一個重點）",
+    "notes": "演講者備註",
+    "layout": "版面",
+    "layouts": {
+      "title": "標題",
+      "content": "內容",
+      "section": "章節"
+    },
+    "preview": "預覽",
+    "present": "簡報",
+    "exportPdf": "匯出 PDF",
+    "exporting": "正在匯出……",
+    "exportFailed": "匯出失敗。",
+    "emptyDeck": "新增一張投影片開始。",
+    "slideCount": "{{count}} 張投影片",
+    "exitPresent": "結束簡報"
   }
 }

@@ -13,5 +13,32 @@
     "compileFailed": "Derleme başarısız.",
     "error": "Hata",
     "warning": "Uyarı"
+  },
+  "presentation": {
+    "description": "Bir taslaktan sunum oluşturun, slaytları ve notları düzenleyin, sunun ve PDF olarak dışa aktarın.",
+    "deckTitle": "Sunum başlığı",
+    "audience": "Hedef kitle",
+    "slides": "Slaytlar",
+    "addSlide": "Slayt ekle",
+    "removeSlide": "Slaytı kaldır",
+    "moveUp": "Yukarı taşı",
+    "moveDown": "Aşağı taşı",
+    "slideTitle": "Slayt başlığı",
+    "content": "İçerik (her satır bir madde)",
+    "notes": "Konuşmacı notları",
+    "layout": "Düzen",
+    "layouts": {
+      "title": "Başlık",
+      "content": "İçerik",
+      "section": "Bölüm"
+    },
+    "preview": "Önizleme",
+    "present": "Sun",
+    "exportPdf": "PDF dışa aktar",
+    "exporting": "Dışa aktarılıyor…",
+    "exportFailed": "Dışa aktarma başarısız.",
+    "emptyDeck": "Başlamak için bir slayt ekleyin.",
+    "slideCount": "{{count}} slayt",
+    "exitPresent": "Sunumdan çık"
   }
 }

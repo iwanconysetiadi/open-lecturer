@@ -13,5 +13,32 @@
     "compileFailed": "コンパイルに失敗しました。",
     "error": "エラー",
     "warning": "警告"
+  },
+  "presentation": {
+    "description": "アウトラインからデッキを作成し、スライドとノートを編集し、発表して PDF に書き出します。",
+    "deckTitle": "デッキタイトル",
+    "audience": "対象",
+    "slides": "スライド",
+    "addSlide": "スライドを追加",
+    "removeSlide": "スライドを削除",
+    "moveUp": "上へ",
+    "moveDown": "下へ",
+    "slideTitle": "スライドタイトル",
+    "content": "内容（1 行に 1 項目）",
+    "notes": "発表者ノート",
+    "layout": "レイアウト",
+    "layouts": {
+      "title": "タイトル",
+      "content": "内容",
+      "section": "セクション"
+    },
+    "preview": "プレビュー",
+    "present": "発表",
+    "exportPdf": "PDF を書き出す",
+    "exporting": "書き出し中…",
+    "exportFailed": "書き出しに失敗しました。",
+    "emptyDeck": "スライドを追加して開始してください。",
+    "slideCount": "{{count}} 枚のスライド",
+    "exitPresent": "発表を終了"
   }
 }

@@ -7,6 +7,7 @@ import useSWR from 'swr';
 import { ipcBridge } from '@/common';
 import type { LatexCompileResponse } from '@/common/adapter/ipcBridge';
 import { WorkspaceShell } from '@renderer/components/workspace/WorkspaceShell';
+import { usePdfBlobUrl } from '@renderer/hooks/ui/usePdfBlobUrl';
 import { useThemeContext } from '@renderer/hooks/context/ThemeContext';
 
 const SAMPLE_SOURCE = `\\documentclass{article}
@@ -19,27 +20,6 @@ Edit this source and compile it with a local TeX engine.
 \\end{equation}
 \\end{document}
 `;
-
-function usePdfBlobUrl(base64: string | null | undefined): string | null {
-  const [url, setUrl] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (!base64) {
-      setUrl(null);
-      return;
-    }
-    const binary = atob(base64);
-    const bytes = new Uint8Array(binary.length);
-    for (let index = 0; index < binary.length; index += 1) {
-      bytes[index] = binary.charCodeAt(index);
-    }
-    const next = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
-    setUrl(next);
-    return () => URL.revokeObjectURL(next);
-  }, [base64]);
-
-  return url;
-}
 
 const LatexStudio: React.FC = () => {
   const { t } = useTranslation();

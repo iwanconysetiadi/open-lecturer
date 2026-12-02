@@ -13,5 +13,32 @@
     "compileFailed": "A compilação falhou.",
     "error": "Erro",
     "warning": "Aviso"
+  },
+  "presentation": {
+    "description": "Crie uma apresentação a partir de um roteiro, edite slides e notas, apresente e exporte em PDF.",
+    "deckTitle": "Título da apresentação",
+    "audience": "Público",
+    "slides": "Slides",
+    "addSlide": "Adicionar slide",
+    "removeSlide": "Remover slide",
+    "moveUp": "Mover para cima",
+    "moveDown": "Mover para baixo",
+    "slideTitle": "Título do slide",
+    "content": "Conteúdo (um item por linha)",
+    "notes": "Notas do apresentador",
+    "layout": "Layout",
+    "layouts": {
+      "title": "Título",
+      "content": "Conteúdo",
+      "section": "Seção"
+    },
+    "preview": "Prévia",
+    "present": "Apresentar",
+    "exportPdf": "Exportar PDF",
+    "exporting": "Exportando…",
+    "exportFailed": "A exportação falhou.",
+    "emptyDeck": "Adicione um slide para começar.",
+    "slideCount": "{{count}} slide(s)",
+    "exitPresent": "Sair da apresentação"
   }
 }

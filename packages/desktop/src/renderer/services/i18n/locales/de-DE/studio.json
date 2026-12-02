@@ -13,5 +13,32 @@
     "compileFailed": "Kompilierung fehlgeschlagen.",
     "error": "Fehler",
     "warning": "Warnung"
+  },
+  "presentation": {
+    "description": "Erstellen Sie ein Deck aus einer Gliederung, bearbeiten Sie Folien und Notizen, präsentieren Sie es und exportieren Sie als PDF.",
+    "deckTitle": "Deck-Titel",
+    "audience": "Zielgruppe",
+    "slides": "Folien",
+    "addSlide": "Folie hinzufügen",
+    "removeSlide": "Folie entfernen",
+    "moveUp": "Nach oben",
+    "moveDown": "Nach unten",
+    "slideTitle": "Folientitel",
+    "content": "Inhalt (ein Punkt pro Zeile)",
+    "notes": "Sprechernotizen",
+    "layout": "Layout",
+    "layouts": {
+      "title": "Titel",
+      "content": "Inhalt",
+      "section": "Abschnitt"
+    },
+    "preview": "Vorschau",
+    "present": "Präsentieren",
+    "exportPdf": "PDF exportieren",
+    "exporting": "Exportiere…",
+    "exportFailed": "Export fehlgeschlagen.",
+    "emptyDeck": "Fügen Sie eine Folie hinzu, um zu beginnen.",
+    "slideCount": "{{count}} Folie(n)",
+    "exitPresent": "Präsentation beenden"
   }
 }

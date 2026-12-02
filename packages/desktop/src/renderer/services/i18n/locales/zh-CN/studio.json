@@ -13,5 +13,32 @@
     "compileFailed": "编译失败。",
     "error": "错误",
     "warning": "警告"
+  },
+  "presentation": {
+    "description": "从大纲构建演示文稿，编辑幻灯片和备注，进行演示并导出 PDF。",
+    "deckTitle": "演示文稿标题",
+    "audience": "受众",
+    "slides": "幻灯片",
+    "addSlide": "添加幻灯片",
+    "removeSlide": "删除幻灯片",
+    "moveUp": "上移",
+    "moveDown": "下移",
+    "slideTitle": "幻灯片标题",
+    "content": "内容（每行一个要点）",
+    "notes": "演讲者备注",
+    "layout": "布局",
+    "layouts": {
+      "title": "标题",
+      "content": "内容",
+      "section": "章节"
+    },
+    "preview": "预览",
+    "present": "演示",
+    "exportPdf": "导出 PDF",
+    "exporting": "正在导出……",
+    "exportFailed": "导出失败。",
+    "emptyDeck": "添加一张幻灯片开始。",
+    "slideCount": "{{count}} 张幻灯片",
+    "exitPresent": "退出演示"
   }
 }

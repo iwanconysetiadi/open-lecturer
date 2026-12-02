@@ -13,5 +13,32 @@
     "compileFailed": "کامپایل ناموفق بود.",
     "error": "خطا",
     "warning": "هشدار"
+  },
+  "presentation": {
+    "description": "از یک طرح کلی ارائه بسازید، اسلایدها و یادداشت‌ها را ویرایش کنید، ارائه دهید و به PDF صادر کنید.",
+    "deckTitle": "عنوان ارائه",
+    "audience": "مخاطب",
+    "slides": "اسلایدها",
+    "addSlide": "افزودن اسلاید",
+    "removeSlide": "حذف اسلاید",
+    "moveUp": "بالا",
+    "moveDown": "پایین",
+    "slideTitle": "عنوان اسلاید",
+    "content": "محتوا (هر خط یک نکته)",
+    "notes": "یادداشت‌های ارائه‌دهنده",
+    "layout": "چیدمان",
+    "layouts": {
+      "title": "عنوان",
+      "content": "محتوا",
+      "section": "بخش"
+    },
+    "preview": "پیش‌نمایش",
+    "present": "ارائه",
+    "exportPdf": "خروجی PDF",
+    "exporting": "در حال خروجی…",
+    "exportFailed": "خروجی ناموفق بود.",
+    "emptyDeck": "برای شروع یک اسلاید اضافه کنید.",
+    "slideCount": "{{count}} اسلاید",
+    "exitPresent": "خروج از ارائه"
   }
 }

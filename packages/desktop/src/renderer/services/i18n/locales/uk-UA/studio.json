@@ -13,5 +13,32 @@
     "compileFailed": "Не вдалося скомпілювати.",
     "error": "Помилка",
     "warning": "Попередження"
+  },
+  "presentation": {
+    "description": "Створіть презентацію з плану, редагуйте слайди й нотатки, показуйте її та експортуйте в PDF.",
+    "deckTitle": "Назва презентації",
+    "audience": "Аудиторія",
+    "slides": "Слайди",
+    "addSlide": "Додати слайд",
+    "removeSlide": "Видалити слайд",
+    "moveUp": "Вгору",
+    "moveDown": "Вниз",
+    "slideTitle": "Заголовок слайда",
+    "content": "Вміст (по одному пункту в рядку)",
+    "notes": "Нотатки доповідача",
+    "layout": "Макет",
+    "layouts": {
+      "title": "Титул",
+      "content": "Вміст",
+      "section": "Розділ"
+    },
+    "preview": "Перегляд",
+    "present": "Показ",
+    "exportPdf": "Експорт PDF",
+    "exporting": "Експорт…",
+    "exportFailed": "Експорт не вдався.",
+    "emptyDeck": "Додайте слайд, щоб почати.",
+    "slideCount": "Слайдів: {{count}}",
+    "exitPresent": "Вийти з показу"
   }
 }

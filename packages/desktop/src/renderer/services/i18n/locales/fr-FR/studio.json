@@ -13,5 +13,32 @@
     "compileFailed": "La compilation a échoué.",
     "error": "Erreur",
     "warning": "Avertissement"
+  },
+  "presentation": {
+    "description": "Créez une présentation à partir d'un plan, modifiez les diapositives et les notes, présentez-la et exportez en PDF.",
+    "deckTitle": "Titre de la présentation",
+    "audience": "Public",
+    "slides": "Diapositives",
+    "addSlide": "Ajouter une diapositive",
+    "removeSlide": "Supprimer la diapositive",
+    "moveUp": "Monter",
+    "moveDown": "Descendre",
+    "slideTitle": "Titre de la diapositive",
+    "content": "Contenu (un point par ligne)",
+    "notes": "Notes du présentateur",
+    "layout": "Disposition",
+    "layouts": {
+      "title": "Titre",
+      "content": "Contenu",
+      "section": "Section"
+    },
+    "preview": "Aperçu",
+    "present": "Présenter",
+    "exportPdf": "Exporter en PDF",
+    "exporting": "Exportation…",
+    "exportFailed": "L'exportation a échoué.",
+    "emptyDeck": "Ajoutez une diapositive pour commencer.",
+    "slideCount": "{{count}} diapositive(s)",
+    "exitPresent": "Quitter la présentation"
   }
 }
