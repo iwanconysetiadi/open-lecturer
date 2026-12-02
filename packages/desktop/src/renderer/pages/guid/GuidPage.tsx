@@ -49,6 +49,8 @@ type GuidNavigationState = {
   prefillFiles?: string[];
   preservePrefillDraft?: boolean;
   focusPrefill?: boolean;
+  /** Send the prefilled prompt immediately instead of leaving it in the composer. */
+  autoSend?: boolean;
   workspace?: string;
   [key: string]: unknown;
 };
@@ -548,6 +550,18 @@ const GuidPage: React.FC = () => {
       guidInput.setDir('');
     }
   }, [guidInput.setDir, guidInput.setFiles, guidInput.setInput, guidInput.setLoading, location.key, location.state]);
+
+  // Home can ask the composer to execute the prefilled prompt immediately. The
+  // request flag is captured once because assistant-selection cleanup may
+  // replace location.state before the assistant id becomes available.
+  const autoSendRequestedRef = useRef<boolean>((location.state as GuidNavigationState | null)?.autoSend === true);
+  const autoSendConsumedRef = useRef(false);
+  useEffect(() => {
+    if (!autoSendRequestedRef.current || autoSendConsumedRef.current) return;
+    if (!agentSelection.selectedAssistantId || !guidInput.input.trim()) return;
+    autoSendConsumedRef.current = true;
+    void send.handleSend();
+  }, [agentSelection.selectedAssistantId, guidInput.input, send.handleSend]);
 
   // A draft-preserving prefill is an action, not durable navigation state.
   // Strip it after consumption so browser history or a remount cannot replay it.

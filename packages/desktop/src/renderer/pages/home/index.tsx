@@ -16,19 +16,15 @@ import {
   Paperclip,
   Plus,
   Right,
-  Robot,
   Search,
   Slide,
   User,
 } from '@icon-park/react';
 import classNames from 'classnames';
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
-import useSWR from 'swr';
 import { ipcBridge } from '@/common';
-import type { Assistant } from '@/common/types/agent/assistantTypes';
-import { resolveLocaleKey } from '@/common/utils';
 import type { TChatConversation } from '@/common/config/storage';
 import { WorkspaceShell } from '@renderer/components/workspace/WorkspaceShell';
 import { useAuth } from '@renderer/hooks/context/AuthContext';
@@ -39,7 +35,6 @@ import {
   getSelectedStudioProjectId,
   setSelectedStudioProjectId,
 } from '@renderer/pages/visualization/studioPersistence';
-import { resolveAssistantAvatar } from '@renderer/utils/model/assistantAvatar';
 import { isMacOS } from '@renderer/utils/platform';
 import NoraAvatar from './NoraAvatar';
 import styles from './Home.module.css';
@@ -65,8 +60,6 @@ const PROJECT_KIND_LABEL: Record<ProjectKind, string> = {
   presentation: 'workspace.home.projectKindPresentation',
   project: 'workspace.home.projectKindProject',
 };
-
-const ASSISTANT_TONES = [styles.toneBlue, styles.tonePurple, styles.toneGreen, styles.toneOrange, styles.toneCyan];
 
 const QUICK_START_ITEMS = [
   {
@@ -276,49 +269,12 @@ const ConversationRow: React.FC<{ conversation: TChatConversation; onOpen: () =>
   );
 };
 
-const AssistantRow: React.FC<{ assistant: Assistant; index: number; onOpen: () => void }> = ({
-  assistant,
-  index,
-  onOpen,
-}) => {
-  const { t, i18n } = useTranslation();
-  const locale = resolveLocaleKey(i18n.language);
-  const name = assistant.name_i18n?.[locale] || assistant.name;
-  const description = assistant.description_i18n?.[locale] || assistant.description || '';
-  const role = description.split(/[:.]/)[0]?.trim() || t('settings.assistants');
-  const avatar = resolveAssistantAvatar(assistant.avatar);
-
-  return (
-    <Button type='text' className={classNames(styles.listRow, styles.assistantRow)} onClick={onOpen}>
-      <span className={classNames(styles.assistantAvatar, ASSISTANT_TONES[index % ASSISTANT_TONES.length])}>
-        {avatar.kind === 'image' ? (
-          <img src={avatar.value} alt='' className={styles.assistantAvatarImage} />
-        ) : avatar.kind === 'emoji' ? (
-          <span style={{ fontSize: 18 }}>{avatar.value}</span>
-        ) : (
-          <Robot theme='outline' size='16' />
-        )}
-      </span>
-      <span className={styles.rowCopy}>
-        <span className={styles.assistantNameLine}>
-          <span className={styles.statusDot} aria-hidden='true' />
-          <span className={styles.rowTitle}>{name}</span>
-        </span>
-        <span className={styles.rowMeta}>{role}</span>
-      </span>
-    </Button>
-  );
-};
-
 const Home: React.FC = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { user } = useAuth();
   const { conversations, isLoading: conversationsLoading } = useRecentConversations(12);
   const { projects, isLoading: projectsLoading } = useSidebarProjects();
-  const { data: assistantCatalog, isLoading: assistantsLoading } = useSWR('home.assistants', () =>
-    ipcBridge.assistants.list.invoke()
-  );
   const [projectId, setProjectId] = useState<string | null>(() => getSelectedStudioProjectId());
   const [draft, setDraft] = useState('');
   const openSearchRef = useRef<() => void>(() => {});
@@ -340,13 +296,6 @@ const Home: React.FC = () => {
   const recentConversations = conversations.slice(0, 3);
   const initials = initialsFor(user?.username);
 
-  const assistants = useMemo(() => {
-    const builtin = (assistantCatalog ?? []).filter(
-      (assistant) => assistant.source === 'builtin' && assistant.enabled !== false
-    );
-    return builtin.toSorted((a, b) => a.sort_order - b.sort_order).slice(0, 5);
-  }, [assistantCatalog]);
-
   const applyPrompt = (prompt: string) => {
     setDraft((current) => {
       const trimmed = current.trim();
@@ -357,7 +306,15 @@ const Home: React.FC = () => {
 
   const startConversation = () => {
     const prompt = draft.trim();
-    void navigate('/guid', { state: prompt ? { prefillPrompt: prompt } : { resetAssistant: true } });
+    if (!prompt) return;
+    void navigate('/guid', {
+      state: {
+        selectedAssistantId: 'open-lecturer-assistant',
+        prefillPrompt: prompt,
+        autoSend: true,
+        ...(activeProject?.workspace ? { workspace: activeProject.workspace } : {}),
+      },
+    });
   };
 
   const attachFiles = async () => {
@@ -627,33 +584,6 @@ const Home: React.FC = () => {
                       key={conversation.id}
                       conversation={conversation}
                       onOpen={() => navigate(`/conversation/${conversation.id}`)}
-                    />
-                  ))}
-                </div>
-              )}
-            </section>
-
-            <section className={styles.railCard}>
-              <div className={styles.railCardHeader}>
-                <h2 className={styles.railCardTitle}>{t('workspace.home.assistantList')}</h2>
-                <Button type='text' className={styles.railCardLink} onClick={() => navigate('/assistants')}>
-                  {t('workspace.home.manage')}
-                </Button>
-              </div>
-              {assistantsLoading ? (
-                <div className={styles.loading}>
-                  <Spin loading />
-                </div>
-              ) : assistants.length === 0 ? (
-                <div className={styles.emptyText}>{t('settings.assistants')}</div>
-              ) : (
-                <div className={styles.railCardList}>
-                  {assistants.map((assistant, index) => (
-                    <AssistantRow
-                      key={assistant.id}
-                      assistant={assistant}
-                      index={index}
-                      onOpen={() => navigate('/guid', { state: { selectedAssistantId: assistant.id } })}
                     />
                   ))}
                 </div>
