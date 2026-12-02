@@ -7,6 +7,11 @@ import useSWR from 'swr';
 import { ipcBridge } from '@/common';
 import { WorkspaceShell } from '@renderer/components/workspace/WorkspaceShell';
 import { usePdfBlobUrl } from '@renderer/hooks/ui/usePdfBlobUrl';
+import { useSidebarProjects } from '@renderer/hooks/workspace/useSidebarProjects';
+import {
+  getSelectedStudioProjectId,
+  setSelectedStudioProjectId,
+} from '@renderer/pages/visualization/studioPersistence';
 import {
   buildBeamerSource,
   createEmptyDeck,
@@ -18,12 +23,21 @@ import {
 } from './deck';
 import { buildPptxBlob, downloadPresentationFile } from './pptx';
 
-const STORAGE_KEY = 'presentation-deck-v1';
+const STORAGE_KEY = 'presentation-deck-v2';
 
-function loadDeck(): PresentationDeck {
+function deckStorageKey(projectId: string | null): string {
+  return `${STORAGE_KEY}:${projectId ?? 'global'}`;
+}
+
+function loadDeck(projectId: string | null): PresentationDeck {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = localStorage.getItem(deckStorageKey(projectId));
     if (raw) return JSON.parse(raw) as PresentationDeck;
+    // Migrate the pre-project deck into the global slot.
+    if (projectId === null) {
+      const legacy = localStorage.getItem('presentation-deck-v1');
+      if (legacy) return JSON.parse(legacy) as PresentationDeck;
+    }
   } catch {
     // Corrupt storage falls back to a fresh deck.
   }
@@ -68,7 +82,9 @@ const SlidePreview: React.FC<{
 
 const PresentationStudio: React.FC = () => {
   const { t } = useTranslation();
-  const [deck, setDeck] = useState<PresentationDeck>(loadDeck);
+  const { projects } = useSidebarProjects();
+  const [projectId, setProjectId] = useState<string | null>(() => getSelectedStudioProjectId());
+  const [deck, setDeck] = useState<PresentationDeck>(() => loadDeck(projectId));
   const [selectedId, setSelectedId] = useState<string>(() => deck.slides[0]?.id ?? '');
   const [presenting, setPresenting] = useState(false);
   const [presentIndex, setPresentIndex] = useState(0);
@@ -82,11 +98,11 @@ const PresentationStudio: React.FC = () => {
 
   useEffect(() => {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(deck));
+      localStorage.setItem(deckStorageKey(projectId), JSON.stringify(deck));
     } catch {
       // Storage may be unavailable; the deck still works in memory.
     }
-  }, [deck]);
+  }, [deck, projectId]);
 
   useEffect(() => {
     if (!deck.slides.some((slide) => slide.id === selectedId)) {
@@ -110,6 +126,22 @@ const PresentationStudio: React.FC = () => {
   }, [presenting, deck.slides.length]);
 
   const selected = deck.slides.find((slide) => slide.id === selectedId) ?? deck.slides[0];
+
+  const changeProject = (value: string | undefined) => {
+    const next = value ?? null;
+    try {
+      localStorage.setItem(deckStorageKey(projectId), JSON.stringify(deck));
+    } catch {
+      // Ignore storage failures; switching still works in memory.
+    }
+    setSelectedStudioProjectId(next);
+    setProjectId(next);
+    const nextDeck = loadDeck(next);
+    setDeck(nextDeck);
+    setSelectedId(nextDeck.slides[0]?.id ?? '');
+    setPdfBase64(null);
+    setExportError(null);
+  };
 
   const updateDeck = (patch: Partial<PresentationDeck>) => {
     setDeck((current) => ({ ...current, ...patch }));
@@ -307,7 +339,7 @@ const PresentationStudio: React.FC = () => {
             </section>
 
             <section className='flex min-w-0 flex-1 flex-col gap-8px overflow-auto p-12px'>
-              <div className='grid gap-8px' style={{ gridTemplateColumns: 'minmax(0, 1fr) 200px' }}>
+              <div className='grid gap-8px' style={{ gridTemplateColumns: 'minmax(0, 1fr) 180px 200px' }}>
                 <div>
                   <div className='mb-4px text-12px text-t-secondary'>{t('studio.presentation.deckTitle')}</div>
                   <Input
@@ -322,6 +354,16 @@ const PresentationStudio: React.FC = () => {
                     value={deck.audience}
                     onChange={(value) => updateDeck({ audience: value })}
                     placeholder={t('studio.presentation.audience')}
+                  />
+                </div>
+                <div>
+                  <div className='mb-4px text-12px text-t-secondary'>{t('workspace.entry.projectLabel')}</div>
+                  <Select
+                    allowClear
+                    placeholder={t('workspace.entry.noProject')}
+                    value={projectId ?? undefined}
+                    onChange={changeProject}
+                    options={projects.map((project) => ({ label: project.name, value: project.projectId }))}
                   />
                 </div>
               </div>

@@ -2,6 +2,7 @@ import { useSyncExternalStore } from 'react';
 import type { ScientificFigureSpec } from '@/common/adapter/ipcBridge';
 import { defaultFigureSpec } from './components/figure/figureCatalog';
 import { SAMPLE_DATASET, type DataOperation, type PlotKind, type ScientificDataset } from './dataUtils';
+import { getSelectedStudioProjectId, loadPersistedStudioState } from './studioPersistence';
 
 export type StudioState = {
   dataset: ScientificDataset;
@@ -15,16 +16,23 @@ export type StudioState = {
   operations: DataOperation[];
 };
 
+export function createDefaultStudioState(): StudioState {
+  return {
+    dataset: SAMPLE_DATASET,
+    sourceDataset: SAMPLE_DATASET,
+    figureSpec: defaultFigureSpec('day', ['control', 'treatment']),
+    xColumn: 'day',
+    yColumns: ['control', 'treatment'],
+    plotKind: 'line',
+    showUncertainty: true,
+    showFit: false,
+    operations: [],
+  };
+}
+
 const initialState: StudioState = {
-  dataset: SAMPLE_DATASET,
-  sourceDataset: SAMPLE_DATASET,
-  figureSpec: defaultFigureSpec('day', ['control', 'treatment']),
-  xColumn: 'day',
-  yColumns: ['control', 'treatment'],
-  plotKind: 'line',
-  showUncertainty: true,
-  showFit: false,
-  operations: [],
+  ...createDefaultStudioState(),
+  ...loadPersistedStudioState(getSelectedStudioProjectId()),
 };
 
 let state: StudioState = initialState;

@@ -39,6 +39,7 @@ import {
 } from './dataUtils';
 import type { ComputeRuntime } from './notebook';
 import { getStudioState, setStudioState } from './studioStore';
+import { getSelectedStudioProjectId, persistStudioState } from './studioPersistence';
 import styles from './ScientificDataStudio.module.css';
 
 const PAGE_SIZE = 25;
@@ -93,6 +94,7 @@ const ScientificDataStudio: React.FC = () => {
   // `/visualization` stay in sync across route changes.
   useEffect(() => {
     setStudioState({ dataset, figureSpec, xColumn, yColumns, plotKind, showUncertainty, showFit, operations });
+    persistStudioState(getSelectedStudioProjectId(), getStudioState());
   }, [dataset, figureSpec, xColumn, yColumns, plotKind, showUncertainty, showFit, operations]);
 
   const numericColumns = useMemo(() => getNumericColumns(dataset), [dataset]);
