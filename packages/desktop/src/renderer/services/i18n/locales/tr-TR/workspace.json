@@ -36,7 +36,9 @@
     "projectKindData": "Veri",
     "projectKindPresentation": "Sunum",
     "projectKindProject": "Proje",
-    "workspaceName": "Open Lecturer"
+    "workspaceName": "Open Lecturer",
+    "recentProject": "Son proje",
+    "assistantList": "Asistan listesi"
   },
   "projects": {
     "subtitle": "Projeler konuşmaları, dosyaları ve stüdyo çalışmalarını bir araya getirir.",

@@ -36,7 +36,9 @@
     "projectKindData": "Дані",
     "projectKindPresentation": "Презентація",
     "projectKindProject": "Проєкт",
-    "workspaceName": "Open Lecturer"
+    "workspaceName": "Open Lecturer",
+    "recentProject": "Нещодавній проєкт",
+    "assistantList": "Список асистентів"
   },
   "projects": {
     "subtitle": "Проєкти об’єднують розмови, файли та роботу в студіях.",

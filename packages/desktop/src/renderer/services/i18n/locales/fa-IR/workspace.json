@@ -36,7 +36,9 @@
     "projectKindData": "داده",
     "projectKindPresentation": "ارائه",
     "projectKindProject": "پروژه",
-    "workspaceName": "Open Lecturer"
+    "workspaceName": "Open Lecturer",
+    "recentProject": "پروژه اخیر",
+    "assistantList": "فهرست دستیارها"
   },
   "projects": {
     "subtitle": "پروژه‌ها گفتگوها، فایل‌ها و کار استودیو را گرد هم می‌آورند.",

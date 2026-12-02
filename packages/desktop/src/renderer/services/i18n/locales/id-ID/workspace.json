@@ -36,7 +36,9 @@
     "projectKindData": "Data",
     "projectKindPresentation": "Presentasi",
     "projectKindProject": "Proyek",
-    "workspaceName": "Open Lecturer"
+    "workspaceName": "Open Lecturer",
+    "recentProject": "Proyek terbaru",
+    "assistantList": "Daftar asisten"
   },
   "projects": {
     "subtitle": "Proyek mengelompokkan percakapan, file, dan pekerjaan studio.",

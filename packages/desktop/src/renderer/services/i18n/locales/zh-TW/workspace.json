@@ -36,7 +36,9 @@
     "projectKindData": "資料",
     "projectKindPresentation": "簡報",
     "projectKindProject": "專案",
-    "workspaceName": "Open Lecturer"
+    "workspaceName": "Open Lecturer",
+    "recentProject": "最近專案",
+    "assistantList": "助理列表"
   },
   "projects": {
     "subtitle": "專案彙集對話、檔案和工作室工作。",

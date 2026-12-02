@@ -36,7 +36,9 @@
     "projectKindData": "데이터",
     "projectKindPresentation": "프레젠테이션",
     "projectKindProject": "프로젝트",
-    "workspaceName": "Open Lecturer"
+    "workspaceName": "Open Lecturer",
+    "recentProject": "최근 프로젝트",
+    "assistantList": "어시스턴트 목록"
   },
   "projects": {
     "subtitle": "프로젝트는 대화, 파일, 스튜디오 작업을 모읍니다.",

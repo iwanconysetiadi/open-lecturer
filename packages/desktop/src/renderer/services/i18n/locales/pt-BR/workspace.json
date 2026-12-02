@@ -36,7 +36,9 @@
     "projectKindData": "Dados",
     "projectKindPresentation": "Apresentação",
     "projectKindProject": "Projeto",
-    "workspaceName": "Open Lecturer"
+    "workspaceName": "Open Lecturer",
+    "recentProject": "Projeto recente",
+    "assistantList": "Lista de assistentes"
   },
   "projects": {
     "subtitle": "Projetos reúnem conversas, arquivos e trabalho nos estúdios.",

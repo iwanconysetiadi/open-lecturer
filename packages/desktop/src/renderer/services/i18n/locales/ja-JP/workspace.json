@@ -36,7 +36,9 @@
     "projectKindData": "データ",
     "projectKindPresentation": "プレゼンテーション",
     "projectKindProject": "プロジェクト",
-    "workspaceName": "Open Lecturer"
+    "workspaceName": "Open Lecturer",
+    "recentProject": "最近のプロジェクト",
+    "assistantList": "アシスタント一覧"
   },
   "projects": {
     "subtitle": "プロジェクトは会話、ファイル、スタジオ作業をまとめます。",

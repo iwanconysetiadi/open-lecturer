@@ -36,7 +36,9 @@
     "projectKindData": "Data",
     "projectKindPresentation": "Presentation",
     "projectKindProject": "Project",
-    "workspaceName": "Open Lecturer"
+    "workspaceName": "Open Lecturer",
+    "recentProject": "Recent Project",
+    "assistantList": "Assistant List"
   },
   "projects": {
     "subtitle": "Projects group conversations, files, and studio work.",

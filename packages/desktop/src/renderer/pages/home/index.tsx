@@ -12,15 +12,19 @@ import {
   MessageOne,
   Paperclip,
   Right,
+  Robot,
   Search,
   Slide,
   User,
 } from '@icon-park/react';
 import classNames from 'classnames';
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
+import useSWR from 'swr';
 import { ipcBridge } from '@/common';
+import type { Assistant } from '@/common/types/agent/assistantTypes';
+import { resolveLocaleKey } from '@/common/utils';
 import type { TChatConversation } from '@/common/config/storage';
 import { WorkspaceShell } from '@renderer/components/workspace/WorkspaceShell';
 import { useAuth } from '@renderer/hooks/context/AuthContext';
@@ -31,6 +35,7 @@ import {
   getSelectedStudioProjectId,
   setSelectedStudioProjectId,
 } from '@renderer/pages/visualization/studioPersistence';
+import { resolveAssistantAvatar } from '@renderer/utils/model/assistantAvatar';
 import { isMacOS } from '@renderer/utils/platform';
 import NoraAvatar from './NoraAvatar';
 import styles from './Home.module.css';
@@ -144,16 +149,18 @@ const ProjectRow: React.FC<{ project: SidebarProject; onOpen: () => void }> = ({
     (current, conversation) => (!current || conversation.modified_at > current.modified_at ? conversation : current),
     undefined
   );
-  const meta = latest
-    ? `${t(PROJECT_KIND_LABEL[kind])} · ${formatRelativeTime(latest.modified_at, i18n.language)}`
-    : t(PROJECT_KIND_LABEL[kind]);
 
   return (
     <Button type='text' className={classNames(styles.listRow, styles.projectRow)} onClick={onOpen}>
       <span className={styles.rowIconWrap}>{PROJECT_KIND_ICON[kind]}</span>
       <span className={styles.rowCopy}>
         <span className={styles.rowTitle}>{project.name}</span>
-        <span className={styles.rowMeta}>{meta}</span>
+        <span className={styles.projectMeta}>
+          <span className={styles.kindTag}>{t(PROJECT_KIND_LABEL[kind])}</span>
+          {latest ? (
+            <span className={styles.rowMetaText}>{formatRelativeTime(latest.modified_at, i18n.language)}</span>
+          ) : null}
+        </span>
       </span>
       <Right theme='outline' size='13' className={styles.rowChevron} />
     </Button>
@@ -185,12 +192,43 @@ const ConversationRow: React.FC<{ conversation: TChatConversation; onOpen: () =>
   );
 };
 
+const AssistantRow: React.FC<{ assistant: Assistant; onOpen: () => void }> = ({ assistant, onOpen }) => {
+  const { t, i18n } = useTranslation();
+  const locale = resolveLocaleKey(i18n.language);
+  const name = assistant.name_i18n?.[locale] || assistant.name;
+  const description = assistant.description_i18n?.[locale] || assistant.description || '';
+  const role = description.split(/[:.]/)[0]?.trim() || t('settings.assistants');
+  const avatar = resolveAssistantAvatar(assistant.avatar);
+
+  return (
+    <Button type='text' className={classNames(styles.listRow, styles.assistantRow)} onClick={onOpen}>
+      <span className={styles.assistantAvatar}>
+        {avatar.kind === 'image' ? (
+          <img src={avatar.value} alt='' className={styles.assistantAvatarImage} />
+        ) : avatar.kind === 'emoji' ? (
+          <span style={{ fontSize: 18 }}>{avatar.value}</span>
+        ) : (
+          <Robot theme='outline' size='16' />
+        )}
+      </span>
+      <span className={styles.rowCopy}>
+        <span className={styles.rowTitle}>{name}</span>
+        <span className={styles.rowMeta}>{role}</span>
+      </span>
+      <Right theme='outline' size='13' className={styles.rowChevron} />
+    </Button>
+  );
+};
+
 const Home: React.FC = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { user } = useAuth();
   const { conversations, isLoading: conversationsLoading } = useRecentConversations(12);
   const { projects, isLoading: projectsLoading } = useSidebarProjects();
+  const { data: assistantCatalog, isLoading: assistantsLoading } = useSWR('home.assistants', () =>
+    ipcBridge.assistants.list.invoke()
+  );
   const [projectId, setProjectId] = useState<string | null>(() => getSelectedStudioProjectId());
   const [draft, setDraft] = useState('');
   const openSearchRef = useRef<() => void>(() => {});
@@ -211,6 +249,13 @@ const Home: React.FC = () => {
   const continueWork = projects.slice(0, 3);
   const recentConversations = conversations.slice(0, 3);
   const initials = initialsFor(user?.username);
+
+  const assistants = useMemo(() => {
+    const builtin = (assistantCatalog ?? []).filter(
+      (assistant) => assistant.source === 'builtin' && assistant.enabled !== false
+    );
+    return builtin.toSorted((a, b) => a.sort_order - b.sort_order).slice(0, 5);
+  }, [assistantCatalog]);
 
   const applyPrompt = (prompt: string) => {
     setDraft((current) => {
@@ -315,137 +360,168 @@ const Home: React.FC = () => {
           <p>{t('workspace.home.subtitle')}</p>
         </section>
 
-        <section className={styles.commandSection} aria-label={t('workspace.home.composerPlaceholder')}>
-          <div className={styles.composer}>
-            <div className={styles.composerHeading}>
-              <span className={styles.noraIcon} aria-hidden='true'>
-                <NoraAvatar size={36} />
-              </span>
-              <span className={styles.noraIdentity}>
-                <span className={styles.noraName}>{t('workspace.home.noraName')}</span>
-                <span className={styles.noraDivider} aria-hidden='true'>
-                  |
-                </span>
-                <span className={styles.noraRole}>{t('workspace.home.noraRole')}</span>
-              </span>
-            </div>
-            <Input.TextArea
-              id='home-nora-input'
-              value={draft}
-              onChange={setDraft}
-              placeholder={t('workspace.home.composerPlaceholder')}
-              autoSize={{ minRows: 2, maxRows: 5 }}
-            />
-            <div className={styles.composerFooter}>
-              <div className={styles.composerActions}>
-                <Button
-                  type='text'
-                  size='small'
-                  icon={<ListCheckbox theme='outline' size='13' />}
-                  onClick={() => applyPrompt(t('workspace.home.planPrompt'))}
-                >
-                  {t('workspace.home.plan')}
+        <div className={styles.mainGrid}>
+          <div className={styles.mainColumn}>
+            <section className={styles.commandSection} aria-label={t('workspace.home.composerPlaceholder')}>
+              <div className={styles.composer}>
+                <div className={styles.composerHeading}>
+                  <span className={styles.noraIcon} aria-hidden='true'>
+                    <NoraAvatar size={36} />
+                  </span>
+                  <span className={styles.noraIdentity}>
+                    <span className={styles.noraName}>{t('workspace.home.noraName')}</span>
+                    <span className={styles.noraDivider} aria-hidden='true'>
+                      |
+                    </span>
+                    <span className={styles.noraRole}>{t('workspace.home.noraRole')}</span>
+                  </span>
+                </div>
+                <Input.TextArea
+                  id='home-nora-input'
+                  value={draft}
+                  onChange={setDraft}
+                  placeholder={t('workspace.home.composerPlaceholder')}
+                  autoSize={{ minRows: 2, maxRows: 5 }}
+                />
+                <div className={styles.composerFooter}>
+                  <div className={styles.composerActions}>
+                    <Button
+                      type='text'
+                      size='small'
+                      icon={<ListCheckbox theme='outline' size='13' />}
+                      onClick={() => applyPrompt(t('workspace.home.planPrompt'))}
+                    >
+                      {t('workspace.home.plan')}
+                    </Button>
+                    <Button
+                      type='text'
+                      size='small'
+                      icon={<Brain theme='outline' size='13' />}
+                      onClick={() => applyPrompt(t('workspace.home.grillMePrompt'))}
+                    >
+                      {t('workspace.home.grillMe')}
+                    </Button>
+                    <Button
+                      type='text'
+                      size='small'
+                      icon={<Paperclip theme='outline' size='13' />}
+                      onClick={() => void attachFiles()}
+                    >
+                      {t('workspace.home.attach')}
+                    </Button>
+                  </div>
+                  <Button
+                    type='primary'
+                    shape='circle'
+                    className={styles.sendButton}
+                    icon={<ArrowUp theme='filled' size='14' />}
+                    disabled={!draft.trim()}
+                    onClick={startConversation}
+                    aria-label={t('common.send')}
+                  />
+                </div>
+              </div>
+
+              <div className={styles.suggestions}>
+                <span className={styles.tryAsking}>{t('workspace.home.tryAsking')}</span>
+                <Button type='text' size='small' onClick={() => applyPrompt(t('workspace.home.suggestionReview'))}>
+                  {t('workspace.home.suggestionReview')}
                 </Button>
-                <Button
-                  type='text'
-                  size='small'
-                  icon={<Brain theme='outline' size='13' />}
-                  onClick={() => applyPrompt(t('workspace.home.grillMePrompt'))}
-                >
-                  {t('workspace.home.grillMe')}
+                <Button type='text' size='small' onClick={() => applyPrompt(t('workspace.home.suggestionAnalyze'))}>
+                  {t('workspace.home.suggestionAnalyze')}
                 </Button>
-                <Button
-                  type='text'
-                  size='small'
-                  icon={<Paperclip theme='outline' size='13' />}
-                  onClick={() => void attachFiles()}
-                >
-                  {t('workspace.home.attach')}
+                <Button type='text' size='small' onClick={() => applyPrompt(t('workspace.home.suggestionSlides'))}>
+                  {t('workspace.home.suggestionSlides')}
+                </Button>
+                <Button type='text' size='small' onClick={() => applyPrompt(t('workspace.home.suggestionManuscript'))}>
+                  {t('workspace.home.suggestionManuscript')}
                 </Button>
               </div>
-              <Button
-                type='primary'
-                shape='circle'
-                className={styles.sendButton}
-                icon={<ArrowUp theme='filled' size='14' />}
-                disabled={!draft.trim()}
-                onClick={startConversation}
-                aria-label={t('common.send')}
-              />
-            </div>
+            </section>
+
+            <section className={styles.section}>
+              <div className={styles.sectionHeading}>
+                <h2>{t('workspace.home.recent')}</h2>
+                <Button type='text' className={styles.viewAll} onClick={() => openSearchRef.current()}>
+                  {t('workspace.home.viewAll')}
+                  <Right theme='outline' size='13' />
+                </Button>
+              </div>
+              {conversationsLoading ? (
+                <div className={styles.loading}>
+                  <Spin loading />
+                </div>
+              ) : recentConversations.length === 0 ? (
+                <div className={styles.emptyText}>{t('workspace.home.emptyRecent')}</div>
+              ) : (
+                <div className={styles.list}>
+                  {recentConversations.map((conversation) => (
+                    <ConversationRow
+                      key={conversation.id}
+                      conversation={conversation}
+                      onOpen={() => navigate(`/conversation/${conversation.id}`)}
+                    />
+                  ))}
+                </div>
+              )}
+            </section>
           </div>
 
-          <div className={styles.suggestions}>
-            <span className={styles.tryAsking}>{t('workspace.home.tryAsking')}</span>
-            <Button type='text' size='small' onClick={() => applyPrompt(t('workspace.home.suggestionReview'))}>
-              {t('workspace.home.suggestionReview')}
-            </Button>
-            <Button type='text' size='small' onClick={() => applyPrompt(t('workspace.home.suggestionAnalyze'))}>
-              {t('workspace.home.suggestionAnalyze')}
-            </Button>
-            <Button type='text' size='small' onClick={() => applyPrompt(t('workspace.home.suggestionSlides'))}>
-              {t('workspace.home.suggestionSlides')}
-            </Button>
-            <Button type='text' size='small' onClick={() => applyPrompt(t('workspace.home.suggestionManuscript'))}>
-              {t('workspace.home.suggestionManuscript')}
-            </Button>
-          </div>
-        </section>
+          <aside className={styles.rightRail}>
+            <section className={styles.section}>
+              <div className={styles.sectionHeading}>
+                <h2>{t('workspace.home.recentProject')}</h2>
+                <Button type='text' className={styles.viewAll} onClick={() => navigate('/projects')}>
+                  {t('workspace.home.viewAll')}
+                  <Right theme='outline' size='13' />
+                </Button>
+              </div>
+              {projectsLoading ? (
+                <div className={styles.loading}>
+                  <Spin loading />
+                </div>
+              ) : continueWork.length === 0 ? (
+                <div className={styles.emptyText}>{t('workspace.home.emptyContinue')}</div>
+              ) : (
+                <div className={styles.list}>
+                  {continueWork.map((project) => (
+                    <ProjectRow
+                      key={project.projectId}
+                      project={project}
+                      onOpen={() => navigate(`/projects/${project.projectId}`)}
+                    />
+                  ))}
+                </div>
+              )}
+            </section>
 
-        <div className={styles.workSections}>
-          <section className={styles.section}>
-            <div className={styles.sectionHeading}>
-              <h2>{t('workspace.home.continue')}</h2>
-              <Button type='text' className={styles.viewAll} onClick={() => navigate('/projects')}>
-                {t('workspace.home.viewAll')}
-                <Right theme='outline' size='13' />
-              </Button>
-            </div>
-            {projectsLoading ? (
-              <div className={styles.loading}>
-                <Spin loading />
+            <section className={styles.section}>
+              <div className={styles.sectionHeading}>
+                <h2>{t('workspace.home.assistantList')}</h2>
+                <Button type='text' className={styles.viewAll} onClick={() => navigate('/assistants')}>
+                  {t('workspace.home.viewAll')}
+                  <Right theme='outline' size='13' />
+                </Button>
               </div>
-            ) : continueWork.length === 0 ? (
-              <div className={styles.emptyText}>{t('workspace.home.emptyContinue')}</div>
-            ) : (
-              <div className={styles.list}>
-                {continueWork.map((project) => (
-                  <ProjectRow
-                    key={project.projectId}
-                    project={project}
-                    onOpen={() => navigate(`/projects/${project.projectId}`)}
-                  />
-                ))}
-              </div>
-            )}
-          </section>
-
-          <section className={styles.section}>
-            <div className={styles.sectionHeading}>
-              <h2>{t('workspace.home.recent')}</h2>
-              <Button type='text' className={styles.viewAll} onClick={() => openSearchRef.current()}>
-                {t('workspace.home.viewAll')}
-                <Right theme='outline' size='13' />
-              </Button>
-            </div>
-            {conversationsLoading ? (
-              <div className={styles.loading}>
-                <Spin loading />
-              </div>
-            ) : recentConversations.length === 0 ? (
-              <div className={styles.emptyText}>{t('workspace.home.emptyRecent')}</div>
-            ) : (
-              <div className={styles.list}>
-                {recentConversations.map((conversation) => (
-                  <ConversationRow
-                    key={conversation.id}
-                    conversation={conversation}
-                    onOpen={() => navigate(`/conversation/${conversation.id}`)}
-                  />
-                ))}
-              </div>
-            )}
-          </section>
+              {assistantsLoading ? (
+                <div className={styles.loading}>
+                  <Spin loading />
+                </div>
+              ) : assistants.length === 0 ? (
+                <div className={styles.emptyText}>{t('settings.assistants')}</div>
+              ) : (
+                <div className={styles.list}>
+                  {assistants.map((assistant) => (
+                    <AssistantRow
+                      key={assistant.id}
+                      assistant={assistant}
+                      onOpen={() => navigate('/guid', { state: { selectedAssistantId: assistant.id } })}
+                    />
+                  ))}
+                </div>
+              )}
+            </section>
+          </aside>
         </div>
       </div>
     </WorkspaceShell>
