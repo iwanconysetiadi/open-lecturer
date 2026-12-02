@@ -189,5 +189,10 @@
       "idle_notification": "空闲通知",
       "shutdown_request": "关闭请求"
     }
+  },
+  "landing": {
+    "subtitle": "在同一个目标下协调多个助手。",
+    "empty": "还没有团队。创建一个来协调助手。",
+    "memberCount": "{{count}} 名成员"
   }
 }

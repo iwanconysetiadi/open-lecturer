@@ -189,5 +189,10 @@
       "idle_notification": "Idle notice",
       "shutdown_request": "Shutdown request"
     }
+  },
+  "landing": {
+    "subtitle": "Coordinate multiple assistants on one goal.",
+    "empty": "No teams yet. Create one to coordinate assistants.",
+    "memberCount": "{{count}} member(s)"
   }
 }

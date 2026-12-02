@@ -102,6 +102,10 @@ const PanelRoute: React.FC<{ layout: React.ReactElement }> = ({ layout }) => {
           <Route path={ROUTE_PATHS.scientificData} element={withRouteFallback(ScientificDataStudio)} />
           <Route path='/conversation/:id' element={withRouteFallback(Conversation)} />
           <Route
+            path={ROUTE_PATHS.teams}
+            element={TEAM_MODE_ENABLED ? withRouteFallback(TeamIndex) : <Navigate to='/guid' replace />}
+          />
+          <Route
             path={ROUTE_PATHS.teamDetail}
             element={TEAM_MODE_ENABLED ? withRouteFallback(TeamIndex) : <Navigate to='/guid' replace />}
           />

@@ -189,5 +189,10 @@
       "idle_notification": "Aviso de inactividad",
       "shutdown_request": "Solicitud de cierre"
     }
+  },
+  "landing": {
+    "subtitle": "Coordina varios asistentes en un objetivo.",
+    "empty": "Aún no hay equipos. Crea uno para coordinar asistentes.",
+    "memberCount": "{{count}} miembro(s)"
   }
 }

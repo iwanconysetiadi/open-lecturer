@@ -189,5 +189,10 @@
       "idle_notification": "Notif. d’inactivité",
       "shutdown_request": "Demande d’arrêt"
     }
+  },
+  "landing": {
+    "subtitle": "Coordonnez plusieurs assistants autour d'un objectif.",
+    "empty": "Aucune équipe pour l'instant. Créez-en une pour coordonner les assistants.",
+    "memberCount": "{{count}} membre(s)"
   }
 }

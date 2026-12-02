@@ -33,7 +33,9 @@
     "sessionStopped": "Sesi tim telah dihentikan.",
     "retryStart": "Coba mulai lagi"
   },
-  "sendBox": { "placeholder": "Kirim pesan kepada asisten ketua tim..." },
+  "sendBox": {
+    "placeholder": "Kirim pesan kepada asisten ketua tim..."
+  },
   "create": {
     "title": "Tim Baru",
     "namePlaceholder": "Nama tim",
@@ -45,7 +47,11 @@
     "leaderDesc": "Memahami tujuan Anda dan mengoordinasikan asisten untuk menyelesaikan tugas",
     "searchPlaceholder": "Cari",
     "noSearchResults": "Tidak ada hasil yang ditemukan",
-    "step": { "dispatch": "Ketua Tim", "subAgents": "Anggota Tim", "workspace": "Proyek" },
+    "step": {
+      "dispatch": "Ketua Tim",
+      "subAgents": "Anggota Tim",
+      "workspace": "Proyek"
+    },
     "nameRequired": "Masukkan nama tim",
     "leaderRequired": "Pilih ketua tim",
     "selectFolder": "Pilih folder",
@@ -95,7 +101,12 @@
     "tellLeaderCta": "Beri tahu Ketua →",
     "tellLeaderPrefill": "Bantu saya menambahkan anggota yang ahli dalam ___ ke tim"
   },
-  "view": { "label": "Tampilan", "parallel": "Paralel", "single": "Tunggal", "board": "Papan" },
+  "view": {
+    "label": "Tampilan",
+    "parallel": "Paralel",
+    "single": "Tunggal",
+    "board": "Papan"
+  },
   "warmup": {
     "title": "Mengaktifkan tim…",
     "subtitle": "Menyiapkan anggota",
@@ -178,5 +189,10 @@
       "idle_notification": "Pemberitahuan tidak aktif",
       "shutdown_request": "Permintaan penghentian"
     }
+  },
+  "landing": {
+    "subtitle": "Koordinasikan beberapa asisten untuk satu tujuan.",
+    "empty": "Belum ada tim. Buat satu untuk mengoordinasikan asisten.",
+    "memberCount": "{{count}} anggota"
   }
 }

@@ -189,5 +189,10 @@
       "idle_notification": "アイドル通知",
       "shutdown_request": "停止リクエスト"
     }
+  },
+  "landing": {
+    "subtitle": "1 つの目標に向けて複数のアシスタントを調整します。",
+    "empty": "チームはまだありません。作成してアシスタントを調整しましょう。",
+    "memberCount": "{{count}} 名のメンバー"
   }
 }

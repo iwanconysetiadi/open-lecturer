@@ -189,5 +189,10 @@
       "idle_notification": "Aviso de inatividade",
       "shutdown_request": "Pedido de encerramento"
     }
+  },
+  "landing": {
+    "subtitle": "Coordene vários assistentes em um objetivo.",
+    "empty": "Ainda não há equipes. Crie uma para coordenar assistentes.",
+    "memberCount": "{{count}} membro(s)"
   }
 }

@@ -189,5 +189,10 @@
       "idle_notification": "閒置通知",
       "shutdown_request": "關閉請求"
     }
+  },
+  "landing": {
+    "subtitle": "在同一個目標下協調多個助理。",
+    "empty": "還沒有團隊。建立一個來協調助理。",
+    "memberCount": "{{count}} 名成員"
   }
 }

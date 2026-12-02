@@ -189,5 +189,10 @@
       "idle_notification": "Boşta bildirimi",
       "shutdown_request": "Kapatma isteği"
     }
+  },
+  "landing": {
+    "subtitle": "Birden fazla asistanı tek bir hedefte koordine edin.",
+    "empty": "Henüz ekip yok. Asistanları koordine etmek için bir ekip oluşturun.",
+    "memberCount": "{{count}} üye"
   }
 }

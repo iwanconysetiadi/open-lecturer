@@ -49,7 +49,7 @@ export const ROUTE_STATUS: Record<RouteId, CapabilityStatus> = {
   presentation: 'partial',
   references: 'partial',
   assistants: 'ready',
-  teams: 'planned',
+  teams: 'partial',
   teamDetail: 'ready',
   automation: 'ready',
   settings: 'ready',

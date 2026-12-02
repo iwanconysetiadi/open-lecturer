@@ -189,5 +189,10 @@
       "idle_notification": "Leerlaufhinweis",
       "shutdown_request": "Stopp-Anfrage"
     }
+  },
+  "landing": {
+    "subtitle": "Koordinieren Sie mehrere Assistenten für ein Ziel.",
+    "empty": "Noch keine Teams. Erstellen Sie eines, um Assistenten zu koordinieren.",
+    "memberCount": "{{count}} Mitglied(er)"
   }
 }

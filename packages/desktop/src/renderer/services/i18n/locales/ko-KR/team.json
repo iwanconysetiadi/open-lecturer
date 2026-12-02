@@ -189,5 +189,10 @@
       "idle_notification": "유휴 알림",
       "shutdown_request": "종료 요청"
     }
+  },
+  "landing": {
+    "subtitle": "하나의 목표로 여러 어시스턴트를 조정합니다.",
+    "empty": "아직 팀이 없습니다. 만들어 어시스턴트를 조정하세요.",
+    "memberCount": "멤버 {{count}}명"
   }
 }

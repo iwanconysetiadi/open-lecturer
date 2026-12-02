@@ -56,9 +56,9 @@ describe('navigation registry', () => {
       expect(isNavigable(getRouteStatus(item.routeId))).toBe(true);
     }
 
-    // Figure and the authoring studios are reachable now; Teams still has no landing page.
+    // Figure and the authoring studios are reachable now; Teams joins via its landing page.
     expect(visibleIds).toContain('figure');
-    expect(visibleIds).not.toContain('teams');
+    expect(visibleIds).toContain('teams');
     expect(visibleIds).toContain('scientificData');
     expect(visibleIds).toContain('latex');
     expect(visibleIds).toContain('presentation');
@@ -79,13 +79,12 @@ describe('navigation registry', () => {
     expect(groupIds).toContain('collaboration');
   });
 
-  it('exposes every working studio and keeps Teams hidden', () => {
+  it('exposes every working studio and collaboration route', () => {
     expect(isNavigable(ROUTE_STATUS.scientificData)).toBe(true);
     expect(isNavigable(ROUTE_STATUS.figure)).toBe(true);
     expect(isNavigable(ROUTE_STATUS.latex)).toBe(true);
     expect(isNavigable(ROUTE_STATUS.presentation)).toBe(true);
-    expect(ROUTE_STATUS.teams).toBe('planned');
-    expect(isNavigable(ROUTE_STATUS.teams)).toBe(false);
+    expect(isNavigable(ROUTE_STATUS.teams)).toBe(true);
   });
 
   it('resolves every navigation label key in English', () => {
