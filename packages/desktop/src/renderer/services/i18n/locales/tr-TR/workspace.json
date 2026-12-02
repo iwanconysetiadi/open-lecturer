@@ -60,7 +60,14 @@
     "quickStartReviewTitle": "Çalışmamı incele",
     "quickStartReviewDesc": "Bilimsel ve akademik kalite incelemesi",
     "quickStartMoreTitle": "Başka bir şey",
-    "quickStartMoreDesc": "Görevinizi kendi kelimelerinizle açıklayın"
+    "quickStartMoreDesc": "Görevinizi kendi kelimelerinizle açıklayın",
+    "quickStartCategoryResearch": "Araştırma",
+    "quickStartCategoryTeaching": "Öğretim",
+    "quickStartCategoryAnalysis": "Analiz",
+    "quickStartCategoryWriting": "Yazım",
+    "quickStartCategoryOthers": "Diğer",
+    "quickStartReferenceTitle": "Kaynak ve Atıf",
+    "quickStartProfessionalDocumentsTitle": "Profesyonel Belgeler"
   },
   "projects": {
     "subtitle": "Projeler konuşmaları, dosyaları ve stüdyo çalışmalarını bir araya getirir.",

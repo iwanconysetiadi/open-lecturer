@@ -1,0 +1,125 @@
+/**
+ * @license
+ * Copyright 2025 AionUi (aionui.com)
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import type { Assistant } from '@/common/types/agent/assistantTypes';
+
+const createTeamInvokeMock = vi.fn();
+const resolveDefaultTeamAgentModelMock = vi.fn();
+
+vi.mock('@/common', () => ({
+  ipcBridge: {
+    team: {
+      create: { invoke: (...args: unknown[]) => createTeamInvokeMock(...args) },
+    },
+  },
+}));
+
+vi.mock('@renderer/pages/team/components/teamCreateModelResolver', () => ({
+  resolveDefaultTeamAgentModel: (...args: unknown[]) => resolveDefaultTeamAgentModelMock(...args),
+}));
+
+import { createActivityTeam, NORA_ASSISTANT_ID } from '@/renderer/pages/home/createActivityTeam';
+
+const assistant = (id: string, name: string, backend = 'open-lecturer') =>
+  ({
+    id,
+    name,
+    name_i18n: { 'en-US': name },
+    agent: { type: backend },
+  }) as unknown as Assistant;
+
+describe('createActivityTeam', () => {
+  beforeEach(() => {
+    createTeamInvokeMock.mockReset();
+    createTeamInvokeMock.mockResolvedValue({ id: 'team-1', assistants: [] });
+    resolveDefaultTeamAgentModelMock.mockReset();
+    resolveDefaultTeamAgentModelMock.mockImplementation(({ assistant_id }: { assistant_id: string }) =>
+      Promise.resolve(`model-${assistant_id}`)
+    );
+  });
+
+  it('creates Nora-led team with deduped activity assistants', async () => {
+    const assistants = [
+      assistant(NORA_ASSISTANT_ID, 'Nora'),
+      assistant('excel-creator', 'Excel Creator'),
+      assistant('statistical-analysis', 'Statistical Analysis'),
+      assistant('scientific-plotting', 'Scientific Plotting', 'claude'),
+    ];
+
+    await createActivityTeam({
+      name: 'Data Analysis',
+      assistantIds: ['excel-creator', 'statistical-analysis', 'statistical-analysis', 'scientific-plotting'],
+      assistants,
+      locale: 'en-US',
+      userId: 'user-1',
+      workspace: '/workspace',
+    });
+
+    expect(createTeamInvokeMock).toHaveBeenCalledWith({
+      user_id: 'user-1',
+      name: 'Data Analysis',
+      workspace: '/workspace',
+      workspace_mode: 'shared',
+      agents: [
+        {
+          role: 'leader',
+          assistant_name: 'Nora',
+          assistant_id: NORA_ASSISTANT_ID,
+          model: `model-${NORA_ASSISTANT_ID}`,
+        },
+        {
+          role: 'teammate',
+          assistant_name: 'Excel Creator',
+          assistant_id: 'excel-creator',
+          model: 'model-excel-creator',
+        },
+        {
+          role: 'teammate',
+          assistant_name: 'Statistical Analysis',
+          assistant_id: 'statistical-analysis',
+          model: 'model-statistical-analysis',
+        },
+        {
+          role: 'teammate',
+          assistant_name: 'Scientific Plotting',
+          assistant_id: 'scientific-plotting',
+          model: 'model-scientific-plotting',
+        },
+      ],
+    });
+  });
+
+  it('never duplicates Nora when an activity references the leader id', async () => {
+    await createActivityTeam({
+      name: 'Review',
+      assistantIds: [NORA_ASSISTANT_ID, 'reviewer-response'],
+      assistants: [assistant(NORA_ASSISTANT_ID, 'Nora'), assistant('reviewer-response', 'Reviewer')],
+      locale: 'en-US',
+      userId: 'user-1',
+      workspace: '',
+    });
+
+    const agents = createTeamInvokeMock.mock.calls[0][0].agents as Array<{ assistant_id: string; role: string }>;
+    expect(agents.filter((agent) => agent.assistant_id === NORA_ASSISTANT_ID)).toHaveLength(1);
+    expect(agents[0].role).toBe('leader');
+  });
+
+  it('throws the bridge error message when team creation fails', async () => {
+    createTeamInvokeMock.mockResolvedValue({ __bridgeError: true, message: 'Team create failed' });
+
+    await expect(
+      createActivityTeam({
+        name: 'Teaching',
+        assistantIds: ['learning-design'],
+        assistants: [assistant(NORA_ASSISTANT_ID, 'Nora'), assistant('learning-design', 'Learning Design')],
+        locale: 'en-US',
+        userId: 'user-1',
+        workspace: '',
+      })
+    ).rejects.toThrow('Team create failed');
+  });
+});

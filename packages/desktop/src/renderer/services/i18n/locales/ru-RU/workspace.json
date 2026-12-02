@@ -60,7 +60,14 @@
     "quickStartReviewTitle": "Проверить мою работу",
     "quickStartReviewDesc": "Научная и академическая проверка качества",
     "quickStartMoreTitle": "Другое",
-    "quickStartMoreDesc": "Опишите задачу своими словами"
+    "quickStartMoreDesc": "Опишите задачу своими словами",
+    "quickStartCategoryResearch": "Исследования",
+    "quickStartCategoryTeaching": "Преподавание",
+    "quickStartCategoryAnalysis": "Анализ",
+    "quickStartCategoryWriting": "Написание",
+    "quickStartCategoryOthers": "Другое",
+    "quickStartReferenceTitle": "Ссылки и цитирование",
+    "quickStartProfessionalDocumentsTitle": "Профессиональные документы"
   },
   "projects": {
     "subtitle": "Проекты объединяют беседы, файлы и работу в студиях.",

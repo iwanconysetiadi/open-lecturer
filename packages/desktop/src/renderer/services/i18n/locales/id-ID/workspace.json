@@ -60,7 +60,14 @@
     "quickStartReviewTitle": "Tinjau pekerjaan saya",
     "quickStartReviewDesc": "Tinjauan kualitas ilmiah dan akademik",
     "quickStartMoreTitle": "Hal lain",
-    "quickStartMoreDesc": "Jelaskan tugas Anda dengan kata sendiri"
+    "quickStartMoreDesc": "Jelaskan tugas Anda dengan kata sendiri",
+    "quickStartCategoryResearch": "Riset",
+    "quickStartCategoryTeaching": "Pengajaran",
+    "quickStartCategoryAnalysis": "Analisis",
+    "quickStartCategoryWriting": "Penulisan",
+    "quickStartCategoryOthers": "Lainnya",
+    "quickStartReferenceTitle": "Referensi & Sitasi",
+    "quickStartProfessionalDocumentsTitle": "Dokumen Profesional"
   },
   "projects": {
     "subtitle": "Proyek mengelompokkan percakapan, file, dan pekerjaan studio.",

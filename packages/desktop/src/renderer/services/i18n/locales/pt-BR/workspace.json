@@ -60,7 +60,14 @@
     "quickStartReviewTitle": "Revisar meu trabalho",
     "quickStartReviewDesc": "Revisão de qualidade científica e acadêmica",
     "quickStartMoreTitle": "Outra coisa",
-    "quickStartMoreDesc": "Descreva sua tarefa com suas próprias palavras"
+    "quickStartMoreDesc": "Descreva sua tarefa com suas próprias palavras",
+    "quickStartCategoryResearch": "Pesquisa",
+    "quickStartCategoryTeaching": "Ensino",
+    "quickStartCategoryAnalysis": "Análise",
+    "quickStartCategoryWriting": "Redação",
+    "quickStartCategoryOthers": "Outros",
+    "quickStartReferenceTitle": "Referências e citações",
+    "quickStartProfessionalDocumentsTitle": "Documentos profissionais"
   },
   "projects": {
     "subtitle": "Projetos reúnem conversas, arquivos e trabalho nos estúdios.",

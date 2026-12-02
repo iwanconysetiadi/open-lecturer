@@ -60,7 +60,14 @@
     "quickStartReviewTitle": "내 작업 검토",
     "quickStartReviewDesc": "과학적·학술적 품질 검토",
     "quickStartMoreTitle": "다른 작업",
-    "quickStartMoreDesc": "자신의 말로 작업 설명"
+    "quickStartMoreDesc": "자신의 말로 작업 설명",
+    "quickStartCategoryResearch": "연구",
+    "quickStartCategoryTeaching": "교육",
+    "quickStartCategoryAnalysis": "분석",
+    "quickStartCategoryWriting": "집필",
+    "quickStartCategoryOthers": "기타",
+    "quickStartReferenceTitle": "참고문헌 및 인용",
+    "quickStartProfessionalDocumentsTitle": "전문 문서"
   },
   "projects": {
     "subtitle": "프로젝트는 대화, 파일, 스튜디오 작업을 모읍니다.",

@@ -60,7 +60,14 @@
     "quickStartReviewTitle": "Meine Arbeit prüfen",
     "quickStartReviewDesc": "Wissenschaftliche und akademische Qualitätsprüfung",
     "quickStartMoreTitle": "Etwas anderes",
-    "quickStartMoreDesc": "Beschreiben Sie Ihre Aufgabe in eigenen Worten"
+    "quickStartMoreDesc": "Beschreiben Sie Ihre Aufgabe in eigenen Worten",
+    "quickStartCategoryResearch": "Forschung",
+    "quickStartCategoryTeaching": "Lehre",
+    "quickStartCategoryAnalysis": "Analyse",
+    "quickStartCategoryWriting": "Schreiben",
+    "quickStartCategoryOthers": "Sonstiges",
+    "quickStartReferenceTitle": "Referenzen & Zitieren",
+    "quickStartProfessionalDocumentsTitle": "Professionelle Dokumente"
   },
   "projects": {
     "subtitle": "Projekte bündeln Gespräche, Dateien und Studioarbeit.",

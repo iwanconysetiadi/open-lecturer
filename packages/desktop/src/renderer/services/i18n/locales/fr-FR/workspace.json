@@ -60,7 +60,14 @@
     "quickStartReviewTitle": "Relire mon travail",
     "quickStartReviewDesc": "Revue de qualité scientifique et académique",
     "quickStartMoreTitle": "Autre chose",
-    "quickStartMoreDesc": "Décrivez votre tâche avec vos propres mots"
+    "quickStartMoreDesc": "Décrivez votre tâche avec vos propres mots",
+    "quickStartCategoryResearch": "Recherche",
+    "quickStartCategoryTeaching": "Enseignement",
+    "quickStartCategoryAnalysis": "Analyse",
+    "quickStartCategoryWriting": "Rédaction",
+    "quickStartCategoryOthers": "Autres",
+    "quickStartReferenceTitle": "Références et citations",
+    "quickStartProfessionalDocumentsTitle": "Documents professionnels"
   },
   "projects": {
     "subtitle": "Les projets regroupent conversations, fichiers et travail en studio.",

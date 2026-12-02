@@ -60,7 +60,14 @@
     "quickStartReviewTitle": "Переглянути мою роботу",
     "quickStartReviewDesc": "Наукова та академічна перевірка якості",
     "quickStartMoreTitle": "Інше",
-    "quickStartMoreDesc": "Опишіть завдання своїми словами"
+    "quickStartMoreDesc": "Опишіть завдання своїми словами",
+    "quickStartCategoryResearch": "Дослідження",
+    "quickStartCategoryTeaching": "Викладання",
+    "quickStartCategoryAnalysis": "Аналіз",
+    "quickStartCategoryWriting": "Написання",
+    "quickStartCategoryOthers": "Інше",
+    "quickStartReferenceTitle": "Посилання та цитування",
+    "quickStartProfessionalDocumentsTitle": "Професійні документи"
   },
   "projects": {
     "subtitle": "Проєкти об’єднують розмови, файли та роботу в студіях.",

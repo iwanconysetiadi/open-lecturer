@@ -60,7 +60,14 @@
     "quickStartReviewTitle": "审阅我的工作",
     "quickStartReviewDesc": "科学与学术质量审阅",
     "quickStartMoreTitle": "其他任务",
-    "quickStartMoreDesc": "用你自己的话描述任务"
+    "quickStartMoreDesc": "用你自己的话描述任务",
+    "quickStartCategoryResearch": "研究",
+    "quickStartCategoryTeaching": "教学",
+    "quickStartCategoryAnalysis": "分析",
+    "quickStartCategoryWriting": "写作",
+    "quickStartCategoryOthers": "其他",
+    "quickStartReferenceTitle": "参考文献与引用",
+    "quickStartProfessionalDocumentsTitle": "专业文档"
   },
   "projects": {
     "subtitle": "项目汇集对话、文件和工作室工作。",

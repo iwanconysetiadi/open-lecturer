@@ -60,7 +60,14 @@
     "quickStartReviewTitle": "بررسی کار من",
     "quickStartReviewDesc": "بررسی کیفیت علمی و دانشگاهی",
     "quickStartMoreTitle": "کار دیگر",
-    "quickStartMoreDesc": "وظیفه خود را با کلمات خود توضیح دهید"
+    "quickStartMoreDesc": "وظیفه خود را با کلمات خود توضیح دهید",
+    "quickStartCategoryResearch": "پژوهش",
+    "quickStartCategoryTeaching": "آموزش",
+    "quickStartCategoryAnalysis": "تحلیل",
+    "quickStartCategoryWriting": "نگارش",
+    "quickStartCategoryOthers": "سایر",
+    "quickStartReferenceTitle": "منابع و استناد",
+    "quickStartProfessionalDocumentsTitle": "اسناد حرفه‌ای"
   },
   "projects": {
     "subtitle": "پروژه‌ها گفتگوها، فایل‌ها و کار استودیو را گرد هم می‌آورند.",

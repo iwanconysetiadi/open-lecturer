@@ -1,31 +1,17 @@
-import { Button, Dropdown, Menu, Spin } from '@arco-design/web-react';
-import {
-  Book,
-  BookOne,
-  ChartLine,
-  CheckOne,
-  Down,
-  EditName,
-  Experiment,
-  FolderOpen,
-  MessageOne,
-  More,
-  Plus,
-  Right,
-  Search,
-  Slide,
-  User,
-} from '@icon-park/react';
+import { Button, Dropdown, Menu, Message, Radio, Spin } from '@arco-design/web-react';
+import { Down, FolderOpen, MessageOne, More, Peoples, Right, Search, User } from '@icon-park/react';
 import classNames from 'classnames';
 import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import type { TChatConversation } from '@/common/config/storage';
+import { resolveLocaleKey } from '@/common/utils';
 import { WorkspaceShell } from '@renderer/components/workspace/WorkspaceShell';
 import { useAuth } from '@renderer/hooks/context/AuthContext';
 import { useRecentConversations } from '@renderer/hooks/workspace/useRecentConversations';
 import { useSidebarProjects, type SidebarProject } from '@renderer/hooks/workspace/useSidebarProjects';
 import ConversationSearchPopover from '@renderer/pages/conversation/GroupedHistory/ConversationSearchPopover';
+import { getConversationCreateErrorMessage } from '@renderer/pages/conversation/utils/conversationCreateError';
 import GuidComposer from '@renderer/pages/guid/components/GuidComposer';
 import { useGuidComposer } from '@renderer/pages/guid/hooks/useGuidComposer';
 import {
@@ -33,10 +19,16 @@ import {
   setSelectedStudioProjectId,
 } from '@renderer/pages/visualization/studioPersistence';
 import { isMacOS } from '@renderer/utils/platform';
+import { createActivityTeam, NORA_ASSISTANT_ID } from './createActivityTeam';
 import NoraAvatar from './NoraAvatar';
+import {
+  QUICK_START_CATEGORIES,
+  QUICK_START_CUSTOM_ITEM,
+  QUICK_START_ITEMS_BY_CATEGORY,
+  type QuickStartCategoryId,
+  type QuickStartItem,
+} from './quickStartActivities';
 import styles from './Home.module.css';
-
-const NORA_ASSISTANT_ID = 'open-lecturer-assistant';
 
 type ProjectKind = 'manuscript' | 'teaching' | 'research' | 'data' | 'presentation' | 'project';
 
@@ -59,75 +51,6 @@ const PROJECT_KIND_LABEL: Record<ProjectKind, string> = {
   presentation: 'workspace.home.projectKindPresentation',
   project: 'workspace.home.projectKindProject',
 };
-
-type QuickStartItem = {
-  id: string;
-  titleKey: string;
-  descKey: string;
-  icon: React.ReactNode;
-  tone: string;
-  focusOnly?: boolean;
-};
-
-const QUICK_START_ITEMS: QuickStartItem[] = [
-  {
-    id: 'read',
-    titleKey: 'workspace.home.quickStartReadTitle',
-    descKey: 'workspace.home.quickStartReadDesc',
-    icon: <Book theme='outline' size='16' />,
-    tone: styles.qsPurple,
-  },
-  {
-    id: 'analyze',
-    titleKey: 'workspace.home.quickStartAnalyzeTitle',
-    descKey: 'workspace.home.quickStartAnalyzeDesc',
-    icon: <ChartLine theme='outline' size='16' />,
-    tone: styles.qsTeal,
-  },
-  {
-    id: 'write',
-    titleKey: 'workspace.home.quickStartWriteTitle',
-    descKey: 'workspace.home.quickStartWriteDesc',
-    icon: <EditName theme='outline' size='16' />,
-    tone: styles.qsBlue,
-  },
-  {
-    id: 'slides',
-    titleKey: 'workspace.home.quickStartSlidesTitle',
-    descKey: 'workspace.home.quickStartSlidesDesc',
-    icon: <Slide theme='outline' size='16' />,
-    tone: styles.qsOrange,
-  },
-  {
-    id: 'course',
-    titleKey: 'workspace.home.quickStartCourseTitle',
-    descKey: 'workspace.home.quickStartCourseDesc',
-    icon: <BookOne theme='outline' size='16' />,
-    tone: styles.qsRed,
-  },
-  {
-    id: 'research',
-    titleKey: 'workspace.home.quickStartResearchTitle',
-    descKey: 'workspace.home.quickStartResearchDesc',
-    icon: <Experiment theme='outline' size='16' />,
-    tone: styles.qsTeal,
-  },
-  {
-    id: 'review',
-    titleKey: 'workspace.home.quickStartReviewTitle',
-    descKey: 'workspace.home.quickStartReviewDesc',
-    icon: <CheckOne theme='outline' size='16' />,
-    tone: styles.qsPurple,
-  },
-  {
-    id: 'more',
-    titleKey: 'workspace.home.quickStartMoreTitle',
-    descKey: 'workspace.home.quickStartMoreDesc',
-    icon: <Plus theme='outline' size='16' />,
-    tone: styles.qsMuted,
-    focusOnly: true,
-  },
-];
 
 const GENERIC_CONVERSATION_TITLES = new Set([
   'greeting',
@@ -288,12 +211,15 @@ const ConversationRow: React.FC<{ conversation: TChatConversation; onOpen: () =>
 };
 
 const Home: React.FC = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const navigate = useNavigate();
+  const locale = resolveLocaleKey(i18n.language);
   const { user } = useAuth();
   const { conversations, isLoading: conversationsLoading } = useRecentConversations(12);
   const { projects, isLoading: projectsLoading } = useSidebarProjects();
   const [projectId, setProjectId] = useState<string | null>(() => getSelectedStudioProjectId());
+  const [quickStartCategory, setQuickStartCategory] = useState<QuickStartCategoryId>('research');
+  const [creatingActivityId, setCreatingActivityId] = useState<string | null>(null);
   const openSearchRef = useRef<() => void>(() => {});
 
   const activeProject = projects.find((project) => project.projectId === projectId);
@@ -321,12 +247,35 @@ const Home: React.FC = () => {
   const continueWork = projects.slice(0, 3);
   const recentConversations = conversations.slice(0, 3);
   const initials = initialsFor(user?.username);
+  const quickStartItems = [...QUICK_START_ITEMS_BY_CATEGORY[quickStartCategory], QUICK_START_CUSTOM_ITEM];
 
-  const runQuickStart = (item: QuickStartItem) => {
-    if (!item.focusOnly) {
-      guidInput.setInput(`${t(item.titleKey)}: ${t(item.descKey)}`);
+  const runQuickStart = async (item: QuickStartItem) => {
+    if (item.focusOnly) {
+      focusComposer();
+      return;
     }
-    focusComposer();
+    if (creatingActivityId || !item.assistantIds?.length) return;
+
+    setCreatingActivityId(item.id);
+    try {
+      const team = await createActivityTeam({
+        name: t(item.titleKey),
+        assistantIds: item.assistantIds,
+        assistants: composer.agentSelection.assistants,
+        locale,
+        userId: user?.id ?? 'system_default_user',
+        workspace: activeWorkspace,
+      });
+      if (!team.id) {
+        Message.error(t('team.create.error'));
+        return;
+      }
+      navigate(`/team/${team.id}`);
+    } catch (error) {
+      Message.error(getConversationCreateErrorMessage(error, t));
+    } finally {
+      setCreatingActivityId(null);
+    }
   };
 
   const projectMenu = (
@@ -439,28 +388,62 @@ const Home: React.FC = () => {
                 <h2>{t('workspace.home.quickStartTitle')}</h2>
                 <p>{t('workspace.home.quickStartSubtitle')}</p>
               </div>
+              <div className={styles.quickStartTabs}>
+                <Radio.Group
+                  type='button'
+                  size='small'
+                  value={quickStartCategory}
+                  onChange={(value) => setQuickStartCategory(value as QuickStartCategoryId)}
+                >
+                  {QUICK_START_CATEGORIES.map((category) => (
+                    <Radio key={category.id} value={category.id}>
+                      {t(category.labelKey)}
+                    </Radio>
+                  ))}
+                </Radio.Group>
+              </div>
               <div className={styles.quickStartGrid}>
-                {QUICK_START_ITEMS.map((item) => (
-                  <div
-                    key={item.id}
-                    role='button'
-                    tabIndex={0}
-                    className={classNames(styles.quickStartCard, { [styles.quickStartMore]: item.focusOnly })}
-                    onClick={() => runQuickStart(item)}
-                    onKeyDown={(event) => {
-                      if (event.key === 'Enter' || event.key === ' ') {
-                        event.preventDefault();
-                        runQuickStart(item);
-                      }
-                    }}
-                  >
-                    <span className={classNames(styles.quickStartIcon, item.tone)}>{item.icon}</span>
-                    <span className={styles.quickStartCopy}>
-                      <span className={styles.quickStartTitle}>{t(item.titleKey)}</span>
-                      <span className={styles.quickStartDesc}>{t(item.descKey)}</span>
-                    </span>
-                  </div>
-                ))}
+                {quickStartItems.map((item) => {
+                  const isCreating = creatingActivityId === item.id;
+                  const isBusy = Boolean(creatingActivityId);
+                  return (
+                    <div
+                      key={item.id}
+                      role='button'
+                      tabIndex={0}
+                      className={classNames(styles.quickStartCard, {
+                        [styles.quickStartMore]: item.focusOnly,
+                        [styles.quickStartBusy]: isBusy && !isCreating,
+                      })}
+                      aria-busy={isCreating || undefined}
+                      aria-disabled={isBusy && !isCreating ? true : undefined}
+                      title={t(item.descKey)}
+                      onClick={() => {
+                        if (!isBusy) void runQuickStart(item);
+                      }}
+                      onKeyDown={(event) => {
+                        if (event.key === 'Enter' || event.key === ' ') {
+                          event.preventDefault();
+                          if (!isBusy) void runQuickStart(item);
+                        }
+                      }}
+                    >
+                      <span className={classNames(styles.quickStartIcon, item.tone)}>
+                        {isCreating ? <Spin size={14} /> : item.icon}
+                      </span>
+                      <span className={styles.quickStartCopy}>
+                        <span className={styles.quickStartTitle}>{t(item.titleKey)}</span>
+                        <span className={styles.quickStartDesc}>{t(item.descKey)}</span>
+                      </span>
+                      {item.memberCount ? (
+                        <span className={styles.quickStartTeam} aria-hidden='true'>
+                          <Peoples theme='outline' size='12' />
+                          {item.memberCount + 1}
+                        </span>
+                      ) : null}
+                    </div>
+                  );
+                })}
               </div>
             </section>
           </div>

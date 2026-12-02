@@ -60,7 +60,14 @@
     "quickStartReviewTitle": "Review my work",
     "quickStartReviewDesc": "Scientific and academic quality review",
     "quickStartMoreTitle": "Something else",
-    "quickStartMoreDesc": "Describe your task in your own words"
+    "quickStartMoreDesc": "Describe your task in your own words",
+    "quickStartCategoryResearch": "Research",
+    "quickStartCategoryTeaching": "Teaching",
+    "quickStartCategoryAnalysis": "Analysis",
+    "quickStartCategoryWriting": "Writing",
+    "quickStartCategoryOthers": "Others",
+    "quickStartReferenceTitle": "Reference & Citation",
+    "quickStartProfessionalDocumentsTitle": "Professional Documents"
   },
   "projects": {
     "subtitle": "Projects group conversations, files, and studio work.",

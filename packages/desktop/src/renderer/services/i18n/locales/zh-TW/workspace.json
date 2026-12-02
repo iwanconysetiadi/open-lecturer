@@ -60,7 +60,14 @@
     "quickStartReviewTitle": "審閱我的作品",
     "quickStartReviewDesc": "科學與學術品質審閱",
     "quickStartMoreTitle": "其他任務",
-    "quickStartMoreDesc": "用你自己的話描述任務"
+    "quickStartMoreDesc": "用你自己的話描述任務",
+    "quickStartCategoryResearch": "研究",
+    "quickStartCategoryTeaching": "教學",
+    "quickStartCategoryAnalysis": "分析",
+    "quickStartCategoryWriting": "寫作",
+    "quickStartCategoryOthers": "其他",
+    "quickStartReferenceTitle": "參考文獻與引用",
+    "quickStartProfessionalDocumentsTitle": "專業文件"
   },
   "projects": {
     "subtitle": "專案彙集對話、檔案和工作室工作。",
