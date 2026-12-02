@@ -1,0 +1,17 @@
+{
+  "latex": {
+    "description": "LaTeX بنویسید، با موتور محلی کامپایل کنید و تشخیص‌ها را کنار PDF ببینید.",
+    "engine": "موتور",
+    "noEngine": "هیچ موتور LaTeX نصب نیست.",
+    "noEngineHint": "XeLaTeX، LuaLaTeX، Tectonic یا latexmk را نصب کنید و بازخوانی کنید.",
+    "compile": "کامپایل",
+    "compiling": "در حال کامپایل…",
+    "source": "منبع",
+    "preview": "پیش‌نمایش PDF",
+    "diagnostics": "تشخیص‌ها",
+    "noDiagnostics": "تشخیصی وجود ندارد.",
+    "compileFailed": "کامپایل ناموفق بود.",
+    "error": "خطا",
+    "warning": "هشدار"
+  }
+}

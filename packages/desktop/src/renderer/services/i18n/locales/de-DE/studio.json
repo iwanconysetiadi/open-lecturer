@@ -1,0 +1,17 @@
+{
+  "latex": {
+    "description": "LaTeX schreiben, mit einer lokalen Engine kompilieren und Diagnosen neben dem PDF prüfen.",
+    "engine": "Engine",
+    "noEngine": "Keine LaTeX-Engine installiert.",
+    "noEngineHint": "Installieren Sie XeLaTeX, LuaLaTeX, Tectonic oder latexmk und aktualisieren Sie.",
+    "compile": "Kompilieren",
+    "compiling": "Wird kompiliert…",
+    "source": "Quelle",
+    "preview": "PDF-Vorschau",
+    "diagnostics": "Diagnosen",
+    "noDiagnostics": "Keine Diagnosen.",
+    "compileFailed": "Kompilierung fehlgeschlagen.",
+    "error": "Fehler",
+    "warning": "Warnung"
+  }
+}

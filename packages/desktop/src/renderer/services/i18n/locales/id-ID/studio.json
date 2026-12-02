@@ -1,0 +1,17 @@
+{
+  "latex": {
+    "description": "Tulis LaTeX, kompilasi dengan mesin lokal, dan tinjau diagnostik di samping PDF.",
+    "engine": "Mesin",
+    "noEngine": "Tidak ada mesin LaTeX yang terpasang.",
+    "noEngineHint": "Pasang XeLaTeX, LuaLaTeX, Tectonic, atau latexmk lalu muat ulang.",
+    "compile": "Kompilasi",
+    "compiling": "Mengompilasi…",
+    "source": "Sumber",
+    "preview": "Pratinjau PDF",
+    "diagnostics": "Diagnostik",
+    "noDiagnostics": "Tidak ada diagnostik.",
+    "compileFailed": "Kompilasi gagal.",
+    "error": "Kesalahan",
+    "warning": "Peringatan"
+  }
+}

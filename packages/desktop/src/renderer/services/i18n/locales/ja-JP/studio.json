@@ -1,0 +1,17 @@
+{
+  "latex": {
+    "description": "LaTeX を書き、ローカルエンジンでコンパイルし、PDF の横で診断を確認します。",
+    "engine": "エンジン",
+    "noEngine": "LaTeX エンジンがインストールされていません。",
+    "noEngineHint": "XeLaTeX、LuaLaTeX、Tectonic、または latexmk をインストールして再読み込みしてください。",
+    "compile": "コンパイル",
+    "compiling": "コンパイル中…",
+    "source": "ソース",
+    "preview": "PDF プレビュー",
+    "diagnostics": "診断",
+    "noDiagnostics": "診断はありません。",
+    "compileFailed": "コンパイルに失敗しました。",
+    "error": "エラー",
+    "warning": "警告"
+  }
+}

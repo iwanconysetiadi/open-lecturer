@@ -1,0 +1,17 @@
+{
+  "latex": {
+    "description": "Пишите LaTeX, компилируйте локальным движком и просматривайте диагностику рядом с PDF.",
+    "engine": "Движок",
+    "noEngine": "Движок LaTeX не установлен.",
+    "noEngineHint": "Установите XeLaTeX, LuaLaTeX, Tectonic или latexmk и обновите.",
+    "compile": "Компилировать",
+    "compiling": "Компиляция…",
+    "source": "Исходник",
+    "preview": "Предпросмотр PDF",
+    "diagnostics": "Диагностика",
+    "noDiagnostics": "Диагностики нет.",
+    "compileFailed": "Компиляция не удалась.",
+    "error": "Ошибка",
+    "warning": "Предупреждение"
+  }
+}

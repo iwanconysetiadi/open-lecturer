@@ -1,0 +1,17 @@
+{
+  "latex": {
+    "description": "撰寫 LaTeX，使用本機引擎編譯，並在 PDF 旁查看診斷。",
+    "engine": "引擎",
+    "noEngine": "未安裝 LaTeX 引擎。",
+    "noEngineHint": "請安裝 XeLaTeX、LuaLaTeX、Tectonic 或 latexmk，然後重新整理。",
+    "compile": "編譯",
+    "compiling": "編譯中……",
+    "source": "原始碼",
+    "preview": "PDF 預覽",
+    "diagnostics": "診斷",
+    "noDiagnostics": "沒有診斷資訊。",
+    "compileFailed": "編譯失敗。",
+    "error": "錯誤",
+    "warning": "警告"
+  }
+}

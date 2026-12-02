@@ -1,0 +1,17 @@
+{
+  "latex": {
+    "description": "Пишіть LaTeX, компілюйте локальним рушієм і переглядайте діагностику поруч із PDF.",
+    "engine": "Рушій",
+    "noEngine": "Рушій LaTeX не встановлено.",
+    "noEngineHint": "Встановіть XeLaTeX, LuaLaTeX, Tectonic або latexmk і оновіть.",
+    "compile": "Компілювати",
+    "compiling": "Компіляція…",
+    "source": "Джерело",
+    "preview": "Перегляд PDF",
+    "diagnostics": "Діагностика",
+    "noDiagnostics": "Діагностики немає.",
+    "compileFailed": "Не вдалося скомпілювати.",
+    "error": "Помилка",
+    "warning": "Попередження"
+  }
+}

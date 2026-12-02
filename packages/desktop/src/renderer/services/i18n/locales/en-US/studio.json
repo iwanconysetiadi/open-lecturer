@@ -1,0 +1,17 @@
+{
+  "latex": {
+    "description": "Write LaTeX, compile with a local engine, and review diagnostics beside the PDF.",
+    "engine": "Engine",
+    "noEngine": "No LaTeX engine is installed.",
+    "noEngineHint": "Install XeLaTeX, LuaLaTeX, Tectonic, or latexmk, then refresh.",
+    "compile": "Compile",
+    "compiling": "Compiling…",
+    "source": "Source",
+    "preview": "PDF preview",
+    "diagnostics": "Diagnostics",
+    "noDiagnostics": "No diagnostics.",
+    "compileFailed": "Compilation failed.",
+    "error": "Error",
+    "warning": "Warning"
+  }
+}

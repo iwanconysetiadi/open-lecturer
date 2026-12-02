@@ -19,6 +19,7 @@ import login from './login.json';
 import settings from './settings.json';
 import zotero from './zotero.json';
 import workspace from './workspace.json';
+import studio from './studio.json';
 
 /** Indonesian translations; missing individual keys use the English fallback. */
 export default {
@@ -43,4 +44,5 @@ export default {
   pet,
   zotero,
   workspace,
+  studio,
 };

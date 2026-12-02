@@ -1,0 +1,17 @@
+{
+  "latex": {
+    "description": "Escreva LaTeX, compile com um mecanismo local e revise diagnósticos ao lado do PDF.",
+    "engine": "Mecanismo",
+    "noEngine": "Nenhum mecanismo LaTeX está instalado.",
+    "noEngineHint": "Instale XeLaTeX, LuaLaTeX, Tectonic ou latexmk e atualize.",
+    "compile": "Compilar",
+    "compiling": "Compilando…",
+    "source": "Código-fonte",
+    "preview": "Prévia do PDF",
+    "diagnostics": "Diagnósticos",
+    "noDiagnostics": "Nenhum diagnóstico.",
+    "compileFailed": "A compilação falhou.",
+    "error": "Erro",
+    "warning": "Aviso"
+  }
+}

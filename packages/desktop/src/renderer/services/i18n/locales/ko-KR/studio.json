@@ -1,0 +1,17 @@
+{
+  "latex": {
+    "description": "LaTeX를 작성하고 로컬 엔진으로 컴파일하며 PDF 옆에서 진단을 확인합니다.",
+    "engine": "엔진",
+    "noEngine": "LaTeX 엔진이 설치되어 있지 않습니다.",
+    "noEngineHint": "XeLaTeX, LuaLaTeX, Tectonic 또는 latexmk를 설치한 뒤 새로고침하세요.",
+    "compile": "컴파일",
+    "compiling": "컴파일 중…",
+    "source": "소스",
+    "preview": "PDF 미리보기",
+    "diagnostics": "진단",
+    "noDiagnostics": "진단이 없습니다.",
+    "compileFailed": "컴파일 실패.",
+    "error": "오류",
+    "warning": "경고"
+  }
+}

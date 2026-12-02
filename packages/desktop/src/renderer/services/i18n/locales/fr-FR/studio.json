@@ -1,0 +1,17 @@
+{
+  "latex": {
+    "description": "Écrivez du LaTeX, compilez avec un moteur local et consultez les diagnostics à côté du PDF.",
+    "engine": "Moteur",
+    "noEngine": "Aucun moteur LaTeX n'est installé.",
+    "noEngineHint": "Installez XeLaTeX, LuaLaTeX, Tectonic ou latexmk, puis actualisez.",
+    "compile": "Compiler",
+    "compiling": "Compilation…",
+    "source": "Source",
+    "preview": "Aperçu PDF",
+    "diagnostics": "Diagnostics",
+    "noDiagnostics": "Aucun diagnostic.",
+    "compileFailed": "La compilation a échoué.",
+    "error": "Erreur",
+    "warning": "Avertissement"
+  }
+}

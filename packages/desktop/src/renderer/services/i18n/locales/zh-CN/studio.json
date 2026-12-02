@@ -1,0 +1,17 @@
+{
+  "latex": {
+    "description": "编写 LaTeX，使用本地引擎编译，并在 PDF 旁查看诊断。",
+    "engine": "引擎",
+    "noEngine": "未安装 LaTeX 引擎。",
+    "noEngineHint": "请安装 XeLaTeX、LuaLaTeX、Tectonic 或 latexmk，然后刷新。",
+    "compile": "编译",
+    "compiling": "编译中……",
+    "source": "源代码",
+    "preview": "PDF 预览",
+    "diagnostics": "诊断",
+    "noDiagnostics": "没有诊断信息。",
+    "compileFailed": "编译失败。",
+    "error": "错误",
+    "warning": "警告"
+  }
+}

@@ -1623,6 +1623,47 @@ export const excelPreview = {
 };
 
 // ---------------------------------------------------------------------------
+// LaTeX authoring — engine discovery and compilation
+// ---------------------------------------------------------------------------
+
+export type AuthoringEngineDto = {
+  id: string;
+  label: string;
+  available: boolean;
+  version?: string | null;
+};
+
+export type AuthoringEnginesResponse = {
+  engines: AuthoringEngineDto[];
+  preferred?: string | null;
+};
+
+export type LatexDiagnosticDto = {
+  severity: 'error' | 'warning';
+  message: string;
+  file?: string | null;
+  line?: number | null;
+};
+
+export type LatexCompileRequest = {
+  source: string;
+  engine?: string;
+};
+
+export type LatexCompileResponse = {
+  ok: boolean;
+  engine?: string | null;
+  pdf_base64?: string | null;
+  diagnostics: LatexDiagnosticDto[];
+  log?: string | null;
+};
+
+export const authoring = {
+  listEngines: httpGet<AuthoringEnginesResponse, void>('/api/authoring/engines'),
+  compileLatex: httpPost<LatexCompileResponse, LatexCompileRequest>('/api/authoring/latex/compile'),
+};
+
+// ---------------------------------------------------------------------------
 // Deep Link — stays IPC (Electron protocol handler)
 // ---------------------------------------------------------------------------
 

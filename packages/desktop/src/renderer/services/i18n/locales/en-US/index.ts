@@ -24,6 +24,7 @@ import team from './team.json';
 import pet from './pet.json';
 import zotero from './zotero.json';
 import workspace from './workspace.json';
+import studio from './studio.json';
 
 export default {
   common,
@@ -47,4 +48,5 @@ export default {
   pet,
   zotero,
   workspace,
+  studio,
 };

@@ -1,0 +1,17 @@
+{
+  "latex": {
+    "description": "LaTeX yazın, yerel bir motorla derleyin ve tanılamaları PDF'in yanında inceleyin.",
+    "engine": "Motor",
+    "noEngine": "LaTeX motoru yüklü değil.",
+    "noEngineHint": "XeLaTeX, LuaLaTeX, Tectonic veya latexmk kurun ve yenileyin.",
+    "compile": "Derle",
+    "compiling": "Derleniyor…",
+    "source": "Kaynak",
+    "preview": "PDF önizleme",
+    "diagnostics": "Tanılamalar",
+    "noDiagnostics": "Tanılama yok.",
+    "compileFailed": "Derleme başarısız.",
+    "error": "Hata",
+    "warning": "Uyarı"
+  }
+}

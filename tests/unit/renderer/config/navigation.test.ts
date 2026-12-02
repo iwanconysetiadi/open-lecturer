@@ -57,12 +57,12 @@ describe('navigation registry', () => {
     }
 
     // Planned studios stay hidden until their authoring engines land.
-    expect(visibleIds).not.toContain('latex');
     expect(visibleIds).not.toContain('presentation');
     expect(visibleIds).not.toContain('figure');
     expect(visibleIds).not.toContain('teams');
-    // Scientific Data is ready today.
+    // Scientific Data is ready today; LaTeX now has a working compile flow.
     expect(visibleIds).toContain('scientificData');
+    expect(visibleIds).toContain('latex');
     // Wave 2 pages are reachable and therefore visible.
     for (const id of ['home', 'projects', 'research', 'teaching', 'writing', 'review']) {
       expect(visibleIds).toContain(id);
@@ -81,10 +81,12 @@ describe('navigation registry', () => {
   });
 
   it('marks planned studio routes as hidden', () => {
-    expect(ROUTE_STATUS.latex).toBe('planned');
     expect(ROUTE_STATUS.presentation).toBe('planned');
-    expect(isNavigable(ROUTE_STATUS.latex)).toBe(false);
+    expect(ROUTE_STATUS.figure).toBe('planned');
     expect(isNavigable(ROUTE_STATUS.presentation)).toBe(false);
+    expect(isNavigable(ROUTE_STATUS.figure)).toBe(false);
+    // LaTeX has a working compile flow now.
+    expect(isNavigable(ROUTE_STATUS.latex)).toBe(true);
   });
 
   it('resolves every navigation label key in English', () => {

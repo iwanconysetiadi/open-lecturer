@@ -15,6 +15,7 @@ const ResearchPage = React.lazy(() => import('@renderer/pages/workspaces/Researc
 const TeachingPage = React.lazy(() => import('@renderer/pages/workspaces/TeachingPage'));
 const WritingPage = React.lazy(() => import('@renderer/pages/workspaces/WritingPage'));
 const ReviewPage = React.lazy(() => import('@renderer/pages/workspaces/ReviewPage'));
+const LatexStudio = React.lazy(() => import('@renderer/pages/latex'));
 const AgentSettings = React.lazy(() => import('@renderer/pages/settings/AgentSettings'));
 const AgentRepairPage = React.lazy(() => import('@renderer/pages/settings/AgentSettings/AgentRepairPage'));
 const AssistantSettings = React.lazy(() => import('@renderer/pages/settings/AssistantSettings'));
@@ -91,6 +92,7 @@ const PanelRoute: React.FC<{ layout: React.ReactElement }> = ({ layout }) => {
           <Route path={ROUTE_PATHS.teaching} element={withRouteFallback(TeachingPage)} />
           <Route path={ROUTE_PATHS.writing} element={withRouteFallback(WritingPage)} />
           <Route path={ROUTE_PATHS.review} element={withRouteFallback(ReviewPage)} />
+          <Route path={ROUTE_PATHS.latex} element={withRouteFallback(LatexStudio)} />
           <Route path='/guid' element={withRouteFallback(Guid)} />
           <Route path={ROUTE_PATHS.references} element={withRouteFallback(ZoteroLibrary)} />
           <Route path={ROUTE_PATHS.scientificData} element={withRouteFallback(ScientificDataStudio)} />
