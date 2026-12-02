@@ -1,0 +1,120 @@
+/* Shared chrome only. Document, code, math, and plot typography remain local. */
+:root {
+  --workspace-surface: var(--bg-base);
+  --workspace-canvas: color-mix(in srgb, var(--bg-base) 68%, var(--bg-1));
+  --workspace-line: color-mix(in srgb, var(--text-primary) 10%, var(--bg-base));
+  --workspace-muted: color-mix(in srgb, var(--text-secondary) 90%, var(--bg-base));
+  --workspace-selection: color-mix(in srgb, var(--primary) 9%, var(--bg-base));
+  --workspace-shadow: 0 2px 8px color-mix(in srgb, var(--text-primary) 5%, transparent);
+  --workspace-focus: 0 0 0 3px color-mix(in srgb, var(--primary) 16%, transparent);
+}
+
+.app-shell {
+  color: var(--text-primary);
+  isolation: isolate;
+}
+
+.app-shell .app-titlebar {
+  background: var(--bg-2);
+  border-bottom: 1px solid var(--workspace-line);
+  box-sizing: border-box;
+}
+
+.app-shell .layout-sider {
+  border-inline-end-color: var(--workspace-line);
+}
+
+.app-shell .layout-sider-header {
+  padding-block: 16px 14px;
+}
+
+.app-shell .layout-sider-header img {
+  width: auto;
+  max-width: min(100%, 182px);
+  max-height: 46px;
+  object-position: left center;
+}
+
+.app-shell .layout-sider-content {
+  padding-inline: 10px;
+}
+
+.app-shell .sider-section-title,
+.app-shell .sider-section-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.035em;
+  color: var(--workspace-muted);
+}
+
+.app-shell .chat-history__item {
+  border-radius: 7px;
+}
+
+.app-shell .preview-panel {
+  border-inline-start: 1px solid var(--workspace-line);
+  background: var(--workspace-surface);
+}
+
+.app-shell .chat-layout-header--glass {
+  background: var(--workspace-surface) !important;
+  border-bottom-color: var(--workspace-line);
+}
+
+.app-shell .chat-layout-header {
+  padding-block: 10px;
+}
+
+.app-shell .chat-workspace-header__identity {
+  background: var(--bg-1);
+  padding: 3px 9px 3px 3px;
+}
+
+.app-shell .chat-workspace-header__title-button.arco-btn {
+  letter-spacing: -0.015em;
+}
+
+.app-shell .chat-layout-header .header-model-btn {
+  border-color: var(--workspace-line);
+  background: var(--workspace-surface);
+}
+
+.app-shell .sendbox-panel {
+  border-color: var(--workspace-line);
+  border-radius: 16px;
+  background: var(--workspace-surface);
+  box-shadow: var(--workspace-shadow);
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.app-shell .sendbox-panel:focus-within {
+  border-color: color-mix(in srgb, var(--primary) 48%, var(--workspace-line));
+  box-shadow: var(--workspace-focus);
+}
+
+.app-shell .sendbox-panel--dragging {
+  border-color: var(--primary);
+}
+
+.app-shell .sendbox-panel textarea::placeholder {
+  color: var(--workspace-muted);
+  opacity: 0.8;
+}
+
+@media (max-width: 767px) {
+  .app-shell .layout-sider-header {
+    padding-block: 12px;
+  }
+
+  .app-shell .chat-layout-header {
+    padding-block: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-shell .sendbox-panel {
+    transition: none;
+  }
+}

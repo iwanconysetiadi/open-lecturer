@@ -20,6 +20,7 @@ import classNames from 'classnames';
 import React from 'react';
 import type { NavigationIconName } from '@renderer/config';
 import type { SiderTooltipProps } from '@renderer/utils/ui/siderTooltip';
+import styles from '../Sider.module.css';
 
 const NAV_ICONS: Record<NavigationIconName, typeof Home> = {
   Home,
@@ -75,6 +76,7 @@ const SiderNavItem: React.FC<SiderNavItemProps> = ({
           tabIndex={0}
           aria-current={isActive ? 'page' : undefined}
           className={classNames(
+            styles.navItem,
             'w-full h-34px flex items-center justify-center cursor-pointer transition-colors rd-8px text-t-primary',
             isActive ? 'bg-fill-3' : 'hover:bg-fill-3 active:bg-fill-4'
           )}
@@ -100,6 +102,7 @@ const SiderNavItem: React.FC<SiderNavItemProps> = ({
         tabIndex={0}
         aria-current={isActive ? 'page' : undefined}
         className={classNames(
+          styles.navItem,
           'box-border group h-34px w-full flex items-center justify-start gap-8px ps-10px pe-8px rd-0.5rem cursor-pointer shrink-0 transition-all text-t-primary',
           isMobile && 'sider-action-btn-mobile',
           isActive ? 'bg-fill-3' : 'hover:bg-fill-3 active:bg-fill-4'

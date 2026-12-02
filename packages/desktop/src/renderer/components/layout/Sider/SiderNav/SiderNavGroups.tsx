@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { getVisibleNavigationGroups, ROUTE_PATHS, type RouteId } from '@renderer/config';
 import type { SiderTooltipProps } from '@renderer/utils/ui/siderTooltip';
 import SiderNavItem from './SiderNavItem';
+import styles from '../Sider.module.css';
 
 const STORAGE_KEY = 'sider-nav-collapsed-groups';
 
@@ -73,7 +74,10 @@ const SiderNavGroups: React.FC<SiderNavGroupsProps> = ({
                 role='button'
                 tabIndex={0}
                 aria-expanded={!groupCollapsed}
-                className='flex cursor-pointer select-none items-center justify-between px-10px pb-2px pt-6px text-11px font-600 text-t-tertiary hover:text-t-secondary'
+                className={classNames(
+                  'flex cursor-pointer select-none items-center justify-between px-10px hover:text-t-secondary',
+                  styles.groupTitle
+                )}
                 onClick={() => toggleGroup(group.id)}
                 onKeyDown={(event) => {
                   if (event.key === 'Enter' || event.key === ' ') {
