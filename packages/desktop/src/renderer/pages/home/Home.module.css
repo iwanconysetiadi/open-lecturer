@@ -338,7 +338,10 @@
   display: flex;
   min-width: 0;
   flex-direction: column;
-  gap: 24px;
+  gap: 12px;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--primary) 3.5%, var(--bg-1));
+  padding: 12px;
 }
 
 .section {
@@ -375,6 +378,175 @@
 
 .viewAll:hover {
   color: var(--primary);
+}
+
+.railCard {
+  border: 1px solid color-mix(in srgb, var(--text-primary) 7%, transparent);
+  border-radius: 14px;
+  background: var(--bg-base);
+  padding: 14px 16px;
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--text-primary) 3%, transparent);
+}
+
+.railCardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+
+.railCardTitle {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 22px;
+}
+
+.railCardLink:global(.arco-btn) {
+  height: auto;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.railCardLink:global(.arco-btn:hover) {
+  color: var(--primary);
+  opacity: 0.8;
+}
+
+.railCardList {
+  display: flex;
+  flex-direction: column;
+}
+
+.quickStart {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.quickStartHeading {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.quickStartHeading h2 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 22px;
+}
+
+.quickStartHeading p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.quickStartGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.quickStartCard {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid color-mix(in srgb, var(--text-primary) 7%, transparent);
+  border-radius: 10px;
+  background: var(--bg-base);
+  padding: 9px 10px;
+  cursor: pointer;
+  text-align: start;
+  transition:
+    border-color 140ms ease,
+    background-color 140ms ease;
+}
+
+.quickStartCard:hover {
+  border-color: color-mix(in srgb, var(--primary) 24%, transparent);
+  background: var(--bg-1);
+}
+
+.quickStartIcon {
+  display: flex;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+}
+
+.quickStartCopy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.quickStartTitle {
+  overflow: hidden;
+  color: var(--text-primary);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 17px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.quickStartDesc {
+  overflow: hidden;
+  color: var(--text-secondary);
+  font-size: 11px;
+  line-height: 15px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.quickStartMore {
+  border-style: dashed;
+  background: transparent;
+}
+
+.qsPurple {
+  background: color-mix(in srgb, var(--primary) 11%, var(--bg-base));
+  color: var(--primary);
+}
+
+.qsTeal {
+  background: color-mix(in srgb, var(--success) 12%, var(--bg-base));
+  color: var(--success);
+}
+
+.qsBlue {
+  background: color-mix(in srgb, var(--info) 11%, var(--bg-base));
+  color: var(--info);
+}
+
+.qsOrange {
+  background: color-mix(in srgb, var(--warning) 13%, var(--bg-base));
+  color: var(--warning);
+}
+
+.qsRed {
+  background: color-mix(in srgb, var(--danger) 11%, var(--bg-base));
+  color: var(--danger);
+}
+
+.qsMuted {
+  background: var(--bg-1);
+  color: var(--text-secondary);
 }
 
 .list {
@@ -471,45 +643,69 @@
   opacity: 0.6;
 }
 
-.projectMeta {
+.projectRow {
   display: flex;
-  min-width: 0;
+  width: 100%;
+  min-height: 58px;
   align-items: center;
-  gap: 6px;
+  gap: 12px;
+  border-bottom: 1px solid color-mix(in srgb, var(--text-primary) 5.5%, transparent);
+  border-radius: 6px;
+  padding: 8px 4px;
+  cursor: pointer;
+  text-align: start;
+  transition: background-color 140ms ease;
 }
 
-.kindTag {
-  flex-shrink: 0;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--primary) 8%, var(--bg-base));
-  padding: 1px 6px;
+.projectRow:hover {
+  background: var(--bg-1);
+}
+
+.projectRow:last-child {
+  border-bottom: 0;
+}
+
+.projectIcon {
+  display: flex;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--primary) 10%, var(--bg-base));
   color: var(--primary);
-  font-size: 10px;
-  font-weight: 500;
-  line-height: 14px;
 }
 
-.rowMetaText {
-  overflow: hidden;
+.rowMenuButton:global(.arco-btn) {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  border-radius: 6px;
+  padding: 0;
   color: var(--text-secondary);
-  font-size: 11px;
-  line-height: 16px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+}
+
+.rowMenuButton:global(.arco-btn:hover) {
+  background: var(--bg-2);
+  color: var(--text-primary);
 }
 
 .assistantRow:global(.arco-btn) {
-  min-height: 48px;
+  min-height: 52px;
+  padding: 8px 4px;
 }
 
 .assistantAvatar {
   display: flex;
-  width: 32px;
-  height: 32px;
+  width: 36px;
+  height: 36px;
   flex: 0 0 auto;
   align-items: center;
   justify-content: center;
+  box-sizing: border-box;
   overflow: hidden;
+  border: 2px solid var(--assistant-ring, var(--bg-4));
   border-radius: 50%;
   background: var(--bg-1);
   color: var(--text-secondary);
@@ -521,6 +717,41 @@
   height: 100%;
   border-radius: 50%;
   object-fit: cover;
+}
+
+.assistantNameLine {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 6px;
+}
+
+.statusDot {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--success);
+}
+
+.toneBlue {
+  --assistant-ring: color-mix(in srgb, var(--info) 55%, transparent);
+}
+
+.tonePurple {
+  --assistant-ring: color-mix(in srgb, var(--primary) 45%, transparent);
+}
+
+.toneGreen {
+  --assistant-ring: color-mix(in srgb, var(--success) 50%, transparent);
+}
+
+.toneOrange {
+  --assistant-ring: color-mix(in srgb, var(--warning) 55%, transparent);
+}
+
+.toneCyan {
+  --assistant-ring: color-mix(in srgb, var(--info) 40%, var(--success));
 }
 
 .loading {
@@ -553,6 +784,10 @@
   .overview {
     padding-inline: 24px;
   }
+
+  .quickStartGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 800px) {
@@ -581,6 +816,10 @@
   .rightRail {
     grid-template-columns: minmax(0, 1fr);
     gap: 24px;
+  }
+
+  .quickStartGrid {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .projectName {

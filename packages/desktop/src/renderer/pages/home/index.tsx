@@ -1,16 +1,20 @@
 import { Button, Dropdown, Input, Menu, Spin } from '@arco-design/web-react';
 import {
   ArrowUp,
+  Book,
   BookOne,
   Brain,
   ChartLine,
+  CheckOne,
   Down,
+  EditName,
   Experiment,
-  FileText,
   FolderOpen,
   ListCheckbox,
   MessageOne,
+  More,
   Paperclip,
+  Plus,
   Right,
   Robot,
   Search,
@@ -62,14 +66,59 @@ const PROJECT_KIND_LABEL: Record<ProjectKind, string> = {
   project: 'workspace.home.projectKindProject',
 };
 
-const PROJECT_KIND_ICON: Record<ProjectKind, React.ReactNode> = {
-  manuscript: <FileText theme='outline' size='16' />,
-  teaching: <BookOne theme='outline' size='16' />,
-  research: <Experiment theme='outline' size='16' />,
-  data: <ChartLine theme='outline' size='16' />,
-  presentation: <Slide theme='outline' size='16' />,
-  project: <FolderOpen theme='outline' size='16' />,
-};
+const ASSISTANT_TONES = [styles.toneBlue, styles.tonePurple, styles.toneGreen, styles.toneOrange, styles.toneCyan];
+
+const QUICK_START_ITEMS = [
+  {
+    id: 'read',
+    titleKey: 'workspace.home.quickStartReadTitle',
+    descKey: 'workspace.home.quickStartReadDesc',
+    icon: <Book theme='outline' size='16' />,
+    tone: styles.qsPurple,
+  },
+  {
+    id: 'analyze',
+    titleKey: 'workspace.home.quickStartAnalyzeTitle',
+    descKey: 'workspace.home.quickStartAnalyzeDesc',
+    icon: <ChartLine theme='outline' size='16' />,
+    tone: styles.qsTeal,
+  },
+  {
+    id: 'write',
+    titleKey: 'workspace.home.quickStartWriteTitle',
+    descKey: 'workspace.home.quickStartWriteDesc',
+    icon: <EditName theme='outline' size='16' />,
+    tone: styles.qsBlue,
+  },
+  {
+    id: 'slides',
+    titleKey: 'workspace.home.quickStartSlidesTitle',
+    descKey: 'workspace.home.quickStartSlidesDesc',
+    icon: <Slide theme='outline' size='16' />,
+    tone: styles.qsOrange,
+  },
+  {
+    id: 'course',
+    titleKey: 'workspace.home.quickStartCourseTitle',
+    descKey: 'workspace.home.quickStartCourseDesc',
+    icon: <BookOne theme='outline' size='16' />,
+    tone: styles.qsRed,
+  },
+  {
+    id: 'research',
+    titleKey: 'workspace.home.quickStartResearchTitle',
+    descKey: 'workspace.home.quickStartResearchDesc',
+    icon: <Experiment theme='outline' size='16' />,
+    tone: styles.qsTeal,
+  },
+  {
+    id: 'review',
+    titleKey: 'workspace.home.quickStartReviewTitle',
+    descKey: 'workspace.home.quickStartReviewDesc',
+    icon: <CheckOne theme='outline' size='16' />,
+    tone: styles.qsPurple,
+  },
+];
 
 const GENERIC_CONVERSATION_TITLES = new Set([
   'greeting',
@@ -144,26 +193,61 @@ function conversationTitle(conversation: TChatConversation, fallback: string): s
 
 const ProjectRow: React.FC<{ project: SidebarProject; onOpen: () => void }> = ({ project, onOpen }) => {
   const { t, i18n } = useTranslation();
+  const navigate = useNavigate();
   const kind = inferProjectKind(project);
   const latest = project.conversations.reduce<TChatConversation | undefined>(
     (current, conversation) => (!current || conversation.modified_at > current.modified_at ? conversation : current),
     undefined
   );
+  const meta = latest
+    ? `${t(PROJECT_KIND_LABEL[kind])} · ${t('workspace.home.updated')} ${formatRelativeTime(latest.modified_at, i18n.language)}`
+    : t(PROJECT_KIND_LABEL[kind]);
+
+  const menu = (
+    <Menu
+      onClickMenuItem={(key) => {
+        if (key === 'open') onOpen();
+        if (key === 'studio') navigate('/visualization');
+        if (key === 'copy' && project.workspace) void navigator.clipboard.writeText(project.workspace);
+      }}
+    >
+      <Menu.Item key='open'>{t('workspace.home.openProject')}</Menu.Item>
+      <Menu.Item key='studio'>{t('workspace.projects.openStudio')}</Menu.Item>
+      {project.workspace ? <Menu.Item key='copy'>{t('workspace.home.copyPath')}</Menu.Item> : null}
+    </Menu>
+  );
 
   return (
-    <Button type='text' className={classNames(styles.listRow, styles.projectRow)} onClick={onOpen}>
-      <span className={styles.rowIconWrap}>{PROJECT_KIND_ICON[kind]}</span>
+    <div
+      role='button'
+      tabIndex={0}
+      className={styles.projectRow}
+      onClick={onOpen}
+      onKeyDown={(event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          onOpen();
+        }
+      }}
+    >
+      <span className={styles.projectIcon}>
+        <FolderOpen theme='outline' size='18' />
+      </span>
       <span className={styles.rowCopy}>
         <span className={styles.rowTitle}>{project.name}</span>
-        <span className={styles.projectMeta}>
-          <span className={styles.kindTag}>{t(PROJECT_KIND_LABEL[kind])}</span>
-          {latest ? (
-            <span className={styles.rowMetaText}>{formatRelativeTime(latest.modified_at, i18n.language)}</span>
-          ) : null}
-        </span>
+        <span className={styles.rowMeta}>{meta}</span>
       </span>
-      <Right theme='outline' size='13' className={styles.rowChevron} />
-    </Button>
+      <Dropdown droplist={menu} trigger='click' position='br'>
+        <Button
+          type='text'
+          size='mini'
+          className={styles.rowMenuButton}
+          icon={<More theme='outline' size='14' />}
+          aria-label={t('common.more')}
+          onClick={(event) => event.stopPropagation()}
+        />
+      </Dropdown>
+    </div>
   );
 };
 
@@ -192,7 +276,11 @@ const ConversationRow: React.FC<{ conversation: TChatConversation; onOpen: () =>
   );
 };
 
-const AssistantRow: React.FC<{ assistant: Assistant; onOpen: () => void }> = ({ assistant, onOpen }) => {
+const AssistantRow: React.FC<{ assistant: Assistant; index: number; onOpen: () => void }> = ({
+  assistant,
+  index,
+  onOpen,
+}) => {
   const { t, i18n } = useTranslation();
   const locale = resolveLocaleKey(i18n.language);
   const name = assistant.name_i18n?.[locale] || assistant.name;
@@ -202,7 +290,7 @@ const AssistantRow: React.FC<{ assistant: Assistant; onOpen: () => void }> = ({ 
 
   return (
     <Button type='text' className={classNames(styles.listRow, styles.assistantRow)} onClick={onOpen}>
-      <span className={styles.assistantAvatar}>
+      <span className={classNames(styles.assistantAvatar, ASSISTANT_TONES[index % ASSISTANT_TONES.length])}>
         {avatar.kind === 'image' ? (
           <img src={avatar.value} alt='' className={styles.assistantAvatarImage} />
         ) : avatar.kind === 'emoji' ? (
@@ -212,10 +300,12 @@ const AssistantRow: React.FC<{ assistant: Assistant; onOpen: () => void }> = ({ 
         )}
       </span>
       <span className={styles.rowCopy}>
-        <span className={styles.rowTitle}>{name}</span>
+        <span className={styles.assistantNameLine}>
+          <span className={styles.statusDot} aria-hidden='true' />
+          <span className={styles.rowTitle}>{name}</span>
+        </span>
         <span className={styles.rowMeta}>{role}</span>
       </span>
-      <Right theme='outline' size='13' className={styles.rowChevron} />
     </Button>
   );
 };
@@ -439,41 +529,63 @@ const Home: React.FC = () => {
               </div>
             </section>
 
-            <section className={styles.section}>
-              <div className={styles.sectionHeading}>
-                <h2>{t('workspace.home.recent')}</h2>
-                <Button type='text' className={styles.viewAll} onClick={() => openSearchRef.current()}>
-                  {t('workspace.home.viewAll')}
-                  <Right theme='outline' size='13' />
-                </Button>
+            <section className={styles.quickStart}>
+              <div className={styles.quickStartHeading}>
+                <h2>{t('workspace.home.quickStartTitle')}</h2>
+                <p>{t('workspace.home.quickStartSubtitle')}</p>
               </div>
-              {conversationsLoading ? (
-                <div className={styles.loading}>
-                  <Spin loading />
+              <div className={styles.quickStartGrid}>
+                {QUICK_START_ITEMS.map((item) => (
+                  <div
+                    key={item.id}
+                    role='button'
+                    tabIndex={0}
+                    className={styles.quickStartCard}
+                    onClick={() => applyPrompt(`${t(item.titleKey)}: ${t(item.descKey)}`)}
+                    onKeyDown={(event) => {
+                      if (event.key === 'Enter' || event.key === ' ') {
+                        event.preventDefault();
+                        applyPrompt(`${t(item.titleKey)}: ${t(item.descKey)}`);
+                      }
+                    }}
+                  >
+                    <span className={classNames(styles.quickStartIcon, item.tone)}>{item.icon}</span>
+                    <span className={styles.quickStartCopy}>
+                      <span className={styles.quickStartTitle}>{t(item.titleKey)}</span>
+                      <span className={styles.quickStartDesc}>{t(item.descKey)}</span>
+                    </span>
+                  </div>
+                ))}
+                <div
+                  role='button'
+                  tabIndex={0}
+                  className={classNames(styles.quickStartCard, styles.quickStartMore)}
+                  onClick={focusComposer}
+                  onKeyDown={(event) => {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                      event.preventDefault();
+                      focusComposer();
+                    }
+                  }}
+                >
+                  <span className={classNames(styles.quickStartIcon, styles.qsMuted)}>
+                    <Plus theme='outline' size='16' />
+                  </span>
+                  <span className={styles.quickStartCopy}>
+                    <span className={styles.quickStartTitle}>{t('workspace.home.quickStartMoreTitle')}</span>
+                    <span className={styles.quickStartDesc}>{t('workspace.home.quickStartMoreDesc')}</span>
+                  </span>
                 </div>
-              ) : recentConversations.length === 0 ? (
-                <div className={styles.emptyText}>{t('workspace.home.emptyRecent')}</div>
-              ) : (
-                <div className={styles.list}>
-                  {recentConversations.map((conversation) => (
-                    <ConversationRow
-                      key={conversation.id}
-                      conversation={conversation}
-                      onOpen={() => navigate(`/conversation/${conversation.id}`)}
-                    />
-                  ))}
-                </div>
-              )}
+              </div>
             </section>
           </div>
 
           <aside className={styles.rightRail}>
-            <section className={styles.section}>
-              <div className={styles.sectionHeading}>
-                <h2>{t('workspace.home.recentProject')}</h2>
-                <Button type='text' className={styles.viewAll} onClick={() => navigate('/projects')}>
+            <section className={styles.railCard}>
+              <div className={styles.railCardHeader}>
+                <h2 className={styles.railCardTitle}>{t('workspace.home.recentProject')}</h2>
+                <Button type='text' className={styles.railCardLink} onClick={() => navigate('/projects')}>
                   {t('workspace.home.viewAll')}
-                  <Right theme='outline' size='13' />
                 </Button>
               </div>
               {projectsLoading ? (
@@ -483,7 +595,7 @@ const Home: React.FC = () => {
               ) : continueWork.length === 0 ? (
                 <div className={styles.emptyText}>{t('workspace.home.emptyContinue')}</div>
               ) : (
-                <div className={styles.list}>
+                <div className={styles.railCardList}>
                   {continueWork.map((project) => (
                     <ProjectRow
                       key={project.projectId}
@@ -495,12 +607,37 @@ const Home: React.FC = () => {
               )}
             </section>
 
-            <section className={styles.section}>
-              <div className={styles.sectionHeading}>
-                <h2>{t('workspace.home.assistantList')}</h2>
-                <Button type='text' className={styles.viewAll} onClick={() => navigate('/assistants')}>
+            <section className={styles.railCard}>
+              <div className={styles.railCardHeader}>
+                <h2 className={styles.railCardTitle}>{t('workspace.home.recent')}</h2>
+                <Button type='text' className={styles.railCardLink} onClick={() => openSearchRef.current()}>
                   {t('workspace.home.viewAll')}
-                  <Right theme='outline' size='13' />
+                </Button>
+              </div>
+              {conversationsLoading ? (
+                <div className={styles.loading}>
+                  <Spin loading />
+                </div>
+              ) : recentConversations.length === 0 ? (
+                <div className={styles.emptyText}>{t('workspace.home.emptyRecent')}</div>
+              ) : (
+                <div className={styles.railCardList}>
+                  {recentConversations.map((conversation) => (
+                    <ConversationRow
+                      key={conversation.id}
+                      conversation={conversation}
+                      onOpen={() => navigate(`/conversation/${conversation.id}`)}
+                    />
+                  ))}
+                </div>
+              )}
+            </section>
+
+            <section className={styles.railCard}>
+              <div className={styles.railCardHeader}>
+                <h2 className={styles.railCardTitle}>{t('workspace.home.assistantList')}</h2>
+                <Button type='text' className={styles.railCardLink} onClick={() => navigate('/assistants')}>
+                  {t('workspace.home.manage')}
                 </Button>
               </div>
               {assistantsLoading ? (
@@ -510,11 +647,12 @@ const Home: React.FC = () => {
               ) : assistants.length === 0 ? (
                 <div className={styles.emptyText}>{t('settings.assistants')}</div>
               ) : (
-                <div className={styles.list}>
-                  {assistants.map((assistant) => (
+                <div className={styles.railCardList}>
+                  {assistants.map((assistant, index) => (
                     <AssistantRow
                       key={assistant.id}
                       assistant={assistant}
+                      index={index}
                       onOpen={() => navigate('/guid', { state: { selectedAssistantId: assistant.id } })}
                     />
                   ))}
