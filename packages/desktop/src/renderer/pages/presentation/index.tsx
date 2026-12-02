@@ -1,5 +1,5 @@
 import { Alert, Button, Empty, Input, Select } from '@arco-design/web-react';
-import { Delete, Down, Left, PlayOne, Plus, Right, Up } from '@icon-park/react';
+import { Delete, Download, Down, Left, PlayOne, Plus, Right, Up } from '@icon-park/react';
 import classNames from 'classnames';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -11,10 +11,12 @@ import {
   buildBeamerSource,
   createEmptyDeck,
   createSlide,
+  presentationFileName,
   type PresentationDeck,
   type PresentationSlide,
   type SlideLayout,
 } from './deck';
+import { buildPptxBlob, downloadPresentationFile } from './pptx';
 
 const STORAGE_KEY = 'presentation-deck-v1';
 
@@ -71,6 +73,7 @@ const PresentationStudio: React.FC = () => {
   const [presenting, setPresenting] = useState(false);
   const [presentIndex, setPresentIndex] = useState(0);
   const [exporting, setExporting] = useState(false);
+  const [exportingPptx, setExportingPptx] = useState(false);
   const [exportError, setExportError] = useState<string | null>(null);
   const [pdfBase64, setPdfBase64] = useState<string | null>(null);
   const { data: engineData } = useSWR('authoring/engines', () => ipcBridge.authoring.listEngines.invoke());
@@ -160,6 +163,19 @@ const PresentationStudio: React.FC = () => {
     }
   };
 
+  const exportPptx = async () => {
+    setExportingPptx(true);
+    setExportError(null);
+    try {
+      const blob = await buildPptxBlob(deck);
+      downloadPresentationFile(blob, presentationFileName(deck));
+    } catch (error) {
+      setExportError(error instanceof Error ? error.message : String(error));
+    } finally {
+      setExportingPptx(false);
+    }
+  };
+
   const startPresenting = () => {
     const index = Math.max(
       deck.slides.findIndex((slide) => slide.id === selectedId),
@@ -183,6 +199,14 @@ const PresentationStudio: React.FC = () => {
               onClick={startPresenting}
             >
               {t('studio.presentation.present')}
+            </Button>
+            <Button
+              icon={<Download theme='outline' size='14' />}
+              loading={exportingPptx}
+              disabled={deck.slides.length === 0}
+              onClick={() => void exportPptx()}
+            >
+              {exportingPptx ? t('studio.presentation.exporting') : t('studio.presentation.exportPptx')}
             </Button>
             <Button
               type='primary'

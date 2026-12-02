@@ -39,6 +39,7 @@
     "exportFailed": "書き出しに失敗しました。",
     "emptyDeck": "スライドを追加して開始してください。",
     "slideCount": "{{count}} 枚のスライド",
-    "exitPresent": "発表を終了"
+    "exitPresent": "発表を終了",
+    "exportPptx": "PPTX を書き出す"
   }
 }

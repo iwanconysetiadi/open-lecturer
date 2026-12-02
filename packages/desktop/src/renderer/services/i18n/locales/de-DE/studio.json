@@ -39,6 +39,7 @@
     "exportFailed": "Export fehlgeschlagen.",
     "emptyDeck": "Fügen Sie eine Folie hinzu, um zu beginnen.",
     "slideCount": "{{count}} Folie(n)",
-    "exitPresent": "Präsentation beenden"
+    "exitPresent": "Präsentation beenden",
+    "exportPptx": "PPTX exportieren"
   }
 }

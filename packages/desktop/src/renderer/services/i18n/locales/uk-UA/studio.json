@@ -39,6 +39,7 @@
     "exportFailed": "Експорт не вдався.",
     "emptyDeck": "Додайте слайд, щоб почати.",
     "slideCount": "Слайдів: {{count}}",
-    "exitPresent": "Вийти з показу"
+    "exitPresent": "Вийти з показу",
+    "exportPptx": "Експорт PPTX"
   }
 }

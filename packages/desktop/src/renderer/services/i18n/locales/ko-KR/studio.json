@@ -39,6 +39,7 @@
     "exportFailed": "내보내기 실패.",
     "emptyDeck": "슬라이드를 추가하여 시작하세요.",
     "slideCount": "슬라이드 {{count}}개",
-    "exitPresent": "발표 종료"
+    "exitPresent": "발표 종료",
+    "exportPptx": "PPTX 내보내기"
   }
 }

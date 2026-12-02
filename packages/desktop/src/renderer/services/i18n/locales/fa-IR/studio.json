@@ -39,6 +39,7 @@
     "exportFailed": "خروجی ناموفق بود.",
     "emptyDeck": "برای شروع یک اسلاید اضافه کنید.",
     "slideCount": "{{count}} اسلاید",
-    "exitPresent": "خروج از ارائه"
+    "exitPresent": "خروج از ارائه",
+    "exportPptx": "خروجی PPTX"
   }
 }

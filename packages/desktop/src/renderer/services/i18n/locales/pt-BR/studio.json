@@ -39,6 +39,7 @@
     "exportFailed": "A exportação falhou.",
     "emptyDeck": "Adicione um slide para começar.",
     "slideCount": "{{count}} slide(s)",
-    "exitPresent": "Sair da apresentação"
+    "exitPresent": "Sair da apresentação",
+    "exportPptx": "Exportar PPTX"
   }
 }

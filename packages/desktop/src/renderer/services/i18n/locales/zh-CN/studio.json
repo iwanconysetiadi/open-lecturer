@@ -39,6 +39,7 @@
     "exportFailed": "导出失败。",
     "emptyDeck": "添加一张幻灯片开始。",
     "slideCount": "{{count}} 张幻灯片",
-    "exitPresent": "退出演示"
+    "exitPresent": "退出演示",
+    "exportPptx": "导出 PPTX"
   }
 }

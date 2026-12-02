@@ -3465,6 +3465,7 @@ export type I18nKey =
   | 'studio.presentation.exitPresent'
   | 'studio.presentation.exportFailed'
   | 'studio.presentation.exportPdf'
+  | 'studio.presentation.exportPptx'
   | 'studio.presentation.exporting'
   | 'studio.presentation.layout'
   | 'studio.presentation.layouts.content'

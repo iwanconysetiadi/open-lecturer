@@ -39,6 +39,7 @@
     "exportFailed": "Dışa aktarma başarısız.",
     "emptyDeck": "Başlamak için bir slayt ekleyin.",
     "slideCount": "{{count}} slayt",
-    "exitPresent": "Sunumdan çık"
+    "exitPresent": "Sunumdan çık",
+    "exportPptx": "PPTX dışa aktar"
   }
 }

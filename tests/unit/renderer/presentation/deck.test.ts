@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { buildBeamerSource, createEmptyDeck, escapeLatex } from '@/renderer/pages/presentation/deck';
+import {
+  buildBeamerSource,
+  createEmptyDeck,
+  escapeLatex,
+  presentationFileName,
+} from '@/renderer/pages/presentation/deck';
 
 describe('presentation deck', () => {
   it('escapes LaTeX special characters', () => {
@@ -29,5 +34,10 @@ describe('presentation deck', () => {
     const source = buildBeamerSource({ ...createEmptyDeck(), title: 'Empty' });
     expect(source).toContain('\\begin{frame}');
     expect(source).toContain('Empty');
+  });
+
+  it('builds a safe pptx file name', () => {
+    expect(presentationFileName({ ...createEmptyDeck(), title: 'My Deck: 2026' })).toBe('My-Deck-2026.pptx');
+    expect(presentationFileName({ ...createEmptyDeck(), title: '   ' })).toBe('presentation.pptx');
   });
 });

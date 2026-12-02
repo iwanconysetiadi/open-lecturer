@@ -39,6 +39,18 @@ export function createEmptyDeck(): PresentationDeck {
   };
 }
 
+/** Safe download name for the PPTX export. */
+export function presentationFileName(deck: PresentationDeck): string {
+  const stem = deck.title
+    .trim()
+    .replace(/[\\/:*?"<>|]+/g, '-')
+    .replace(/\s+/g, '-')
+    .replace(/-+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 60);
+  return `${stem || 'presentation'}.pptx`;
+}
+
 const LATEX_ESCAPES: Record<string, string> = {
   '\\': '\\textbackslash{}',
   '{': '\\{',

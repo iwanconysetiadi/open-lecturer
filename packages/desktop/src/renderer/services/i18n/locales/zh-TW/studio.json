@@ -39,6 +39,7 @@
     "exportFailed": "匯出失敗。",
     "emptyDeck": "新增一張投影片開始。",
     "slideCount": "{{count}} 張投影片",
-    "exitPresent": "結束簡報"
+    "exitPresent": "結束簡報",
+    "exportPptx": "匯出 PPTX"
   }
 }
