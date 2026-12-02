@@ -27,7 +27,16 @@
     "planPrompt": "Bantu saya merencanakan pekerjaan ini: ",
     "grillMePrompt": "Tantang asumsi saya dan uji rencana ini: ",
     "noraName": "Nora",
-    "noraRole": "Asisten ruang kerja"
+    "noraRole": "Asisten ruang kerja",
+    "contextProject": "Proyek",
+    "contextWorkspace": "Ruang kerja",
+    "projectKindManuscript": "Manuskrip",
+    "projectKindTeaching": "Pengajaran",
+    "projectKindResearch": "Riset",
+    "projectKindData": "Data",
+    "projectKindPresentation": "Presentasi",
+    "projectKindProject": "Proyek",
+    "workspaceName": "Open Lecturer"
   },
   "projects": {
     "subtitle": "Proyek mengelompokkan percakapan, file, dan pekerjaan studio.",

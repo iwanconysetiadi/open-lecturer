@@ -27,7 +27,16 @@
     "planPrompt": "이 작업 계획을 도와주세요:",
     "grillMePrompt": "제 가정을 의심하고 이 계획을 스트레스 테스트해 주세요:",
     "noraName": "Nora",
-    "noraRole": "워크스페이스 어시스턴트"
+    "noraRole": "워크스페이스 어시스턴트",
+    "contextProject": "프로젝트",
+    "contextWorkspace": "워크스페이스",
+    "projectKindManuscript": "원고",
+    "projectKindTeaching": "교육",
+    "projectKindResearch": "연구",
+    "projectKindData": "데이터",
+    "projectKindPresentation": "프레젠테이션",
+    "projectKindProject": "프로젝트",
+    "workspaceName": "Open Lecturer"
   },
   "projects": {
     "subtitle": "프로젝트는 대화, 파일, 스튜디오 작업을 모읍니다.",

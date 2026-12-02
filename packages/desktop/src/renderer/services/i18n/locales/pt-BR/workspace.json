@@ -27,7 +27,16 @@
     "planPrompt": "Ajude-me a planejar este trabalho: ",
     "grillMePrompt": "Questione minhas suposições e teste este plano: ",
     "noraName": "Nora",
-    "noraRole": "Assistente do espaço de trabalho"
+    "noraRole": "Assistente do espaço de trabalho",
+    "contextProject": "Projeto",
+    "contextWorkspace": "Espaço de trabalho",
+    "projectKindManuscript": "Manuscrito",
+    "projectKindTeaching": "Ensino",
+    "projectKindResearch": "Pesquisa",
+    "projectKindData": "Dados",
+    "projectKindPresentation": "Apresentação",
+    "projectKindProject": "Projeto",
+    "workspaceName": "Open Lecturer"
   },
   "projects": {
     "subtitle": "Projetos reúnem conversas, arquivos e trabalho nos estúdios.",

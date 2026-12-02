@@ -27,7 +27,16 @@
     "planPrompt": "Допоможіть мені спланувати цю роботу: ",
     "grillMePrompt": "Оскаржте мої припущення та перевірте цей план на міцність: ",
     "noraName": "Nora",
-    "noraRole": "Помічник робочого простору"
+    "noraRole": "Помічник робочого простору",
+    "contextProject": "Проєкт",
+    "contextWorkspace": "Робочий простір",
+    "projectKindManuscript": "Рукопис",
+    "projectKindTeaching": "Викладання",
+    "projectKindResearch": "Дослідження",
+    "projectKindData": "Дані",
+    "projectKindPresentation": "Презентація",
+    "projectKindProject": "Проєкт",
+    "workspaceName": "Open Lecturer"
   },
   "projects": {
     "subtitle": "Проєкти об’єднують розмови, файли та роботу в студіях.",

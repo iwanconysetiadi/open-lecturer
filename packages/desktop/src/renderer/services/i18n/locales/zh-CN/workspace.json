@@ -27,7 +27,16 @@
     "planPrompt": "帮我规划这项工作：",
     "grillMePrompt": "质疑我的假设并压力测试这个计划：",
     "noraName": "Nora",
-    "noraRole": "工作区助手"
+    "noraRole": "工作区助手",
+    "contextProject": "项目",
+    "contextWorkspace": "工作区",
+    "projectKindManuscript": "手稿",
+    "projectKindTeaching": "教学",
+    "projectKindResearch": "科研",
+    "projectKindData": "数据",
+    "projectKindPresentation": "演示",
+    "projectKindProject": "项目",
+    "workspaceName": "Open Lecturer"
   },
   "projects": {
     "subtitle": "项目汇集对话、文件和工作室工作。",

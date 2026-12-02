@@ -27,7 +27,16 @@
     "planPrompt": "Help me plan this work: ",
     "grillMePrompt": "Challenge my assumptions and stress-test this plan: ",
     "noraName": "Nora",
-    "noraRole": "Workspace assistant"
+    "noraRole": "Workspace assistant",
+    "contextProject": "Project",
+    "contextWorkspace": "Workspace",
+    "projectKindManuscript": "Manuscript",
+    "projectKindTeaching": "Teaching",
+    "projectKindResearch": "Research",
+    "projectKindData": "Data",
+    "projectKindPresentation": "Presentation",
+    "projectKindProject": "Project",
+    "workspaceName": "Open Lecturer"
   },
   "projects": {
     "subtitle": "Projects group conversations, files, and studio work.",

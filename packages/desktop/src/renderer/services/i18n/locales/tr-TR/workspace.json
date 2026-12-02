@@ -27,7 +27,16 @@
     "planPrompt": "Bu işi planlamama yardım et: ",
     "grillMePrompt": "Varsayımlarımı sorgula ve bu planı stres testine sok: ",
     "noraName": "Nora",
-    "noraRole": "Çalışma alanı asistanı"
+    "noraRole": "Çalışma alanı asistanı",
+    "contextProject": "Proje",
+    "contextWorkspace": "Çalışma alanı",
+    "projectKindManuscript": "Makale",
+    "projectKindTeaching": "Öğretim",
+    "projectKindResearch": "Araştırma",
+    "projectKindData": "Veri",
+    "projectKindPresentation": "Sunum",
+    "projectKindProject": "Proje",
+    "workspaceName": "Open Lecturer"
   },
   "projects": {
     "subtitle": "Projeler konuşmaları, dosyaları ve stüdyo çalışmalarını bir araya getirir.",

@@ -1,14 +1,28 @@
 import { Button, Dropdown, Input, Menu, Spin } from '@arco-design/web-react';
-import { ArrowUp, Brain, Down, FolderOpen, ListCheckbox, Paperclip, Right, Search } from '@icon-park/react';
+import {
+  ArrowUp,
+  BookOne,
+  Brain,
+  ChartLine,
+  Down,
+  Experiment,
+  FileText,
+  FolderOpen,
+  ListCheckbox,
+  MessageOne,
+  Paperclip,
+  Right,
+  Search,
+  Slide,
+  User,
+} from '@icon-park/react';
 import classNames from 'classnames';
 import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { ipcBridge } from '@/common';
 import type { TChatConversation } from '@/common/config/storage';
-import { AgentLogoIcon } from '@renderer/components/agent/AgentBadge';
 import { WorkspaceShell } from '@renderer/components/workspace/WorkspaceShell';
-import { usePresetAssistantInfo } from '@renderer/hooks/agent/usePresetAssistantInfo';
 import { useAuth } from '@renderer/hooks/context/AuthContext';
 import { useRecentConversations } from '@renderer/hooks/workspace/useRecentConversations';
 import { useSidebarProjects, type SidebarProject } from '@renderer/hooks/workspace/useSidebarProjects';
@@ -20,6 +34,47 @@ import {
 import { isMacOS } from '@renderer/utils/platform';
 import NoraAvatar from './NoraAvatar';
 import styles from './Home.module.css';
+
+type ProjectKind = 'manuscript' | 'teaching' | 'research' | 'data' | 'presentation' | 'project';
+
+const PROJECT_KIND_RULES: Array<{ kind: ProjectKind; pattern: RegExp }> = [
+  { kind: 'manuscript', pattern: /manuscript|paper|thesis|journal|draft|writing|chapter|bab/i },
+  { kind: 'teaching', pattern: /teach|course|lecture|class|curriculum|syllabus|materi|ajar/i },
+  {
+    kind: 'research',
+    pattern: /research|study|experiment|lab|proposal|method|sensor|fiber|optic|physics|riset|penelitian/i,
+  },
+  { kind: 'data', pattern: /data|dataset|analysis|statistic|plot|figure|analisis/i },
+  { kind: 'presentation', pattern: /slide|presentation|deck|ppt|presentasi/i },
+];
+
+const PROJECT_KIND_LABEL: Record<ProjectKind, string> = {
+  manuscript: 'workspace.home.projectKindManuscript',
+  teaching: 'workspace.home.projectKindTeaching',
+  research: 'workspace.home.projectKindResearch',
+  data: 'workspace.home.projectKindData',
+  presentation: 'workspace.home.projectKindPresentation',
+  project: 'workspace.home.projectKindProject',
+};
+
+const PROJECT_KIND_ICON: Record<ProjectKind, React.ReactNode> = {
+  manuscript: <FileText theme='outline' size='16' />,
+  teaching: <BookOne theme='outline' size='16' />,
+  research: <Experiment theme='outline' size='16' />,
+  data: <ChartLine theme='outline' size='16' />,
+  presentation: <Slide theme='outline' size='16' />,
+  project: <FolderOpen theme='outline' size='16' />,
+};
+
+const GENERIC_CONVERSATION_TITLES = new Set([
+  'greeting',
+  'hello',
+  'hi',
+  'new chat',
+  'new conversation',
+  'untitled',
+  '',
+]);
 
 function formatRelativeTime(value: number, locale: string): string {
   const elapsedSeconds = Math.round((value - Date.now()) / 1000);
@@ -43,14 +98,14 @@ function formatRelativeTime(value: number, locale: string): string {
 }
 
 function initialsFor(username?: string): string {
-  if (!username) return '?';
+  if (!username) return '';
   const base = username
     .split('@')[0]
     .replace(/[^a-zA-Z0-9]+/g, ' ')
     .trim();
   const parts = base.split(/\s+/).filter(Boolean);
   if (parts.length >= 2) return `${parts[0][0]}${parts[1][0]}`.toUpperCase();
-  return (base.slice(0, 2) || '?').toUpperCase();
+  return (base.slice(0, 2) || '').toUpperCase();
 }
 
 function greetingKey(): string {
@@ -69,26 +124,38 @@ function focusComposer(): void {
   });
 }
 
+function inferProjectKind(project: SidebarProject): ProjectKind {
+  const haystack = [project.name, ...project.conversations.map((conversation) => conversation.name)].join(' ');
+  return PROJECT_KIND_RULES.find((rule) => rule.pattern.test(haystack))?.kind ?? 'project';
+}
+
+function conversationTitle(conversation: TChatConversation, fallback: string): string {
+  const name = conversation.name?.trim() ?? '';
+  if (name && !GENERIC_CONVERSATION_TITLES.has(name.toLowerCase())) return name;
+  const description = conversation.desc?.trim();
+  if (description) return description;
+  return name || fallback;
+}
+
 const ProjectRow: React.FC<{ project: SidebarProject; onOpen: () => void }> = ({ project, onOpen }) => {
   const { t, i18n } = useTranslation();
+  const kind = inferProjectKind(project);
   const latest = project.conversations.reduce<TChatConversation | undefined>(
     (current, conversation) => (!current || conversation.modified_at > current.modified_at ? conversation : current),
     undefined
   );
   const meta = latest
-    ? `${latest.name || t('conversation.historySearch.untitled')} · ${formatRelativeTime(latest.modified_at, i18n.language)}`
-    : t('workspace.projects.conversationCount', { count: project.conversations.length });
+    ? `${t(PROJECT_KIND_LABEL[kind])} · ${formatRelativeTime(latest.modified_at, i18n.language)}`
+    : t(PROJECT_KIND_LABEL[kind]);
 
   return (
     <Button type='text' className={classNames(styles.listRow, styles.projectRow)} onClick={onOpen}>
-      <span className={styles.rowIconWrap}>
-        <FolderOpen theme='outline' size='18' />
-      </span>
+      <span className={styles.rowIconWrap}>{PROJECT_KIND_ICON[kind]}</span>
       <span className={styles.rowCopy}>
         <span className={styles.rowTitle}>{project.name}</span>
         <span className={styles.rowMeta}>{meta}</span>
       </span>
-      <Right theme='outline' size='14' className={styles.rowChevron} />
+      <Right theme='outline' size='13' className={styles.rowChevron} />
     </Button>
   );
 };
@@ -98,28 +165,22 @@ const ConversationRow: React.FC<{ conversation: TChatConversation; onOpen: () =>
   onOpen,
 }) => {
   const { t, i18n } = useTranslation();
-  const { info } = usePresetAssistantInfo(conversation);
-  const assistantName = info?.name || conversation.assistant?.name || t('common.aiAssistant');
+  const assistantName = conversation.assistant?.name || t('common.aiAssistant');
 
   return (
     <Button type='text' className={styles.listRow} onClick={onOpen}>
-      <span className={styles.conversationAvatar}>
-        <AgentLogoIcon
-          size={22}
-          backend={info?.backend || conversation.assistant?.backend}
-          agent_name={assistantName}
-          agentLogo={info?.logo}
-          agentLogoIsEmoji={info?.isEmoji}
-          agentLogoIsFallback={info?.isFallback}
-        />
+      <span className={styles.conversationIcon}>
+        <MessageOne theme='outline' size='14' />
       </span>
       <span className={styles.rowCopy}>
-        <span className={styles.rowTitle}>{conversation.name || t('conversation.historySearch.untitled')}</span>
+        <span className={styles.rowTitle}>
+          {conversationTitle(conversation, t('conversation.historySearch.untitled'))}
+        </span>
         <span className={styles.rowMeta}>
           {assistantName} · {formatRelativeTime(conversation.modified_at, i18n.language)}
         </span>
       </span>
-      <Right theme='outline' size='14' className={styles.rowChevron} />
+      <Right theme='outline' size='13' className={styles.rowChevron} />
     </Button>
   );
 };
@@ -146,9 +207,10 @@ const Home: React.FC = () => {
   }, []);
 
   const activeProject = projects.find((project) => project.projectId === projectId);
-  const activeProjectName = activeProject?.name ?? t('workspace.home.allProjects');
+  const activeProjectName = activeProject?.name ?? t('workspace.home.workspaceName');
   const continueWork = projects.slice(0, 3);
   const recentConversations = conversations.slice(0, 3);
+  const initials = initialsFor(user?.username);
 
   const applyPrompt = (prompt: string) => {
     setDraft((current) => {
@@ -186,12 +248,27 @@ const Home: React.FC = () => {
     </Menu>
   );
 
+  const profileMenu = (
+    <Menu
+      onClickMenuItem={(key) => {
+        if (key === 'settings') navigate('/settings');
+      }}
+    >
+      <Menu.Item key='settings'>{t('common.settings')}</Menu.Item>
+    </Menu>
+  );
+
   const topBar = (
     <div className={styles.topBar}>
       <Dropdown droplist={projectMenu} trigger='click' position='bl'>
         <Button type='text' className={styles.projectControl}>
-          <FolderOpen theme='outline' size='15' />
-          <span className={styles.projectName}>{activeProjectName}</span>
+          <FolderOpen theme='outline' size='16' />
+          <span className={styles.projectContext}>
+            <span className={styles.projectEyebrow}>
+              {activeProject ? t('workspace.home.contextProject') : t('workspace.home.contextWorkspace')}
+            </span>
+            <span className={styles.projectName}>{activeProjectName}</span>
+          </span>
           <Down theme='outline' size='12' />
         </Button>
       </Dropdown>
@@ -216,16 +293,17 @@ const Home: React.FC = () => {
         />
       </div>
 
-      <Button
-        type='secondary'
-        shape='circle'
-        className={styles.profileButton}
-        onClick={() => navigate('/settings')}
-        title={user?.username || t('common.settings')}
-        aria-label={t('common.settings')}
-      >
-        {initialsFor(user?.username)}
-      </Button>
+      <Dropdown droplist={profileMenu} trigger='click' position='br'>
+        <Button
+          type='text'
+          shape='circle'
+          className={styles.profileButton}
+          title={user?.username || t('common.settings')}
+          aria-label={t('common.settings')}
+        >
+          {initials || <User theme='outline' size='16' />}
+        </Button>
+      </Dropdown>
     </div>
   );
 
@@ -256,32 +334,29 @@ const Home: React.FC = () => {
               value={draft}
               onChange={setDraft}
               placeholder={t('workspace.home.composerPlaceholder')}
-              autoSize={{ minRows: 2, maxRows: 6 }}
+              autoSize={{ minRows: 2, maxRows: 5 }}
             />
             <div className={styles.composerFooter}>
               <div className={styles.composerActions}>
                 <Button
-                  type='outline'
+                  type='text'
                   size='small'
-                  shape='round'
                   icon={<ListCheckbox theme='outline' size='13' />}
                   onClick={() => applyPrompt(t('workspace.home.planPrompt'))}
                 >
                   {t('workspace.home.plan')}
                 </Button>
                 <Button
-                  type='outline'
+                  type='text'
                   size='small'
-                  shape='round'
                   icon={<Brain theme='outline' size='13' />}
                   onClick={() => applyPrompt(t('workspace.home.grillMePrompt'))}
                 >
                   {t('workspace.home.grillMe')}
                 </Button>
                 <Button
-                  type='outline'
+                  type='text'
                   size='small'
-                  shape='round'
                   icon={<Paperclip theme='outline' size='13' />}
                   onClick={() => void attachFiles()}
                 >
@@ -302,36 +377,16 @@ const Home: React.FC = () => {
 
           <div className={styles.suggestions}>
             <span className={styles.tryAsking}>{t('workspace.home.tryAsking')}</span>
-            <Button
-              type='outline'
-              size='small'
-              shape='round'
-              onClick={() => applyPrompt(t('workspace.home.suggestionReview'))}
-            >
+            <Button type='text' size='small' onClick={() => applyPrompt(t('workspace.home.suggestionReview'))}>
               {t('workspace.home.suggestionReview')}
             </Button>
-            <Button
-              type='outline'
-              size='small'
-              shape='round'
-              onClick={() => applyPrompt(t('workspace.home.suggestionAnalyze'))}
-            >
+            <Button type='text' size='small' onClick={() => applyPrompt(t('workspace.home.suggestionAnalyze'))}>
               {t('workspace.home.suggestionAnalyze')}
             </Button>
-            <Button
-              type='outline'
-              size='small'
-              shape='round'
-              onClick={() => applyPrompt(t('workspace.home.suggestionSlides'))}
-            >
+            <Button type='text' size='small' onClick={() => applyPrompt(t('workspace.home.suggestionSlides'))}>
               {t('workspace.home.suggestionSlides')}
             </Button>
-            <Button
-              type='outline'
-              size='small'
-              shape='round'
-              onClick={() => applyPrompt(t('workspace.home.suggestionManuscript'))}
-            >
+            <Button type='text' size='small' onClick={() => applyPrompt(t('workspace.home.suggestionManuscript'))}>
               {t('workspace.home.suggestionManuscript')}
             </Button>
           </div>

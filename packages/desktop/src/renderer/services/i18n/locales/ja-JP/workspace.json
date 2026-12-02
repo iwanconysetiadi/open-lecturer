@@ -27,7 +27,16 @@
     "planPrompt": "この作業の計画を手伝ってください：",
     "grillMePrompt": "私の前提を疑い、この計画をストレステストしてください：",
     "noraName": "Nora",
-    "noraRole": "ワークスペースアシスタント"
+    "noraRole": "ワークスペースアシスタント",
+    "contextProject": "プロジェクト",
+    "contextWorkspace": "ワークスペース",
+    "projectKindManuscript": "原稿",
+    "projectKindTeaching": "教育",
+    "projectKindResearch": "研究",
+    "projectKindData": "データ",
+    "projectKindPresentation": "プレゼンテーション",
+    "projectKindProject": "プロジェクト",
+    "workspaceName": "Open Lecturer"
   },
   "projects": {
     "subtitle": "プロジェクトは会話、ファイル、スタジオ作業をまとめます。",

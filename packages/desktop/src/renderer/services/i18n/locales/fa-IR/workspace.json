@@ -27,7 +27,16 @@
     "planPrompt": "به من کمک کنید این کار را برنامه‌ریزی کنم: ",
     "grillMePrompt": "فرض‌های من را به چالش بکش و این برنامه را آزمایش کن: ",
     "noraName": "Nora",
-    "noraRole": "دستیار فضای کاری"
+    "noraRole": "دستیار فضای کاری",
+    "contextProject": "پروژه",
+    "contextWorkspace": "فضای کاری",
+    "projectKindManuscript": "نسخه خطی",
+    "projectKindTeaching": "آموزش",
+    "projectKindResearch": "پژوهش",
+    "projectKindData": "داده",
+    "projectKindPresentation": "ارائه",
+    "projectKindProject": "پروژه",
+    "workspaceName": "Open Lecturer"
   },
   "projects": {
     "subtitle": "پروژه‌ها گفتگوها، فایل‌ها و کار استودیو را گرد هم می‌آورند.",
