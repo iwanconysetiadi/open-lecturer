@@ -847,5 +847,25 @@
       "imageSourceLimit": "The image source exceeds 100,000 values. Select a smaller ROI or a line profile before plotting its distribution or fitting it.",
       "parametricHint": "This surface uses the explicit X(u, v), Y(u, v), Z(u, v) equations in the 3D camera section. It is independent of the project dataset."
     }
+  },
+  "navigation": {
+    "groups": {
+      "main": "PRINCIPAL",
+      "workspaces": "ESPACES DE TRAVAIL",
+      "studios": "STUDIOS",
+      "resources": "RESSOURCES",
+      "collaboration": "COLLABORATION"
+    },
+    "home": "Accueil",
+    "projects": "Projets",
+    "research": "Recherche",
+    "teaching": "Enseignement",
+    "writing": "Rédaction",
+    "review": "Révision",
+    "figure": "Figure",
+    "latex": "LaTeX",
+    "presentation": "Présentation",
+    "assistantsSkills": "Assistants et compétences",
+    "automation": "Automatisation"
   }
 }

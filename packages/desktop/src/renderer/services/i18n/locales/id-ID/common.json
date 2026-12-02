@@ -702,5 +702,25 @@
       "imageSourceLimit": "Sumber citra melebihi 100.000 nilai. Pilih ROI lebih kecil atau profil garis sebelum membuat distribusi atau fitting.",
       "parametricHint": "Permukaan ini memakai persamaan X(u, v), Y(u, v), Z(u, v) pada bagian kamera 3D. Hasilnya independen dari dataset proyek."
     }
+  },
+  "navigation": {
+    "groups": {
+      "main": "UTAMA",
+      "workspaces": "RUANG KERJA",
+      "studios": "STUDIO",
+      "resources": "SUMBER DAYA",
+      "collaboration": "KOLABORASI"
+    },
+    "home": "Beranda",
+    "projects": "Proyek",
+    "research": "Riset",
+    "teaching": "Pengajaran",
+    "writing": "Penulisan",
+    "review": "Tinjauan",
+    "figure": "Gambar",
+    "latex": "LaTeX",
+    "presentation": "Presentasi",
+    "assistantsSkills": "Asisten & Keterampilan",
+    "automation": "Otomasi"
   }
 }

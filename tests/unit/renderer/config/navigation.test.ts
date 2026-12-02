@@ -1,0 +1,67 @@
+import { describe, expect, it } from 'vitest';
+import { isNavigable } from '@/renderer/config/capabilities';
+import {
+  getVisibleNavigationGroups,
+  getVisibleNavigationItems,
+  NAVIGATION_GROUPS,
+  SETTINGS_NAV_ITEM,
+} from '@/renderer/config/navigation';
+import { getRouteStatus, ROUTE_PATHS, ROUTE_STATUS } from '@/renderer/config/routes';
+
+describe('capability visibility', () => {
+  it('exposes only ready and partial routes', () => {
+    expect(isNavigable('ready')).toBe(true);
+    expect(isNavigable('partial')).toBe(true);
+    expect(isNavigable('planned')).toBe(false);
+    expect(isNavigable('unavailable')).toBe(false);
+  });
+});
+
+describe('navigation registry', () => {
+  it('references only known route ids', () => {
+    for (const group of NAVIGATION_GROUPS) {
+      for (const item of group.items) {
+        expect(ROUTE_PATHS[item.routeId]).toBeTruthy();
+      }
+    }
+    expect(ROUTE_PATHS[SETTINGS_NAV_ITEM.routeId]).toBe(ROUTE_PATHS.settings);
+  });
+
+  it('keeps settings out of the collapsible groups', () => {
+    const ids = NAVIGATION_GROUPS.flatMap((group) => group.items.map((item) => item.id));
+    expect(ids).not.toContain('settings');
+    expect(SETTINGS_NAV_ITEM.id).toBe('settings');
+  });
+
+  it('drops planned items and empty groups', () => {
+    const visibleItems = getVisibleNavigationItems();
+    const visibleIds = visibleItems.map((item) => item.id);
+
+    for (const item of visibleItems) {
+      expect(isNavigable(getRouteStatus(item.routeId))).toBe(true);
+    }
+
+    // Planned studios stay hidden until their authoring engines land.
+    expect(visibleIds).not.toContain('latex');
+    expect(visibleIds).not.toContain('presentation');
+    // Scientific Data is ready today.
+    expect(visibleIds).toContain('scientificData');
+
+    const groups = getVisibleNavigationGroups();
+    for (const group of groups) {
+      expect(group.items.length).toBeGreaterThan(0);
+    }
+    const groupIds = groups.map((group) => group.id);
+    // Main and Workspaces are still planned, so they must not render empty.
+    expect(groupIds).not.toContain('main');
+    expect(groupIds).not.toContain('workspaces');
+    expect(groupIds).toContain('studios');
+  });
+
+  it('marks planned studio routes as hidden', () => {
+    expect(ROUTE_STATUS.latex).toBe('planned');
+    expect(ROUTE_STATUS.presentation).toBe('planned');
+    expect(isNavigable(ROUTE_STATUS.latex)).toBe(false);
+    expect(isNavigable(ROUTE_STATUS.presentation)).toBe(false);
+  });
+});
