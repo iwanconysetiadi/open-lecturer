@@ -38,6 +38,7 @@ import {
   type ScientificDataset,
 } from './dataUtils';
 import type { ComputeRuntime } from './notebook';
+import { getStudioState, setStudioState } from './studioStore';
 import styles from './ScientificDataStudio.module.css';
 
 const PAGE_SIZE = 25;
@@ -67,27 +68,32 @@ function escapeCsvCell(value: string): string {
 const ScientificDataStudio: React.FC = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const [dataset, setDataset] = useState<ScientificDataset>(SAMPLE_DATASET);
-  const [xColumn, setXColumn] = useState('day');
-  const [yColumns, setYColumns] = useState(['control', 'treatment']);
-  const [plotKind, setPlotKind] = useState<PlotKind>('line');
-  const [showUncertainty, setShowUncertainty] = useState(true);
-  const [showFit, setShowFit] = useState(false);
+  const initialStudio = getStudioState();
+  const [dataset, setDataset] = useState<ScientificDataset>(initialStudio.dataset);
+  const [xColumn, setXColumn] = useState(initialStudio.xColumn);
+  const [yColumns, setYColumns] = useState(initialStudio.yColumns);
+  const [plotKind, setPlotKind] = useState<PlotKind>(initialStudio.plotKind);
+  const [showUncertainty, setShowUncertainty] = useState(initialStudio.showUncertainty);
+  const [showFit, setShowFit] = useState(initialStudio.showFit);
   const [dataPage, setDataPage] = useState(1);
   const [activeTab, setActiveTab] = useState<StudioTab>('figure');
   const [runtime, setRuntime] = useState<ComputeRuntime>('local');
   const [kaggleVisible, setKaggleVisible] = useState(false);
-  const [operations, setOperations] = useState<DataOperation[]>([]);
+  const [operations, setOperations] = useState<DataOperation[]>(initialStudio.operations);
   const [selectedColumn, setSelectedColumn] = useState('day');
   const [assistantOpen, setAssistantOpen] = useState(false);
   const [commandOpen, setCommandOpen] = useState(false);
   const [lineageOpen, setLineageOpen] = useState(false);
   const undoStack = useRef<ScientificDataset[]>([]);
-  const sourceDataset = useRef<ScientificDataset>(SAMPLE_DATASET);
+  const sourceDataset = useRef<ScientificDataset>(initialStudio.sourceDataset);
   const [isImporting, setIsImporting] = useState(false);
-  const [figureSpec, setFigureSpec] = useState<ScientificFigureSpec>(() =>
-    defaultFigureSpec('day', ['control', 'treatment'])
-  );
+  const [figureSpec, setFigureSpec] = useState<ScientificFigureSpec>(initialStudio.figureSpec);
+
+  // Mirror the studio state into the shared store so `/figure` and
+  // `/visualization` stay in sync across route changes.
+  useEffect(() => {
+    setStudioState({ dataset, figureSpec, xColumn, yColumns, plotKind, showUncertainty, showFit, operations });
+  }, [dataset, figureSpec, xColumn, yColumns, plotKind, showUncertainty, showFit, operations]);
 
   const numericColumns = useMemo(() => getNumericColumns(dataset), [dataset]);
   const rowCount = dataset.rows.length;
@@ -210,6 +216,7 @@ const ScientificDataStudio: React.FC = () => {
       )
     );
     sourceDataset.current = imported;
+    setStudioState({ sourceDataset: imported });
     setDataPage(1);
     setXColumn(nextX);
     setYColumns(numeric.filter((column) => column !== nextX && !/_(sd|se|err)$/i.test(column)).slice(0, 3));
@@ -275,6 +282,7 @@ const ScientificDataStudio: React.FC = () => {
     setDataset(SAMPLE_DATASET);
     setFigureSpec(defaultFigureSpec('day', ['control', 'treatment']));
     sourceDataset.current = SAMPLE_DATASET;
+    setStudioState({ sourceDataset: SAMPLE_DATASET });
     setDataPage(1);
     setXColumn('day');
     setYColumns(['control', 'treatment']);

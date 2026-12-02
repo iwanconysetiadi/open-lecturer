@@ -56,10 +56,9 @@ describe('navigation registry', () => {
       expect(isNavigable(getRouteStatus(item.routeId))).toBe(true);
     }
 
-    // Figure stays hidden until the dedicated route lands.
-    expect(visibleIds).not.toContain('figure');
+    // Figure and the authoring studios are reachable now; Teams still has no landing page.
+    expect(visibleIds).toContain('figure');
     expect(visibleIds).not.toContain('teams');
-    // Scientific Data is ready; LaTeX and Presentation have working studios.
     expect(visibleIds).toContain('scientificData');
     expect(visibleIds).toContain('latex');
     expect(visibleIds).toContain('presentation');
@@ -80,12 +79,13 @@ describe('navigation registry', () => {
     expect(groupIds).toContain('collaboration');
   });
 
-  it('marks planned studio routes as hidden', () => {
-    expect(ROUTE_STATUS.figure).toBe('planned');
-    expect(isNavigable(ROUTE_STATUS.figure)).toBe(false);
-    // LaTeX and Presentation have working studios now.
+  it('exposes every working studio and keeps Teams hidden', () => {
+    expect(isNavigable(ROUTE_STATUS.scientificData)).toBe(true);
+    expect(isNavigable(ROUTE_STATUS.figure)).toBe(true);
     expect(isNavigable(ROUTE_STATUS.latex)).toBe(true);
     expect(isNavigable(ROUTE_STATUS.presentation)).toBe(true);
+    expect(ROUTE_STATUS.teams).toBe('planned');
+    expect(isNavigable(ROUTE_STATUS.teams)).toBe(false);
   });
 
   it('resolves every navigation label key in English', () => {
