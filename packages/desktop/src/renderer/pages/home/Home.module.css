@@ -88,10 +88,17 @@
   width: 32px;
   height: 32px;
   flex-shrink: 0;
+  border: 0;
   border-radius: 50%;
+  background: color-mix(in srgb, var(--primary) 10%, var(--bg-base));
+  color: var(--primary);
   padding: 0;
   font-size: 12px;
   font-weight: 600;
+}
+
+.profileButton:global(.arco-btn:hover) {
+  background: color-mix(in srgb, var(--primary) 16%, var(--bg-base));
 }
 
 .overview {
