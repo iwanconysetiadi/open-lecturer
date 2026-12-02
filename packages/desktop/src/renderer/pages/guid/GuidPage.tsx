@@ -4,42 +4,20 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { ipcBridge } from '@/common';
-import lecturerIcon from '@renderer/assets/logos/brand/app.png';
-import { buildGuidSlashCommands } from '@/common/chat/slash/guidSlashCommands';
-import type { SlashCommandItem } from '@/common/chat/slash/types';
-import type { IMcpServer, TProviderWithModel } from '@/common/config/storage';
-import { resolveLocaleKey } from '@/common/utils';
-import type { AssistantDetail } from '@/common/types/agent/assistantTypes';
-
-import { useInputFocusRing } from '@/renderer/hooks/chat/useInputFocusRing';
 import { appendPromptToDraft } from '@/renderer/hooks/chat/useSendBoxDraft';
-import { getFuzzyMatchIndices, useSlashCommandController } from '@/renderer/hooks/chat/useSlashCommandController';
+import { uploadFileRef } from '@/common/types/chatFile';
+import lecturerIcon from '@renderer/assets/logos/brand/app.png';
+import { useInputFocusRing } from '@/renderer/hooks/chat/useInputFocusRing';
 import { openExternalUrl } from '@/renderer/utils/platform';
-import SlashCommandMenu, { type SlashCommandMenuItem } from '@/renderer/components/chat/SlashCommandMenu';
 import AssistantSelectionArea from './components/AssistantSelectionArea';
-import GuidActionRow from './components/GuidActionRow';
-import GuidInputCard from './components/GuidInputCard';
-import GuidModelSelector from './components/GuidModelSelector';
+import GuidComposer from './components/GuidComposer';
 import QuickActionButtons from './components/QuickActionButtons';
-import { useGuidAssistantSelection } from './hooks/useGuidAssistantSelection';
-import { useGuidInput } from './hooks/useGuidInput';
-import { useGuidModelSelection } from './hooks/useGuidModelSelection';
-import { useGuidSend } from './hooks/useGuidSend';
-import { useTypewriterPlaceholder } from './hooks/useTypewriterPlaceholder';
-import { ensureBackendMcpCatalog } from '@/renderer/hooks/mcp/catalog';
-import { resolveGuidAssistantDefaults } from './utils/assistantDefaults';
-import SpeechInputButton from '@/renderer/components/chat/SpeechInputButton';
-import { chatFileRefPath, uploadFileRef } from '@/common/types/chatFile';
-import { useOpenFileSelector } from '@/renderer/hooks/file/useOpenFileSelector';
-import { appendSpeechTranscript } from '@/renderer/hooks/system/useSpeechInput';
-import { useLiveTranscriptInsertion } from '@/renderer/hooks/system/useLiveTranscriptInsertion';
-import { ArrowRightUp } from '@icon-park/react';
+import { useGuidComposer } from './hooks/useGuidComposer';
 import { Button, ConfigProvider } from '@arco-design/web-react';
-import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { ArrowRightUp } from '@icon-park/react';
+import React, { useCallback, useEffect, useLayoutEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate } from 'react-router-dom';
-import useSWR from 'swr';
 import styles from './index.module.css';
 
 type GuidNavigationState = {
@@ -49,20 +27,30 @@ type GuidNavigationState = {
   prefillFiles?: string[];
   preservePrefillDraft?: boolean;
   focusPrefill?: boolean;
-  /** Send the prefilled prompt immediately instead of leaving it in the composer. */
-  autoSend?: boolean;
   workspace?: string;
   [key: string]: unknown;
 };
 
 const GuidPage: React.FC = () => {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const location = useLocation();
   const guidContainerRef = useRef<HTMLDivElement>(null);
-  const { activeBorderColor, inactiveBorderColor, activeShadow } = useInputFocusRing();
+  const { inactiveBorderColor, activeShadow } = useInputFocusRing();
 
-  const localeKey = resolveLocaleKey(i18n.language);
+  const navState = location.state as GuidNavigationState | null;
+  const resetAssistantRequested = navState?.resetAssistant === true;
+  const preselectAssistantId = navState?.selectedAssistantId;
+
+  const composer = useGuidComposer({
+    resetAssistant: resetAssistantRequested,
+    preselectAssistantId,
+    locationKey: location.key,
+    locationState: location.state as { workspace?: string } | null,
+  });
+  const { agentSelection, input: guidInput, selectedAssistantPrompts } = composer;
+  const localeKey = composer.localeKey;
+  const selectedAssistantId = agentSelection.selectedAssistantId;
 
   // Open external link
   const openLink = useCallback(async (url: string) => {
@@ -73,435 +61,11 @@ const GuidPage: React.FC = () => {
     }
   }, []);
 
-  // --- Skills state ---
-  // Skill metadata comes from the database-backed catalog. Built-in auto-inject
-  // skills default checked; the rest are opt-in per conversation or pre-checked
-  // by assistant defaults.
-  const [allSkills, setAllSkills] = useState<Array<{ name: string; description: string; isAuto: boolean }>>([]);
-  const [guidDisabledBuiltinSkills, setGuidDisabledBuiltinSkills] = useState<string[] | undefined>(undefined);
-  const [guidEnabledSkills, setGuidEnabledSkills] = useState<string[] | undefined>(undefined);
-  const [availableMcpServers, setAvailableMcpServers] = useState<IMcpServer[]>([]);
-  const [guidSelectedMcpServerIds, setGuidSelectedMcpServerIds] = useState<string[] | undefined>(undefined);
-
-  useEffect(() => {
-    ipcBridge.fs.listAvailableSkills
-      .invoke()
-      .then((availableSkills) => {
-        setAllSkills(
-          availableSkills.map((s) => ({
-            name: s.name,
-            description: s.description,
-            isAuto: s.source === 'builtin' && s.is_auto_inject,
-          }))
-        );
-      })
-      .catch(() => setAllSkills([]));
-  }, []);
-
-  useEffect(() => {
-    void ensureBackendMcpCatalog()
-      .then(({ allServers }) => {
-        setAvailableMcpServers(allServers);
-      })
-      .catch((error) => {
-        console.error('[GuidPage] Failed to load MCP catalog:', error);
-        setAvailableMcpServers([]);
-      });
-  }, []);
-
-  const handleToggleSkill = useCallback((skillName: string, isAuto: boolean) => {
-    if (isAuto) {
-      setGuidDisabledBuiltinSkills((prev) => {
-        const list = prev ?? [];
-        return list.includes(skillName) ? list.filter((s) => s !== skillName) : [...list, skillName];
-      });
-    } else {
-      setGuidEnabledSkills((prev) => {
-        const list = prev ?? [];
-        return list.includes(skillName) ? list.filter((s) => s !== skillName) : [...list, skillName];
-      });
-    }
-  }, []);
-
-  const handleToggleMcpServer = useCallback((serverId: string) => {
-    setGuidSelectedMcpServerIds((prev) => {
-      const current = prev ?? [];
-      return current.includes(serverId) ? current.filter((id) => id !== serverId) : [...current, serverId];
-    });
-  }, []);
-
-  // --- Hooks ---
-  // Only lecturer uses this provider-based model picker now (Gemini runs as a
-  // regular ACP backend with its own model selector).
-  const modelSelection = useGuidModelSelection('open-lecturer');
-
-  const navState = location.state as GuidNavigationState | null;
-  const resetAssistantRequested = navState?.resetAssistant === true;
-  const preselectAssistantId = navState?.selectedAssistantId;
-  const agentSelection = useGuidAssistantSelection({
-    resetAssistant: resetAssistantRequested,
-    preselectAssistantId,
-    locationKey: location.key,
-  });
-
-  const guidInput = useGuidInput({
-    locationState: location.state as { workspace?: string } | null,
-  });
-  // The `/open` builtin + attach picker browse the backend machine's filesystem
-  // (native dialog / server-fs) → `local` refs, not uploads.
-  const { onSlashBuiltinCommand } = useOpenFileSelector({
-    onFilesSelected: guidInput.handleFilesPicked,
-  });
-  // Display/remove lanes stay path-based; the ref kind is carried only by the
-  // send path (useGuidSend).
-  const displayFilePaths = useMemo(() => guidInput.files.map(chatFileRefPath), [guidInput.files]);
-
-  const resetMentionOpen = useCallback<React.Dispatch<React.SetStateAction<boolean>>>(() => {}, []);
-  const resetMentionQuery = useCallback<React.Dispatch<React.SetStateAction<string | null>>>(() => {}, []);
-  const resetMentionActiveIndex = useCallback<React.Dispatch<React.SetStateAction<number>>>(() => {}, []);
-
-  const selectedAssistantId = agentSelection.selectedAssistantId;
-  const hasSelectedAssistant = selectedAssistantId !== null;
-  const { data: selectedAssistantDetail } = useSWR(
-    selectedAssistantId ? `guid.assistant.detail.${selectedAssistantId}.${localeKey}` : null,
-    async (): Promise<AssistantDetail | null> =>
-      ipcBridge.assistants.get
-        .invoke({ id: selectedAssistantId!, locale: localeKey })
-        .catch((_error: unknown): AssistantDetail | null => null)
-  );
-  const resolvedAssistantDefaults = useMemo(
-    () => resolveGuidAssistantDefaults(selectedAssistantDetail),
-    [selectedAssistantDetail]
-  );
-  const selectedSkillNames = useMemo(() => {
-    const disabledBuiltinSkillSet = new Set(
-      guidDisabledBuiltinSkills ?? resolvedAssistantDefaults.disabledBuiltinSkillIds
-    );
-    const enabledSkillSet = new Set(guidEnabledSkills ?? resolvedAssistantDefaults.skillIds);
-
-    return allSkills
-      .filter((skill) => (skill.isAuto ? !disabledBuiltinSkillSet.has(skill.name) : enabledSkillSet.has(skill.name)))
-      .map((skill) => skill.name);
-  }, [
-    allSkills,
-    guidDisabledBuiltinSkills,
-    guidEnabledSkills,
-    resolvedAssistantDefaults.disabledBuiltinSkillIds,
-    resolvedAssistantDefaults.skillIds,
-  ]);
-  const skillDescriptionByName = useMemo(
-    () => new Map(allSkills.map((skill) => [skill.name, skill.description])),
-    [allSkills]
-  );
-  const guidBuiltinSlashCommands = useMemo<SlashCommandItem[]>(
-    () => [
-      {
-        name: 'open',
-        description: t('conversation.workspace.addFile', { defaultValue: 'Add File' }),
-        kind: 'builtin',
-        source: 'builtin',
-      },
-    ],
-    [t]
-  );
-  const guidSlashCommands = useMemo(
-    () =>
-      buildGuidSlashCommands({
-        builtinCommands: guidBuiltinSlashCommands,
-        agentCommands: agentSelection.currentAgentAvailableCommands,
-        selectedSkills: selectedSkillNames,
-        descriptionByName: skillDescriptionByName,
-        skillFallbackDescription: t('conversation.skills.slashHint', { defaultValue: 'Skill' }),
-      }),
-    [
-      agentSelection.currentAgentAvailableCommands,
-      guidBuiltinSlashCommands,
-      selectedSkillNames,
-      skillDescriptionByName,
-      t,
-    ]
-  );
-  const slashController = useSlashCommandController({
-    input: guidInput.input,
-    commands: guidSlashCommands,
-    onExecuteBuiltin: (name) => {
-      onSlashBuiltinCommand(name);
-      guidInput.setInput('');
-    },
-    onSelectTemplate: (name) => {
-      guidInput.setInput(`/${name} `);
-    },
-  });
-  const slashMenuItems = useMemo<SlashCommandMenuItem[]>(
-    () =>
-      slashController.filteredCommands.map((command) => ({
-        key: command.name,
-        label: `/${command.name}`,
-        description: command.description,
-        badge: command.hint,
-        highlightIndices: slashController.query
-          ? getFuzzyMatchIndices(command.name, slashController.query)?.map((index) => index + 1)
-          : undefined,
-      })),
-    [slashController.filteredCommands, slashController.query]
-  );
-
-  const send = useGuidSend({
-    // Input state
-    input: guidInput.input,
-    setInput: guidInput.setInput,
-    files: guidInput.files,
-    setFiles: guidInput.setFiles,
-    dir: guidInput.dir,
-    setDir: guidInput.setDir,
-    setLoading: guidInput.setLoading,
-    loading: guidInput.loading,
-
-    // Agent state
-    selectedAssistantId: agentSelection.selectedAssistantId,
-    selectedAssistantBackend: agentSelection.selectedAssistantBackend,
-    selectedMode: agentSelection.selectedMode,
-    selectedAcpModel: agentSelection.selectedAcpModel,
-    selectedThoughtLevelValue: agentSelection.selectedThoughtLevelValue,
-    current_model: modelSelection.current_model,
-
-    guidDisabledBuiltinSkills,
-    guidEnabledSkills,
-    assistantDefaultSkillIds: resolvedAssistantDefaults.skillIds,
-    assistantDefaultDisabledBuiltinSkillIds: resolvedAssistantDefaults.disabledBuiltinSkillIds,
-    availableMcpServers,
-    selectedMcpServerIds: guidSelectedMcpServerIds,
-    assistantDefaultMcpIds: resolvedAssistantDefaults.mcpIds,
-    isGoogleAuth: modelSelection.isGoogleAuth,
-
-    // Mention state reset
-    setMentionOpen: resetMentionOpen,
-    setMentionQuery: resetMentionQuery,
-    setMentionSelectorOpen: resetMentionOpen,
-    setMentionActiveIndex: resetMentionActiveIndex,
-
-    // Navigation
-    navigate,
-    t,
-    localeKey,
-  });
-
-  // --- Coordinated handlers (depend on multiple hooks) ---
-  const handleInputChange = useCallback(
-    (value: string) => {
-      guidInput.setInput(value);
-    },
-    [guidInput.setInput]
-  );
-
-  const handleInputKeyDown = useCallback(
-    (event: React.KeyboardEvent) => {
-      if (slashController.onKeyDown(event)) {
-        return;
-      }
-
-      if (event.key === 'Enter' && !event.shiftKey) {
-        event.preventDefault();
-        // Empty input is allowed — it creates an empty conversation ("start
-        // chat"). Mirror the send button's gate so Enter and click behave
-        // identically (blocked only while loading or with no assistant).
-        if (send.isButtonDisabled) return;
-        send.sendMessageHandler();
-      }
-    },
-    [send.isButtonDisabled, send.sendMessageHandler, slashController]
-  );
-
   const handleSelectAssistant = useCallback(
     (assistantId: string) => {
       agentSelection.setSelectedAssistantId(assistantId);
     },
     [agentSelection.setSelectedAssistantId]
-  );
-
-  // Typewriter placeholder
-  const typewriterPlaceholder = useTypewriterPlaceholder(t('conversation.welcome.placeholder'));
-  const selectedAssistantRecord = useMemo(() => {
-    if (!selectedAssistantId) return undefined;
-    const selectedId = agentSelection.selectedAssistantId;
-    const strippedId = selectedId.replace(/^builtin-/, '');
-    const candidates = new Set([selectedId, `builtin-${strippedId}`, strippedId]);
-    return agentSelection.assistants.find((item) => candidates.has(item.id));
-  }, [agentSelection.assistants, selectedAssistantId, agentSelection.selectedAssistantId]);
-  const selectedAssistantPrompts = useMemo(() => {
-    if (!selectedAssistantId) return [];
-    const resolvedPrompts =
-      selectedAssistantDetail?.prompts.recommended_i18n?.[localeKey] ||
-      selectedAssistantDetail?.prompts.recommended_i18n?.['en-US'] ||
-      selectedAssistantDetail?.prompts.recommended ||
-      selectedAssistantRecord?.prompts_i18n?.[localeKey] ||
-      selectedAssistantRecord?.prompts_i18n?.['en-US'] ||
-      selectedAssistantRecord?.prompts ||
-      [];
-
-    if (resolvedPrompts.length > 0) {
-      return resolvedPrompts;
-    }
-
-    return [t('guid.defaultPrompts.understand'), t('guid.defaultPrompts.cleanup'), t('guid.defaultPrompts.create')];
-  }, [localeKey, selectedAssistantDetail, selectedAssistantRecord, selectedAssistantId, t]);
-
-  // Sync disabledBuiltinSkills + enabledSkills from assistant detail defaults.
-  useEffect(() => {
-    if (!selectedAssistantId || !selectedAssistantDetail) {
-      setGuidDisabledBuiltinSkills(undefined);
-      setGuidEnabledSkills(undefined);
-      return;
-    }
-
-    const resolvedDefaults = resolveGuidAssistantDefaults(selectedAssistantDetail);
-    setGuidDisabledBuiltinSkills(resolvedDefaults.disabledBuiltinSkillIds);
-    setGuidEnabledSkills(resolvedDefaults.skillIds);
-  }, [selectedAssistantDetail, selectedAssistantId]);
-
-  const appliedAssistantDefaultsKeyRef = useRef<string | null>(null);
-  const manualModelSelectionAssistantRef = useRef<string | null>(null);
-  const manualThoughtLevelSelectionAssistantRef = useRef<string | null>(null);
-  useEffect(() => {
-    if (!selectedAssistantId || !selectedAssistantDetail) {
-      appliedAssistantDefaultsKeyRef.current = null;
-      manualModelSelectionAssistantRef.current = null;
-      manualThoughtLevelSelectionAssistantRef.current = null;
-      return;
-    }
-
-    const signature = JSON.stringify({
-      assistantId: selectedAssistantId,
-      backend: agentSelection.selectedAssistantBackend,
-      defaults: selectedAssistantDetail.defaults,
-      preferences: {
-        last_model_id: selectedAssistantDetail.preferences.last_model_id,
-        last_permission_value: selectedAssistantDetail.preferences.last_permission_value,
-        last_thought_level_value: selectedAssistantDetail.preferences.last_thought_level_value,
-        last_mcp_ids: selectedAssistantDetail.preferences.last_mcp_ids,
-      },
-      availableModels: {
-        acp: agentSelection.currentAcpCachedModelInfo?.available_models.map((model) => model.id) ?? [],
-        'open-lecturer': modelSelection.modelList.map((provider) => ({
-          id: provider.id,
-          models: provider.models,
-        })),
-      },
-      availableModes: agentSelection.currentAgentModeOptions.map((mode) => mode.value),
-      availableThoughtLevels: agentSelection.currentThoughtLevelOption?.options.map((option) => option.value) ?? [],
-    });
-    if (appliedAssistantDefaultsKeyRef.current === signature) {
-      return;
-    }
-    appliedAssistantDefaultsKeyRef.current = signature;
-
-    const applyAssistantDefaults = async () => {
-      const resolvedDefaults = resolveGuidAssistantDefaults(selectedAssistantDetail);
-      const effectiveBackend = agentSelection.selectedAssistantBackend;
-      const shouldApplyDefaultModel = manualModelSelectionAssistantRef.current !== selectedAssistantId;
-      const shouldApplyDefaultThoughtLevel = manualThoughtLevelSelectionAssistantRef.current !== selectedAssistantId;
-
-      if (shouldApplyDefaultModel && effectiveBackend === 'open-lecturer') {
-        if (resolvedDefaults.modelId) {
-          const matchedProvider = modelSelection.modelList.find((provider) =>
-            provider.models.includes(resolvedDefaults.modelId!)
-          );
-          if (matchedProvider) {
-            await modelSelection.setCurrentModel(
-              {
-                ...matchedProvider,
-                use_model: resolvedDefaults.modelId,
-              },
-              { persistPreference: false }
-            );
-          }
-        } else {
-          await modelSelection.resetCurrentModel({ persistPreference: false });
-        }
-      } else if (shouldApplyDefaultModel && resolvedDefaults.modelId) {
-        const availableModelIds = new Set(agentSelection.currentAcpCachedModelInfo?.available_models.map((m) => m.id));
-        agentSelection.setSelectedAcpModel(
-          availableModelIds.size === 0 || availableModelIds.has(resolvedDefaults.modelId)
-            ? resolvedDefaults.modelId
-            : null,
-          { persistPreference: false }
-        );
-      } else if (shouldApplyDefaultModel) {
-        agentSelection.setSelectedAcpModel(null, { persistPreference: false });
-      }
-
-      if (resolvedDefaults.permissionMode) {
-        const availableModeIds = new Set(agentSelection.currentAgentModeOptions.map((mode) => mode.value));
-        if (availableModeIds.size === 0 || availableModeIds.has(resolvedDefaults.permissionMode)) {
-          agentSelection.setSelectedMode(resolvedDefaults.permissionMode, { persistPreference: false });
-        } else {
-          const fallbackMode = agentSelection.currentAgentModeOptions[0]?.value;
-          if (fallbackMode) {
-            agentSelection.setSelectedMode(fallbackMode, { persistPreference: false });
-          }
-        }
-      }
-      if (shouldApplyDefaultThoughtLevel && agentSelection.currentThoughtLevelOption) {
-        const availableThoughtLevelValues = new Set(
-          agentSelection.currentThoughtLevelOption.options.map((option) => option.value)
-        );
-        if (resolvedDefaults.thoughtLevel && availableThoughtLevelValues.has(resolvedDefaults.thoughtLevel)) {
-          agentSelection.setSelectedThoughtLevelValue(resolvedDefaults.thoughtLevel, { persistPreference: false });
-        } else {
-          const fallbackThoughtLevel =
-            agentSelection.currentThoughtLevelOption.currentValue ||
-            agentSelection.currentThoughtLevelOption.options[0]?.value ||
-            '';
-          agentSelection.setSelectedThoughtLevelValue(fallbackThoughtLevel, { persistPreference: false });
-        }
-      }
-      setGuidSelectedMcpServerIds(resolvedDefaults.mcpIds);
-    };
-
-    void applyAssistantDefaults().catch((error) => {
-      console.error('[GuidPage] Failed to apply assistant defaults:', error);
-    });
-  }, [
-    agentSelection.currentAcpCachedModelInfo?.available_models,
-    agentSelection.currentAgentModeOptions,
-    agentSelection.currentThoughtLevelOption,
-    agentSelection.selectedAssistantBackend,
-    agentSelection.setSelectedAcpModel,
-    agentSelection.setSelectedMode,
-    agentSelection.setSelectedThoughtLevelValue,
-    modelSelection.modelList,
-    modelSelection.resetCurrentModel,
-    modelSelection.setCurrentModel,
-    selectedAssistantId,
-    selectedAssistantDetail,
-  ]);
-
-  const setGuidSelectedMode = useCallback(
-    (mode: React.SetStateAction<string>) => {
-      agentSelection.setSelectedMode(mode, { persistPreference: !hasSelectedAssistant });
-    },
-    [agentSelection, hasSelectedAssistant]
-  );
-  const setGuidSelectedAcpModel = useCallback(
-    (model: React.SetStateAction<string | null>) => {
-      manualModelSelectionAssistantRef.current = selectedAssistantId;
-      agentSelection.setSelectedAcpModel(model, { persistPreference: !hasSelectedAssistant });
-    },
-    [agentSelection, hasSelectedAssistant, selectedAssistantId]
-  );
-  const setGuidSelectedThoughtLevel = useCallback(
-    (value: string) => {
-      manualThoughtLevelSelectionAssistantRef.current = selectedAssistantId;
-      agentSelection.setSelectedThoughtLevelValue(value, { persistPreference: !hasSelectedAssistant });
-    },
-    [agentSelection, hasSelectedAssistant, selectedAssistantId]
-  );
-  const setGuidCurrentModel = useCallback(
-    (model: TProviderWithModel) => {
-      manualModelSelectionAssistantRef.current = selectedAssistantId;
-      return modelSelection.setCurrentModel(model, { persistPreference: !hasSelectedAssistant });
-    },
-    [hasSelectedAssistant, modelSelection, selectedAssistantId]
   );
 
   // Reset guid-local UI state before paint so same-route navigations do not
@@ -551,18 +115,6 @@ const GuidPage: React.FC = () => {
     }
   }, [guidInput.setDir, guidInput.setFiles, guidInput.setInput, guidInput.setLoading, location.key, location.state]);
 
-  // Home can ask the composer to execute the prefilled prompt immediately. The
-  // request flag is captured once because assistant-selection cleanup may
-  // replace location.state before the assistant id becomes available.
-  const autoSendRequestedRef = useRef<boolean>((location.state as GuidNavigationState | null)?.autoSend === true);
-  const autoSendConsumedRef = useRef(false);
-  useEffect(() => {
-    if (!autoSendRequestedRef.current || autoSendConsumedRef.current) return;
-    if (!agentSelection.selectedAssistantId || !guidInput.input.trim()) return;
-    autoSendConsumedRef.current = true;
-    void send.handleSend();
-  }, [agentSelection.selectedAssistantId, guidInput.input, send.handleSend]);
-
   // A draft-preserving prefill is an action, not durable navigation state.
   // Strip it after consumption so browser history or a remount cannot replay it.
   useEffect(() => {
@@ -588,94 +140,12 @@ const GuidPage: React.FC = () => {
   // Must go through React Router's navigate — raw window.history.replaceState
   // with `location.pathname` would write the HashRouter virtual path (e.g.
   // '/guid') into the browser's real URL and strip the leading '#'. On the
-  // next hard reload, the browser would then request '/guid' directly from
-  // the dev server (which has no SPA fallback) and 404.
+  // next hard reload, the browser would then request '/guid' directly from the
+  // dev server (which has no SPA fallback) and 404.
   useEffect(() => {
     if (!resetAssistantRequested && !preselectAssistantId) return;
     navigate(`${location.pathname}${location.search}${location.hash}`, { replace: true, state: null });
   }, [resetAssistantRequested, preselectAssistantId, location.pathname, location.search, location.hash, navigate]);
-
-  // Agents that use configured model providers instead of ACP probe-based models.
-  // Only lecturer now — Gemini runs as a regular ACP backend with ACP-cached models.
-  const PROVIDER_BASED_AGENTS = new Set(['open-lecturer']);
-  const isGeminiMode = PROVIDER_BASED_AGENTS.has(agentSelection.selectedAssistantBackend);
-
-  // Build the mention dropdown node
-  // Build the model selector node
-  const modelSelectorNode = (
-    <GuidModelSelector
-      isGeminiMode={isGeminiMode}
-      modelList={modelSelection.modelList}
-      current_model={modelSelection.current_model}
-      setCurrentModel={setGuidCurrentModel}
-      currentAcpCachedModelInfo={agentSelection.currentAcpCachedModelInfo}
-      selectedAcpModel={agentSelection.selectedAcpModel}
-      setSelectedAcpModel={setGuidSelectedAcpModel}
-      thoughtLevelOption={isGeminiMode ? null : agentSelection.currentThoughtLevelOption}
-      onThoughtLevelSelect={setGuidSelectedThoughtLevel}
-    />
-  );
-
-  const handleSpeechTranscript = useCallback(
-    (transcript: string) => {
-      guidInput.setInput((prev) => appendSpeechTranscript(prev, transcript));
-    },
-    [guidInput.setInput]
-  );
-  const { handleLiveTranscript } = useLiveTranscriptInsertion(guidInput.setInput);
-
-  // Build the action row
-  const actionRowNode = (
-    <GuidActionRow
-      files={displayFilePaths}
-      onFilesUploaded={guidInput.handleFilesUploaded}
-      onFilesPicked={guidInput.handleFilesPicked}
-      modelSelectorNode={modelSelectorNode}
-      isGeminiMode={isGeminiMode}
-      modelList={modelSelection.modelList}
-      current_model={modelSelection.current_model}
-      setCurrentModel={setGuidCurrentModel}
-      currentAcpCachedModelInfo={agentSelection.currentAcpCachedModelInfo}
-      selectedAcpModel={agentSelection.selectedAcpModel}
-      setSelectedAcpModel={setGuidSelectedAcpModel}
-      thoughtLevelOption={isGeminiMode ? null : agentSelection.currentThoughtLevelOption}
-      onThoughtLevelSelect={setGuidSelectedThoughtLevel}
-      modeBackend={agentSelection.selectedAssistantBackend}
-      selectedMode={agentSelection.selectedMode}
-      dynamicModes={agentSelection.currentAgentModeOptions}
-      onModeSelect={setGuidSelectedMode}
-      allSkills={allSkills}
-      disabledBuiltinSkills={guidDisabledBuiltinSkills ?? []}
-      enabledSkills={guidEnabledSkills ?? []}
-      onToggleSkill={handleToggleSkill}
-      mcpServers={availableMcpServers}
-      selectedMcpServerIds={guidSelectedMcpServerIds ?? []}
-      onToggleMcpServer={handleToggleMcpServer}
-      speechInputNode={
-        <SpeechInputButton onLiveTranscript={handleLiveTranscript} onTranscript={handleSpeechTranscript} />
-      }
-      loading={guidInput.loading}
-      isButtonDisabled={send.isButtonDisabled}
-      onSend={send.sendMessageHandler}
-    />
-  );
-  const slashCommandMenuNode = slashController.isOpen ? (
-    <SlashCommandMenu
-      title={t('messages.slash.title', { defaultValue: 'Commands' })}
-      hint={t('messages.slash.hint', { defaultValue: 'Type / to open command menu' })}
-      items={slashMenuItems}
-      activeIndex={slashController.activeIndex}
-      loading={false}
-      onHoverItem={slashController.setActiveIndex}
-      onSelectItem={(item) => {
-        const targetIndex = slashController.filteredCommands.findIndex((command) => command.name === item.key);
-        if (targetIndex >= 0) {
-          slashController.onSelectByIndex(targetIndex);
-        }
-      }}
-      emptyText={t('messages.slash.empty', { defaultValue: 'No commands found' })}
-    />
-  ) : null;
 
   return (
     <ConfigProvider getPopupContainer={() => guidContainerRef.current || document.body}>
@@ -694,28 +164,9 @@ const GuidPage: React.FC = () => {
             onSelectAssistant={handleSelectAssistant}
           />
 
-          <GuidInputCard
+          <GuidComposer
+            composer={composer}
             focusRequestKey={navState?.focusPrefill && navState.prefillPrompt ? location.key : undefined}
-            input={guidInput.input}
-            onInputChange={handleInputChange}
-            onKeyDown={handleInputKeyDown}
-            onPaste={guidInput.onPaste}
-            onFocus={guidInput.handleTextareaFocus}
-            onBlur={guidInput.handleTextareaBlur}
-            placeholder={typewriterPlaceholder || t('conversation.welcome.placeholder')}
-            isInputActive={guidInput.isInputFocused}
-            isFileDragging={guidInput.isFileDragging}
-            activeBorderColor={activeBorderColor}
-            inactiveBorderColor={inactiveBorderColor}
-            activeShadow={activeShadow}
-            dragHandlers={guidInput.dragHandlers}
-            files={displayFilePaths}
-            onRemoveFile={guidInput.handleRemoveFile}
-            actionRow={actionRowNode}
-            slashCommandMenu={slashCommandMenuNode}
-            workspaceDir={guidInput.dir}
-            onSelectWorkspace={(dir) => guidInput.setDir(dir)}
-            onClearWorkspace={() => guidInput.setDir('')}
           />
 
           <AssistantSelectionArea
@@ -726,7 +177,7 @@ const GuidPage: React.FC = () => {
             onSelectAssistant={handleSelectAssistant}
           />
 
-          {selectedAssistantPrompts.length > 0 ? (
+          {selectedAssistantId && selectedAssistantPrompts.length > 0 ? (
             <div className='mt-18px w-full animate-fade-in ps-20px'>
               <div className={`${styles.assistantPromptHint} mb-10px text-start`}>
                 {t('guid.promptExamplesHint', { defaultValue: 'Try these example prompts:' })}

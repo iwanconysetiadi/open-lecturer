@@ -1,19 +1,15 @@
-import { Button, Dropdown, Input, Menu, Spin } from '@arco-design/web-react';
+import { Button, Dropdown, Menu, Spin } from '@arco-design/web-react';
 import {
-  ArrowUp,
   Book,
   BookOne,
-  Brain,
   ChartLine,
   CheckOne,
   Down,
   EditName,
   Experiment,
   FolderOpen,
-  ListCheckbox,
   MessageOne,
   More,
-  Paperclip,
   Plus,
   Right,
   Search,
@@ -24,13 +20,14 @@ import classNames from 'classnames';
 import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
-import { ipcBridge } from '@/common';
 import type { TChatConversation } from '@/common/config/storage';
 import { WorkspaceShell } from '@renderer/components/workspace/WorkspaceShell';
 import { useAuth } from '@renderer/hooks/context/AuthContext';
 import { useRecentConversations } from '@renderer/hooks/workspace/useRecentConversations';
 import { useSidebarProjects, type SidebarProject } from '@renderer/hooks/workspace/useSidebarProjects';
 import ConversationSearchPopover from '@renderer/pages/conversation/GroupedHistory/ConversationSearchPopover';
+import GuidComposer from '@renderer/pages/guid/components/GuidComposer';
+import { useGuidComposer } from '@renderer/pages/guid/hooks/useGuidComposer';
 import {
   getSelectedStudioProjectId,
   setSelectedStudioProjectId,
@@ -38,6 +35,8 @@ import {
 import { isMacOS } from '@renderer/utils/platform';
 import NoraAvatar from './NoraAvatar';
 import styles from './Home.module.css';
+
+const NORA_ASSISTANT_ID = 'open-lecturer-assistant';
 
 type ProjectKind = 'manuscript' | 'teaching' | 'research' | 'data' | 'presentation' | 'project';
 
@@ -61,7 +60,16 @@ const PROJECT_KIND_LABEL: Record<ProjectKind, string> = {
   project: 'workspace.home.projectKindProject',
 };
 
-const QUICK_START_ITEMS = [
+type QuickStartItem = {
+  id: string;
+  titleKey: string;
+  descKey: string;
+  icon: React.ReactNode;
+  tone: string;
+  focusOnly?: boolean;
+};
+
+const QUICK_START_ITEMS: QuickStartItem[] = [
   {
     id: 'read',
     titleKey: 'workspace.home.quickStartReadTitle',
@@ -110,6 +118,14 @@ const QUICK_START_ITEMS = [
     descKey: 'workspace.home.quickStartReviewDesc',
     icon: <CheckOne theme='outline' size='16' />,
     tone: styles.qsPurple,
+  },
+  {
+    id: 'more',
+    titleKey: 'workspace.home.quickStartMoreTitle',
+    descKey: 'workspace.home.quickStartMoreDesc',
+    icon: <Plus theme='outline' size='16' />,
+    tone: styles.qsMuted,
+    focusOnly: true,
   },
 ];
 
@@ -164,7 +180,9 @@ function greetingKey(): string {
 
 function focusComposer(): void {
   window.requestAnimationFrame(() => {
+    const container = document.getElementById('home-nora-input');
     const textarea =
+      (container instanceof HTMLTextAreaElement ? container : container?.querySelector('textarea')) ??
       document.querySelector<HTMLTextAreaElement>('#home-nora-input textarea') ??
       document.querySelector<HTMLTextAreaElement>('textarea#home-nora-input');
     textarea?.focus();
@@ -276,8 +294,18 @@ const Home: React.FC = () => {
   const { conversations, isLoading: conversationsLoading } = useRecentConversations(12);
   const { projects, isLoading: projectsLoading } = useSidebarProjects();
   const [projectId, setProjectId] = useState<string | null>(() => getSelectedStudioProjectId());
-  const [draft, setDraft] = useState('');
   const openSearchRef = useRef<() => void>(() => {});
+
+  const activeProject = projects.find((project) => project.projectId === projectId);
+  const activeProjectName = activeProject?.name ?? t('workspace.home.workspaceName');
+  const activeWorkspace = activeProject?.workspace ?? '';
+
+  const composer = useGuidComposer({ preselectAssistantId: NORA_ASSISTANT_ID });
+  const { input: guidInput } = composer;
+
+  useEffect(() => {
+    guidInput.setDir(activeWorkspace);
+  }, [activeWorkspace, guidInput.setDir]);
 
   useEffect(() => {
     const handleShortcut = (event: KeyboardEvent) => {
@@ -290,39 +318,15 @@ const Home: React.FC = () => {
     return () => window.removeEventListener('keydown', handleShortcut);
   }, []);
 
-  const activeProject = projects.find((project) => project.projectId === projectId);
-  const activeProjectName = activeProject?.name ?? t('workspace.home.workspaceName');
   const continueWork = projects.slice(0, 3);
   const recentConversations = conversations.slice(0, 3);
   const initials = initialsFor(user?.username);
 
-  const applyPrompt = (prompt: string) => {
-    setDraft((current) => {
-      const trimmed = current.trim();
-      return trimmed ? `${prompt}${trimmed}` : prompt;
-    });
+  const runQuickStart = (item: QuickStartItem) => {
+    if (!item.focusOnly) {
+      guidInput.setInput(`${t(item.titleKey)}: ${t(item.descKey)}`);
+    }
     focusComposer();
-  };
-
-  const startConversation = () => {
-    const prompt = draft.trim();
-    if (!prompt) return;
-    void navigate('/guid', {
-      state: {
-        selectedAssistantId: 'open-lecturer-assistant',
-        prefillPrompt: prompt,
-        autoSend: true,
-        ...(activeProject?.workspace ? { workspace: activeProject.workspace } : {}),
-      },
-    });
-  };
-
-  const attachFiles = async () => {
-    const files = await ipcBridge.dialog.showOpen.invoke({ properties: ['openFile', 'multiSelections'] });
-    if (!files?.length) return;
-    void navigate('/guid', {
-      state: { prefillPrompt: draft.trim() || undefined, prefillFiles: files },
-    });
   };
 
   const projectMenu = (
@@ -410,80 +414,24 @@ const Home: React.FC = () => {
         <div className={styles.mainGrid}>
           <div className={styles.mainColumn}>
             <section className={styles.commandSection} aria-label={t('workspace.home.composerPlaceholder')}>
-              <div className={styles.composer}>
-                <div className={styles.composerHeading}>
-                  <span className={styles.noraIcon} aria-hidden='true'>
-                    <NoraAvatar size={36} />
+              <div className={styles.noraHeader}>
+                <span className={styles.noraIcon} aria-hidden='true'>
+                  <NoraAvatar size={36} />
+                </span>
+                <span className={styles.noraIdentity}>
+                  <span className={styles.noraName}>{t('workspace.home.noraName')}</span>
+                  <span className={styles.noraDivider} aria-hidden='true'>
+                    |
                   </span>
-                  <span className={styles.noraIdentity}>
-                    <span className={styles.noraName}>{t('workspace.home.noraName')}</span>
-                    <span className={styles.noraDivider} aria-hidden='true'>
-                      |
-                    </span>
-                    <span className={styles.noraRole}>{t('workspace.home.noraRole')}</span>
-                  </span>
-                </div>
-                <Input.TextArea
-                  id='home-nora-input'
-                  value={draft}
-                  onChange={setDraft}
-                  placeholder={t('workspace.home.composerPlaceholder')}
-                  autoSize={{ minRows: 2, maxRows: 5 }}
-                />
-                <div className={styles.composerFooter}>
-                  <div className={styles.composerActions}>
-                    <Button
-                      type='text'
-                      size='small'
-                      icon={<ListCheckbox theme='outline' size='13' />}
-                      onClick={() => applyPrompt(t('workspace.home.planPrompt'))}
-                    >
-                      {t('workspace.home.plan')}
-                    </Button>
-                    <Button
-                      type='text'
-                      size='small'
-                      icon={<Brain theme='outline' size='13' />}
-                      onClick={() => applyPrompt(t('workspace.home.grillMePrompt'))}
-                    >
-                      {t('workspace.home.grillMe')}
-                    </Button>
-                    <Button
-                      type='text'
-                      size='small'
-                      icon={<Paperclip theme='outline' size='13' />}
-                      onClick={() => void attachFiles()}
-                    >
-                      {t('workspace.home.attach')}
-                    </Button>
-                  </div>
-                  <Button
-                    type='primary'
-                    shape='circle'
-                    className={styles.sendButton}
-                    icon={<ArrowUp theme='filled' size='14' />}
-                    disabled={!draft.trim()}
-                    onClick={startConversation}
-                    aria-label={t('common.send')}
-                  />
-                </div>
+                  <span className={styles.noraRole}>{t('workspace.home.noraRole')}</span>
+                </span>
               </div>
-
-              <div className={styles.suggestions}>
-                <span className={styles.tryAsking}>{t('workspace.home.tryAsking')}</span>
-                <Button type='text' size='small' onClick={() => applyPrompt(t('workspace.home.suggestionReview'))}>
-                  {t('workspace.home.suggestionReview')}
-                </Button>
-                <Button type='text' size='small' onClick={() => applyPrompt(t('workspace.home.suggestionAnalyze'))}>
-                  {t('workspace.home.suggestionAnalyze')}
-                </Button>
-                <Button type='text' size='small' onClick={() => applyPrompt(t('workspace.home.suggestionSlides'))}>
-                  {t('workspace.home.suggestionSlides')}
-                </Button>
-                <Button type='text' size='small' onClick={() => applyPrompt(t('workspace.home.suggestionManuscript'))}>
-                  {t('workspace.home.suggestionManuscript')}
-                </Button>
-              </div>
+              <GuidComposer
+                composer={composer}
+                inputId='home-nora-input'
+                placeholder={t('workspace.home.composerPlaceholder')}
+                showWorkspaceFootnote={false}
+              />
             </section>
 
             <section className={styles.quickStart}>
@@ -497,12 +445,12 @@ const Home: React.FC = () => {
                     key={item.id}
                     role='button'
                     tabIndex={0}
-                    className={styles.quickStartCard}
-                    onClick={() => applyPrompt(`${t(item.titleKey)}: ${t(item.descKey)}`)}
+                    className={classNames(styles.quickStartCard, { [styles.quickStartMore]: item.focusOnly })}
+                    onClick={() => runQuickStart(item)}
                     onKeyDown={(event) => {
                       if (event.key === 'Enter' || event.key === ' ') {
                         event.preventDefault();
-                        applyPrompt(`${t(item.titleKey)}: ${t(item.descKey)}`);
+                        runQuickStart(item);
                       }
                     }}
                   >
@@ -513,26 +461,6 @@ const Home: React.FC = () => {
                     </span>
                   </div>
                 ))}
-                <div
-                  role='button'
-                  tabIndex={0}
-                  className={classNames(styles.quickStartCard, styles.quickStartMore)}
-                  onClick={focusComposer}
-                  onKeyDown={(event) => {
-                    if (event.key === 'Enter' || event.key === ' ') {
-                      event.preventDefault();
-                      focusComposer();
-                    }
-                  }}
-                >
-                  <span className={classNames(styles.quickStartIcon, styles.qsMuted)}>
-                    <Plus theme='outline' size='16' />
-                  </span>
-                  <span className={styles.quickStartCopy}>
-                    <span className={styles.quickStartTitle}>{t('workspace.home.quickStartMoreTitle')}</span>
-                    <span className={styles.quickStartDesc}>{t('workspace.home.quickStartMoreDesc')}</span>
-                  </span>
-                </div>
               </div>
             </section>
           </div>

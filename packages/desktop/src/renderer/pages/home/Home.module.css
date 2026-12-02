@@ -148,6 +148,14 @@
   margin-top: 0;
 }
 
+.noraHeader {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  padding: 0 2px;
+}
+
 .composer {
   overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--primary) 10%, var(--workspace-line, var(--border-base)));
@@ -286,37 +294,6 @@
   border-radius: 50%;
   padding: 0;
   box-shadow: 0 2px 6px color-mix(in srgb, var(--primary) 24%, transparent);
-}
-
-.suggestions {
-  display: flex;
-  width: min(100%, 880px);
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-  margin-top: 14px;
-}
-
-.tryAsking {
-  margin-inline-end: 4px;
-  color: var(--text-secondary);
-  font-size: 12px;
-}
-
-.suggestions :global(.arco-btn) {
-  height: 26px;
-  border: 1px solid transparent;
-  border-radius: 999px;
-  background: var(--bg-1);
-  padding-inline: 10px;
-  color: var(--text-secondary);
-  font-size: 12px;
-  font-weight: 400;
-}
-
-.suggestions :global(.arco-btn:hover) {
-  background: var(--bg-2);
-  color: var(--text-primary);
 }
 
 .mainGrid {

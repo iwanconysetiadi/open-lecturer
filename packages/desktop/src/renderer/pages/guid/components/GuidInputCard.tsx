@@ -45,6 +45,8 @@ type GuidInputCardProps = {
   workspaceDir: string;
   onSelectWorkspace: (dir: string) => void;
   onClearWorkspace: () => void;
+  showWorkspaceFootnote?: boolean;
+  inputId?: string;
 };
 
 const GuidInputCard: React.FC<GuidInputCardProps> = ({
@@ -69,6 +71,8 @@ const GuidInputCard: React.FC<GuidInputCardProps> = ({
   workspaceDir,
   onSelectWorkspace,
   onClearWorkspace,
+  showWorkspaceFootnote = true,
+  inputId,
 }) => {
   const layout = useLayoutContext();
   const isMobile = layout?.isMobile ?? false;
@@ -125,6 +129,7 @@ const GuidInputCard: React.FC<GuidInputCardProps> = ({
       >
         <Input.TextArea
           ref={inputRef}
+          id={inputId}
           autoSize={textareaAutoSize}
           placeholder={placeholder}
           spellCheck={false}
@@ -150,11 +155,13 @@ const GuidInputCard: React.FC<GuidInputCardProps> = ({
         {actionRow}
         {slashCommandMenu && <div className='absolute start-0 end-0 top-[calc(100%+4px)] z-70'>{slashCommandMenu}</div>}
       </div>
-      <GuidWorkspaceFootnote
-        workspaceDir={workspaceDir}
-        onSelectWorkspace={onSelectWorkspace}
-        onClearWorkspace={onClearWorkspace}
-      />
+      {showWorkspaceFootnote ? (
+        <GuidWorkspaceFootnote
+          workspaceDir={workspaceDir}
+          onSelectWorkspace={onSelectWorkspace}
+          onClearWorkspace={onClearWorkspace}
+        />
+      ) : null}
     </div>
   );
 };
