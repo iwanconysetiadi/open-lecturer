@@ -1,0 +1,179 @@
+.root {
+  width: 100%;
+  max-width: 720px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 24px;
+  margin-bottom: 4px;
+}
+
+.headerLabel {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  color: var(--text-secondary);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 7px 8px;
+  border-radius: 9px;
+  transition:
+    background-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.row:hover,
+.row:focus-within {
+  background: color-mix(in srgb, var(--color-fill-1) 76%, transparent);
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  color: rgb(var(--primary-6));
+  background: color-mix(in srgb, rgb(var(--primary-1)) 72%, var(--bg-1));
+}
+
+.icon[data-kind='presentation'] {
+  color: rgb(var(--warning-6));
+  background: color-mix(in srgb, rgb(var(--warning-1)) 76%, var(--bg-1));
+}
+
+.icon[data-kind='spreadsheet'],
+.icon[data-kind='dataset'] {
+  color: rgb(var(--success-6));
+  background: color-mix(in srgb, rgb(var(--success-1)) 76%, var(--bg-1));
+}
+
+.icon[data-kind='figure'],
+.icon[data-kind='diagram'] {
+  color: rgb(var(--primary-6));
+  background: color-mix(in srgb, rgb(var(--primary-1)) 76%, var(--bg-1));
+}
+
+.copy {
+  display: flex;
+  flex: 0 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  max-width: min(55%, 400px);
+  gap: 1px;
+}
+
+.kind {
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 14px;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  color: var(--text-primary);
+}
+
+.actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 6px;
+  margin-left: 4px;
+  opacity: 1;
+  transition: opacity 150ms ease;
+}
+
+.row:hover .actions,
+.row:focus-within .actions {
+  opacity: 1;
+}
+
+.actions :global(.arco-btn) {
+  height: 24px;
+  padding-inline: 8px;
+  border-radius: 6px;
+  color: var(--text-primary);
+  background: var(--color-fill-2);
+  font-size: 11px;
+}
+
+.actions :global(.arco-btn:hover),
+.actions :global(.arco-btn:focus-visible) {
+  color: var(--text-primary);
+  background: var(--color-fill-3);
+}
+
+.actions .previewAction {
+  color: rgb(var(--primary-7));
+  background: rgb(var(--primary-1));
+}
+
+.actions .previewAction:hover,
+.actions .previewAction:focus-visible {
+  color: rgb(var(--primary-8));
+  background: rgb(var(--primary-2));
+}
+
+.actions .reviewAction {
+  color: rgb(var(--success-7));
+  background: rgb(var(--success-1));
+}
+
+.actions .reviewAction:hover,
+.actions .reviewAction:focus-visible {
+  color: rgb(var(--success-8));
+  background: rgb(var(--success-2));
+}
+
+.actions .reviewAction:focus-visible {
+  outline-color: rgb(var(--success-6));
+}
+
+.actions :global(.arco-btn:focus-visible) {
+  outline: 2px solid color-mix(in srgb, rgb(var(--primary-6)) 44%, transparent);
+  outline-offset: 1px;
+}
+
+@media (max-width: 767px) {
+  .row {
+    padding-inline: 4px;
+  }
+
+  .actions {
+    opacity: 1;
+  }
+
+  .copy {
+    max-width: 45%;
+  }
+
+  .actions :global(.arco-btn) {
+    min-width: 0;
+    padding-inline: 5px;
+  }
+}

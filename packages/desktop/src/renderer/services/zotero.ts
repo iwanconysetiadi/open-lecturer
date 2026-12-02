@@ -1,0 +1,39 @@
+import { httpRequest } from '@/common/adapter/httpBridge';
+
+export interface ZoteroStatus {
+  connected: boolean;
+  apiVersion?: string | null;
+}
+
+export interface ZoteroCollection {
+  key: string;
+  name: string;
+  parentCollection?: string | null;
+}
+
+export interface ZoteroReference {
+  key: string;
+  itemType: string;
+  title: string;
+  creators: string[];
+  year?: string | null;
+  publicationTitle?: string | null;
+  doi?: string | null;
+  url?: string | null;
+  abstractNote?: string | null;
+}
+
+export const getZoteroStatus = () => httpRequest<ZoteroStatus>('GET', '/api/zotero/status');
+
+export const getZoteroCollections = () => httpRequest<ZoteroCollection[]>('GET', '/api/zotero/collections');
+
+export function getZoteroReferences(options: { query?: string; collectionKey?: string }) {
+  const params = new URLSearchParams();
+  if (options.query?.trim()) params.set('q', options.query.trim());
+  if (options.collectionKey) params.set('collectionKey', options.collectionKey);
+  return httpRequest<ZoteroReference[]>('GET', `/api/zotero/references?${params.toString()}`);
+}
+
+export function getZoteroBibtex(key: string) {
+  return httpRequest<string>('GET', `/api/zotero/references/${encodeURIComponent(key)}/bibtex`);
+}

@@ -1,0 +1,117 @@
+{
+  "activity": {
+    "running": "Sedang bekerja",
+    "completed": "Aktivitas selesai",
+    "needsAttention": "Perlu perhatian",
+    "details": "Detail aktivitas",
+    "steps": "Langkah",
+    "viewSteps": "Lihat langkah",
+    "earlierSteps": "{{count}} langkah sebelumnya",
+    "completedSteps": "{{count}} langkah selesai",
+    "starting": "Memulai langkah berikutnya…",
+    "stepFailed": "Langkah ini tidak dapat diselesaikan",
+    "stepStopped": "Langkah ini dihentikan",
+    "currentWork": "tugas saat ini",
+    "targetImage": "gambar referensi",
+    "incomplete": "Beberapa langkah tidak dapat diselesaikan",
+    "step": {
+      "read": {
+        "active": "Membaca {{target}}",
+        "done": "Selesai membaca {{target}}"
+      },
+      "update": {
+        "active": "Memperbarui {{target}}",
+        "done": "Diperbarui {{target}}"
+      },
+      "search": {
+        "active": "Mencari {{target}}",
+        "done": "Selesai mencari {{target}}"
+      },
+      "prepare": {
+        "active": "Menyiapkan {{target}}",
+        "done": "Disiapkan {{target}}"
+      },
+      "check": {
+        "active": "Memeriksa {{target}}",
+        "done": "Diperiksa {{target}}"
+      }
+    },
+    "labels": {
+      "chapter": "Bab {{number}} · {{file}}",
+      "failed": "Tidak dapat menyelesaikan {{target}}",
+      "stopped": "Pekerjaan dihentikan: {{target}}",
+      "result": "langkah ini",
+      "subjects": {
+        "manuscript": "sumber naskah",
+        "presentation": "sumber presentasi",
+        "dataset": "dataset",
+        "diagram": "diagram",
+        "researchPlan": "rencana penelitian",
+        "workspace": "konfigurasi ruang kerja"
+      },
+      "fallback": {
+        "read": {
+          "active": "Membaca sumber…",
+          "done": "Selesai membaca sumber"
+        },
+        "update": {
+          "active": "Memperbarui konten…",
+          "done": "Konten diperbarui"
+        },
+        "search": {
+          "active": "Mencari sumber…",
+          "done": "Selesai mencari sumber"
+        },
+        "prepare": {
+          "active": "Menyiapkan langkah berikutnya…",
+          "done": "Langkah berikutnya disiapkan"
+        },
+        "check": {
+          "active": "Memeriksa hasil…",
+          "done": "Hasil diperiksa"
+        }
+      }
+    },
+    "skillsUsed": "Skill yang digunakan",
+    "skill": {
+      "active": "Menggunakan skill {{skill}}",
+      "done": "Skill {{skill}} digunakan",
+      "failed": "Skill {{skill}} gagal",
+      "stopped": "Skill {{skill}} dihentikan"
+    }
+  },
+  "workspace": {
+    "views": "Tampilan ruang kerja",
+    "chat": "Obrolan",
+    "work": "Hasil",
+    "review": "Tinjau",
+    "activity": "Aktivitas",
+    "viewActivity": "Lihat aktivitas",
+    "working": "Sedang bekerja",
+    "agentWorking": "{{name}} sedang bekerja",
+    "completed": "Selesai",
+    "stopped": "Dihentikan",
+    "emptyWork": "File, pratinjau, dan diagram yang dihasilkan akan muncul di sini.",
+    "emptyActivity": "Belum ada aktivitas dalam percakapan ini.",
+    "emptyReview": "Belum ada perubahan file dalam percakapan yang dimuat.",
+    "loading": "Memuat?",
+    "loadError": "Tidak dapat memuat keluaran lengkap.",
+    "input": "Masukan",
+    "output": "Keluaran",
+    "reviewChanges": "Tinjau perubahan",
+    "updatedFiles": "Memperbarui {{count}} file",
+    "preview": "Pratinjau",
+    "settings": "Mode dan izin",
+    "askAssistant": "Tanyakan kepada {{name}} tentang pekerjaan ini?",
+    "document": "Dokumen",
+    "presentation": "Presentasi",
+    "spreadsheet": "Lembar kerja",
+    "figure": "Gambar ilmiah",
+    "diagram": "Diagram",
+    "notebook": "Notebook",
+    "pdf": "PDF",
+    "dataset": "Dataset",
+    "code": "Kode",
+    "needsAttention": "Perlu perhatian"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "library": "Литература",
+  "title": "Интеграция с Zotero",
+  "description": "Подключите Open Lecturer к библиотеке Zotero для просмотра и поиска источников и копирования цитат BibTeX.",
+  "connected": "Подключено к Zotero",
+  "connect": "Подключиться к Zotero",
+  "disconnectedTitle": "Подключиться к Zotero",
+  "disconnectedHelp": "Откройте Zotero и в разделе «Настройки → Дополнительно» разрешите другим приложениям на этом компьютере взаимодействовать с Zotero.",
+  "retry": "Повторить",
+  "search": "Поиск источников",
+  "allCollections": "Все коллекции",
+  "references": "Литература",
+  "titleColumn": "Название",
+  "creatorColumn": "Авторы",
+  "yearColumn": "Год",
+  "typeColumn": "Тип",
+  "copyBibtex": "Копировать BibTeX",
+  "copied": "BibTeX скопирован",
+  "copyFailed": "Не удалось скопировать BibTeX",
+  "empty": "Источники не найдены",
+  "loadFailed": "Не удалось загрузить библиотеку Zotero"
+}

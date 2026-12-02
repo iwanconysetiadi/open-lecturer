@@ -1,0 +1,22 @@
+{
+  "plan": "Mode Rencana",
+  "default": "Bawaan",
+  "acceptEdits": "Izinkan Penyuntingan",
+  "autoEdit": "Sunting Otomatis",
+  "auto_edit": "Sunting Otomatis",
+  "read-only": "Hanya Baca",
+  "full-access": "Akses Penuh",
+  "yolo": "YOLO",
+  "yoloNoSandbox": "Otomatis Penuh (Tanpa Sandbox)",
+  "auto": "Otomatis",
+  "dontAsk": "Jangan Tanya",
+  "bypass": "Lewati Izin (YOLO)",
+  "bypassPermissions": "YOLO",
+  "smart": "Cerdas",
+  "build": "Mode Build",
+  "permission": "Izin",
+  "switchMode": "Mode Izin",
+  "switchSuccess": "Mode berhasil diganti",
+  "switchPendingNextTurn": "Berlaku pada giliran berikutnya",
+  "switchFailed": "Gagal mengganti mode"
+}

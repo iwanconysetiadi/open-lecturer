@@ -1,0 +1,22 @@
+{
+  "library": "Referensi",
+  "title": "Integrasi Zotero",
+  "description": "Hubungkan Open Lecturer ke pustaka Zotero untuk melihat referensi, mencari, dan menyalin sitasi BibTeX.",
+  "connected": "Terhubung ke Zotero",
+  "connect": "Hubungkan ke Zotero",
+  "disconnectedTitle": "Hubungkan ke Zotero",
+  "disconnectedHelp": "Buka Zotero, lalu aktifkan “Allow other applications on this computer to communicate with Zotero” di Settings → Advanced.",
+  "retry": "Coba lagi",
+  "search": "Cari referensi",
+  "allCollections": "Semua koleksi",
+  "references": "Referensi",
+  "titleColumn": "Judul",
+  "creatorColumn": "Penulis",
+  "yearColumn": "Tahun",
+  "typeColumn": "Jenis",
+  "copyBibtex": "Salin BibTeX",
+  "copied": "BibTeX disalin",
+  "copyFailed": "BibTeX gagal disalin",
+  "empty": "Referensi tidak ditemukan",
+  "loadFailed": "Pustaka Zotero gagal dimuat"
+}

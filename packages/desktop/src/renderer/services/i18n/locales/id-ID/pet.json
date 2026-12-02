@@ -1,0 +1,17 @@
+{
+  "desktopPet": "Maskot Desktop",
+  "enable": "Aktifkan Maskot Desktop",
+  "size": "Ukuran Maskot",
+  "sizeSmall": "Kecil ({{px}}px)",
+  "sizeMedium": "Sedang ({{px}}px)",
+  "sizeLarge": "Besar ({{px}}px)",
+  "dnd": "Jangan Ganggu",
+  "dndDescription": "Maskot tetap diam dan mengabaikan aktivitas AI",
+  "confirmBubble": "Tampilkan permintaan izin pada maskot",
+  "confirmBubbleDescription": "Jika dinonaktifkan, permintaan izin alat AI tetap muncul di jendela chat utama",
+  "pat": "Elus",
+  "resetPosition": "Atur Ulang Posisi",
+  "hide": "Sembunyikan",
+  "showHide": "Tampilkan/Sembunyikan",
+  "desktopOnly": "Maskot Desktop hanya tersedia di aplikasi desktop dan tidak dapat digunakan dalam mode browser WebUI."
+}

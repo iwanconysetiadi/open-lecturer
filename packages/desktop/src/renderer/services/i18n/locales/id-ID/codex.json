@@ -1,0 +1,133 @@
+{
+  "sendbox": {},
+  "network": {
+    "cloudflare_blocked": "Perlindungan Cloudflare memblokir akses ke {{service}}. Saran: 1) Gunakan VPN 2) Ganti jaringan 3) Coba lagi nanti 4) Beralih ke layanan AI lain",
+    "network_timeout": "Koneksi jaringan melewati batas waktu, mencoba menghubungkan ulang secara otomatis...",
+    "connection_refused": "Koneksi ditolak. Periksa apakah layanan Codex berjalan dengan benar.",
+    "unknown_error": "Kesalahan koneksi jaringan. Periksa pengaturan jaringan.",
+    "retry_attempt": "Percobaan ulang ke-{{current}}...",
+    "cloudflare_blocked_title": "🚫 Layanan {{service}} diblokir oleh perlindungan Cloudflare",
+    "network_timeout_title": "⏱️ Koneksi jaringan melewati batas waktu",
+    "connection_refused_title": "❌ Koneksi layanan ditolak",
+    "unknown_error_title": "🔌 Kesalahan koneksi jaringan",
+    "recovery_suggestions": "**Saran Penyelesaian:**",
+    "technical_info": "**Informasi Teknis:**",
+    "error_type": "Jenis Kesalahan",
+    "retry_count": "Jumlah Percobaan Ulang",
+    "error_details": "Detail Kesalahan",
+    "quick_switch_title": "💡 **Opsi Beralih Cepat:**",
+    "quick_switch_content": "Saat layanan saat ini mengalami pembatasan jaringan, Anda dapat:\n\n1. **Segera Mengganti Asisten AI**: Pilih asisten lain yang tersedia dari panel kiri\n2. **Memeriksa Status Layanan**: Ketersediaan layanan AI dapat berbeda menurut wilayah\n3. **Mengoptimalkan Jaringan**: Gunakan jaringan yang stabil untuk meningkatkan keberhasilan koneksi\n4. **Mencoba Lagi Nanti**: Pembatasan jaringan biasanya bersifat sementara\n\n**Tips**: Sebaiknya konfigurasikan beberapa layanan AI sebagai alternatif agar pekerjaan dapat terus berjalan.",
+    "recovery_actions": {
+      "cloudflare_blocked": [
+        "• Gunakan VPN atau layanan proxy",
+        "• Ganti jaringan, misalnya ke hotspot seluler",
+        "• Tunggu 10–30 menit lalu coba lagi",
+        "• Hapus cache dan cookie browser",
+        "• Beralih ke layanan lain yang tersedia: ChatGPT, Claude, Qwen, Gemini"
+      ],
+      "network_timeout": [
+        "• Periksa kestabilan koneksi jaringan",
+        "• Coba hubungkan ulang",
+        "• Beralih ke jaringan yang lebih stabil",
+        "• Periksa pengaturan firewall"
+      ],
+      "connection_refused": [
+        "• Periksa apakah Codex CLI telah diinstal dengan benar",
+        "• Verifikasi konfigurasi layanan dan kunci API",
+        "• Mulai ulang aplikasi",
+        "• Periksa apakah port lokal sedang digunakan"
+      ],
+      "unknown": [
+        "• Periksa status koneksi jaringan",
+        "• Coba ulang tindakan saat ini",
+        "• Ganti jaringan",
+        "• Hubungi dukungan teknis"
+      ]
+    }
+  },
+  "thinking": {
+    "processing": "🤔 Codex sedang berpikir...",
+    "completed": "💭 Proses berpikir selesai",
+    "analyzing": "Menganalisis masalah dan merumuskan solusi...",
+    "composing": "Menyusun balasan..."
+  },
+  "error": {
+    "system_init_failed": "Gagal menginisialisasi sistem Codex",
+    "invalid_message_format": "Format pesan tidak valid",
+    "invalid_input": "Masukan yang diberikan tidak valid",
+    "session_timeout": "Sesi melewati batas waktu. Coba lagi",
+    "permission_denied": "Izin untuk tindakan ini ditolak",
+    "context_error": "Terjadi kesalahan di {{context}}. Muat ulang atau coba lagi.",
+    "generic": "Komponen Codex mengalami kesalahan. Coba lagi nanti.",
+    "troubleshooting": "Saran Pemecahan Masalah",
+    "suggestion_1": "Periksa kestabilan koneksi jaringan",
+    "suggestion_2": "Pastikan layanan Codex berjalan dengan benar",
+    "suggestion_3": "Coba mulai ulang aplikasi",
+    "suggestion_4": "Hapus cache browser dan penyimpanan lokal"
+  },
+  "performance": {
+    "virtualization_enabled": "Virtualisasi daftar diaktifkan untuk meningkatkan kinerja",
+    "virtualization_disabled": "Virtualisasi daftar dinonaktifkan, semua item ditampilkan",
+    "debounce_enabled": "Debounce masukan diaktifkan (jeda {{delay}}ms)",
+    "debounce_disabled": "Debounce masukan dinonaktifkan"
+  },
+  "config": {
+    "loaded": "Konfigurasi berhasil dimuat",
+    "updated": "Konfigurasi berhasil diperbarui",
+    "reset": "Konfigurasi dikembalikan ke bawaan",
+    "validation_failed": "Validasi konfigurasi gagal",
+    "import_success": "Konfigurasi berhasil diimpor",
+    "import_failed": "Gagal mengimpor konfigurasi",
+    "export_success": "Konfigurasi berhasil diekspor"
+  },
+  "permissions": {
+    "allow_once": "Izinkan Sekali",
+    "allow_always": "Selalu Izinkan",
+    "reject_once": "Tolak Sekali",
+    "reject_always": "Selalu Tolak",
+    "allow_once_desc": "Berikan izin hanya untuk permintaan ini",
+    "allow_always_desc": "Selalu berikan izin untuk permintaan serupa",
+    "reject_once_desc": "Tolak hanya permintaan ini",
+    "reject_always_desc": "Selalu tolak permintaan serupa",
+    "processing": "Memproses...",
+    "response_sent": "Respons berhasil dikirim",
+    "choose_action": "Pilih tindakan:",
+    "titles": {
+      "exec_approval_request": "Izin Menjalankan Perintah",
+      "apply_patch_approval_request": "Izin Menerapkan Perubahan File",
+      "command_execution": "Izin Eksekusi Perintah",
+      "file_write": "Izin Menulis File",
+      "file_read": "Izin Membaca File"
+    },
+    "labels": {
+      "command": "Perintah:",
+      "directory": "Folder:",
+      "reason": "Alasan:",
+      "files_to_modify": "File yang akan diubah",
+      "summary": "Ringkasan:"
+    },
+    "descriptions": {
+      "command_execution": "Codex meminta izin menjalankan perintah sistem",
+      "file_write": "Codex meminta izin mengubah atau membuat file",
+      "file_read": "Codex meminta izin membaca isi file"
+    },
+    "command_execution": {
+      "allow_once_desc": "Izinkan hanya eksekusi perintah ini",
+      "allow_always_desc": "Selalu izinkan semua permintaan eksekusi perintah",
+      "reject_once_desc": "Tolak hanya eksekusi perintah ini",
+      "reject_always_desc": "Selalu tolak semua permintaan eksekusi perintah"
+    },
+    "file_write": {
+      "allow_once_desc": "Izinkan hanya penulisan file ini",
+      "allow_always_desc": "Selalu izinkan semua permintaan penulisan file",
+      "reject_once_desc": "Tolak hanya penulisan file ini",
+      "reject_always_desc": "Selalu tolak semua permintaan penulisan file"
+    },
+    "file_read": {
+      "allow_once_desc": "Izinkan hanya pembacaan file ini",
+      "allow_always_desc": "Selalu izinkan semua permintaan pembacaan file",
+      "reject_once_desc": "Tolak hanya pembacaan file ini",
+      "reject_always_desc": "Selalu tolak semua permintaan pembacaan file"
+    }
+  }
+}

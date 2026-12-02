@@ -1,0 +1,15 @@
+{
+  "selectFile": "Pilih File",
+  "selectDirectory": "Pilih Folder",
+  "pleaseSelectFile": "Silakan pilih file",
+  "pleaseSelectDirectory": "Silakan pilih folder",
+  "webFsPicker": {
+    "loadFailed": "Tidak dapat membuka folder ini",
+    "titleDirectory": "Pilih folder di server",
+    "titleFile": "Pilih file di server",
+    "selectedCount": "{{count}} dipilih",
+    "up": "Ke Atas",
+    "go": "Buka",
+    "empty": "Tidak ada isi"
+  }
+}

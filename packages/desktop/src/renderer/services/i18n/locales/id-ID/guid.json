@@ -1,0 +1,17 @@
+{
+  "promptExamplesHint": "Coba instruksi berikut",
+  "defaultPrompts": {
+    "understand": "Pelajari proyek ini dan jelaskan dengan bahasa sederhana kegunaannya serta dari mana saya harus mulai",
+    "cleanup": "Temukan file duplikat dan tidak berguna di folder ini, lalu buat daftar untuk saya konfirmasi",
+    "create": "Buatkan halaman beranda pribadi yang menarik dan buka setelah selesai"
+  },
+  "selectAssistantHint": "Pilih asisten untuk memulai tugas",
+  "workspace": {
+    "workInProject": "Bekerja dalam proyek",
+    "optional": "Opsional",
+    "clearWorkspace": "Kosongkan",
+    "specifyWorkspace": "Pilih folder proyek",
+    "searchPlaceholder": "Cari proyek…",
+    "noProject": "Tanpa Proyek"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "library": "Kaynaklar",
+  "title": "Zotero entegrasyonu",
+  "description": "Kaynakları incelemek, aramak ve BibTeX atıflarını kopyalamak için Open Lecturer uygulamasını Zotero kitaplığınıza bağlayın.",
+  "connected": "Zotero bağlantısı kuruldu",
+  "connect": "Zotero’ya bağlan",
+  "disconnectedTitle": "Zotero’ya bağlan",
+  "disconnectedHelp": "Zotero’yu açın, ardından Ayarlar → Gelişmiş bölümünde bu bilgisayardaki diğer uygulamaların Zotero ile iletişim kurmasına izin veren seçeneği etkinleştirin.",
+  "retry": "Yeniden dene",
+  "search": "Kaynaklarda ara",
+  "allCollections": "Tüm koleksiyonlar",
+  "references": "Kaynaklar",
+  "titleColumn": "Başlık",
+  "creatorColumn": "Yazarlar",
+  "yearColumn": "Yıl",
+  "typeColumn": "Tür",
+  "copyBibtex": "BibTeX kopyala",
+  "copied": "BibTeX kopyalandı",
+  "copyFailed": "BibTeX kopyalanamadı",
+  "empty": "Kaynak bulunamadı",
+  "loadFailed": "Zotero kitaplığı yüklenemedi"
+}

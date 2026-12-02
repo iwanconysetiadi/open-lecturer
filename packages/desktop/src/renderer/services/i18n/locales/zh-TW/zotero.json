@@ -1,0 +1,22 @@
+{
+  "library": "參考文獻",
+  "title": "Zotero 整合",
+  "description": "將 Open Lecturer 連接到 Zotero 文獻庫，以瀏覽、搜尋參考文獻並複製 BibTeX 引用。",
+  "connected": "已連接到 Zotero",
+  "connect": "連接到 Zotero",
+  "disconnectedTitle": "連接到 Zotero",
+  "disconnectedHelp": "開啟 Zotero，然後在設定 → 進階中啟用「允許此電腦上的其他應用程式與 Zotero 通訊」。",
+  "retry": "重試",
+  "search": "搜尋參考文獻",
+  "allCollections": "所有分類",
+  "references": "參考文獻",
+  "titleColumn": "標題",
+  "creatorColumn": "作者",
+  "yearColumn": "年份",
+  "typeColumn": "類型",
+  "copyBibtex": "複製 BibTeX",
+  "copied": "已複製 BibTeX",
+  "copyFailed": "無法複製 BibTeX",
+  "empty": "找不到參考文獻",
+  "loadFailed": "無法載入 Zotero 文獻庫"
+}

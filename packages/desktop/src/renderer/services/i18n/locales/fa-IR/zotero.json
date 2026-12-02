@@ -1,0 +1,22 @@
+{
+  "library": "منابع",
+  "title": "یکپارچه‌سازی Zotero",
+  "description": "Open Lecturer را به کتابخانه Zotero متصل کنید تا منابع را مرور و جستجو کرده و استنادهای BibTeX را کپی کنید.",
+  "connected": "به Zotero متصل است",
+  "connect": "اتصال به Zotero",
+  "disconnectedTitle": "اتصال به Zotero",
+  "disconnectedHelp": "Zotero را باز کنید و در تنظیمات ← پیشرفته، گزینه اجازه ارتباط برنامه‌های دیگر این رایانه با Zotero را فعال کنید.",
+  "retry": "تلاش دوباره",
+  "search": "جستجوی منابع",
+  "allCollections": "همه مجموعه‌ها",
+  "references": "منابع",
+  "titleColumn": "عنوان",
+  "creatorColumn": "نویسندگان",
+  "yearColumn": "سال",
+  "typeColumn": "نوع",
+  "copyBibtex": "کپی BibTeX",
+  "copied": "BibTeX کپی شد",
+  "copyFailed": "کپی BibTeX ممکن نشد",
+  "empty": "منبعی پیدا نشد",
+  "loadFailed": "بارگیری کتابخانه Zotero ممکن نشد"
+}

@@ -1,0 +1,10 @@
+{
+  "name": "@open-lecturer/desktop",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Open Lecturer academic workspace desktop application",
+  "main": "../../out/main/index.js",
+  "dependencies": {
+    "@open-lecturer/web-host": "workspace:*"
+  }
+}

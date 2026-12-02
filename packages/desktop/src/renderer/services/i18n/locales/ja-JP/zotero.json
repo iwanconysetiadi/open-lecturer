@@ -1,0 +1,22 @@
+{
+  "library": "参考文献",
+  "title": "Zotero 連携",
+  "description": "Open Lecturer を Zotero ライブラリに接続して、参考文献の閲覧、検索、BibTeX 引用のコピーを行います。",
+  "connected": "Zotero に接続済み",
+  "connect": "Zotero に接続",
+  "disconnectedTitle": "Zotero に接続",
+  "disconnectedHelp": "Zotero を開き、設定 → 詳細で「このコンピューター上の他のアプリケーションが Zotero と通信することを許可する」を有効にしてください。",
+  "retry": "再試行",
+  "search": "参考文献を検索",
+  "allCollections": "すべてのコレクション",
+  "references": "参考文献",
+  "titleColumn": "タイトル",
+  "creatorColumn": "著者",
+  "yearColumn": "年",
+  "typeColumn": "種類",
+  "copyBibtex": "BibTeX をコピー",
+  "copied": "BibTeX をコピーしました",
+  "copyFailed": "BibTeX をコピーできませんでした",
+  "empty": "参考文献が見つかりません",
+  "loadFailed": "Zotero ライブラリを読み込めませんでした"
+}

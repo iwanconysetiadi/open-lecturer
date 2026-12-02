@@ -1,0 +1,22 @@
+{
+  "library": "Literatur",
+  "title": "Zotero-Integration",
+  "description": "Verbinden Sie Open Lecturer mit Ihrer Zotero-Bibliothek, um Literatur zu durchsuchen, zu suchen und BibTeX-Zitate zu kopieren.",
+  "connected": "Mit Zotero verbunden",
+  "connect": "Mit Zotero verbinden",
+  "disconnectedTitle": "Mit Zotero verbinden",
+  "disconnectedHelp": "Öffnen Sie Zotero und erlauben Sie unter Einstellungen → Erweitert anderen Anwendungen auf diesem Computer, mit Zotero zu kommunizieren.",
+  "retry": "Erneut versuchen",
+  "search": "Literatur suchen",
+  "allCollections": "Alle Sammlungen",
+  "references": "Literatur",
+  "titleColumn": "Titel",
+  "creatorColumn": "Autoren",
+  "yearColumn": "Jahr",
+  "typeColumn": "Typ",
+  "copyBibtex": "BibTeX kopieren",
+  "copied": "BibTeX kopiert",
+  "copyFailed": "BibTeX konnte nicht kopiert werden",
+  "empty": "Keine Literatur gefunden",
+  "loadFailed": "Zotero-Bibliothek konnte nicht geladen werden"
+}

@@ -1,0 +1,22 @@
+{
+  "library": "Références",
+  "title": "Intégration Zotero",
+  "description": "Connectez Open Lecturer à votre bibliothèque Zotero pour parcourir et rechercher des références et copier des citations BibTeX.",
+  "connected": "Connecté à Zotero",
+  "connect": "Se connecter à Zotero",
+  "disconnectedTitle": "Se connecter à Zotero",
+  "disconnectedHelp": "Ouvrez Zotero, puis autorisez les autres applications de cet ordinateur à communiquer avec Zotero dans Paramètres → Avancé.",
+  "retry": "Réessayer",
+  "search": "Rechercher des références",
+  "allCollections": "Toutes les collections",
+  "references": "Références",
+  "titleColumn": "Titre",
+  "creatorColumn": "Auteurs",
+  "yearColumn": "Année",
+  "typeColumn": "Type",
+  "copyBibtex": "Copier BibTeX",
+  "copied": "BibTeX copié",
+  "copyFailed": "Impossible de copier BibTeX",
+  "empty": "Aucune référence trouvée",
+  "loadFailed": "Impossible de charger la bibliothèque Zotero"
+}

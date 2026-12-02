@@ -1,0 +1,143 @@
+/* Standalone chats keep comfortable side insets only when the chat column itself
+   has enough room. Split preview/project layouts can make the column narrow even
+   on wide screens, so this must key off container width instead of viewport. */
+.chat-surface-container {
+  container-type: inline-size;
+}
+
+.chat-surface-fluid {
+  width: 100%;
+  max-width: 880px;
+}
+
+@container (min-width: 720px) {
+  .chat-surface-fluid {
+    width: calc(100% - clamp(80px, 10cqw, 240px));
+    max-width: 880px;
+    margin-inline-start: auto;
+    margin-inline-end: auto;
+  }
+}
+
+/* Mobile typography tuning: conversation readability */
+@media (max-width: 767px) {
+  /* Message body — keep body type compact so messages don't dominate the screen */
+  .message-item .markdown-shadow {
+    font-size: 14px !important;
+    line-height: 1.4 !important;
+  }
+
+  .message-item .markdown-shadow p,
+  .message-item .markdown-shadow li,
+  .message-item .markdown-shadow blockquote {
+    font-size: 14px !important;
+    line-height: 1.4 !important;
+  }
+
+  /* Vertical rhythm between consecutive messages on mobile.
+     Desktop reserves space for the hover-revealed copy/time row beneath each
+     bubble; that row is hidden on mobile, so add the spacing back here so
+     bubbles don't visually merge. */
+  .message-item {
+    margin-top: 16px !important;
+  }
+
+  /* Apply consistent line-height to user message text */
+  .message-item .whitespace-pre-wrap {
+    line-height: 1.4 !important;
+  }
+}
+
+/* Document rhythm stays readable when the preview reduces the chat column. */
+.message-item[data-message-position='left'] .markdown-shadow {
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--text-primary);
+}
+.message-item[data-message-position='left'] .markdown-shadow p {
+  margin-block: 0.6em 1em;
+}
+.message-item[data-message-position='right'] {
+  margin-block: 22px 14px;
+}
+.message-item[data-message-position='right'] > div {
+  max-width: min(620px, 88%);
+}
+
+/* Workspace view switcher: quiet, text-first, never competing with the reply. */
+.workspace-view-tabs {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 2px;
+  margin-block: 5px 2px;
+  padding: 2px;
+  border-radius: 8px;
+}
+
+.workspace-view-tab.arco-btn {
+  height: 26px;
+  padding: 0 9px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 24px;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
+}
+
+.workspace-view-tab.arco-btn:hover,
+.workspace-view-tab.arco-btn:focus-visible {
+  background: var(--color-fill-1);
+  color: var(--text-primary);
+}
+
+.workspace-view-tab--active.arco-btn {
+  border-color: color-mix(in srgb, var(--color-border-2) 72%, transparent);
+  background: color-mix(in srgb, var(--bg-1) 88%, var(--color-fill-1));
+  color: var(--text-primary);
+  box-shadow: 0 1px 1px color-mix(in srgb, var(--text-primary) 5%, transparent);
+}
+
+.workspace-view-tab.arco-btn:focus-visible {
+  outline: 2px solid color-mix(in srgb, rgb(var(--primary-6)) 42%, transparent);
+  outline-offset: 2px;
+}
+
+/* Compact, document-like user turn — not an oversized chat bubble. */
+.message-item[data-message-position='right'] [data-testid='message-text-content'] {
+  font-size: 14px;
+  line-height: 1.62;
+  color: var(--text-primary);
+}
+
+.message-user-bubble {
+  border: 1px solid color-mix(in srgb, var(--color-border-2) 64%, transparent);
+  background: color-mix(in srgb, var(--color-fill-1) 82%, var(--bg-1)) !important;
+  box-shadow: 0 1px 1px color-mix(in srgb, var(--text-primary) 3%, transparent);
+}
+
+/* Assistant replies read as document prose rather than message cards. */
+.message-item[data-message-position='left'] .markdown-shadow h1,
+.message-item[data-message-position='left'] .markdown-shadow h2,
+.message-item[data-message-position='left'] .markdown-shadow h3 {
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+.message-item[data-message-position='left'] .markdown-shadow a {
+  text-underline-offset: 2px;
+}
+
+.message-item[data-message-position='left'] .markdown-shadow > :first-child {
+  margin-top: 0;
+}
+
+.message-item[data-message-position='left'] .markdown-shadow > :last-child {
+  margin-bottom: 0;
+}

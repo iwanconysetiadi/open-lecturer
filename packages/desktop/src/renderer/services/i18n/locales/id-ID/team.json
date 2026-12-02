@@ -1,0 +1,182 @@
+{
+  "sider": {
+    "title": "Tim",
+    "createTeam": "Tim Baru",
+    "pin": "Sematkan",
+    "unpin": "Lepas Sematan",
+    "rename": "Ganti Nama",
+    "delete": "Hapus",
+    "renameTitle": "Ganti Nama Tim",
+    "renamePlaceholder": "Nama tim",
+    "deleteConfirm": "Hapus tim ini?",
+    "deleteConfirmContent": "Tindakan ini tidak dapat dibatalkan.",
+    "deleteOk": "Hapus",
+    "deleteCancel": "Batal",
+    "renameOk": "Simpan",
+    "renameCancel": "Batal",
+    "renameSuccess": "Nama tim diganti",
+    "deleteSuccess": "Tim dihapus",
+    "archive": "Arsipkan",
+    "archiveSuccess": "Tim diarsipkan",
+    "archiveFailed": "Gagal mengarsipkan tim"
+  },
+  "newAgent": "Asisten Baru",
+  "noMessages": "Belum ada pesan.",
+  "agentNotConfigured": "Asisten belum dikonfigurasi.",
+  "stopAgentFailed": "Gagal menghentikan asisten ini. Coba lagi.",
+  "work": {
+    "processingWithQueued": "Memproses… {{count}} dalam antrean",
+    "queued": "{{count}} dalam antrean",
+    "runtimeStarting": "Menunggu asisten ini dimulai…",
+    "runtimeFailed": "Asisten ini gagal dimulai.",
+    "removing": "Menghapus asisten ini…",
+    "sessionStopped": "Sesi tim telah dihentikan.",
+    "retryStart": "Coba mulai lagi"
+  },
+  "sendBox": { "placeholder": "Kirim pesan kepada asisten ketua tim..." },
+  "create": {
+    "title": "Tim Baru",
+    "namePlaceholder": "Nama tim",
+    "dispatchAgentPlaceholder": "Pilih asisten ketua tim",
+    "subAgentsPlaceholder": "Pilih asisten anggota tim",
+    "confirm": "Konfirmasi Pembuatan",
+    "noSupportedAgents": "Tidak ada asisten yang didukung",
+    "supportedAgentsHint": "Saat ini mendukung asisten Claude dan Cony. Asisten lainnya akan menyusul.",
+    "leaderDesc": "Memahami tujuan Anda dan mengoordinasikan asisten untuk menyelesaikan tugas",
+    "searchPlaceholder": "Cari",
+    "noSearchResults": "Tidak ada hasil yang ditemukan",
+    "step": { "dispatch": "Ketua Tim", "subAgents": "Anggota Tim", "workspace": "Proyek" },
+    "nameRequired": "Masukkan nama tim",
+    "leaderRequired": "Pilih ketua tim",
+    "selectFolder": "Pilih folder",
+    "recentLabel": "Terbaru",
+    "chooseDifferentFolder": "Pilih folder lain",
+    "error": "Gagal membuat tim",
+    "selectedMembers": "Anggota terpilih",
+    "teamLeader": "Ketua Tim",
+    "currentLeader": "Ketua Saat Ini",
+    "setAsLeader": "Jadikan Ketua",
+    "teammate": "Anggota Tim",
+    "selectAtLeastOneMember": "Pilih setidaknya satu asisten sebagai Ketua Tim.",
+    "selectOneLeader": "Pilih satu Ketua Tim",
+    "subtitle": "Ajak beberapa asisten AI bekerja sama. Sebaiknya satu tim berfokus pada satu tujuan — buat tim terpisah untuk tugas yang berbeda.",
+    "nameLabel": "Nama tim",
+    "workspaceLabel": "Ruang kerja",
+    "allAssistantsWithCount": "Semua asisten ({{count}})",
+    "selectedMembersWithCount": "Anggota terpilih {{count}} · ⚑ = Ketua",
+    "selectedMembersTitleWithCount": "Anggota terpilih {{count}}",
+    "leaderLegend": "= Ketua",
+    "membersHelper": "Pilih anggota tim dan tetapkan satu Ketua. Asisten yang sama dapat dipilih beberapa kali.",
+    "memberHint": "Tidak ada asisten yang cocok sebagai anggota? Setelah tim dibuat, minta Ketua membuat anggota sementara melalui chat."
+  },
+  "removeAgent": {
+    "confirmTitle": "Hapus Anggota Tim",
+    "confirmContent": "Hapus anggota ini dari tim?",
+    "confirmContentActive": "Anggota ini sedang bekerja. Tetap hapus? Pekerjaan yang sedang berjalan akan terputus."
+  },
+  "emptyState": {
+    "subtitle": "Jelaskan tujuan Anda dan saya akan menggerakkan tim untuk mengerjakannya",
+    "suggestions": {
+      "debate": "Adakan debat dengan asisten yang mengambil posisi berbeda",
+      "interview": "Rencanakan wawancara mendalam antar asisten",
+      "expert_review": "Minta beberapa pakar menganalisis masalah yang sama",
+      "add_member": "Bantu saya menambahkan anggota yang ahli dalam ___ ke tim"
+    },
+    "leaderGreeting": "Halo, saya Ketua Tim. Saya memahami tujuan Anda dan mengoordinasikan tim — jelaskan kebutuhan Anda dan saya akan mengaturnya.",
+    "memberGreeting": "Halo, saya anggota tim. Saya mengikuti arahan Ketua Tim dan Anda."
+  },
+  "addMember": {
+    "title": "Tambah anggota",
+    "subtitle": "Asisten yang sama dapat ditambahkan berulang kali",
+    "searchAssistants": "Cari asisten...",
+    "addFailed": "Gagal menambahkan anggota",
+    "noSearchResults": "Tidak ada hasil yang ditemukan",
+    "tellLeaderHint": "Belum cocok? Anda juga dapat meminta Ketua mengaturnya.",
+    "tellLeaderCta": "Beri tahu Ketua →",
+    "tellLeaderPrefill": "Bantu saya menambahkan anggota yang ahli dalam ___ ke tim"
+  },
+  "view": { "label": "Tampilan", "parallel": "Paralel", "single": "Tunggal", "board": "Papan" },
+  "warmup": {
+    "title": "Mengaktifkan tim…",
+    "subtitle": "Menyiapkan anggota",
+    "memberFailedTitle": "Anggota {{name}} gagal dimulai",
+    "leaderFailedTitle": "Ketua {{name}} gagal dimulai",
+    "genericFailedTitle": "Tim tidak dapat dimulai",
+    "multiFailedTitle": "{{count}} anggota gagal dimulai",
+    "leaderSuffix": " (Ketua)",
+    "unknownError": "gagal dimulai",
+    "memberFailedHint": "Ganti modelnya di atas atau hapus dari bilah atas, lalu coba lagi.",
+    "leaderFailedHint": "Ganti modelnya di atas, lalu coba lagi.",
+    "retry": "Coba Lagi"
+  },
+  "reorderMember": "Seret untuk mengubah urutan anggota",
+  "interruptAndSend": "Hentikan & kirim",
+  "interruptAgentFailed": "Gagal menghentikan agen ini. Coba lagi.",
+  "agentActions": {
+    "label": "Tindakan agen",
+    "reconnectDescription": "Mulai ulang proses agen dan pertahankan konteks saat ini.",
+    "disabled": {
+      "initializing": "Agen sedang diinisialisasi.",
+      "busy": "Tunggu balasan saat ini dan pekerjaan dalam antrean selesai.",
+      "dormant": "Aktifkan anggota ini terlebih dahulu.",
+      "failed": "Coba mulai anggota ini lagi terlebih dahulu.",
+      "removing": "Anggota ini sedang dihapus.",
+      "sessionStopped": "Sesi tim telah dihentikan.",
+      "unsupported": "Agen ini tidak mendukung pembuatan konteks baru.",
+      "leaderNotTargetable": "Ketua tim tidak dapat memulai konteks baru."
+    },
+    "contextReset": {
+      "title": "Mulai konteks baru",
+      "description": "Buat sesi backend baru. Riwayat chat dan tugas tetap disimpan.",
+      "confirmTitle": "Mulai konteks baru untuk {{memberName}}?",
+      "confirmContent": "Sesi agen saat ini akan dihentikan dan sesi backend baru dibuat untuk pesan berikutnya. Riwayat chat, tugas, file, model, dan pengaturan anggota tetap disimpan, tetapi agen tidak lagi memiliki konteks penalaran dari sesi sebelumnya.",
+      "confirm": "Mulai konteks baru",
+      "success": "Konteks baru dimulai untuk {{memberName}}.",
+      "partialSuccess": "Konteks {{memberName}} sudah diatur ulang, tetapi agen gagal dimulai ulang. Gunakan Coba mulai lagi.",
+      "notApplied": "Tidak dapat memulai konteks baru. Konteks saat ini dipertahankan.",
+      "failed": "Gagal memulai konteks baru. Coba lagi."
+    }
+  },
+  "systemNotice": {
+    "sender": "Tim",
+    "contextResetSuccess": "Konteks baru dimulai untuk {{memberName}}.",
+    "contextResetRuntimeFailed": "Konteks {{memberName}} sudah diatur ulang, tetapi agen gagal dimulai ulang."
+  },
+  "activity": {
+    "control": {
+      "sortNewest": "Terbaru",
+      "sortOldest": "Terlama",
+      "filterAll": "Semua",
+      "filterMessages": "Pesan",
+      "filterTasks": "Tugas",
+      "allMembers": "Semua anggota",
+      "showSystem": "Pesan sistem",
+      "showTerminal": "Tugas selesai"
+    },
+    "fallbackLane": "Belum ditugaskan / eksternal",
+    "empty": "Belum ada aktivitas",
+    "userIdentity": "Pengguna / eksternal",
+    "broadcast": "Siarkan ke semua",
+    "read": "Dibaca",
+    "unread": "Belum dibaca",
+    "attachments": "{{count}} file",
+    "attachments_one": "{{count}} file",
+    "attachments_other": "{{count}} file",
+    "expand": "Bentangkan",
+    "collapse": "Lipat",
+    "blockedBy": "terhambat oleh #{{id}}",
+    "blockedByNamed": "terhambat oleh {{name}}",
+    "blockerUnknown": "Tugas tidak tersedia",
+    "status": {
+      "pending": "Menunggu",
+      "in_progress": "Sedang berlangsung",
+      "completed": "Selesai",
+      "deleted": "Dihapus"
+    },
+    "msgType": {
+      "message": "Pesan",
+      "idle_notification": "Pemberitahuan tidak aktif",
+      "shutdown_request": "Permintaan penghentian"
+    }
+  }
+}

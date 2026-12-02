@@ -1,0 +1,101 @@
+{
+  "assistantGeneratedOpenLecturerEngineTip": "Asisten ini dibuat untuk Cony. Nama dan avatarnya tetap; Anda dapat memilih engine lain yang sudah terpasang untuk percakapan baru.",
+  "assistantBuiltinReadonlyTip": "Ini adalah asisten resmi. Anda dapat mengubah skill dan pengaturan engine bawaannya. Identitas dan instruksi bawaan tetap dikelola Open Lecturer. Untuk menyesuaikan bagian lain, ",
+  "assistantPickerGroup": "Pilih asisten",
+  "skillsHub": {
+    "assistantSkills": {
+      "tab": "Assistant & Skill",
+      "description": "Lihat peran dan skill setiap assistant. Buka skill untuk membaca petunjuknya, atau kelola pilihan skill assistant.",
+      "skillCount": "Skill yang dipetakan: {{count}}",
+      "manage": "Kelola skill assistant",
+      "noSkills": "Belum ada skill tambahan yang dipetakan. Skill otomatis bersama ditampilkan di bawah.",
+      "unavailable": "Tidak tersedia",
+      "empty": "Belum ada assistant.",
+      "noMatches": "Tidak ada assistant atau skill yang cocok.",
+      "autoHint": "Skill otomatis digunakan bersama dan ditampilkan di Official Skills. Perubahan pemetaan berlaku untuk percakapan baru.",
+      "loadError": "Gagal memuat assistant dan skill. Silakan coba lagi.",
+      "retry": "Coba lagi",
+      "categories": {
+        "all": "Semua kategori",
+        "research": "Riset",
+        "teaching": "Pengajaran",
+        "workspace": "Workspace",
+        "custom": "Lainnya"
+      },
+      "sources": {
+        "builtin": "Assistant Bawaan",
+        "generated": "Provider / CLI",
+        "user": "Assistant Saya"
+      },
+      "sourceDescriptions": {
+        "builtin": "Spesialis akademik dikelompokkan menurut perannya. Engine dapat diatur secara terpisah.",
+        "generated": "Assistant yang terhubung ke agent CLI terpasang. Pengaturan penyedia model tersedia di halaman tersendiri.",
+        "user": "Assistant yang Anda buat dengan peran dan pilihan skill sendiri."
+      },
+      "sharedSkills": "Skill otomatis bersama"
+    },
+    "activityMap": {
+      "tab": "Peta Aktivitas",
+      "description": "Pilih aktivitas akademik, lalu pilih tahap untuk melihat assistant dan skill yang disarankan. Tidak perlu command.",
+      "planningOnly": "Panduan perencanaan, bukan status eksekusi. Gunakan hanya tahap dan luaran yang diperlukan. Alur review, pengajaran, dan analisis dapat bercabang sesuai tugas.",
+      "approval": "Checkpoint persetujuan manusia sebelum tahap berikutnya",
+      "stage": "Tahap {{number}}",
+      "outputs": "Contoh luaran ? buat hanya yang diperlukan",
+      "enableAssistant": "Assistant ini sedang dinonaktifkan. Aktifkan di pengaturan assistant sebelum digunakan.",
+      "assistantUnavailable": "Assistant ini tidak tersedia di katalog saat ini.",
+      "notAssigned": "Disarankan untuk tahap ini; belum dipetakan ke assistant ini.",
+      "activities": {
+        "teach": "Pengajaran",
+        "assess": "Asesmen",
+        "research": "Riset",
+        "analyze": "Analisis Data",
+        "proposal": "Proposal",
+        "report": "Laporan",
+        "review": "Review",
+        "writing": "Penulisan",
+        "presentation": "Presentasi",
+        "supervision": "Bimbingan",
+        "laboratory": "Laboratorium",
+        "curriculum": "Kurikulum",
+        "studentSupport": "Pendampingan Mahasiswa",
+        "library": "Referensi & Pustaka",
+        "visualization": "Visualisasi",
+        "simulation": "Simulasi & Coding",
+        "innovation": "Inovasi & Kekayaan Intelektual",
+        "communityService": "Pengabdian Masyarakat",
+        "administration": "Administrasi Akademik",
+        "development": "Pengembangan Profesional",
+        "projectManagement": "Manajemen Proyek"
+      },
+      "examples": {
+        "teach": "Perencanaan kuliah, RPS, CPMK, materi, slide, handout, contoh soal, praktikum, diskusi, remedial",
+        "assess": "Quiz, tugas, UTS/UAS, rubrik, bank soal, HOTS, grading, feedback, moderasi",
+        "research": "Ide riset, literature review, gap, metodologi, eksperimen, simulasi, pengumpulan data, analisis",
+        "analyze": "Cleaning, statistik, fitting, uncertainty, signal processing, visualisasi, reproduksibilitas",
+        "proposal": "Proposal penelitian, hibah, mini proposal, roadmap, anggaran, rencana metodologi",
+        "report": "Laporan penelitian, kemajuan, praktikum, hibah, dan kegiatan",
+        "review": "Review paper, peer review, tanggapan reviewer, audit metodologi, validasi ilmiah",
+        "writing": "Paper, pendampingan tesis, buku ajar, modul, laporan teknis, LaTeX, penyuntingan akademik",
+        "presentation": "Slide kuliah, seminar, konferensi, sidang proposal/tesis, invited talk",
+        "supervision": "Bimbingan skripsi/tesis/disertasi, pelacakan progres, feedback draft, arah riset",
+        "laboratory": "Desain praktikum, SOP, keselamatan, kalibrasi, uncertainty, worksheet, asesmen praktikum",
+        "curriculum": "Kurikulum, CPL/CPMK, pemetaan mata kuliah, constructive alignment, rencana semester",
+        "studentSupport": "Konsultasi akademik, diagnosis miskonsepsi, rencana belajar, mentoring",
+        "library": "Zotero, DOI, BibTeX, pemeriksaan sitasi, membaca paper, pustaka riset",
+        "visualization": "Figur ilmiah, diagram, graphical abstract, diagram paten, peta konsep",
+        "simulation": "Python, Jupyter, Colab, simulasi numerik, validasi model, reproduksibilitas kode",
+        "innovation": "Dukungan drafting paten, dokumentasi invensi, roadmap teknologi, dokumentasi prototipe",
+        "communityService": "Pengabdian masyarakat, materi pelatihan, outreach, workshop, laporan dampak",
+        "administration": "Notulen rapat, bukti akreditasi, dokumentasi perkuliahan, catatan beban kerja",
+        "development": "Pelatihan, sertifikasi, perencanaan konferensi, jejaring riset, portofolio akademik",
+        "projectManagement": "Milestone, dependensi task, log keputusan, risk register, deliverable, memori proyek"
+      }
+    }
+  },
+  "aboutWorkspace": {
+    "description": "Ruang kerja akademik untuk riset, pengajaran, dan karya ilmiah.",
+    "research": "Baca literatur, susun metodologi, dan kembangkan tulisan berbasis bukti.",
+    "teaching": "Rancang perkuliahan, materi, presentasi, dan asesmen yang selaras.",
+    "workspace": "Kelola data, visualisasi, dokumen, dan hasil kerja bersama asisten."
+  }
+}
