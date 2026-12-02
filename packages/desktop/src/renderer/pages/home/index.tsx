@@ -1,5 +1,5 @@
 import { Button, Dropdown, Menu, Message, Radio, Spin } from '@arco-design/web-react';
-import { Down, FolderOpen, MessageOne, More, Peoples, Right, Search, User } from '@icon-park/react';
+import { Down, FolderOpen, MessageOne, More, Right, Search, User } from '@icon-park/react';
 import classNames from 'classnames';
 import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -210,6 +210,49 @@ const ConversationRow: React.FC<{ conversation: TChatConversation; onOpen: () =>
   );
 };
 
+type QuickStartRowProps = {
+  item: QuickStartItem;
+  creating: boolean;
+  disabled: boolean;
+  quiet?: boolean;
+  onActivate: () => void;
+};
+
+const QuickStartRow: React.FC<QuickStartRowProps> = ({ item, creating, disabled, quiet, onActivate }) => {
+  const { t } = useTranslation();
+  const activate = () => {
+    if (!disabled && !creating) onActivate();
+  };
+
+  return (
+    <div
+      role='button'
+      tabIndex={0}
+      className={classNames(styles.quickStartRow, {
+        [styles.quickStartRowQuiet]: quiet,
+        [styles.quickStartRowBusy]: disabled,
+      })}
+      aria-busy={creating || undefined}
+      aria-disabled={disabled || undefined}
+      title={t(item.descKey)}
+      onClick={activate}
+      onKeyDown={(event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          activate();
+        }
+      }}
+    >
+      <span className={classNames(styles.quickStartIcon, item.tone)}>{creating ? <Spin size={14} /> : item.icon}</span>
+      <span className={styles.quickStartCopy}>
+        <span className={styles.quickStartTitle}>{t(item.titleKey)}</span>
+        <span className={styles.quickStartDesc}>{t(item.descKey)}</span>
+      </span>
+      <Right theme='outline' size='13' className={styles.quickStartChevron} aria-hidden='true' />
+    </div>
+  );
+};
+
 const Home: React.FC = () => {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
@@ -247,7 +290,7 @@ const Home: React.FC = () => {
   const continueWork = projects.slice(0, 3);
   const recentConversations = conversations.slice(0, 3);
   const initials = initialsFor(user?.username);
-  const quickStartItems = [...QUICK_START_ITEMS_BY_CATEGORY[quickStartCategory], QUICK_START_CUSTOM_ITEM];
+  const quickStartItems = QUICK_START_ITEMS_BY_CATEGORY[quickStartCategory];
 
   const runQuickStart = async (item: QuickStartItem) => {
     if (item.focusOnly) {
@@ -403,47 +446,24 @@ const Home: React.FC = () => {
                 </Radio.Group>
               </div>
               <div className={styles.quickStartGrid}>
-                {quickStartItems.map((item) => {
-                  const isCreating = creatingActivityId === item.id;
-                  const isBusy = Boolean(creatingActivityId);
-                  return (
-                    <div
-                      key={item.id}
-                      role='button'
-                      tabIndex={0}
-                      className={classNames(styles.quickStartCard, {
-                        [styles.quickStartMore]: item.focusOnly,
-                        [styles.quickStartBusy]: isBusy && !isCreating,
-                      })}
-                      aria-busy={isCreating || undefined}
-                      aria-disabled={isBusy && !isCreating ? true : undefined}
-                      title={t(item.descKey)}
-                      onClick={() => {
-                        if (!isBusy) void runQuickStart(item);
-                      }}
-                      onKeyDown={(event) => {
-                        if (event.key === 'Enter' || event.key === ' ') {
-                          event.preventDefault();
-                          if (!isBusy) void runQuickStart(item);
-                        }
-                      }}
-                    >
-                      <span className={classNames(styles.quickStartIcon, item.tone)}>
-                        {isCreating ? <Spin size={14} /> : item.icon}
-                      </span>
-                      <span className={styles.quickStartCopy}>
-                        <span className={styles.quickStartTitle}>{t(item.titleKey)}</span>
-                        <span className={styles.quickStartDesc}>{t(item.descKey)}</span>
-                      </span>
-                      {item.memberCount ? (
-                        <span className={styles.quickStartTeam} aria-hidden='true'>
-                          <Peoples theme='outline' size='12' />
-                          {item.memberCount + 1}
-                        </span>
-                      ) : null}
-                    </div>
-                  );
-                })}
+                {quickStartItems.map((item) => (
+                  <QuickStartRow
+                    key={item.id}
+                    item={item}
+                    creating={creatingActivityId === item.id}
+                    disabled={Boolean(creatingActivityId) && creatingActivityId !== item.id}
+                    onActivate={() => void runQuickStart(item)}
+                  />
+                ))}
+              </div>
+              <div className={styles.quickStartEscape}>
+                <QuickStartRow
+                  item={QUICK_START_CUSTOM_ITEM}
+                  creating={false}
+                  disabled={Boolean(creatingActivityId)}
+                  quiet
+                  onActivate={() => void runQuickStart(QUICK_START_CUSTOM_ITEM)}
+                />
               </div>
             </section>
           </div>

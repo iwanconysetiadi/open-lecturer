@@ -37,12 +37,12 @@ type ActivityVisual = {
 
 const ACTIVITY_VISUALS: Record<ActivityId, ActivityVisual> = {
   analyze: { icon: <ChartLine theme='outline' size='16' />, tone: styles.qsTeal },
-  assess: { icon: <CheckOne theme='outline' size='16' />, tone: styles.qsRed },
+  assess: { icon: <CheckOne theme='outline' size='16' />, tone: styles.qsOrange },
   proposal: { icon: <FolderOpen theme='outline' size='16' />, tone: styles.qsOrange },
   report: { icon: <EditName theme='outline' size='16' />, tone: styles.qsBlue },
   research: { icon: <Experiment theme='outline' size='16' />, tone: styles.qsTeal },
   review: { icon: <CheckOne theme='outline' size='16' />, tone: styles.qsPurple },
-  teach: { icon: <BookOne theme='outline' size='16' />, tone: styles.qsRed },
+  teach: { icon: <BookOne theme='outline' size='16' />, tone: styles.qsBlue },
   writing: { icon: <EditName theme='outline' size='16' />, tone: styles.qsBlue },
   presentation: { icon: <Slide theme='outline' size='16' />, tone: styles.qsOrange },
   supervision: { icon: <Peoples theme='outline' size='16' />, tone: styles.qsPurple },
@@ -53,7 +53,7 @@ const ACTIVITY_VISUALS: Record<ActivityId, ActivityVisual> = {
   visualization: { icon: <ChartLine theme='outline' size='16' />, tone: styles.qsTeal },
   simulation: { icon: <Brain theme='outline' size='16' />, tone: styles.qsBlue },
   innovation: { icon: <Lightning theme='outline' size='16' />, tone: styles.qsOrange },
-  communityService: { icon: <Peoples theme='outline' size='16' />, tone: styles.qsRed },
+  communityService: { icon: <Peoples theme='outline' size='16' />, tone: styles.qsTeal },
   administration: { icon: <ListCheckbox theme='outline' size='16' />, tone: styles.qsPurple },
   development: { icon: <BookOne theme='outline' size='16' />, tone: styles.qsBlue },
   projectManagement: { icon: <Table theme='outline' size='16' />, tone: styles.qsTeal },
@@ -74,8 +74,6 @@ export type QuickStartItem = {
   tone: string;
   /** Distinct activity assistants; Nora is added as the team leader. */
   assistantIds?: string[];
-  /** Number of activity assistants; Nora is added as the team leader. */
-  memberCount?: number;
   focusOnly?: boolean;
 };
 
@@ -90,7 +88,6 @@ const ACTIVITY_ITEMS = Object.fromEntries(
       titleKey: TITLE_KEY_OVERRIDES[activity.id] ?? `settings.skillsHub.activityMap.activities.${activity.id}`,
       descKey: `settings.skillsHub.activityMap.examples.${activity.id}`,
       assistantIds,
-      memberCount: assistantIds.length,
       icon: visual.icon,
       tone: visual.tone,
     };

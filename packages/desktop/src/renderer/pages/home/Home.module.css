@@ -405,19 +405,20 @@
 .quickStart {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 0;
 }
 
 .quickStartHeading {
   display: flex;
-  align-items: baseline;
-  gap: 10px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
 }
 
 .quickStartHeading h2 {
   margin: 0;
   color: var(--text-primary);
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 600;
   line-height: 22px;
 }
@@ -425,32 +426,77 @@
 .quickStartHeading p {
   margin: 0;
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 20px;
 }
 
 .quickStartTabs {
   display: flex;
   max-width: 100%;
-  flex-wrap: wrap;
   align-items: center;
+  margin-top: 16px;
   overflow-x: auto;
+}
+
+.quickStartTabs :global(.arco-radio-group-type-button) {
+  padding: 0;
+  background: transparent;
+  line-height: 20px;
+}
+
+.quickStartTabs :global(.arco-radio-group-type-button .arco-radio-button) {
+  margin: 0 24px 0 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.quickStartTabs :global(.arco-radio-group-type-button .arco-radio-button:last-of-type) {
+  margin-inline-end: 0;
+}
+
+.quickStartTabs :global(.arco-radio-group-type-button .arco-radio-button-inner) {
+  padding: 0 0 8px;
+}
+
+.quickStartTabs :global(.arco-radio-group-type-button .arco-radio-button::before),
+.quickStartTabs :global(.arco-radio-group-type-button .arco-radio-button::after) {
+  display: none;
+}
+
+.quickStartTabs :global(.arco-radio-group-type-button .arco-radio-button:hover) {
+  background: transparent;
+  color: var(--text-primary);
+}
+
+.quickStartTabs :global(.arco-radio-group-type-button .arco-radio-button.arco-radio-checked) {
+  background: transparent;
+  color: var(--text-primary);
+  font-weight: 500;
+  box-shadow: inset 0 -2px 0 var(--primary);
 }
 
 .quickStartGrid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 8px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 20px;
 }
 
-.quickStartCard {
+.quickStartRow {
   display: flex;
   min-width: 0;
+  min-height: 68px;
   align-items: center;
-  gap: 10px;
-  border: 1px solid color-mix(in srgb, var(--text-primary) 7%, transparent);
+  gap: 12px;
+  border: 1px solid color-mix(in srgb, var(--text-primary) 8%, transparent);
   border-radius: 10px;
   background: var(--bg-base);
-  padding: 9px 10px;
+  padding: 10px 12px;
   cursor: pointer;
   text-align: start;
   transition:
@@ -458,92 +504,97 @@
     background-color 140ms ease;
 }
 
-.quickStartCard:hover {
-  border-color: color-mix(in srgb, var(--primary) 24%, transparent);
+.quickStartRow:hover {
+  border-color: color-mix(in srgb, var(--primary) 22%, transparent);
   background: var(--bg-1);
 }
 
-.quickStartBusy {
+.quickStartRow:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--primary) 45%, transparent);
+  outline-offset: 2px;
+}
+
+.quickStartRowBusy {
   pointer-events: none;
   opacity: 0.55;
 }
 
-.quickStartTeam {
-  display: inline-flex;
-  flex: 0 0 auto;
-  align-items: center;
-  gap: 3px;
-  color: var(--text-secondary);
-  font-size: 11px;
-  font-variant-numeric: tabular-nums;
-  line-height: 1;
-  opacity: 0.8;
+.quickStartRowQuiet {
+  min-height: 56px;
+  border-color: transparent;
+  background: transparent;
+  padding: 8px 10px;
+}
+
+.quickStartRowQuiet:hover {
+  border-color: transparent;
+  background: var(--bg-1);
 }
 
 .quickStartIcon {
   display: flex;
-  width: 32px;
-  height: 32px;
+  width: 30px;
+  height: 30px;
   flex: 0 0 auto;
   align-items: center;
   justify-content: center;
-  border-radius: 9px;
+  border-radius: 8px;
 }
 
 .quickStartCopy {
   display: flex;
   min-width: 0;
+  flex: 1;
   flex-direction: column;
-  gap: 1px;
+  gap: 2px;
 }
 
 .quickStartTitle {
-  overflow: hidden;
   color: var(--text-primary);
-  font-size: 12.5px;
+  font-size: 14px;
   font-weight: 600;
-  line-height: 17px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  line-height: 19px;
+  overflow-wrap: anywhere;
 }
 
 .quickStartDesc {
   overflow: hidden;
   color: var(--text-secondary);
-  font-size: 11px;
-  line-height: 15px;
+  font-size: 12.5px;
+  font-weight: 400;
+  line-height: 17px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.quickStartMore {
-  border-style: dashed;
-  background: transparent;
+.quickStartChevron {
+  flex: 0 0 auto;
+  color: var(--text-secondary);
+  opacity: 0.55;
+}
+
+.quickStartEscape {
+  margin-top: 18px;
 }
 
 .qsPurple {
-  background: color-mix(in srgb, var(--primary) 11%, var(--bg-base));
+  background: color-mix(in srgb, var(--primary) 10%, var(--bg-base));
   color: var(--primary);
 }
 
 .qsTeal {
-  background: color-mix(in srgb, var(--success) 12%, var(--bg-base));
+  background: color-mix(in srgb, var(--success) 10%, var(--bg-base));
   color: var(--success);
 }
 
 .qsBlue {
-  background: color-mix(in srgb, var(--info) 11%, var(--bg-base));
+  background: color-mix(in srgb, var(--info) 10%, var(--bg-base));
   color: var(--info);
 }
 
 .qsOrange {
-  background: color-mix(in srgb, var(--warning) 13%, var(--bg-base));
+  background: color-mix(in srgb, var(--warning) 11%, var(--bg-base));
   color: var(--warning);
-}
-
-.qsRed {
-  background: color-mix(in srgb, var(--danger) 11%, var(--bg-base));
-  color: var(--danger);
 }
 
 .qsMuted {
@@ -723,10 +774,6 @@
   .overview {
     padding-inline: 24px;
   }
-
-  .quickStartGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 @media (max-width: 800px) {
@@ -768,7 +815,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .composer,
-  .listRow {
+  .listRow,
+  .quickStartRow {
     transition: none;
   }
 }
