@@ -40,6 +40,10 @@
     "emptyDeck": "Додайте слайд, щоб почати.",
     "slideCount": "Слайдів: {{count}}",
     "exitPresent": "Вийти з показу",
-    "exportPptx": "Експорт PPTX"
+    "exportPptx": "Експорт PPTX",
+    "tabSlides": "Слайди",
+    "tabBeamer": "Джерело Beamer",
+    "regenerate": "Створити заново зі слайдів",
+    "detached": "Відокремлено від слайдів"
   }
 }

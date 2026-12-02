@@ -40,6 +40,10 @@
     "emptyDeck": "新增一張投影片開始。",
     "slideCount": "{{count}} 張投影片",
     "exitPresent": "結束簡報",
-    "exportPptx": "匯出 PPTX"
+    "exportPptx": "匯出 PPTX",
+    "tabSlides": "投影片",
+    "tabBeamer": "Beamer 原始碼",
+    "regenerate": "從投影片重新產生",
+    "detached": "已脫離投影片"
   }
 }

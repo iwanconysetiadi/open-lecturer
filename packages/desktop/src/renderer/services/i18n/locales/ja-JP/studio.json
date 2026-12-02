@@ -40,6 +40,10 @@
     "emptyDeck": "スライドを追加して開始してください。",
     "slideCount": "{{count}} 枚のスライド",
     "exitPresent": "発表を終了",
-    "exportPptx": "PPTX を書き出す"
+    "exportPptx": "PPTX を書き出す",
+    "tabSlides": "スライド",
+    "tabBeamer": "Beamer ソース",
+    "regenerate": "スライドから再生成",
+    "detached": "スライドから分離済み"
   }
 }

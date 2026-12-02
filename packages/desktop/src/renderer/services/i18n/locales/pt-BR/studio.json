@@ -40,6 +40,10 @@
     "emptyDeck": "Adicione um slide para começar.",
     "slideCount": "{{count}} slide(s)",
     "exitPresent": "Sair da apresentação",
-    "exportPptx": "Exportar PPTX"
+    "exportPptx": "Exportar PPTX",
+    "tabSlides": "Slides",
+    "tabBeamer": "Fonte Beamer",
+    "regenerate": "Gerar novamente dos slides",
+    "detached": "Separado dos slides"
   }
 }

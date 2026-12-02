@@ -40,6 +40,10 @@
     "emptyDeck": "Ajoutez une diapositive pour commencer.",
     "slideCount": "{{count}} diapositive(s)",
     "exitPresent": "Quitter la présentation",
-    "exportPptx": "Exporter en PPTX"
+    "exportPptx": "Exporter en PPTX",
+    "tabSlides": "Diapositives",
+    "tabBeamer": "Source Beamer",
+    "regenerate": "Régénérer depuis les diapositives",
+    "detached": "Détaché des diapositives"
   }
 }

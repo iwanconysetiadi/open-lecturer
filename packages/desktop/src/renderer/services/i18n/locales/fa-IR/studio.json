@@ -40,6 +40,10 @@
     "emptyDeck": "برای شروع یک اسلاید اضافه کنید.",
     "slideCount": "{{count}} اسلاید",
     "exitPresent": "خروج از ارائه",
-    "exportPptx": "خروجی PPTX"
+    "exportPptx": "خروجی PPTX",
+    "tabSlides": "اسلایدها",
+    "tabBeamer": "منبع Beamer",
+    "regenerate": "تولید مجدد از اسلایدها",
+    "detached": "جدا از اسلایدها"
   }
 }

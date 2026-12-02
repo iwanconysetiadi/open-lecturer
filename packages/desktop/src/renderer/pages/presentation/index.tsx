@@ -1,4 +1,4 @@
-import { Alert, Button, Empty, Input, Select } from '@arco-design/web-react';
+import { Alert, Button, Empty, Input, Radio, Select } from '@arco-design/web-react';
 import { Delete, Download, Down, Left, PlayOne, Plus, Right, Up } from '@icon-park/react';
 import classNames from 'classnames';
 import React, { useEffect, useState } from 'react';
@@ -22,6 +22,7 @@ import {
   type SlideLayout,
 } from './deck';
 import { buildPptxBlob, downloadPresentationFile } from './pptx';
+import BeamerSourcePane from './BeamerSourcePane';
 
 const STORAGE_KEY = 'presentation-deck-v2';
 
@@ -42,6 +43,20 @@ function loadDeck(projectId: string | null): PresentationDeck {
     // Corrupt storage falls back to a fresh deck.
   }
   return createEmptyDeck();
+}
+
+const BEAMER_STORAGE_KEY = 'presentation-beamer-v1';
+
+function beamerStorageKey(projectId: string | null): string {
+  return `${BEAMER_STORAGE_KEY}:${projectId ?? 'global'}`;
+}
+
+function loadBeamerSource(projectId: string | null): string | null {
+  try {
+    return localStorage.getItem(beamerStorageKey(projectId));
+  } catch {
+    return null;
+  }
 }
 
 const SlidePreview: React.FC<{
@@ -85,6 +100,8 @@ const PresentationStudio: React.FC = () => {
   const { projects } = useSidebarProjects();
   const [projectId, setProjectId] = useState<string | null>(() => getSelectedStudioProjectId());
   const [deck, setDeck] = useState<PresentationDeck>(() => loadDeck(projectId));
+  const [mode, setMode] = useState<'slides' | 'beamer'>('slides');
+  const [beamerSource, setBeamerSource] = useState<string | null>(() => loadBeamerSource(projectId));
   const [selectedId, setSelectedId] = useState<string>(() => deck.slides[0]?.id ?? '');
   const [presenting, setPresenting] = useState(false);
   const [presentIndex, setPresentIndex] = useState(0);
@@ -103,6 +120,16 @@ const PresentationStudio: React.FC = () => {
       // Storage may be unavailable; the deck still works in memory.
     }
   }, [deck, projectId]);
+
+  useEffect(() => {
+    try {
+      const key = beamerStorageKey(projectId);
+      if (beamerSource === null) localStorage.removeItem(key);
+      else localStorage.setItem(key, beamerSource);
+    } catch {
+      // Storage may be unavailable; the source still works in memory.
+    }
+  }, [beamerSource, projectId]);
 
   useEffect(() => {
     if (!deck.slides.some((slide) => slide.id === selectedId)) {
@@ -131,6 +158,7 @@ const PresentationStudio: React.FC = () => {
     const next = value ?? null;
     try {
       localStorage.setItem(deckStorageKey(projectId), JSON.stringify(deck));
+      if (beamerSource) localStorage.setItem(beamerStorageKey(projectId), beamerSource);
     } catch {
       // Ignore storage failures; switching still works in memory.
     }
@@ -139,6 +167,7 @@ const PresentationStudio: React.FC = () => {
     const nextDeck = loadDeck(next);
     setDeck(nextDeck);
     setSelectedId(nextDeck.slides[0]?.id ?? '');
+    setBeamerSource(loadBeamerSource(next));
     setPdfBase64(null);
     setExportError(null);
   };
@@ -180,7 +209,7 @@ const PresentationStudio: React.FC = () => {
     setPdfBase64(null);
     try {
       const result = await ipcBridge.authoring.compileLatex.invoke({
-        source: buildBeamerSource(deck),
+        source: beamerSource ?? buildBeamerSource(deck),
         engine: engineData?.preferred ?? undefined,
       });
       if (!result.ok || !result.pdf_base64) {
@@ -268,166 +297,187 @@ const PresentationStudio: React.FC = () => {
             </div>
           ) : null}
 
-          <div className='mt-12px flex min-h-0 flex-1'>
-            <section className='flex w-240px shrink-0 flex-col border-r border-[var(--bg-3)]'>
-              <div className='flex items-center justify-between px-12px py-8px'>
-                <span className='text-12px font-600 text-t-secondary'>{t('studio.presentation.slides')}</span>
-                <Button size='mini' icon={<Plus theme='outline' size='12' />} onClick={addSlide}>
-                  {t('studio.presentation.addSlide')}
-                </Button>
-              </div>
-              <div className='flex-1 overflow-auto px-8px pb-8px'>
-                {deck.slides.map((slide, index) => (
-                  <div
-                    key={slide.id}
-                    role='button'
-                    tabIndex={0}
-                    aria-current={slide.id === selectedId ? 'true' : undefined}
-                    className={classNames(
-                      'mb-4px flex cursor-pointer items-center justify-between gap-6px rounded-8px border px-8px py-6px',
-                      slide.id === selectedId ? 'border-primary bg-1' : 'border-transparent hover:bg-1'
-                    )}
-                    onClick={() => setSelectedId(slide.id)}
-                    onKeyDown={(event) => {
-                      if (event.key === 'Enter' || event.key === ' ') {
-                        event.preventDefault();
-                        setSelectedId(slide.id);
-                      }
-                    }}
-                  >
-                    <span className='min-w-0 truncate text-12px font-500 text-t-primary'>
-                      {index + 1}. {slide.title || t(`studio.presentation.layouts.${slide.layout}`)}
-                    </span>
-                    <span className='flex shrink-0 items-center gap-2px'>
-                      <Button
-                        size='mini'
-                        type='text'
-                        disabled={index === 0}
-                        onClick={(event) => {
-                          event.stopPropagation();
-                          moveSlide(index, -1);
-                        }}
-                      >
-                        <Up theme='outline' size='12' />
-                      </Button>
-                      <Button
-                        size='mini'
-                        type='text'
-                        disabled={index === deck.slides.length - 1}
-                        onClick={(event) => {
-                          event.stopPropagation();
-                          moveSlide(index, 1);
-                        }}
-                      >
-                        <Down theme='outline' size='12' />
-                      </Button>
-                      <Button
-                        size='mini'
-                        type='text'
-                        onClick={(event) => {
-                          event.stopPropagation();
-                          removeSlide(slide.id);
-                        }}
-                      >
-                        <Delete theme='outline' size='12' />
-                      </Button>
-                    </span>
-                  </div>
-                ))}
-                {deck.slides.length === 0 ? <Empty description={t('studio.presentation.emptyDeck')} /> : null}
-              </div>
-            </section>
-
-            <section className='flex min-w-0 flex-1 flex-col gap-8px overflow-auto p-12px'>
-              <div className='grid gap-8px' style={{ gridTemplateColumns: 'minmax(0, 1fr) 180px 200px' }}>
-                <div>
-                  <div className='mb-4px text-12px text-t-secondary'>{t('studio.presentation.deckTitle')}</div>
-                  <Input
-                    value={deck.title}
-                    onChange={(value) => updateDeck({ title: value })}
-                    placeholder={t('studio.presentation.deckTitle')}
-                  />
-                </div>
-                <div>
-                  <div className='mb-4px text-12px text-t-secondary'>{t('studio.presentation.audience')}</div>
-                  <Input
-                    value={deck.audience}
-                    onChange={(value) => updateDeck({ audience: value })}
-                    placeholder={t('studio.presentation.audience')}
-                  />
-                </div>
-                <div>
-                  <div className='mb-4px text-12px text-t-secondary'>{t('workspace.entry.projectLabel')}</div>
-                  <Select
-                    allowClear
-                    placeholder={t('workspace.entry.noProject')}
-                    value={projectId ?? undefined}
-                    onChange={changeProject}
-                    options={projects.map((project) => ({ label: project.name, value: project.projectId }))}
-                  />
-                </div>
-              </div>
-
-              {selected ? (
-                <div className='flex flex-col gap-8px'>
-                  <div className='grid gap-8px' style={{ gridTemplateColumns: 'minmax(0, 1fr) 160px' }}>
-                    <Input
-                      value={selected.title}
-                      onChange={(value) => updateSlide(selected.id, { title: value })}
-                      placeholder={t('studio.presentation.slideTitle')}
-                    />
-                    <Select
-                      value={selected.layout}
-                      onChange={(value) => updateSlide(selected.id, { layout: value as SlideLayout })}
-                      options={[
-                        { label: t('studio.presentation.layouts.title'), value: 'title' },
-                        { label: t('studio.presentation.layouts.content'), value: 'content' },
-                        { label: t('studio.presentation.layouts.section'), value: 'section' },
-                      ]}
-                    />
-                  </div>
-                  <Input.TextArea
-                    value={selected.content.join('\n')}
-                    onChange={(value) => updateSlide(selected.id, { content: value.split('\n') })}
-                    placeholder={t('studio.presentation.content')}
-                    autoSize={{ minRows: 6, maxRows: 14 }}
-                  />
-                  <Input.TextArea
-                    value={selected.notes}
-                    onChange={(value) => updateSlide(selected.id, { notes: value })}
-                    placeholder={t('studio.presentation.notes')}
-                    autoSize={{ minRows: 3, maxRows: 8 }}
-                  />
-                </div>
-              ) : null}
-            </section>
-
-            <section className='flex w-360px shrink-0 flex-col border-l border-[var(--bg-3)]'>
-              <div className='px-12px py-8px text-12px font-600 text-t-secondary'>
-                {t('studio.presentation.preview')}
-              </div>
-              <div className='px-12px'>
-                <SlidePreview
-                  slide={selected}
-                  deckTitle={deck.title}
-                  audience={deck.audience}
-                  emptyLabel={t('studio.presentation.emptyDeck')}
-                />
-              </div>
-              {exportError ? (
-                <div className='px-12px pt-8px text-12px text-t-error'>
-                  {t('studio.presentation.exportFailed')} {exportError}
-                </div>
-              ) : null}
-              {pdfUrl ? (
-                <iframe
-                  title={t('studio.presentation.exportPdf')}
-                  src={pdfUrl}
-                  className='mx-12px my-12px min-h-240px flex-1 border-0'
-                />
-              ) : null}
-            </section>
+          <div className='mx-16px mt-12px flex items-center gap-8px'>
+            <Radio.Group
+              type='button'
+              size='small'
+              value={mode}
+              onChange={(value) => setMode(value as 'slides' | 'beamer')}
+            >
+              <Radio value='slides'>{t('studio.presentation.tabSlides')}</Radio>
+              <Radio value='beamer'>{t('studio.presentation.tabBeamer')}</Radio>
+            </Radio.Group>
           </div>
+
+          {mode === 'slides' ? (
+            <div className='mt-12px flex min-h-0 flex-1'>
+              <section className='flex w-240px shrink-0 flex-col border-r border-[var(--bg-3)]'>
+                <div className='flex items-center justify-between px-12px py-8px'>
+                  <span className='text-12px font-600 text-t-secondary'>{t('studio.presentation.slides')}</span>
+                  <Button size='mini' icon={<Plus theme='outline' size='12' />} onClick={addSlide}>
+                    {t('studio.presentation.addSlide')}
+                  </Button>
+                </div>
+                <div className='flex-1 overflow-auto px-8px pb-8px'>
+                  {deck.slides.map((slide, index) => (
+                    <div
+                      key={slide.id}
+                      role='button'
+                      tabIndex={0}
+                      aria-current={slide.id === selectedId ? 'true' : undefined}
+                      className={classNames(
+                        'mb-4px flex cursor-pointer items-center justify-between gap-6px rounded-8px border px-8px py-6px',
+                        slide.id === selectedId ? 'border-primary bg-1' : 'border-transparent hover:bg-1'
+                      )}
+                      onClick={() => setSelectedId(slide.id)}
+                      onKeyDown={(event) => {
+                        if (event.key === 'Enter' || event.key === ' ') {
+                          event.preventDefault();
+                          setSelectedId(slide.id);
+                        }
+                      }}
+                    >
+                      <span className='min-w-0 truncate text-12px font-500 text-t-primary'>
+                        {index + 1}. {slide.title || t(`studio.presentation.layouts.${slide.layout}`)}
+                      </span>
+                      <span className='flex shrink-0 items-center gap-2px'>
+                        <Button
+                          size='mini'
+                          type='text'
+                          disabled={index === 0}
+                          onClick={(event) => {
+                            event.stopPropagation();
+                            moveSlide(index, -1);
+                          }}
+                        >
+                          <Up theme='outline' size='12' />
+                        </Button>
+                        <Button
+                          size='mini'
+                          type='text'
+                          disabled={index === deck.slides.length - 1}
+                          onClick={(event) => {
+                            event.stopPropagation();
+                            moveSlide(index, 1);
+                          }}
+                        >
+                          <Down theme='outline' size='12' />
+                        </Button>
+                        <Button
+                          size='mini'
+                          type='text'
+                          onClick={(event) => {
+                            event.stopPropagation();
+                            removeSlide(slide.id);
+                          }}
+                        >
+                          <Delete theme='outline' size='12' />
+                        </Button>
+                      </span>
+                    </div>
+                  ))}
+                  {deck.slides.length === 0 ? <Empty description={t('studio.presentation.emptyDeck')} /> : null}
+                </div>
+              </section>
+
+              <section className='flex min-w-0 flex-1 flex-col gap-8px overflow-auto p-12px'>
+                <div className='grid gap-8px' style={{ gridTemplateColumns: 'minmax(0, 1fr) 180px 200px' }}>
+                  <div>
+                    <div className='mb-4px text-12px text-t-secondary'>{t('studio.presentation.deckTitle')}</div>
+                    <Input
+                      value={deck.title}
+                      onChange={(value) => updateDeck({ title: value })}
+                      placeholder={t('studio.presentation.deckTitle')}
+                    />
+                  </div>
+                  <div>
+                    <div className='mb-4px text-12px text-t-secondary'>{t('studio.presentation.audience')}</div>
+                    <Input
+                      value={deck.audience}
+                      onChange={(value) => updateDeck({ audience: value })}
+                      placeholder={t('studio.presentation.audience')}
+                    />
+                  </div>
+                  <div>
+                    <div className='mb-4px text-12px text-t-secondary'>{t('workspace.entry.projectLabel')}</div>
+                    <Select
+                      allowClear
+                      placeholder={t('workspace.entry.noProject')}
+                      value={projectId ?? undefined}
+                      onChange={changeProject}
+                      options={projects.map((project) => ({ label: project.name, value: project.projectId }))}
+                    />
+                  </div>
+                </div>
+
+                {selected ? (
+                  <div className='flex flex-col gap-8px'>
+                    <div className='grid gap-8px' style={{ gridTemplateColumns: 'minmax(0, 1fr) 160px' }}>
+                      <Input
+                        value={selected.title}
+                        onChange={(value) => updateSlide(selected.id, { title: value })}
+                        placeholder={t('studio.presentation.slideTitle')}
+                      />
+                      <Select
+                        value={selected.layout}
+                        onChange={(value) => updateSlide(selected.id, { layout: value as SlideLayout })}
+                        options={[
+                          { label: t('studio.presentation.layouts.title'), value: 'title' },
+                          { label: t('studio.presentation.layouts.content'), value: 'content' },
+                          { label: t('studio.presentation.layouts.section'), value: 'section' },
+                        ]}
+                      />
+                    </div>
+                    <Input.TextArea
+                      value={selected.content.join('\n')}
+                      onChange={(value) => updateSlide(selected.id, { content: value.split('\n') })}
+                      placeholder={t('studio.presentation.content')}
+                      autoSize={{ minRows: 6, maxRows: 14 }}
+                    />
+                    <Input.TextArea
+                      value={selected.notes}
+                      onChange={(value) => updateSlide(selected.id, { notes: value })}
+                      placeholder={t('studio.presentation.notes')}
+                      autoSize={{ minRows: 3, maxRows: 8 }}
+                    />
+                  </div>
+                ) : null}
+              </section>
+
+              <section className='flex w-360px shrink-0 flex-col border-l border-[var(--bg-3)]'>
+                <div className='px-12px py-8px text-12px font-600 text-t-secondary'>
+                  {t('studio.presentation.preview')}
+                </div>
+                <div className='px-12px'>
+                  <SlidePreview
+                    slide={selected}
+                    deckTitle={deck.title}
+                    audience={deck.audience}
+                    emptyLabel={t('studio.presentation.emptyDeck')}
+                  />
+                </div>
+                {exportError ? (
+                  <div className='px-12px pt-8px text-12px text-t-error'>
+                    {t('studio.presentation.exportFailed')} {exportError}
+                  </div>
+                ) : null}
+                {pdfUrl ? (
+                  <iframe
+                    title={t('studio.presentation.exportPdf')}
+                    src={pdfUrl}
+                    className='mx-12px my-12px min-h-240px flex-1 border-0'
+                  />
+                ) : null}
+              </section>
+            </div>
+          ) : (
+            <BeamerSourcePane
+              source={beamerSource ?? buildBeamerSource(deck)}
+              detached={beamerSource !== null}
+              onSourceChange={setBeamerSource}
+              onRegenerate={() => setBeamerSource(null)}
+            />
+          )}
         </div>
       </WorkspaceShell>
 

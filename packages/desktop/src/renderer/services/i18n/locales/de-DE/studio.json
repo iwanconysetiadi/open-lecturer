@@ -40,6 +40,10 @@
     "emptyDeck": "Fügen Sie eine Folie hinzu, um zu beginnen.",
     "slideCount": "{{count}} Folie(n)",
     "exitPresent": "Präsentation beenden",
-    "exportPptx": "PPTX exportieren"
+    "exportPptx": "PPTX exportieren",
+    "tabSlides": "Folien",
+    "tabBeamer": "Beamer-Quelle",
+    "regenerate": "Aus Folien neu erzeugen",
+    "detached": "Von Folien getrennt"
   }
 }

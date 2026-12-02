@@ -40,6 +40,10 @@
     "emptyDeck": "Başlamak için bir slayt ekleyin.",
     "slideCount": "{{count}} slayt",
     "exitPresent": "Sunumdan çık",
-    "exportPptx": "PPTX dışa aktar"
+    "exportPptx": "PPTX dışa aktar",
+    "tabSlides": "Slaytlar",
+    "tabBeamer": "Beamer kaynağı",
+    "regenerate": "Slaytlardan yeniden oluştur",
+    "detached": "Slaytlardan ayrıldı"
   }
 }

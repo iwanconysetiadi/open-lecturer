@@ -40,6 +40,10 @@
     "emptyDeck": "Tambahkan slide untuk memulai.",
     "slideCount": "{{count}} slide",
     "exitPresent": "Keluar dari presentasi",
-    "exportPptx": "Ekspor PPTX"
+    "exportPptx": "Ekspor PPTX",
+    "tabSlides": "Slide",
+    "tabBeamer": "Sumber Beamer",
+    "regenerate": "Buat ulang dari slide",
+    "detached": "Terpisah dari slide"
   }
 }
