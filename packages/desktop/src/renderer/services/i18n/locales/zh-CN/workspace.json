@@ -1,0 +1,47 @@
+{
+  "home": {
+    "subtitle": "开始新的对话，或继续你的工作。",
+    "composerPlaceholder": "输入任何问题，或描述你想开始的工作……",
+    "start": "开始",
+    "continue": "继续工作",
+    "recent": "最近的对话",
+    "empty": "还没有对话。请在上方开始一个。",
+    "viewProjects": "查看项目"
+  },
+  "projects": {
+    "subtitle": "项目汇集对话、文件和工作室工作。",
+    "empty": "还没有项目。对话关联项目后会显示在这里。",
+    "conversationCount": "{{count}} 个对话",
+    "overview": "概览",
+    "conversations": "对话",
+    "files": "文件",
+    "folders": "文件夹",
+    "noConversations": "此项目还没有对话。",
+    "newConversation": "新建对话",
+    "openStudio": "打开科学数据工作室",
+    "documents": "文档",
+    "documentsEmpty": "还没有文档。开始一个写作对话即可创建。",
+    "back": "所有项目",
+    "notFound": "未找到项目。",
+    "loading": "正在加载项目……"
+  },
+  "entry": {
+    "projectLabel": "项目上下文",
+    "noProject": "无项目",
+    "activities": "从活动开始",
+    "open": "开始",
+    "promptPrefix": "请帮我处理："
+  },
+  "research": {
+    "description": "规划研究、阅读文献、设计方法并整理证据。"
+  },
+  "teaching": {
+    "description": "规划课程、编写材料、设计评估并准备实验。"
+  },
+  "writing": {
+    "description": "拟定提纲、起草、修改并准备稿件。"
+  },
+  "review": {
+    "description": "检查证据、方法和发现，然后规划修订。"
+  }
+}

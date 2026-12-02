@@ -20,6 +20,7 @@ import team from './team.json';
 import pet from './pet.json';
 
 import zotero from './zotero.json';
+import workspace from './workspace.json';
 
 export default {
   zotero,
@@ -42,4 +43,5 @@ export default {
   agent,
   team,
   pet,
+  workspace,
 };

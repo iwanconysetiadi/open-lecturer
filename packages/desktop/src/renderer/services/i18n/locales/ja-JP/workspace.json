@@ -1,0 +1,47 @@
+{
+  "home": {
+    "subtitle": "会話を始めるか、作業を続けましょう。",
+    "composerPlaceholder": "質問を入力するか、始めたい作業を説明してください…",
+    "start": "開始",
+    "continue": "作業を続ける",
+    "recent": "最近の会話",
+    "empty": "まだ会話がありません。上で開始してください。",
+    "viewProjects": "プロジェクトを見る"
+  },
+  "projects": {
+    "subtitle": "プロジェクトは会話、ファイル、スタジオ作業をまとめます。",
+    "empty": "まだプロジェクトがありません。会話がプロジェクトにリンクされるとここに表示されます。",
+    "conversationCount": "{{count}} 件の会話",
+    "overview": "概要",
+    "conversations": "会話",
+    "files": "ファイル",
+    "folders": "フォルダー",
+    "noConversations": "このプロジェクトにはまだ会話がありません。",
+    "newConversation": "新しい会話",
+    "openStudio": "科学データスタジオを開く",
+    "documents": "ドキュメント",
+    "documentsEmpty": "まだドキュメントがありません。執筆会話を開始して作成してください。",
+    "back": "すべてのプロジェクト",
+    "notFound": "プロジェクトが見つかりません。",
+    "loading": "プロジェクトを読み込み中…"
+  },
+  "entry": {
+    "projectLabel": "プロジェクトのコンテキスト",
+    "noProject": "プロジェクトなし",
+    "activities": "アクティビティから開始",
+    "open": "開始",
+    "promptPrefix": "次について手伝ってください："
+  },
+  "research": {
+    "description": "研究を計画し、文献を読み、方法を設計し、証拠をまとめます。"
+  },
+  "teaching": {
+    "description": "コースを計画し、教材を作成し、評価を設計し、実験を準備します。"
+  },
+  "writing": {
+    "description": "構成を立て、起草し、推敲し、原稿を準備します。"
+  },
+  "review": {
+    "description": "証拠、方法、結果を確認し、改訂を計画します。"
+  }
+}

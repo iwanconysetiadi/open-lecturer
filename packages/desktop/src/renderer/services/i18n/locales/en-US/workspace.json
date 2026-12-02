@@ -1,0 +1,47 @@
+{
+  "home": {
+    "subtitle": "Start a conversation or continue your work.",
+    "composerPlaceholder": "Ask anything, or describe the work you want to start…",
+    "start": "Start",
+    "continue": "Continue work",
+    "recent": "Recent conversations",
+    "empty": "No conversations yet. Start one above.",
+    "viewProjects": "View projects"
+  },
+  "projects": {
+    "subtitle": "Projects group conversations, files, and studio work.",
+    "empty": "No projects yet. Projects appear here once a conversation is linked to one.",
+    "conversationCount": "{{count}} conversation(s)",
+    "overview": "Overview",
+    "conversations": "Conversations",
+    "files": "Files",
+    "folders": "Folders",
+    "noConversations": "No conversations in this project yet.",
+    "newConversation": "New conversation",
+    "openStudio": "Open Scientific Data Studio",
+    "documents": "Documents",
+    "documentsEmpty": "No documents yet. Start an authoring conversation to create one.",
+    "back": "All projects",
+    "notFound": "Project not found.",
+    "loading": "Loading project…"
+  },
+  "entry": {
+    "projectLabel": "Project context",
+    "noProject": "No project",
+    "activities": "Start with an activity",
+    "open": "Start",
+    "promptPrefix": "Help me with:"
+  },
+  "research": {
+    "description": "Plan studies, read literature, design methods, and assemble evidence."
+  },
+  "teaching": {
+    "description": "Plan courses, write materials, build assessments, and prepare laboratories."
+  },
+  "writing": {
+    "description": "Outline, draft, revise, and prepare manuscripts."
+  },
+  "review": {
+    "description": "Check evidence, methods, and findings, then plan revisions."
+  }
+}

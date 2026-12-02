@@ -1,0 +1,47 @@
+{
+  "home": {
+    "subtitle": "開始新的對話，或繼續你的工作。",
+    "composerPlaceholder": "輸入任何問題，或描述你想開始的工作……",
+    "start": "開始",
+    "continue": "繼續工作",
+    "recent": "最近的對話",
+    "empty": "還沒有對話。請在上方開始一個。",
+    "viewProjects": "查看專案"
+  },
+  "projects": {
+    "subtitle": "專案彙集對話、檔案和工作室工作。",
+    "empty": "還沒有專案。對話關聯專案後會顯示在這裡。",
+    "conversationCount": "{{count}} 個對話",
+    "overview": "概覽",
+    "conversations": "對話",
+    "files": "檔案",
+    "folders": "資料夾",
+    "noConversations": "此專案還沒有對話。",
+    "newConversation": "新增對話",
+    "openStudio": "開啟科學資料工作室",
+    "documents": "文件",
+    "documentsEmpty": "還沒有文件。開始一個寫作對話即可建立。",
+    "back": "所有專案",
+    "notFound": "找不到專案。",
+    "loading": "正在載入專案……"
+  },
+  "entry": {
+    "projectLabel": "專案脈絡",
+    "noProject": "無專案",
+    "activities": "從活動開始",
+    "open": "開始",
+    "promptPrefix": "請幫我處理："
+  },
+  "research": {
+    "description": "規劃研究、閱讀文獻、設計方法並整理證據。"
+  },
+  "teaching": {
+    "description": "規劃課程、編寫教材、設計評量並準備實驗。"
+  },
+  "writing": {
+    "description": "擬定大綱、起草、修改並準備稿件。"
+  },
+  "review": {
+    "description": "檢查證據、方法和發現，然後規劃修訂。"
+  }
+}

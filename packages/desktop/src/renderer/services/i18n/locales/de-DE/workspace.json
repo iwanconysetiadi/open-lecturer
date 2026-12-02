@@ -1,0 +1,47 @@
+{
+  "home": {
+    "subtitle": "Starten Sie ein Gespräch oder setzen Sie Ihre Arbeit fort.",
+    "composerPlaceholder": "Fragen Sie etwas oder beschreiben Sie die Arbeit, die Sie beginnen möchten…",
+    "start": "Starten",
+    "continue": "Arbeit fortsetzen",
+    "recent": "Letzte Gespräche",
+    "empty": "Noch keine Gespräche. Starten Sie oben eines.",
+    "viewProjects": "Projekte ansehen"
+  },
+  "projects": {
+    "subtitle": "Projekte bündeln Gespräche, Dateien und Studioarbeit.",
+    "empty": "Noch keine Projekte. Sie erscheinen hier, sobald ein Gespräch mit einem Projekt verknüpft ist.",
+    "conversationCount": "{{count}} Gespräch(e)",
+    "overview": "Übersicht",
+    "conversations": "Gespräche",
+    "files": "Dateien",
+    "folders": "Ordner",
+    "noConversations": "In diesem Projekt gibt es noch keine Gespräche.",
+    "newConversation": "Neues Gespräch",
+    "openStudio": "Scientific-Data-Studio öffnen",
+    "documents": "Dokumente",
+    "documentsEmpty": "Noch keine Dokumente. Starten Sie ein Schreibgespräch, um eines zu erstellen.",
+    "back": "Alle Projekte",
+    "notFound": "Projekt nicht gefunden.",
+    "loading": "Projekt wird geladen…"
+  },
+  "entry": {
+    "projectLabel": "Projektkontext",
+    "noProject": "Kein Projekt",
+    "activities": "Mit einer Aktivität beginnen",
+    "open": "Starten",
+    "promptPrefix": "Helfen Sie mir bei:"
+  },
+  "research": {
+    "description": "Studien planen, Literatur lesen, Methoden entwerfen und Evidenz zusammenstellen."
+  },
+  "teaching": {
+    "description": "Kurse planen, Materialien schreiben, Prüfungen erstellen und Labore vorbereiten."
+  },
+  "writing": {
+    "description": "Gliedern, entwerfen, überarbeiten und Manuskripte vorbereiten."
+  },
+  "review": {
+    "description": "Evidenz, Methoden und Ergebnisse prüfen, dann Überarbeitungen planen."
+  }
+}

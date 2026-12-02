@@ -1,0 +1,47 @@
+{
+  "home": {
+    "subtitle": "Inicia una conversación o continúa tu trabajo.",
+    "composerPlaceholder": "Pregunta lo que quieras o describe el trabajo que quieres empezar…",
+    "start": "Empezar",
+    "continue": "Continuar trabajo",
+    "recent": "Conversaciones recientes",
+    "empty": "Aún no hay conversaciones. Empieza una arriba.",
+    "viewProjects": "Ver proyectos"
+  },
+  "projects": {
+    "subtitle": "Los proyectos agrupan conversaciones, archivos y trabajo de estudio.",
+    "empty": "Aún no hay proyectos. Aparecen aquí cuando una conversación se vincula a uno.",
+    "conversationCount": "{{count}} conversación(es)",
+    "overview": "Resumen",
+    "conversations": "Conversaciones",
+    "files": "Archivos",
+    "folders": "Carpetas",
+    "noConversations": "Aún no hay conversaciones en este proyecto.",
+    "newConversation": "Nueva conversación",
+    "openStudio": "Abrir Estudio de Datos Científicos",
+    "documents": "Documentos",
+    "documentsEmpty": "Aún no hay documentos. Inicia una conversación de escritura para crear uno.",
+    "back": "Todos los proyectos",
+    "notFound": "Proyecto no encontrado.",
+    "loading": "Cargando proyecto…"
+  },
+  "entry": {
+    "projectLabel": "Contexto del proyecto",
+    "noProject": "Sin proyecto",
+    "activities": "Empieza con una actividad",
+    "open": "Empezar",
+    "promptPrefix": "Ayúdame con:"
+  },
+  "research": {
+    "description": "Planifica estudios, lee literatura, diseña métodos y reúne evidencia."
+  },
+  "teaching": {
+    "description": "Planifica cursos, escribe materiales, crea evaluaciones y prepara laboratorios."
+  },
+  "writing": {
+    "description": "Esboza, redacta, revisa y prepara manuscritos."
+  },
+  "review": {
+    "description": "Revisa evidencia, métodos y hallazgos, luego planifica revisiones."
+  }
+}

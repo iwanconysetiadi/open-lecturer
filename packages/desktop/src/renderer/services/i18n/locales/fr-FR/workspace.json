@@ -1,0 +1,47 @@
+{
+  "home": {
+    "subtitle": "Lancez une conversation ou reprenez votre travail.",
+    "composerPlaceholder": "Posez une question ou décrivez le travail à commencer…",
+    "start": "Démarrer",
+    "continue": "Reprendre le travail",
+    "recent": "Conversations récentes",
+    "empty": "Aucune conversation pour l'instant. Lancez-en une ci-dessus.",
+    "viewProjects": "Voir les projets"
+  },
+  "projects": {
+    "subtitle": "Les projets regroupent conversations, fichiers et travail en studio.",
+    "empty": "Aucun projet pour l'instant. Ils apparaissent ici lorsqu'une conversation est liée à un projet.",
+    "conversationCount": "{{count}} conversation(s)",
+    "overview": "Aperçu",
+    "conversations": "Conversations",
+    "files": "Fichiers",
+    "folders": "Dossiers",
+    "noConversations": "Aucune conversation dans ce projet pour l'instant.",
+    "newConversation": "Nouvelle conversation",
+    "openStudio": "Ouvrir le studio de données scientifiques",
+    "documents": "Documents",
+    "documentsEmpty": "Aucun document pour l'instant. Lancez une conversation de rédaction pour en créer un.",
+    "back": "Tous les projets",
+    "notFound": "Projet introuvable.",
+    "loading": "Chargement du projet…"
+  },
+  "entry": {
+    "projectLabel": "Contexte du projet",
+    "noProject": "Aucun projet",
+    "activities": "Commencer par une activité",
+    "open": "Démarrer",
+    "promptPrefix": "Aidez-moi avec :"
+  },
+  "research": {
+    "description": "Planifier des études, lire la littérature, concevoir des méthodes et rassembler des preuves."
+  },
+  "teaching": {
+    "description": "Planifier des cours, rédiger des supports, créer des évaluations et préparer des travaux pratiques."
+  },
+  "writing": {
+    "description": "Structurer, rédiger, réviser et préparer des manuscrits."
+  },
+  "review": {
+    "description": "Vérifier les preuves, les méthodes et les résultats, puis planifier les révisions."
+  }
+}

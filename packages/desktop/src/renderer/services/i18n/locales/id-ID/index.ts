@@ -18,6 +18,7 @@ import conversation from './conversation.json';
 import login from './login.json';
 import settings from './settings.json';
 import zotero from './zotero.json';
+import workspace from './workspace.json';
 
 /** Indonesian translations; missing individual keys use the English fallback. */
 export default {
@@ -41,4 +42,5 @@ export default {
   team,
   pet,
   zotero,
+  workspace,
 };

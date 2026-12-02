@@ -36,13 +36,13 @@ export type RouteId = keyof typeof ROUTE_PATHS;
  * never exposes a placeholder.
  */
 export const ROUTE_STATUS: Record<RouteId, CapabilityStatus> = {
-  home: 'planned',
-  projects: 'planned',
-  projectDetail: 'planned',
-  research: 'planned',
-  teaching: 'planned',
-  writing: 'planned',
-  review: 'planned',
+  home: 'partial',
+  projects: 'partial',
+  projectDetail: 'partial',
+  research: 'partial',
+  teaching: 'partial',
+  writing: 'partial',
+  review: 'partial',
   scientificData: 'ready',
   figure: 'planned',
   latex: 'planned',

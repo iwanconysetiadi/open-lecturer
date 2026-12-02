@@ -1,0 +1,47 @@
+{
+  "home": {
+    "subtitle": "Inicie uma conversa ou continue seu trabalho.",
+    "composerPlaceholder": "Pergunte qualquer coisa ou descreva o trabalho que deseja iniciar…",
+    "start": "Iniciar",
+    "continue": "Continuar trabalho",
+    "recent": "Conversas recentes",
+    "empty": "Ainda não há conversas. Inicie uma acima.",
+    "viewProjects": "Ver projetos"
+  },
+  "projects": {
+    "subtitle": "Projetos reúnem conversas, arquivos e trabalho nos estúdios.",
+    "empty": "Ainda não há projetos. Eles aparecem aqui quando uma conversa é vinculada a um.",
+    "conversationCount": "{{count}} conversa(s)",
+    "overview": "Visão geral",
+    "conversations": "Conversas",
+    "files": "Arquivos",
+    "folders": "Pastas",
+    "noConversations": "Ainda não há conversas neste projeto.",
+    "newConversation": "Nova conversa",
+    "openStudio": "Abrir Estúdio de Dados Científicos",
+    "documents": "Documentos",
+    "documentsEmpty": "Ainda não há documentos. Inicie uma conversa de escrita para criar um.",
+    "back": "Todos os projetos",
+    "notFound": "Projeto não encontrado.",
+    "loading": "Carregando projeto…"
+  },
+  "entry": {
+    "projectLabel": "Contexto do projeto",
+    "noProject": "Sem projeto",
+    "activities": "Comece com uma atividade",
+    "open": "Iniciar",
+    "promptPrefix": "Ajude-me com:"
+  },
+  "research": {
+    "description": "Planeje estudos, leia literatura, projete métodos e reúna evidências."
+  },
+  "teaching": {
+    "description": "Planeje cursos, escreva materiais, crie avaliações e prepare laboratórios."
+  },
+  "writing": {
+    "description": "Estruture, redija, revise e prepare manuscritos."
+  },
+  "review": {
+    "description": "Verifique evidências, métodos e achados, depois planeje revisões."
+  }
+}

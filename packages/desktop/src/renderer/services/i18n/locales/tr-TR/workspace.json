@@ -1,0 +1,47 @@
+{
+  "home": {
+    "subtitle": "Bir konuşma başlatın veya çalışmanıza devam edin.",
+    "composerPlaceholder": "Bir şey sorun veya başlatmak istediğiniz işi tanımlayın…",
+    "start": "Başlat",
+    "continue": "Çalışmaya devam et",
+    "recent": "Son konuşmalar",
+    "empty": "Henüz konuşma yok. Yukarıdan başlatın.",
+    "viewProjects": "Projeleri görüntüle"
+  },
+  "projects": {
+    "subtitle": "Projeler konuşmaları, dosyaları ve stüdyo çalışmalarını bir araya getirir.",
+    "empty": "Henüz proje yok. Bir konuşma projeye bağlandığında burada görünür.",
+    "conversationCount": "{{count}} konuşma",
+    "overview": "Genel bakış",
+    "conversations": "Konuşmalar",
+    "files": "Dosyalar",
+    "folders": "Klasörler",
+    "noConversations": "Bu projede henüz konuşma yok.",
+    "newConversation": "Yeni konuşma",
+    "openStudio": "Bilimsel Veri Stüdyosunu aç",
+    "documents": "Belgeler",
+    "documentsEmpty": "Henüz belge yok. Oluşturmak için bir yazım konuşması başlatın.",
+    "back": "Tüm projeler",
+    "notFound": "Proje bulunamadı.",
+    "loading": "Proje yükleniyor…"
+  },
+  "entry": {
+    "projectLabel": "Proje bağlamı",
+    "noProject": "Proje yok",
+    "activities": "Bir etkinlikle başlayın",
+    "open": "Başlat",
+    "promptPrefix": "Şunda bana yardım et:"
+  },
+  "research": {
+    "description": "Çalışmaları planlayın, literatürü okuyun, yöntem tasarlayın ve kanıtları derleyin."
+  },
+  "teaching": {
+    "description": "Dersleri planlayın, materyal yazın, değerlendirme oluşturun ve laboratuvarları hazırlayın."
+  },
+  "writing": {
+    "description": "Ana hat oluşturun, taslak yazın, düzenleyin ve makale hazırlayın."
+  },
+  "review": {
+    "description": "Kanıtları, yöntemleri ve bulguları kontrol edin, ardından revizyon planlayın."
+  }
+}

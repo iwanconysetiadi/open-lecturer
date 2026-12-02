@@ -1,0 +1,47 @@
+{
+  "home": {
+    "subtitle": "대화를 시작하거나 작업을 이어가세요.",
+    "composerPlaceholder": "무엇이든 질문하거나 시작하려는 작업을 설명하세요…",
+    "start": "시작",
+    "continue": "작업 계속",
+    "recent": "최근 대화",
+    "empty": "아직 대화가 없습니다. 위에서 시작하세요.",
+    "viewProjects": "프로젝트 보기"
+  },
+  "projects": {
+    "subtitle": "프로젝트는 대화, 파일, 스튜디오 작업을 모읍니다.",
+    "empty": "아직 프로젝트가 없습니다. 대화가 프로젝트에 연결되면 여기에 표시됩니다.",
+    "conversationCount": "대화 {{count}}개",
+    "overview": "개요",
+    "conversations": "대화",
+    "files": "파일",
+    "folders": "폴더",
+    "noConversations": "이 프로젝트에는 아직 대화가 없습니다.",
+    "newConversation": "새 대화",
+    "openStudio": "과학 데이터 스튜디오 열기",
+    "documents": "문서",
+    "documentsEmpty": "아직 문서가 없습니다. 작성 대화를 시작하여 만드세요.",
+    "back": "모든 프로젝트",
+    "notFound": "프로젝트를 찾을 수 없습니다.",
+    "loading": "프로젝트 불러오는 중…"
+  },
+  "entry": {
+    "projectLabel": "프로젝트 컨텍스트",
+    "noProject": "프로젝트 없음",
+    "activities": "활동으로 시작",
+    "open": "시작",
+    "promptPrefix": "다음을 도와주세요:"
+  },
+  "research": {
+    "description": "연구를 계획하고 문헌을 읽고 방법을 설계하고 증거를 정리합니다."
+  },
+  "teaching": {
+    "description": "과정을 계획하고 자료를 작성하고 평가를 설계하고 실험을 준비합니다."
+  },
+  "writing": {
+    "description": "개요를 잡고 초안을 쓰고 수정하고 원고를 준비합니다."
+  },
+  "review": {
+    "description": "증거, 방법, 결과를 확인하고 수정 계획을 세웁니다."
+  }
+}

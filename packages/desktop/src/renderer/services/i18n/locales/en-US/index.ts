@@ -23,6 +23,7 @@ import agent from './agent.json';
 import team from './team.json';
 import pet from './pet.json';
 import zotero from './zotero.json';
+import workspace from './workspace.json';
 
 export default {
   common,
@@ -45,4 +46,5 @@ export default {
   team,
   pet,
   zotero,
+  workspace,
 };

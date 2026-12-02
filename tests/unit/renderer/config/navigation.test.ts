@@ -59,18 +59,25 @@ describe('navigation registry', () => {
     // Planned studios stay hidden until their authoring engines land.
     expect(visibleIds).not.toContain('latex');
     expect(visibleIds).not.toContain('presentation');
+    expect(visibleIds).not.toContain('figure');
+    expect(visibleIds).not.toContain('teams');
     // Scientific Data is ready today.
     expect(visibleIds).toContain('scientificData');
+    // Wave 2 pages are reachable and therefore visible.
+    for (const id of ['home', 'projects', 'research', 'teaching', 'writing', 'review']) {
+      expect(visibleIds).toContain(id);
+    }
 
     const groups = getVisibleNavigationGroups();
     for (const group of groups) {
       expect(group.items.length).toBeGreaterThan(0);
     }
     const groupIds = groups.map((group) => group.id);
-    // Main and Workspaces are still planned, so they must not render empty.
-    expect(groupIds).not.toContain('main');
-    expect(groupIds).not.toContain('workspaces');
+    expect(groupIds).toContain('main');
+    expect(groupIds).toContain('workspaces');
     expect(groupIds).toContain('studios');
+    expect(groupIds).toContain('resources');
+    expect(groupIds).toContain('collaboration');
   });
 
   it('marks planned studio routes as hidden', () => {

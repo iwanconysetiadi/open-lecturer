@@ -1,0 +1,47 @@
+{
+  "home": {
+    "subtitle": "Mulai percakapan atau lanjutkan pekerjaan Anda.",
+    "composerPlaceholder": "Tanyakan apa saja, atau jelaskan pekerjaan yang ingin dimulai…",
+    "start": "Mulai",
+    "continue": "Lanjutkan pekerjaan",
+    "recent": "Percakapan terbaru",
+    "empty": "Belum ada percakapan. Mulai satu di atas.",
+    "viewProjects": "Lihat proyek"
+  },
+  "projects": {
+    "subtitle": "Proyek mengelompokkan percakapan, file, dan pekerjaan studio.",
+    "empty": "Belum ada proyek. Proyek muncul di sini setelah percakapan ditautkan.",
+    "conversationCount": "{{count}} percakapan",
+    "overview": "Ringkasan",
+    "conversations": "Percakapan",
+    "files": "File",
+    "folders": "Folder",
+    "noConversations": "Belum ada percakapan di proyek ini.",
+    "newConversation": "Percakapan baru",
+    "openStudio": "Buka Studio Data Ilmiah",
+    "documents": "Dokumen",
+    "documentsEmpty": "Belum ada dokumen. Mulai percakapan penulisan untuk membuatnya.",
+    "back": "Semua proyek",
+    "notFound": "Proyek tidak ditemukan.",
+    "loading": "Memuat proyek…"
+  },
+  "entry": {
+    "projectLabel": "Konteks proyek",
+    "noProject": "Tanpa proyek",
+    "activities": "Mulai dengan aktivitas",
+    "open": "Mulai",
+    "promptPrefix": "Bantu saya dengan:"
+  },
+  "research": {
+    "description": "Rencanakan studi, baca literatur, rancang metode, dan kumpulkan bukti."
+  },
+  "teaching": {
+    "description": "Rencanakan mata kuliah, tulis materi, buat asesmen, dan siapkan laboratorium."
+  },
+  "writing": {
+    "description": "Susun kerangka, tulis draf, revisi, dan siapkan manuskrip."
+  },
+  "review": {
+    "description": "Periksa bukti, metode, dan temuan, lalu rencanakan revisi."
+  }
+}
