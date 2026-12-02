@@ -519,18 +519,6 @@
   opacity: 0.55;
 }
 
-.quickStartRowQuiet {
-  min-height: 56px;
-  border-color: transparent;
-  background: transparent;
-  padding: 8px 10px;
-}
-
-.quickStartRowQuiet:hover {
-  border-color: transparent;
-  background: var(--bg-1);
-}
-
 .quickStartIcon {
   display: flex;
   width: 30px;
@@ -567,14 +555,44 @@
   white-space: nowrap;
 }
 
+.quickStartAvatars {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+}
+
+.quickStartAvatar {
+  display: flex;
+  width: 20px;
+  height: 20px;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid var(--bg-base);
+  border-radius: 50%;
+  background: var(--bg-2);
+  color: var(--text-secondary);
+}
+
+.quickStartAvatar + .quickStartAvatar {
+  margin-inline-start: -6px;
+}
+
+.quickStartAvatarImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.quickStartAvatarEmoji {
+  font-size: 11px;
+  line-height: 1;
+}
+
 .quickStartChevron {
   flex: 0 0 auto;
   color: var(--text-secondary);
   opacity: 0.55;
-}
-
-.quickStartEscape {
-  margin-top: 18px;
 }
 
 .qsPurple {
@@ -595,11 +613,6 @@
 .qsOrange {
   background: color-mix(in srgb, var(--warning) 11%, var(--bg-base));
   color: var(--warning);
-}
-
-.qsMuted {
-  background: var(--bg-1);
-  color: var(--text-secondary);
 }
 
 .list {

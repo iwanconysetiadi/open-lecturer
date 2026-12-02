@@ -3849,8 +3849,6 @@ export type I18nKey =
   | 'workspace.home.quickStartCategoryWriting'
   | 'workspace.home.quickStartCourseDesc'
   | 'workspace.home.quickStartCourseTitle'
-  | 'workspace.home.quickStartMoreDesc'
-  | 'workspace.home.quickStartMoreTitle'
   | 'workspace.home.quickStartProfessionalDocumentsTitle'
   | 'workspace.home.quickStartReadDesc'
   | 'workspace.home.quickStartReadTitle'

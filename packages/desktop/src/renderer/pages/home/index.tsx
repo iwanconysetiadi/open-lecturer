@@ -1,11 +1,13 @@
 import { Button, Dropdown, Menu, Message, Radio, Spin } from '@arco-design/web-react';
-import { Down, FolderOpen, MessageOne, More, Right, Search, User } from '@icon-park/react';
+import { Down, FolderOpen, MessageOne, More, Right, Robot, Search, User } from '@icon-park/react';
 import classNames from 'classnames';
 import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import type { TChatConversation } from '@/common/config/storage';
+import type { Assistant } from '@/common/types/agent/assistantTypes';
 import { resolveLocaleKey } from '@/common/utils';
+import ThemedLogo from '@renderer/components/agent/ThemedLogo';
 import { WorkspaceShell } from '@renderer/components/workspace/WorkspaceShell';
 import { useAuth } from '@renderer/hooks/context/AuthContext';
 import { useRecentConversations } from '@renderer/hooks/workspace/useRecentConversations';
@@ -19,11 +21,11 @@ import {
   setSelectedStudioProjectId,
 } from '@renderer/pages/visualization/studioPersistence';
 import { isMacOS } from '@renderer/utils/platform';
+import { resolveAssistantAvatar } from '@renderer/utils/model/assistantAvatar';
 import { createActivityTeam, NORA_ASSISTANT_ID } from './createActivityTeam';
 import NoraAvatar from './NoraAvatar';
 import {
   QUICK_START_CATEGORIES,
-  QUICK_START_CUSTOM_ITEM,
   QUICK_START_ITEMS_BY_CATEGORY,
   type QuickStartCategoryId,
   type QuickStartItem,
@@ -99,17 +101,6 @@ function greetingKey(): string {
   if (hour < 12) return 'workspace.home.greetingMorning';
   if (hour < 18) return 'workspace.home.greetingAfternoon';
   return 'workspace.home.greetingEvening';
-}
-
-function focusComposer(): void {
-  window.requestAnimationFrame(() => {
-    const container = document.getElementById('home-nora-input');
-    const textarea =
-      (container instanceof HTMLTextAreaElement ? container : container?.querySelector('textarea')) ??
-      document.querySelector<HTMLTextAreaElement>('#home-nora-input textarea') ??
-      document.querySelector<HTMLTextAreaElement>('textarea#home-nora-input');
-    textarea?.focus();
-  });
 }
 
 function inferProjectKind(project: SidebarProject): ProjectKind {
@@ -210,28 +201,44 @@ const ConversationRow: React.FC<{ conversation: TChatConversation; onOpen: () =>
   );
 };
 
+const QuickStartAvatar: React.FC<{ assistant: Assistant }> = ({ assistant }) => {
+  const avatar = resolveAssistantAvatar(assistant.avatar);
+
+  return (
+    <span className={styles.quickStartAvatar} title={assistant.name}>
+      {avatar.kind === 'image' ? (
+        <ThemedLogo src={avatar.value} alt={assistant.name} className={styles.quickStartAvatarImage} />
+      ) : avatar.kind === 'emoji' ? (
+        <span className={styles.quickStartAvatarEmoji}>{avatar.value}</span>
+      ) : (
+        <Robot theme='outline' size={12} />
+      )}
+    </span>
+  );
+};
+
 type QuickStartRowProps = {
   item: QuickStartItem;
+  assistants: Assistant[];
   creating: boolean;
   disabled: boolean;
-  quiet?: boolean;
   onActivate: () => void;
 };
 
-const QuickStartRow: React.FC<QuickStartRowProps> = ({ item, creating, disabled, quiet, onActivate }) => {
+const QuickStartRow: React.FC<QuickStartRowProps> = ({ item, assistants, creating, disabled, onActivate }) => {
   const { t } = useTranslation();
   const activate = () => {
     if (!disabled && !creating) onActivate();
   };
+  const involvedAssistants = (item.assistantIds ?? [])
+    .map((assistantId) => assistants.find((assistant) => assistant.id === assistantId))
+    .filter((assistant): assistant is Assistant => Boolean(assistant));
 
   return (
     <div
       role='button'
       tabIndex={0}
-      className={classNames(styles.quickStartRow, {
-        [styles.quickStartRowQuiet]: quiet,
-        [styles.quickStartRowBusy]: disabled,
-      })}
+      className={classNames(styles.quickStartRow, { [styles.quickStartRowBusy]: disabled })}
       aria-busy={creating || undefined}
       aria-disabled={disabled || undefined}
       title={t(item.descKey)}
@@ -248,6 +255,13 @@ const QuickStartRow: React.FC<QuickStartRowProps> = ({ item, creating, disabled,
         <span className={styles.quickStartTitle}>{t(item.titleKey)}</span>
         <span className={styles.quickStartDesc}>{t(item.descKey)}</span>
       </span>
+      {involvedAssistants.length > 0 ? (
+        <span className={styles.quickStartAvatars} aria-hidden='true'>
+          {involvedAssistants.map((assistant) => (
+            <QuickStartAvatar key={assistant.id} assistant={assistant} />
+          ))}
+        </span>
+      ) : null}
       <Right theme='outline' size='13' className={styles.quickStartChevron} aria-hidden='true' />
     </div>
   );
@@ -293,10 +307,6 @@ const Home: React.FC = () => {
   const quickStartItems = QUICK_START_ITEMS_BY_CATEGORY[quickStartCategory];
 
   const runQuickStart = async (item: QuickStartItem) => {
-    if (item.focusOnly) {
-      focusComposer();
-      return;
-    }
     if (creatingActivityId || !item.assistantIds?.length) return;
 
     setCreatingActivityId(item.id);
@@ -450,20 +460,12 @@ const Home: React.FC = () => {
                   <QuickStartRow
                     key={item.id}
                     item={item}
+                    assistants={composer.agentSelection.assistants}
                     creating={creatingActivityId === item.id}
                     disabled={Boolean(creatingActivityId) && creatingActivityId !== item.id}
                     onActivate={() => void runQuickStart(item)}
                   />
                 ))}
-              </div>
-              <div className={styles.quickStartEscape}>
-                <QuickStartRow
-                  item={QUICK_START_CUSTOM_ITEM}
-                  creating={false}
-                  disabled={Boolean(creatingActivityId)}
-                  quiet
-                  onActivate={() => void runQuickStart(QUICK_START_CUSTOM_ITEM)}
-                />
               </div>
             </section>
           </div>

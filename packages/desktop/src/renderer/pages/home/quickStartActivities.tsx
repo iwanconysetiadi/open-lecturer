@@ -10,7 +10,6 @@ import {
   Lightning,
   ListCheckbox,
   Peoples,
-  Plus,
   Slide,
   Table,
   User,
@@ -74,7 +73,6 @@ export type QuickStartItem = {
   tone: string;
   /** Distinct activity assistants; Nora is added as the team leader. */
   assistantIds?: string[];
-  focusOnly?: boolean;
 };
 
 const ACTIVITY_ITEMS = Object.fromEntries(
@@ -131,14 +129,4 @@ export const QUICK_START_ITEMS_BY_CATEGORY: Record<QuickStartCategoryId, QuickSt
   analysis: itemsFor('analyze', 'visualization', 'simulation'),
   writing: itemsFor('writing', 'report', 'library', 'development'),
   others: itemsFor('administration', 'communityService', 'innovation', 'projectManagement'),
-};
-
-/** Custom entry that always sits after the category-filtered activities. */
-export const QUICK_START_CUSTOM_ITEM: QuickStartItem = {
-  id: 'custom',
-  titleKey: 'workspace.home.quickStartMoreTitle',
-  descKey: 'workspace.home.quickStartMoreDesc',
-  icon: <Plus theme='outline' size='16' />,
-  tone: styles.qsMuted,
-  focusOnly: true,
 };
