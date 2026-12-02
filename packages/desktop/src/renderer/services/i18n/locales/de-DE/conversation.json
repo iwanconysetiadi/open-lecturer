@@ -814,5 +814,10 @@
       "failed": "Skill {{skill}} fehlgeschlagen",
       "stopped": "Skill {{skill}} gestoppt"
     }
+  },
+  "focusMode": {
+    "label": "Gesprächslayout",
+    "chat": "Fokus Chat",
+    "document": "Fokus Dokument"
   }
 }

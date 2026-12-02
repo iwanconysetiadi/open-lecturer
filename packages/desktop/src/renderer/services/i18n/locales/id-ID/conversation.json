@@ -113,5 +113,10 @@
     "dataset": "Dataset",
     "code": "Kode",
     "needsAttention": "Perlu perhatian"
+  },
+  "focusMode": {
+    "label": "Tata letak percakapan",
+    "chat": "Fokus obrolan",
+    "document": "Fokus dokumen"
   }
 }

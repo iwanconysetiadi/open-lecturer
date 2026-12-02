@@ -813,5 +813,10 @@
       "failed": "{{skill}} becerisi başarısız oldu",
       "stopped": "{{skill}} becerisi durduruldu"
     }
+  },
+  "focusMode": {
+    "label": "Konuşma düzeni",
+    "chat": "Sohbete odaklan",
+    "document": "Belgeye odaklan"
   }
 }

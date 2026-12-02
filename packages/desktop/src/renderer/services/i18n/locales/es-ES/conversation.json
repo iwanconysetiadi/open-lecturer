@@ -814,5 +814,10 @@
       "failed": "La skill {{skill}} falló",
       "stopped": "Skill {{skill}} detenida"
     }
+  },
+  "focusMode": {
+    "label": "Diseño de la conversación",
+    "chat": "Enfocar chat",
+    "document": "Enfocar documento"
   }
 }

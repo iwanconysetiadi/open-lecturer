@@ -813,5 +813,10 @@
       "failed": "スキル {{skill}} が失敗しました",
       "stopped": "スキル {{skill}} を停止しました"
     }
+  },
+  "focusMode": {
+    "label": "会話レイアウト",
+    "chat": "チャット優先",
+    "document": "ドキュメント優先"
   }
 }

@@ -813,5 +813,10 @@
       "failed": "Échec de la compétence {{skill}}",
       "stopped": "Compétence {{skill}} arrêtée"
     }
+  },
+  "focusMode": {
+    "label": "Disposition de la conversation",
+    "chat": "Focus chat",
+    "document": "Focus document"
   }
 }

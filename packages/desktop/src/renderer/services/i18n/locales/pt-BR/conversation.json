@@ -819,5 +819,10 @@
       "failed": "A skill {{skill}} falhou",
       "stopped": "Skill {{skill}} interrompida"
     }
+  },
+  "focusMode": {
+    "label": "Layout da conversa",
+    "chat": "Focar no chat",
+    "document": "Focar no documento"
   }
 }

@@ -813,5 +813,10 @@
       "failed": "스킬 {{skill}} 실패",
       "stopped": "스킬 {{skill}} 중지됨"
     }
+  },
+  "focusMode": {
+    "label": "대화 레이아웃",
+    "chat": "채팅 집중",
+    "document": "문서 집중"
   }
 }

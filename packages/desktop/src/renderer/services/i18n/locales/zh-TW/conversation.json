@@ -813,5 +813,10 @@
       "failed": "技能 {{skill}} 失敗",
       "stopped": "已停止技能 {{skill}}"
     }
+  },
+  "focusMode": {
+    "label": "會話版面",
+    "chat": "專注對話",
+    "document": "專注文件"
   }
 }

@@ -5,6 +5,8 @@ import { useResizableSplit } from '@/renderer/hooks/ui/useResizableSplit';
 import ChatTitleEditor from '@/renderer/pages/conversation/components/ChatTitleEditor';
 import MobileWorkspaceOverlay from './MobileWorkspaceOverlay';
 import WorkspacePanelHeader from './WorkspacePanelHeader';
+import FocusModeToggle from './FocusModeToggle';
+import { deriveFocusMode, FOCUS_MODE_RATIO, type ConversationFocusMode } from './focusMode';
 import { useContainerWidth } from '@/renderer/pages/conversation/hooks/useContainerWidth';
 import { useLayoutConstraints } from '@/renderer/pages/conversation/hooks/useLayoutConstraints';
 import { useTitleRename } from '@/renderer/pages/conversation/hooks/useTitleRename';
@@ -154,6 +156,13 @@ const ChatLayout: React.FC<{
     storageKey: 'chat-preview-split-ratio',
   });
 
+  // The split ratio is the single source of truth for the focus preset, so a
+  // reload restores the last choice and a manual drag never disagrees with it.
+  const focusMode: ConversationFocusMode = deriveFocusMode(chatSplitRatio);
+  const handleFocusModeChange = (mode: ConversationFocusMode) => {
+    setChatSplitRatio(FOCUS_MODE_RATIO[mode]);
+  };
+
   // Full metrics with real chatSplitRatio
   const { chatFlex, workspaceWidthPx, titleAreaMaxWidth, mobileWorkspaceHandleRight } = calcLayoutMetrics({
     containerWidth,
@@ -212,7 +221,14 @@ const ChatLayout: React.FC<{
         title={props.title}
         identity={display_name}
         subtitle={assistant_role}
-        actions={props.headerExtra}
+        actions={
+          <div className='flex items-center gap-8px'>
+            {isPreviewOpen && !previewMaximized && !isMobile && containerWidth >= 900 ? (
+              <FocusModeToggle mode={focusMode} onChange={handleFocusModeChange} />
+            ) : null}
+            {props.headerExtra}
+          </div>
+        }
         conversation_id={conversation_id}
         leading={
           props.headerLeading ??
