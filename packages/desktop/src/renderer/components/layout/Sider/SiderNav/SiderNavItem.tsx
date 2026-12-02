@@ -1,44 +1,87 @@
-/**
- * @license
- * Copyright 2025 AionUi (aionui.com)
- * SPDX-License-Identifier: Apache-2.0
- */
-
-import React from 'react';
-import { useTranslation } from 'react-i18next';
+import {
+  Book,
+  BookOne,
+  ChartLine,
+  CheckOne,
+  EditName,
+  Experiment,
+  FileCode,
+  FolderOpen,
+  Home,
+  Peoples,
+  Pic,
+  Robot,
+  Setting,
+  Slide,
+  Time,
+} from '@icon-park/react';
 import { Tooltip } from '@arco-design/web-react';
-import { AlarmClock } from '@icon-park/react';
 import classNames from 'classnames';
+import React from 'react';
+import type { NavigationIconName } from '@renderer/config';
 import type { SiderTooltipProps } from '@renderer/utils/ui/siderTooltip';
 
-interface SiderScheduledEntryProps {
-  isMobile: boolean;
+const NAV_ICONS: Record<NavigationIconName, typeof Home> = {
+  Home,
+  FolderOpen,
+  Experiment,
+  BookOne,
+  EditName,
+  CheckOne,
+  ChartLine,
+  Pic,
+  FileCode,
+  Slide,
+  Book,
+  Robot,
+  Peoples,
+  Time,
+  Setting,
+};
+
+export type SiderNavItemProps = {
+  label: string;
+  icon: NavigationIconName;
   isActive: boolean;
+  isMobile: boolean;
   collapsed: boolean;
   siderTooltipProps: SiderTooltipProps;
   onClick: () => void;
-}
+};
 
-const SiderScheduledEntry: React.FC<SiderScheduledEntryProps> = ({
-  isMobile,
+const SiderNavItem: React.FC<SiderNavItemProps> = ({
+  label,
+  icon,
   isActive,
+  isMobile,
   collapsed,
   siderTooltipProps,
   onClick,
 }) => {
-  const { t } = useTranslation();
+  const Icon = NAV_ICONS[icon];
+
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      onClick();
+    }
+  };
 
   if (collapsed) {
     return (
-      <Tooltip {...siderTooltipProps} content={t('cron.scheduledTasks')} position='right'>
+      <Tooltip {...siderTooltipProps} content={label} position='right'>
         <div
+          role='button'
+          tabIndex={0}
+          aria-current={isActive ? 'page' : undefined}
           className={classNames(
             'w-full h-34px flex items-center justify-center cursor-pointer transition-colors rd-8px text-t-primary',
             isActive ? 'bg-fill-3' : 'hover:bg-fill-3 active:bg-fill-4'
           )}
           onClick={onClick}
+          onKeyDown={handleKeyDown}
         >
-          <AlarmClock
+          <Icon
             theme='outline'
             size='20'
             fill='currentColor'
@@ -51,17 +94,21 @@ const SiderScheduledEntry: React.FC<SiderScheduledEntryProps> = ({
   }
 
   return (
-    <Tooltip {...siderTooltipProps} content={t('cron.scheduledTasks')} position='right'>
+    <Tooltip {...siderTooltipProps} content={label} position='right'>
       <div
+        role='button'
+        tabIndex={0}
+        aria-current={isActive ? 'page' : undefined}
         className={classNames(
           'box-border group h-34px w-full flex items-center justify-start gap-8px ps-10px pe-8px rd-0.5rem cursor-pointer shrink-0 transition-all text-t-primary',
           isMobile && 'sider-action-btn-mobile',
           isActive ? 'bg-fill-3' : 'hover:bg-fill-3 active:bg-fill-4'
         )}
         onClick={onClick}
+        onKeyDown={handleKeyDown}
       >
         <span className='size-22px flex items-center justify-center shrink-0 text-t-primary'>
-          <AlarmClock
+          <Icon
             theme='outline'
             size='16'
             fill='currentColor'
@@ -69,12 +116,10 @@ const SiderScheduledEntry: React.FC<SiderScheduledEntryProps> = ({
             style={{ lineHeight: 0 }}
           />
         </span>
-        <span className='collapsed-hidden text-t-primary text-14px font-[500] leading-24px'>
-          {t('cron.scheduledTasks')}
-        </span>
+        <span className='collapsed-hidden text-t-primary text-14px font-[500] leading-24px'>{label}</span>
       </div>
     </Tooltip>
   );
 };
 
-export default SiderScheduledEntry;
+export default SiderNavItem;

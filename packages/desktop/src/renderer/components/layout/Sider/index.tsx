@@ -7,14 +7,8 @@ import { useAuth } from '@renderer/hooks/context/AuthContext';
 import { useLayoutContext } from '@renderer/hooks/context/LayoutContext';
 import { blurActiveElement } from '@renderer/utils/ui/focus';
 import { useThemeContext } from '@renderer/hooks/context/ThemeContext';
-import {
-  SiderToolbar,
-  SiderSearchEntry,
-  SiderScheduledEntry,
-  SiderAssistantEntry,
-  SiderZoteroEntry,
-  SiderVisualizationEntry,
-} from './SiderNav';
+import { SiderNavGroups, SiderSearchEntry, SiderToolbar } from './SiderNav';
+import { ROUTE_PATHS, type RouteId } from '@renderer/config';
 import SiderFooter from './SiderFooter';
 import TeamSiderSection from './TeamSiderSection';
 import siderStyles from './Sider.module.css';
@@ -90,47 +84,12 @@ const Sider: React.FC<SiderProps> = ({ onSessionClick, collapsed = false }) => {
     setIsBatchMode(false);
   };
 
-  const handleScheduledClick = () => {
+  const handleNavigate = (routeId: RouteId) => {
     cleanupSiderTooltips();
     blurActiveElement();
     closePreview();
     setIsBatchMode(false);
-    Promise.resolve(navigate('/scheduled')).catch((error) => {
-      console.error('Navigation failed:', error);
-    });
-    if (onSessionClick) {
-      onSessionClick();
-    }
-  };
-
-  const handleAssistantClick = () => {
-    cleanupSiderTooltips();
-    blurActiveElement();
-    closePreview();
-    setIsBatchMode(false);
-    Promise.resolve(navigate('/assistants')).catch((error) => {
-      console.error('Navigation failed:', error);
-    });
-    if (onSessionClick) {
-      onSessionClick();
-    }
-  };
-
-  const handleZoteroClick = () => {
-    cleanupSiderTooltips();
-    blurActiveElement();
-    closePreview();
-    setIsBatchMode(false);
-    Promise.resolve(navigate('/zotero')).catch((error) => console.error('Navigation failed:', error));
-    onSessionClick?.();
-  };
-
-  const handleVisualizationClick = () => {
-    cleanupSiderTooltips();
-    blurActiveElement();
-    closePreview();
-    setIsBatchMode(false);
-    Promise.resolve(navigate('/visualization')).catch((error) => console.error('Navigation failed:', error));
+    Promise.resolve(navigate(ROUTE_PATHS[routeId])).catch((error) => console.error('Navigation failed:', error));
     onSessionClick?.();
   };
 
@@ -225,35 +184,12 @@ const Sider: React.FC<SiderProps> = ({ onSessionClick, collapsed = false }) => {
                 onSessionClick={onSessionClick}
               />
             )}
-            {/* Assistant nav entry - fixed above Scheduled */}
-            <SiderAssistantEntry
+            <SiderNavGroups
+              pathname={pathname}
               isMobile={isMobile}
-              isActive={pathname.startsWith('/assistants')}
               collapsed={collapsed}
               siderTooltipProps={siderTooltipProps}
-              onClick={handleAssistantClick}
-            />
-            <SiderZoteroEntry
-              isMobile={isMobile}
-              isActive={pathname.startsWith('/zotero')}
-              collapsed={collapsed}
-              siderTooltipProps={siderTooltipProps}
-              onClick={handleZoteroClick}
-            />
-            <SiderVisualizationEntry
-              isMobile={isMobile}
-              isActive={pathname.startsWith('/visualization')}
-              collapsed={collapsed}
-              siderTooltipProps={siderTooltipProps}
-              onClick={handleVisualizationClick}
-            />
-            {/* Scheduled tasks nav entry - fixed above scroll */}
-            <SiderScheduledEntry
-              isMobile={isMobile}
-              isActive={pathname === '/scheduled'}
-              collapsed={collapsed}
-              siderTooltipProps={siderTooltipProps}
-              onClick={handleScheduledClick}
+              onNavigate={handleNavigate}
             />
             {/* Divider between fixed top nav and scrollable content area */}
             <div

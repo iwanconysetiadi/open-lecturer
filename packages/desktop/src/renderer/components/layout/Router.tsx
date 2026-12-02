@@ -5,6 +5,7 @@ import DocumentTitle from '@renderer/components/layout/DocumentTitle';
 import { useCrossSessionRateLimitNotice } from '@/renderer/hooks/system/useCrossSessionRateLimitNotice';
 import { useAuth } from '@renderer/hooks/context/AuthContext';
 import { TEAM_MODE_ENABLED } from '@/common/config/constants';
+import { ROUTE_PATHS } from '@renderer/config';
 const Conversation = React.lazy(() => import('@renderer/pages/conversation'));
 const Guid = React.lazy(() => import('@renderer/pages/guid'));
 const AgentSettings = React.lazy(() => import('@renderer/pages/settings/AgentSettings'));
@@ -75,15 +76,15 @@ const PanelRoute: React.FC<{ layout: React.ReactElement }> = ({ layout }) => {
         <Route element={<ProtectedLayout layout={layout} />}>
           <Route index element={<Navigate to='/guid' replace />} />
           <Route path='/guid' element={withRouteFallback(Guid)} />
-          <Route path='/zotero' element={withRouteFallback(ZoteroLibrary)} />
-          <Route path='/visualization' element={withRouteFallback(ScientificDataStudio)} />
+          <Route path={ROUTE_PATHS.references} element={withRouteFallback(ZoteroLibrary)} />
+          <Route path={ROUTE_PATHS.scientificData} element={withRouteFallback(ScientificDataStudio)} />
           <Route path='/conversation/:id' element={withRouteFallback(Conversation)} />
           <Route
-            path='/team/:id'
+            path={ROUTE_PATHS.teamDetail}
             element={TEAM_MODE_ENABLED ? withRouteFallback(TeamIndex) : <Navigate to='/guid' replace />}
           />
           <Route path='/settings/model' element={withRouteFallback(ModeSettings)} />
-          <Route path='/assistants' element={withRouteFallback(AssistantSettings)} />
+          <Route path={ROUTE_PATHS.assistants} element={withRouteFallback(AssistantSettings)} />
           {/* Assistants moved out of Settings to a top-level entry; keep a redirect
               so old deep links / back-nav still land on the new page. */}
           <Route path='/settings/assistants' element={<Navigate to='/assistants' replace />} />
@@ -109,8 +110,8 @@ const PanelRoute: React.FC<{ layout: React.ReactElement }> = ({ layout }) => {
           <Route path='/settings/system' element={withRouteFallback(SystemSettings)} />
           <Route path='/settings/about' element={withRouteFallback(SystemSettings)} />
           <Route path='/settings/ext/:tabId' element={withRouteFallback(ExtensionSettingsPage)} />
-          <Route path='/settings' element={<Navigate to='/settings/agent' replace />} />
-          <Route path='/scheduled' element={withRouteFallback(ScheduledTasksPage)} />
+          <Route path={ROUTE_PATHS.settings} element={<Navigate to='/settings/agent' replace />} />
+          <Route path={ROUTE_PATHS.automation} element={withRouteFallback(ScheduledTasksPage)} />
           <Route path='/scheduled/:job_id' element={withRouteFallback(TaskDetailPage)} />
         </Route>
         <Route path='*' element={<Navigate to={status === 'authenticated' ? '/guid' : '/login'} replace />} />

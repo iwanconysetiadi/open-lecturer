@@ -42,6 +42,10 @@ Status meanings:
 | Automation | `/scheduled` | Cron jobs CRUD, run-now, skill attach | `ready` |
 | Settings | `/settings/*` | Complete | `ready` |
 
+> Capability status above describes what the backend supports. Navigation
+> visibility follows `ROUTE_STATUS`: Figure and Teams are `planned` there until
+> their dedicated routes/pages exist, so the sidebar never shows a dead link.
+
 ### Backend capabilities already present
 
 - Projects: `GET /api/projects/:id`, attach/remove folder, `resolve-ref`.

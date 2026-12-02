@@ -7,5 +7,6 @@ export {
   SETTINGS_NAV_ITEM,
   type NavigationGroup,
   type NavigationGroupId,
+  type NavigationIconName,
   type NavigationItem,
 } from './navigation';

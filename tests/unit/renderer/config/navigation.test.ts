@@ -1,4 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import common from '@/renderer/services/i18n/locales/en-US/common.json';
+import team from '@/renderer/services/i18n/locales/en-US/team.json';
+import zotero from '@/renderer/services/i18n/locales/en-US/zotero.json';
 import { isNavigable } from '@/renderer/config/capabilities';
 import {
   getVisibleNavigationGroups,
@@ -7,6 +10,18 @@ import {
   SETTINGS_NAV_ITEM,
 } from '@/renderer/config/navigation';
 import { getRouteStatus, ROUTE_PATHS, ROUTE_STATUS } from '@/renderer/config/routes';
+
+const EN_MODULES: Record<string, unknown> = { common, team, zotero };
+
+function resolvesInEnglish(key: string): boolean {
+  const [module, ...rest] = key.split('.');
+  let node: unknown = EN_MODULES[module];
+  for (const part of rest) {
+    if (typeof node !== 'object' || node === null) return false;
+    node = (node as Record<string, unknown>)[part];
+  }
+  return typeof node === 'string';
+}
 
 describe('capability visibility', () => {
   it('exposes only ready and partial routes', () => {
@@ -63,5 +78,17 @@ describe('navigation registry', () => {
     expect(ROUTE_STATUS.presentation).toBe('planned');
     expect(isNavigable(ROUTE_STATUS.latex)).toBe(false);
     expect(isNavigable(ROUTE_STATUS.presentation)).toBe(false);
+  });
+
+  it('resolves every navigation label key in English', () => {
+    const keys: string[] = [];
+    for (const group of NAVIGATION_GROUPS) {
+      keys.push(group.labelKey);
+      for (const item of group.items) keys.push(item.labelKey);
+    }
+    keys.push(SETTINGS_NAV_ITEM.labelKey);
+    for (const key of keys) {
+      expect(resolvesInEnglish(key), `missing i18n key: ${key}`).toBe(true);
+    }
   });
 });

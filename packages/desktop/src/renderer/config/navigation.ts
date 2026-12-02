@@ -3,13 +3,31 @@ import { getRouteStatus, type RouteId } from './routes';
 
 export type NavigationGroupId = 'main' | 'workspaces' | 'studios' | 'resources' | 'collaboration';
 
+/** Icons the shell maps to `@icon-park/react` components. */
+export type NavigationIconName =
+  | 'Home'
+  | 'FolderOpen'
+  | 'Experiment'
+  | 'BookOne'
+  | 'EditName'
+  | 'CheckOne'
+  | 'ChartLine'
+  | 'Pic'
+  | 'FileCode'
+  | 'Slide'
+  | 'Book'
+  | 'Robot'
+  | 'Peoples'
+  | 'Time'
+  | 'Setting';
+
 export type NavigationItem = {
   id: string;
   group: NavigationGroupId;
   /** i18n key; resolved by the shell, never rendered raw. */
   labelKey: string;
-  /** `@icon-park/react` export name; mapped to a component by the shell. */
-  icon: string;
+  /** Icon name mapped to a component by the shell. */
+  icon: NavigationIconName;
   routeId: RouteId;
 };
 
