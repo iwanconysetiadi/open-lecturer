@@ -1,5 +1,5 @@
 import { Button, Dropdown, Input, Menu, Spin } from '@arco-design/web-react';
-import { ArrowUp, Brain, Down, FolderOpen, ListCheckbox, Paperclip, Right, Robot, Search } from '@icon-park/react';
+import { ArrowUp, Brain, Down, FolderOpen, ListCheckbox, Paperclip, Right, Search } from '@icon-park/react';
 import classNames from 'classnames';
 import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -18,6 +18,7 @@ import {
   setSelectedStudioProjectId,
 } from '@renderer/pages/visualization/studioPersistence';
 import { isMacOS } from '@renderer/utils/platform';
+import NoraAvatar from './NoraAvatar';
 import styles from './Home.module.css';
 
 function formatRelativeTime(value: number, locale: string): string {
@@ -240,7 +241,7 @@ const Home: React.FC = () => {
           <div className={styles.composer}>
             <div className={styles.composerHeading}>
               <span className={styles.noraIcon} aria-hidden='true'>
-                <Robot theme='outline' size='16' />
+                <NoraAvatar size={24} />
               </span>
               <span>{t('workspace.home.noraName')}</span>
             </div>
