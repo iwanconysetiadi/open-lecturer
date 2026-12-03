@@ -1,275 +1,479 @@
-type ActivityStep = {
+/**
+ * @license
+ * Copyright 2025 AionUi (aionui.com)
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+export type AcademicActivityCategory = 'research' | 'teaching' | 'analysis' | 'writing' | 'others';
+
+export type ActivityStep = {
   assistantId: string;
   skills: string[];
   approvalBefore?: boolean;
 };
 
-type AcademicActivity = {
-  id:
-    | 'analyze'
-    | 'assess'
-    | 'proposal'
-    | 'report'
-    | 'research'
-    | 'review'
-    | 'teach'
-    | 'writing'
-    | 'presentation'
-    | 'supervision'
-    | 'laboratory'
-    | 'curriculum'
-    | 'studentSupport'
-    | 'library'
-    | 'visualization'
-    | 'simulation'
-    | 'innovation'
-    | 'communityService'
-    | 'administration'
-    | 'development'
-    | 'projectManagement';
+export type AcademicActivity = {
+  id: string;
+  category: AcademicActivityCategory;
   steps: ActivityStep[];
   outputs: string[];
 };
 
-// Planning summaries follow the user's lecturer activity taxonomy.
-// These describe suggested paths, not executable commands or live task status.
+export const ACADEMIC_ACTIVITY_CATEGORIES: ReadonlyArray<{
+  id: AcademicActivityCategory;
+  labelKey: string;
+}> = [
+  { id: 'research', labelKey: 'workspace.home.quickStartCategoryResearch' },
+  { id: 'teaching', labelKey: 'workspace.home.quickStartCategoryTeaching' },
+  { id: 'analysis', labelKey: 'workspace.home.quickStartCategoryAnalysis' },
+  { id: 'writing', labelKey: 'workspace.home.quickStartCategoryWriting' },
+  { id: 'others', labelKey: 'workspace.home.quickStartCategoryOthers' },
+];
+
+// Each activity starts with Nora as the lead, followed by the specialists from
+// the activity map. Skills are the assistant-owned skills shown in the map.
 export const academicActivities: AcademicActivity[] = [
   {
-    id: 'analyze',
+    id: 'reviewPaper',
+    category: 'research',
     steps: [
-      { assistantId: 'excel-creator', skills: ['data-inspection', 'data-validation'] },
-      { assistantId: 'statistical-analysis', skills: ['analysis-plan'] },
-      {
-        assistantId: 'statistical-analysis',
-        skills: ['scientific-python', 'statistical-analysis', 'analysis-diagnostics'],
-        approvalBefore: true,
-      },
-      { assistantId: 'scientific-plotting', skills: ['scientific-plotting'] },
-      { assistantId: 'statistical-analysis', skills: ['result-interpretation', 'scientific-validation'] },
-    ],
-    outputs: ['analysis/data-validation.md', 'analysis/analysis.py', 'figures/', 'results.md'],
-  },
-  {
-    id: 'assess',
-    steps: [
-      { assistantId: 'word-form-creator', skills: ['assessment-blueprint'] },
-      { assistantId: 'word-form-creator', skills: ['question-design'] },
-      { assistantId: 'word-form-creator', skills: ['solution-check', 'rubric-design'] },
-      { assistantId: 'word-form-creator', skills: ['assessment-review'] },
-    ],
-    outputs: ['assessment-blueprint.md', 'questions.md', 'solutions.md', 'rubric.md'],
-  },
-  {
-    id: 'proposal',
-    steps: [
-      { assistantId: 'planning-with-files', skills: ['proposal-architecture', 'research-framing'] },
-      { assistantId: 'literature-review', skills: ['novelty-claim-review'] },
-      {
-        assistantId: 'research-methodology',
-        skills: ['methodology-design', 'methodology-audit'],
-        approvalBefore: true,
-      },
-      {
-        assistantId: 'planning-with-files',
-        skills: ['work-package-design', 'timeline-design', 'budget-rationale'],
-        approvalBefore: true,
-      },
-      { assistantId: 'academic-paper', skills: ['academic-writing', 'document-continuity'] },
-      { assistantId: 'research-methodology', skills: ['proposal-review'] },
-    ],
-    outputs: ['objectives.md', 'methodology.md', 'timeline.md', 'proposal-draft.md', 'proposal-review.md'],
-  },
-  {
-    id: 'report',
-    steps: [
-      { assistantId: 'academic-paper', skills: ['evidence-synthesis', 'results-to-findings'] },
-      { assistantId: 'research-methodology', skills: ['limitation-analysis'] },
-      { assistantId: 'planning-with-files', skills: ['recommendation-design'] },
-      { assistantId: 'academic-paper', skills: ['academic-writing', 'document-continuity', 'scientific-validation'] },
-    ],
-    outputs: ['evidence-index.md', 'findings.md', 'limitations.md', 'report-draft.md'],
-  },
-  {
-    id: 'research',
-    steps: [
-      { assistantId: 'planning-with-files', skills: ['research-framing'] },
-      { assistantId: 'literature-review', skills: ['literature-mapping', 'research-gap-analysis'] },
-      {
-        assistantId: 'research-methodology',
-        skills: ['research-question-design', 'hypothesis-design', 'methodology-design'],
-      },
-      {
-        assistantId: 'research-methodology',
-        skills: ['experimental-design', 'analysis-plan', 'methodology-audit'],
-        approvalBefore: true,
-      },
-      { assistantId: 'planning-with-files', skills: ['work-package-design', 'timeline-design'] },
-    ],
-    outputs: [
-      'research-questions.md',
-      'literature-map.md',
-      'research-design.md',
-      'analysis-plan.md',
-      'research-plan.md',
-    ],
-  },
-  {
-    id: 'review',
-    steps: [
-      { assistantId: 'reviewer-response', skills: ['scientific-review', 'evidence-check'] },
-      { assistantId: 'research-methodology', skills: ['methodology-audit', 'proposal-review'] },
-      { assistantId: 'reviewer-response', skills: ['revision', 'document-continuity'] },
-    ],
-    outputs: ['review-findings.md', 'revision-plan.md'],
-  },
-  {
-    id: 'teach',
-    steps: [
-      {
-        assistantId: 'learning-design',
-        skills: ['learning-objectives', 'concept-sequencing', 'material-architecture'],
-      },
-      { assistantId: 'word-creator', skills: ['lecture-notes-writing', 'worked-example'], approvalBefore: true },
-      { assistantId: 'ppt-creator', skills: ['slide-architecture', 'beamer-presentation'] },
-      { assistantId: 'word-form-creator', skills: ['question-design', 'solution-check'] },
-      { assistantId: 'learning-design', skills: ['pedagogical-review'] },
-    ],
-    outputs: ['learning-outcomes.md', 'outline.md', 'speaker-notes.md', 'questions.md'],
-  },
-  {
-    id: 'writing',
-    steps: [
-      { assistantId: 'academic-paper', skills: ['section-structure', 'scientific-argumentation'] },
-      { assistantId: 'academic-paper', skills: ['academic-writing', 'claim-evidence-alignment', 'revision'] },
-      { assistantId: 'latex-author', skills: ['reference-management', 'document-export'] },
-    ],
-    outputs: ['outline.md', 'manuscript.md', 'final/main.tex', 'final/main.pdf'],
-  },
-  {
-    id: 'presentation',
-    steps: [
-      { assistantId: 'ppt-creator', skills: ['slide-architecture'] },
-      { assistantId: 'morph-ppt', skills: ['scientific-argumentation', 'evidence-synthesis'] },
-      { assistantId: 'ppt-creator', skills: ['officecli-pptx', 'beamer-presentation'] },
-      { assistantId: 'morph-ppt', skills: ['limitation-analysis'] },
-    ],
-    outputs: ['slide-map.md', 'speaker-notes.md', 'deck.pptx', 'slides.tex'],
-  },
-  {
-    id: 'supervision',
-    steps: [
-      { assistantId: 'planning-with-files', skills: ['research-framing', 'work-package-design'] },
-      { assistantId: 'research-methodology', skills: ['methodology-audit'] },
-      { assistantId: 'academic-paper', skills: ['revision', 'document-continuity'] },
-      { assistantId: 'planning-with-files', skills: ['timeline-design', 'recommendation-design'] },
-    ],
-    outputs: ['supervision-notes.md', 'progress-review.md', 'next-actions.md'],
-  },
-  {
-    id: 'laboratory',
-    steps: [
-      { assistantId: 'lab-manual', skills: ['experimental-design'] },
-      { assistantId: 'lab-manual', skills: ['measurement-uncertainty', 'data-validation'], approvalBefore: true },
-      { assistantId: 'lab-manual', skills: ['analysis-plan', 'exercise-design'] },
-      { assistantId: 'word-form-creator', skills: ['rubric-design', 'assessment-review'] },
-    ],
-    outputs: ['lab-manual.md', 'calibration-plan.md', 'worksheet.md', 'lab-rubric.md'],
-  },
-  {
-    id: 'curriculum',
-    steps: [
-      { assistantId: 'learning-design', skills: ['learning-objectives', 'content-map'] },
-      { assistantId: 'learning-design', skills: ['concept-sequencing', 'lesson-outline', 'timeline-design'] },
-      { assistantId: 'word-form-creator', skills: ['assessment-blueprint'] },
-      { assistantId: 'learning-design', skills: ['pedagogical-review'] },
-    ],
-    outputs: ['outcome-map.md', 'course-mapping.md', 'semester-plan.md'],
-  },
-  {
-    id: 'studentSupport',
-    steps: [
-      { assistantId: 'learning-design', skills: ['misconception-check', 'learning-objectives'] },
-      { assistantId: 'word-creator', skills: ['worked-example'] },
-      { assistantId: 'learning-design', skills: ['lesson-outline', 'pedagogical-review'] },
-    ],
-    outputs: ['learning-needs.md', 'learning-plan.md', 'mentoring-notes.md'],
-  },
-  {
-    id: 'library',
-    steps: [
-      { assistantId: 'zotero-references', skills: ['reference-management'] },
+      { assistantId: 'open-lecturer-assistant', skills: [] },
       { assistantId: 'research-reader', skills: ['paper-reading', 'evidence-check'] },
-      { assistantId: 'literature-review', skills: ['literature-mapping', 'evidence-synthesis'] },
+      { assistantId: 'literature-review', skills: ['literature-mapping', 'research-gap-analysis'] },
+      { assistantId: 'zotero-references', skills: ['reference-management', 'literature-mapping'] },
     ],
-    outputs: ['references.bib', 'reading-notes.md', 'literature-map.md'],
+    outputs: ['paper-review.md', 'evidence-notes.md'],
   },
   {
-    id: 'visualization',
+    id: 'literatureReview',
+    category: 'research',
     steps: [
-      { assistantId: 'scientific-plotting', skills: ['data-inspection', 'scientific-plotting'] },
-      { assistantId: 'beautiful-mermaid', skills: ['mermaid', 'scientific-validation'] },
+      { assistantId: 'open-lecturer-assistant', skills: [] },
+      { assistantId: 'literature-review', skills: ['literature-mapping', 'research-gap-analysis'] },
+      { assistantId: 'research-reader', skills: ['paper-reading', 'evidence-check'] },
+      { assistantId: 'zotero-references', skills: ['reference-management', 'literature-mapping'] },
     ],
-    outputs: ['figure-plan.md', 'figures/', 'diagram.mmd'],
+    outputs: ['literature-map.md', 'synthesis.md'],
   },
   {
-    id: 'simulation',
+    id: 'researchGap',
+    category: 'research',
     steps: [
-      { assistantId: 'research-methodology', skills: ['methodology-design', 'analysis-plan'] },
-      {
-        assistantId: 'statistical-analysis',
-        skills: ['scientific-python', 'numerical-modeling'],
-        approvalBefore: true,
-      },
-      { assistantId: 'statistical-analysis', skills: ['analysis-diagnostics', 'scientific-validation'] },
-      { assistantId: 'scientific-plotting', skills: ['scientific-plotting'] },
+      { assistantId: 'open-lecturer-assistant', skills: [] },
+      { assistantId: 'literature-review', skills: ['literature-mapping', 'research-gap-analysis'] },
+      { assistantId: 'research-reader', skills: ['paper-reading', 'evidence-check'] },
+      { assistantId: 'research-methodology', skills: ['methodology-design', 'research-gap-analysis'] },
     ],
-    outputs: ['model-plan.md', 'simulation.py', 'validation.md', 'figures/'],
+    outputs: ['gap-analysis.md', 'research-questions.md'],
   },
   {
-    id: 'innovation',
+    id: 'planResearch',
+    category: 'research',
     steps: [
+      { assistantId: 'open-lecturer-assistant', skills: [] },
       { assistantId: 'planning-with-files', skills: ['research-framing', 'work-package-design'] },
-      { assistantId: 'beautiful-mermaid', skills: ['mermaid', 'scientific-validation'] },
-      { assistantId: 'academic-paper', skills: ['section-structure', 'claim-evidence-alignment'] },
-      { assistantId: 'planning-with-files', skills: ['timeline-design'] },
+      { assistantId: 'research-methodology', skills: ['methodology-design', 'research-gap-analysis'] },
     ],
-    outputs: ['invention-notes.md', 'prototype-documentation.md', 'technology-roadmap.md'],
+    outputs: ['research-plan.md', 'timeline.md'],
+  },
+  {
+    id: 'researchMethodology',
+    category: 'research',
+    steps: [
+      { assistantId: 'open-lecturer-assistant', skills: [] },
+      { assistantId: 'research-methodology', skills: ['methodology-design', 'research-gap-analysis'] },
+      { assistantId: 'planning-with-files', skills: ['research-framing', 'work-package-design'] },
+      { assistantId: 'statistical-analysis', skills: ['statistical-analysis', 'analysis-plan'] },
+    ],
+    outputs: ['methodology.md', 'analysis-plan.md'],
+  },
+  {
+    id: 'researchProposal',
+    category: 'research',
+    steps: [
+      { assistantId: 'open-lecturer-assistant', skills: [] },
+      { assistantId: 'planning-with-files', skills: ['research-framing', 'work-package-design'] },
+      { assistantId: 'research-methodology', skills: ['methodology-design', 'research-gap-analysis'] },
+      { assistantId: 'academic-paper', skills: ['academic-writing', 'section-structure'] },
+    ],
+    outputs: ['proposal.md', 'budget.md'],
+  },
+  {
+    id: 'manageReferences',
+    category: 'research',
+    steps: [
+      { assistantId: 'open-lecturer-assistant', skills: [] },
+      { assistantId: 'zotero-references', skills: ['reference-management', 'literature-mapping'] },
+      { assistantId: 'research-reader', skills: ['paper-reading', 'evidence-check'] },
+      { assistantId: 'literature-review', skills: ['literature-mapping', 'research-gap-analysis'] },
+    ],
+    outputs: ['references.bib', 'citation-check.md'],
+  },
+  {
+    id: 'reviewResearchWork',
+    category: 'research',
+    steps: [
+      { assistantId: 'open-lecturer-assistant', skills: [] },
+      { assistantId: 'reviewer-response', skills: ['revision', 'scientific-review'] },
+      { assistantId: 'research-methodology', skills: ['methodology-design', 'research-gap-analysis'] },
+      { assistantId: 'academic-paper', skills: ['academic-writing', 'section-structure'] },
+    ],
+    outputs: ['review-report.md', 'revision-plan.md'],
+  },
+  {
+    id: 'designCourse',
+    category: 'teaching',
+    steps: [
+      { assistantId: 'open-lecturer-assistant', skills: [] },
+      { assistantId: 'learning-design', skills: ['learning-objectives', 'lesson-outline'] },
+      { assistantId: 'word-creator', skills: ['lecture-notes-writing', 'chapter-outline'] },
+      { assistantId: 'word-form-creator', skills: ['assessment-blueprint', 'question-design'] },
+    ],
+    outputs: ['course-outcomes.md', 'rps.md'],
+  },
+  {
+    id: 'lectureNotes',
+    category: 'teaching',
+    steps: [
+      { assistantId: 'open-lecturer-assistant', skills: [] },
+      { assistantId: 'word-creator', skills: ['lecture-notes-writing', 'chapter-outline'] },
+      { assistantId: 'learning-design', skills: ['learning-objectives', 'lesson-outline'] },
+    ],
+    outputs: ['lecture-notes.md', 'examples.md'],
+  },
+  {
+    id: 'lectureSlides',
+    category: 'teaching',
+    steps: [
+      { assistantId: 'open-lecturer-assistant', skills: [] },
+      { assistantId: 'ppt-creator', skills: ['slide-architecture', 'officecli-pptx'] },
+      { assistantId: 'word-creator', skills: ['lecture-notes-writing', 'chapter-outline'] },
+      { assistantId: 'beautiful-mermaid', skills: ['mermaid', 'content-map'] },
+    ],
+    outputs: ['lecture-deck.pptx', 'speaker-notes.md'],
+  },
+  {
+    id: 'designAssessment',
+    category: 'teaching',
+    steps: [
+      { assistantId: 'open-lecturer-assistant', skills: [] },
+      { assistantId: 'word-form-creator', skills: ['assessment-blueprint', 'question-design'] },
+      { assistantId: 'learning-design', skills: ['learning-objectives', 'lesson-outline'] },
+    ],
+    outputs: ['assessment-blueprint.md', 'rubric.md'],
+  },
+  {
+    id: 'questionBank',
+    category: 'teaching',
+    steps: [
+      { assistantId: 'open-lecturer-assistant', skills: [] },
+      { assistantId: 'word-form-creator', skills: ['assessment-blueprint', 'question-design'] },
+      { assistantId: 'learning-design', skills: ['learning-objectives', 'lesson-outline'] },
+    ],
+    outputs: ['question-bank.md', 'answer-key.md'],
+  },
+  {
+    id: 'labManual',
+    category: 'teaching',
+    steps: [
+      { assistantId: 'open-lecturer-assistant', skills: [] },
+      { assistantId: 'lab-manual', skills: ['experimental-design', 'measurement-uncertainty'] },
+      { assistantId: 'learning-design', skills: ['learning-objectives', 'lesson-outline'] },
+      { assistantId: 'beautiful-mermaid', skills: ['mermaid', 'content-map'] },
+    ],
+    outputs: ['lab-manual.md', 'worksheet.md'],
+  },
+  {
+    id: 'teachingDiagram',
+    category: 'teaching',
+    steps: [
+      { assistantId: 'open-lecturer-assistant', skills: [] },
+      { assistantId: 'beautiful-mermaid', skills: ['mermaid', 'content-map'] },
+      { assistantId: 'word-creator', skills: ['lecture-notes-writing', 'chapter-outline'] },
+      { assistantId: 'ppt-creator', skills: ['slide-architecture', 'officecli-pptx'] },
+    ],
+    outputs: ['concept-map.mmd', 'diagram.png'],
+  },
+  {
+    id: 'teachingPresentation',
+    category: 'teaching',
+    steps: [
+      { assistantId: 'open-lecturer-assistant', skills: [] },
+      { assistantId: 'morph-ppt', skills: ['scientific-argumentation', 'evidence-synthesis'] },
+      { assistantId: 'scientific-plotting', skills: ['scientific-plotting', 'data-inspection'] },
+      { assistantId: 'beautiful-mermaid', skills: ['mermaid', 'content-map'] },
+    ],
+    outputs: ['talk-outline.md', 'slides.pptx'],
+  },
+  {
+    id: 'inspectDataset',
+    category: 'analysis',
+    steps: [
+      { assistantId: 'open-lecturer-assistant', skills: [] },
+      { assistantId: 'excel-creator', skills: ['data-inspection', 'data-validation'] },
+      { assistantId: 'statistical-analysis', skills: ['statistical-analysis', 'analysis-plan'] },
+    ],
+    outputs: ['data-profile.md', 'validation.md'],
+  },
+  {
+    id: 'cleanData',
+    category: 'analysis',
+    steps: [
+      { assistantId: 'open-lecturer-assistant', skills: [] },
+      { assistantId: 'excel-creator', skills: ['data-inspection', 'data-validation'] },
+      { assistantId: 'statistical-analysis', skills: ['statistical-analysis', 'analysis-plan'] },
+    ],
+    outputs: ['cleaned-data.csv', 'cleaning-log.md'],
+  },
+  {
+    id: 'statisticalAnalysis',
+    category: 'analysis',
+    steps: [
+      { assistantId: 'open-lecturer-assistant', skills: [] },
+      { assistantId: 'statistical-analysis', skills: ['statistical-analysis', 'analysis-plan'] },
+      { assistantId: 'excel-creator', skills: ['data-inspection', 'data-validation'] },
+      { assistantId: 'research-methodology', skills: ['methodology-design', 'research-gap-analysis'] },
+    ],
+    outputs: ['statistics.md', 'analysis.py'],
+  },
+  {
+    id: 'analyzeExperiment',
+    category: 'analysis',
+    steps: [
+      { assistantId: 'open-lecturer-assistant', skills: [] },
+      { assistantId: 'statistical-analysis', skills: ['statistical-analysis', 'analysis-plan'] },
+      { assistantId: 'research-methodology', skills: ['methodology-design', 'research-gap-analysis'] },
+      { assistantId: 'excel-creator', skills: ['data-inspection', 'data-validation'] },
+    ],
+    outputs: ['experiment-analysis.md', 'diagnostics.md'],
+  },
+  {
+    id: 'fitModel',
+    category: 'analysis',
+    steps: [
+      { assistantId: 'open-lecturer-assistant', skills: [] },
+      { assistantId: 'statistical-analysis', skills: ['statistical-analysis', 'analysis-plan'] },
+      { assistantId: 'scientific-plotting', skills: ['scientific-plotting', 'data-inspection'] },
+      { assistantId: 'excel-creator', skills: ['data-inspection', 'data-validation'] },
+    ],
+    outputs: ['model-fit.md', 'fit.py'],
+  },
+  {
+    id: 'scientificFigure',
+    category: 'analysis',
+    steps: [
+      { assistantId: 'open-lecturer-assistant', skills: [] },
+      { assistantId: 'scientific-plotting', skills: ['scientific-plotting', 'data-inspection'] },
+      { assistantId: 'excel-creator', skills: ['data-inspection', 'data-validation'] },
+    ],
+    outputs: ['figure.svg', 'figure-notes.md'],
+  },
+  {
+    id: 'technicalDiagram',
+    category: 'analysis',
+    steps: [
+      { assistantId: 'open-lecturer-assistant', skills: [] },
+      { assistantId: 'beautiful-mermaid', skills: ['mermaid', 'content-map'] },
+      { assistantId: 'research-methodology', skills: ['methodology-design', 'research-gap-analysis'] },
+    ],
+    outputs: ['diagram.mmd', 'diagram.png'],
+  },
+  {
+    id: 'researchDashboard',
+    category: 'analysis',
+    steps: [
+      { assistantId: 'open-lecturer-assistant', skills: [] },
+      { assistantId: 'dashboard-creator', skills: ['officecli-data-dashboard', 'results-to-findings'] },
+      { assistantId: 'excel-creator', skills: ['data-inspection', 'data-validation'] },
+      { assistantId: 'scientific-plotting', skills: ['scientific-plotting', 'data-inspection'] },
+    ],
+    outputs: ['dashboard.xlsx', 'summary.md'],
+  },
+  {
+    id: 'interpretResults',
+    category: 'analysis',
+    steps: [
+      { assistantId: 'open-lecturer-assistant', skills: [] },
+      { assistantId: 'statistical-analysis', skills: ['statistical-analysis', 'analysis-plan'] },
+      { assistantId: 'research-methodology', skills: ['methodology-design', 'research-gap-analysis'] },
+      { assistantId: 'scientific-plotting', skills: ['scientific-plotting', 'data-inspection'] },
+    ],
+    outputs: ['interpretation.md', 'limitations.md'],
+  },
+  {
+    id: 'writeManuscript',
+    category: 'writing',
+    steps: [
+      { assistantId: 'open-lecturer-assistant', skills: [] },
+      { assistantId: 'academic-paper', skills: ['academic-writing', 'section-structure'] },
+      { assistantId: 'zotero-references', skills: ['reference-management', 'literature-mapping'] },
+      { assistantId: 'latex-author', skills: ['document-export', 'reference-management'] },
+    ],
+    outputs: ['manuscript.md', 'references.bib'],
+  },
+  {
+    id: 'reviseManuscript',
+    category: 'writing',
+    steps: [
+      { assistantId: 'open-lecturer-assistant', skills: [] },
+      { assistantId: 'academic-paper', skills: ['academic-writing', 'section-structure'] },
+      { assistantId: 'reviewer-response', skills: ['revision', 'scientific-review'] },
+      { assistantId: 'zotero-references', skills: ['reference-management', 'literature-mapping'] },
+    ],
+    outputs: ['revised-manuscript.md', 'revision-notes.md'],
+  },
+  {
+    id: 'thesisSection',
+    category: 'writing',
+    steps: [
+      { assistantId: 'open-lecturer-assistant', skills: [] },
+      { assistantId: 'academic-paper', skills: ['academic-writing', 'section-structure'] },
+      { assistantId: 'zotero-references', skills: ['reference-management', 'literature-mapping'] },
+      { assistantId: 'latex-author', skills: ['document-export', 'reference-management'] },
+    ],
+    outputs: ['chapter.md', 'citations.bib'],
+  },
+  {
+    id: 'technicalReport',
+    category: 'writing',
+    steps: [
+      { assistantId: 'open-lecturer-assistant', skills: [] },
+      { assistantId: 'academic-paper', skills: ['academic-writing', 'section-structure'] },
+      { assistantId: 'scientific-plotting', skills: ['scientific-plotting', 'data-inspection'] },
+      { assistantId: 'beautiful-mermaid', skills: ['mermaid', 'content-map'] },
+    ],
+    outputs: ['report.md', 'figures/'],
+  },
+  {
+    id: 'proposalDocument',
+    category: 'writing',
+    steps: [
+      { assistantId: 'open-lecturer-assistant', skills: [] },
+      { assistantId: 'planning-with-files', skills: ['research-framing', 'work-package-design'] },
+      { assistantId: 'academic-paper', skills: ['academic-writing', 'section-structure'] },
+      { assistantId: 'research-methodology', skills: ['methodology-design', 'research-gap-analysis'] },
+    ],
+    outputs: ['proposal.docx', 'budget.xlsx'],
+  },
+  {
+    id: 'latexWriting',
+    category: 'writing',
+    steps: [
+      { assistantId: 'open-lecturer-assistant', skills: [] },
+      { assistantId: 'latex-author', skills: ['document-export', 'reference-management'] },
+      { assistantId: 'academic-paper', skills: ['academic-writing', 'section-structure'] },
+      { assistantId: 'zotero-references', skills: ['reference-management', 'literature-mapping'] },
+    ],
+    outputs: ['main.tex', 'main.pdf'],
+  },
+  {
+    id: 'citationBibliography',
+    category: 'writing',
+    steps: [
+      { assistantId: 'open-lecturer-assistant', skills: [] },
+      { assistantId: 'zotero-references', skills: ['reference-management', 'literature-mapping'] },
+      { assistantId: 'latex-author', skills: ['document-export', 'reference-management'] },
+      { assistantId: 'academic-paper', skills: ['academic-writing', 'section-structure'] },
+    ],
+    outputs: ['references.bib', 'citation-audit.md'],
+  },
+  {
+    id: 'respondReviewers',
+    category: 'writing',
+    steps: [
+      { assistantId: 'open-lecturer-assistant', skills: [] },
+      { assistantId: 'reviewer-response', skills: ['revision', 'scientific-review'] },
+      { assistantId: 'academic-paper', skills: ['academic-writing', 'section-structure'] },
+      { assistantId: 'research-methodology', skills: ['methodology-design', 'research-gap-analysis'] },
+    ],
+    outputs: ['response-letter.md', 'revision-plan.md'],
+  },
+  {
+    id: 'scientificPresentation',
+    category: 'writing',
+    steps: [
+      { assistantId: 'open-lecturer-assistant', skills: [] },
+      { assistantId: 'morph-ppt', skills: ['scientific-argumentation', 'evidence-synthesis'] },
+      { assistantId: 'scientific-plotting', skills: ['scientific-plotting', 'data-inspection'] },
+      { assistantId: 'beautiful-mermaid', skills: ['mermaid', 'content-map'] },
+    ],
+    outputs: ['slides.pptx', 'speaker-notes.md'],
+  },
+  {
+    id: 'projectPlanning',
+    category: 'others',
+    steps: [
+      { assistantId: 'open-lecturer-assistant', skills: [] },
+      { assistantId: 'planning-with-files', skills: ['research-framing', 'work-package-design'] },
+    ],
+    outputs: ['project-plan.md', 'milestones.md'],
+  },
+  {
+    id: 'projectRoadmap',
+    category: 'others',
+    steps: [
+      { assistantId: 'open-lecturer-assistant', skills: [] },
+      { assistantId: 'planning-with-files', skills: ['research-framing', 'work-package-design'] },
+      { assistantId: 'dashboard-creator', skills: ['officecli-data-dashboard', 'results-to-findings'] },
+    ],
+    outputs: ['roadmap.md', 'dependency-map.md'],
+  },
+  {
+    id: 'academicAdministration',
+    category: 'others',
+    steps: [
+      { assistantId: 'open-lecturer-assistant', skills: [] },
+      { assistantId: 'academic-paper', skills: ['academic-writing', 'section-structure'] },
+    ],
+    outputs: ['meeting-notes.md', 'workload.xlsx'],
+  },
+  {
+    id: 'supervisionSupport',
+    category: 'others',
+    steps: [
+      { assistantId: 'open-lecturer-assistant', skills: [] },
+      { assistantId: 'learning-design', skills: ['learning-objectives', 'lesson-outline'] },
+      { assistantId: 'planning-with-files', skills: ['research-framing', 'work-package-design'] },
+    ],
+    outputs: ['supervision-plan.md', 'progress-review.md'],
+  },
+  {
+    id: 'innovationIp',
+    category: 'others',
+    steps: [
+      { assistantId: 'open-lecturer-assistant', skills: [] },
+      { assistantId: 'beautiful-mermaid', skills: ['mermaid', 'content-map'] },
+      { assistantId: 'planning-with-files', skills: ['research-framing', 'work-package-design'] },
+      { assistantId: 'academic-paper', skills: ['academic-writing', 'section-structure'] },
+    ],
+    outputs: ['invention-disclosure.md', 'ip-roadmap.md'],
   },
   {
     id: 'communityService',
+    category: 'others',
     steps: [
-      { assistantId: 'planning-with-files', skills: ['work-package-design', 'timeline-design'] },
+      { assistantId: 'open-lecturer-assistant', skills: [] },
       { assistantId: 'learning-design', skills: ['learning-objectives', 'lesson-outline'] },
-      { assistantId: 'word-creator', skills: ['lecture-notes-writing', 'worked-example'] },
-      { assistantId: 'academic-paper', skills: ['evidence-synthesis', 'results-to-findings'] },
+      { assistantId: 'academic-paper', skills: ['academic-writing', 'section-structure'] },
     ],
-    outputs: ['outreach-plan.md', 'training-material.md', 'impact-report.md'],
+    outputs: ['outreach-plan.md', 'impact-report.md'],
   },
   {
-    id: 'administration',
-    steps: [
-      { assistantId: 'planning-with-files', skills: ['document-continuity', 'work-package-design'] },
-      { assistantId: 'academic-paper', skills: ['evidence-synthesis', 'section-structure', 'academic-writing'] },
-      { assistantId: 'excel-creator', skills: ['officecli-xlsx', 'data-validation'] },
-    ],
-    outputs: ['meeting-notes.md', 'evidence-index.md', 'workload-records.xlsx'],
+    id: 'configureOpenLecturer',
+    category: 'others',
+    steps: [{ assistantId: 'open-lecturer-assistant', skills: ['open-lecturer-config'] }],
+    outputs: ['settings-summary.md'],
   },
   {
-    id: 'development',
-    steps: [
-      { assistantId: 'planning-with-files', skills: ['recommendation-design', 'timeline-design'] },
-      { assistantId: 'academic-paper', skills: ['academic-writing', 'document-continuity'] },
-      { assistantId: 'morph-ppt', skills: ['slide-architecture'] },
-    ],
-    outputs: ['development-plan.md', 'academic-portfolio.md', 'conference-plan.md'],
+    id: 'configureAssistants',
+    category: 'others',
+    steps: [{ assistantId: 'open-lecturer-assistant', skills: ['open-lecturer-config'] }],
+    outputs: ['assistant-config.md'],
   },
   {
-    id: 'projectManagement',
-    steps: [
-      { assistantId: 'planning-with-files', skills: ['work-package-design', 'timeline-design'] },
-      { assistantId: 'planning-with-files', skills: ['document-continuity', 'recommendation-design'] },
-      { assistantId: 'dashboard-creator', skills: ['officecli-data-dashboard', 'results-to-findings'] },
-    ],
-    outputs: ['milestones.md', 'decision-log.md', 'risk-register.md', 'deliverables.md'],
+    id: 'troubleshootIntegration',
+    category: 'others',
+    steps: [{ assistantId: 'open-lecturer-assistant', skills: ['open-lecturer-troubleshooting'] }],
+    outputs: ['diagnosis.md'],
   },
 ];

@@ -1,7 +1,6 @@
 import {
   Book,
   BookOne,
-  Brain,
   ChartLine,
   CheckOne,
   EditName,
@@ -10,56 +9,25 @@ import {
   Lightning,
   ListCheckbox,
   Peoples,
+  Pic,
+  Robot,
   Slide,
-  Table,
-  User,
 } from '@icon-park/react';
 import React from 'react';
-import { academicActivities } from '@renderer/pages/settings/SkillsSettings/academicActivities';
+import {
+  academicActivities,
+  ACADEMIC_ACTIVITY_CATEGORIES,
+  type AcademicActivityCategory,
+} from '@renderer/pages/settings/SkillsSettings/academicActivities';
 import { NORA_ASSISTANT_ID } from './createActivityTeam';
 import styles from './Home.module.css';
 
-type ActivityId = (typeof academicActivities)[number]['id'];
-
-export type QuickStartCategoryId = 'research' | 'teaching' | 'analysis' | 'writing' | 'others';
+export type QuickStartCategoryId = AcademicActivityCategory;
 
 export type QuickStartCategory = {
   id: QuickStartCategoryId;
   labelKey: string;
-  activityIds: ActivityId[];
-  /** Shared icon tint for every activity in this category. */
   tone: string;
-};
-
-const ACTIVITY_ICONS: Record<ActivityId, React.ReactNode> = {
-  analyze: <ChartLine theme='outline' size='20' />,
-  assess: <CheckOne theme='outline' size='20' />,
-  proposal: <FolderOpen theme='outline' size='20' />,
-  report: <EditName theme='outline' size='20' />,
-  research: <Experiment theme='outline' size='20' />,
-  review: <CheckOne theme='outline' size='20' />,
-  teach: <BookOne theme='outline' size='20' />,
-  writing: <EditName theme='outline' size='20' />,
-  presentation: <Slide theme='outline' size='20' />,
-  supervision: <Peoples theme='outline' size='20' />,
-  laboratory: <Experiment theme='outline' size='20' />,
-  curriculum: <Book theme='outline' size='20' />,
-  studentSupport: <User theme='outline' size='20' />,
-  library: <Book theme='outline' size='20' />,
-  visualization: <ChartLine theme='outline' size='20' />,
-  simulation: <Brain theme='outline' size='20' />,
-  innovation: <Lightning theme='outline' size='20' />,
-  communityService: <Peoples theme='outline' size='20' />,
-  administration: <ListCheckbox theme='outline' size='20' />,
-  development: <BookOne theme='outline' size='20' />,
-  projectManagement: <Table theme='outline' size='20' />,
-};
-
-// Two activity labels are phrased for the Quick Start context while keeping the
-// activity map examples and assistant assignments unchanged.
-const TITLE_KEY_OVERRIDES: Partial<Record<ActivityId, string>> = {
-  library: 'workspace.home.quickStartReferenceTitle',
-  development: 'workspace.home.quickStartProfessionalDocumentsTitle',
 };
 
 export type QuickStartItem = {
@@ -71,61 +39,73 @@ export type QuickStartItem = {
   assistantIds?: string[];
 };
 
-const ACTIVITY_ITEMS = Object.fromEntries(
-  academicActivities.map((activity) => {
-    const assistantIds = Array.from(
-      new Set(activity.steps.map((step) => step.assistantId).filter((id) => id !== NORA_ASSISTANT_ID))
-    );
-    const item: QuickStartItem = {
-      id: activity.id,
-      titleKey: TITLE_KEY_OVERRIDES[activity.id] ?? `settings.skillsHub.activityMap.activities.${activity.id}`,
-      descKey: `settings.skillsHub.activityMap.examples.${activity.id}`,
-      assistantIds,
-      icon: ACTIVITY_ICONS[activity.id],
-    };
-    return [activity.id, item];
-  })
-) as Record<ActivityId, QuickStartItem>;
+const CATEGORY_TONES: Record<QuickStartCategoryId, string> = {
+  research: styles.qsBlue,
+  teaching: styles.qsTeal,
+  analysis: styles.qsOrange,
+  writing: styles.qsRed,
+  others: styles.qsNeutral,
+};
 
-const itemsFor = (...ids: ActivityId[]): QuickStartItem[] => ids.map((id) => ACTIVITY_ITEMS[id]);
+const CATEGORY_ICONS: Record<QuickStartCategoryId, React.ReactNode> = {
+  research: <Experiment theme='outline' size='20' />,
+  teaching: <BookOne theme='outline' size='20' />,
+  analysis: <ChartLine theme='outline' size='20' />,
+  writing: <EditName theme='outline' size='20' />,
+  others: <ListCheckbox theme='outline' size='20' />,
+};
 
-export const QUICK_START_CATEGORIES: QuickStartCategory[] = [
-  {
-    id: 'research',
-    labelKey: 'workspace.home.quickStartCategoryResearch',
-    activityIds: ['research', 'proposal', 'review', 'laboratory', 'supervision'],
-    tone: styles.qsBlue,
-  },
-  {
-    id: 'teaching',
-    labelKey: 'workspace.home.quickStartCategoryTeaching',
-    activityIds: ['teach', 'assess', 'curriculum', 'presentation', 'studentSupport'],
-    tone: styles.qsTeal,
-  },
-  {
-    id: 'analysis',
-    labelKey: 'workspace.home.quickStartCategoryAnalysis',
-    activityIds: ['analyze', 'visualization', 'simulation'],
-    tone: styles.qsOrange,
-  },
-  {
-    id: 'writing',
-    labelKey: 'workspace.home.quickStartCategoryWriting',
-    activityIds: ['writing', 'report', 'library', 'development'],
-    tone: styles.qsRed,
-  },
-  {
-    id: 'others',
-    labelKey: 'workspace.home.quickStartCategoryOthers',
-    activityIds: ['administration', 'communityService', 'innovation', 'projectManagement'],
-    tone: styles.qsNeutral,
-  },
-];
+const ACTIVITY_ICON_OVERRIDES: Record<string, React.ReactNode> = {
+  reviewPaper: <CheckOne theme='outline' size='20' />,
+  literatureReview: <Book theme='outline' size='20' />,
+  researchGap: <Book theme='outline' size='20' />,
+  planResearch: <FolderOpen theme='outline' size='20' />,
+  researchMethodology: <Experiment theme='outline' size='20' />,
+  researchProposal: <FolderOpen theme='outline' size='20' />,
+  manageReferences: <Book theme='outline' size='20' />,
+  reviewResearchWork: <CheckOne theme='outline' size='20' />,
+  lectureSlides: <Slide theme='outline' size='20' />,
+  teachingPresentation: <Slide theme='outline' size='20' />,
+  scientificPresentation: <Slide theme='outline' size='20' />,
+  technicalDiagram: <Pic theme='outline' size='20' />,
+  teachingDiagram: <Pic theme='outline' size='20' />,
+  supervisionSupport: <Peoples theme='outline' size='20' />,
+  communityService: <Peoples theme='outline' size='20' />,
+  innovationIp: <Lightning theme='outline' size='20' />,
+  configureOpenLecturer: <Robot theme='outline' size='20' />,
+  configureAssistants: <Robot theme='outline' size='20' />,
+  troubleshootIntegration: <Robot theme='outline' size='20' />,
+};
+
+const iconFor = (activityId: string, category: QuickStartCategoryId): React.ReactNode =>
+  ACTIVITY_ICON_OVERRIDES[activityId] ?? CATEGORY_ICONS[category];
+
+export const QUICK_START_CATEGORIES: QuickStartCategory[] = ACADEMIC_ACTIVITY_CATEGORIES.map((category) => ({
+  id: category.id,
+  labelKey: category.labelKey,
+  tone: CATEGORY_TONES[category.id],
+}));
+
+const itemsFor = (category: QuickStartCategoryId): QuickStartItem[] =>
+  academicActivities
+    .filter((activity) => activity.category === category)
+    .map((activity) => {
+      const assistantIds = Array.from(
+        new Set(activity.steps.map((step) => step.assistantId).filter((id) => id !== NORA_ASSISTANT_ID))
+      );
+      return {
+        id: activity.id,
+        titleKey: `settings.skillsHub.activityMap.activities.${activity.id}`,
+        descKey: `settings.skillsHub.activityMap.examples.${activity.id}`,
+        assistantIds,
+        icon: iconFor(activity.id, category),
+      };
+    });
 
 export const QUICK_START_ITEMS_BY_CATEGORY: Record<QuickStartCategoryId, QuickStartItem[]> = {
-  research: itemsFor('research', 'proposal', 'review', 'laboratory', 'supervision'),
-  teaching: itemsFor('teach', 'assess', 'curriculum', 'presentation', 'studentSupport'),
-  analysis: itemsFor('analyze', 'visualization', 'simulation'),
-  writing: itemsFor('writing', 'report', 'library', 'development'),
-  others: itemsFor('administration', 'communityService', 'innovation', 'projectManagement'),
+  research: itemsFor('research'),
+  teaching: itemsFor('teaching'),
+  analysis: itemsFor('analysis'),
+  writing: itemsFor('writing'),
+  others: itemsFor('others'),
 };

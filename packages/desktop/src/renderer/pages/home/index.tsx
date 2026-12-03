@@ -22,7 +22,7 @@ import {
 } from '@renderer/pages/visualization/studioPersistence';
 import { isMacOS } from '@renderer/utils/platform';
 import { resolveAssistantAvatar } from '@renderer/utils/model/assistantAvatar';
-import { createActivityTeam, NORA_ASSISTANT_ID } from './createActivityTeam';
+import { createActivityTeam, NORA_ASSISTANT_ID, normalizeWorkspacePath } from './createActivityTeam';
 import NoraAvatar from './NoraAvatar';
 import {
   QUICK_START_CATEGORIES,
@@ -282,7 +282,7 @@ const Home: React.FC = () => {
 
   const activeProject = projects.find((project) => project.projectId === projectId);
   const activeProjectName = activeProject?.name ?? t('workspace.home.workspaceName');
-  const activeWorkspace = activeProject?.workspace ?? '';
+  const activeWorkspace = normalizeWorkspacePath(activeProject?.workspace ?? '');
 
   const composer = useGuidComposer({ preselectAssistantId: NORA_ASSISTANT_ID });
   const { input: guidInput } = composer;

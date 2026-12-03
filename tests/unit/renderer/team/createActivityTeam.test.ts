@@ -122,4 +122,17 @@ describe('createActivityTeam', () => {
       })
     ).rejects.toThrow('Team create failed');
   });
+
+  it('normalizes file URI workspaces before creating the team', async () => {
+    await createActivityTeam({
+      name: 'Optika',
+      assistantIds: ['research-methodology'],
+      assistants: [assistant(NORA_ASSISTANT_ID, 'Nora'), assistant('research-methodology', 'Methodology')],
+      locale: 'en-US',
+      userId: 'user-1',
+      workspace: 'file:///D:/Optika',
+    });
+
+    expect(createTeamInvokeMock).toHaveBeenCalledWith(expect.objectContaining({ workspace: 'D:\\Optika' }));
+  });
 });

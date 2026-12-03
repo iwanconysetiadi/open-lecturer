@@ -7,6 +7,24 @@ import { resolveAssistantName } from '@renderer/utils/model/assistantDisplay';
 
 export const NORA_ASSISTANT_ID = 'open-lecturer-assistant';
 
+/**
+ * Project workspaces arrive from the sidebar as `file://` URIs. Team creation
+ * and conversation creation expect a local filesystem path, so normalize here
+ * before crossing the bridge.
+ */
+export function normalizeWorkspacePath(workspace: string): string {
+  if (!workspace.startsWith('file://')) return workspace;
+  try {
+    const url = new URL(workspace);
+    const pathname = decodeURIComponent(url.pathname);
+    if (url.hostname) return `\\\\${url.hostname}${pathname.replaceAll('/', '\\')}`;
+    if (/^\/[A-Za-z]:/.test(pathname)) return pathname.slice(1).replaceAll('/', '\\');
+    return pathname;
+  } catch {
+    return workspace;
+  }
+}
+
 type CreateActivityTeamParams = {
   name: string;
   assistantIds: string[];
@@ -60,7 +78,7 @@ export async function createActivityTeam({
   const team = await ipcBridge.team.create.invoke({
     user_id: userId,
     name,
-    workspace,
+    workspace: normalizeWorkspacePath(workspace),
     workspace_mode: 'shared',
     agents,
   });

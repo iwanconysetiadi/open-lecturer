@@ -29,7 +29,7 @@ const ActivityMapPane: React.FC<ActivityMapPaneProps> = ({
 }) => {
   const { t, i18n } = useTranslation();
   const locale = resolveLocaleKey(i18n.language);
-  const [activityId, setActivityId] = useState('analyze');
+  const [activityId, setActivityId] = useState(academicActivities[0].id);
   const [selectedStep, setSelectedStep] = useState(0);
   const activity = academicActivities.find((item) => item.id === activityId) ?? academicActivities[0];
   const step = activity.steps[selectedStep] ?? activity.steps[0];
