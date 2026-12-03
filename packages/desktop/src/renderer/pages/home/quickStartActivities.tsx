@@ -27,35 +27,32 @@ export type QuickStartCategory = {
   id: QuickStartCategoryId;
   labelKey: string;
   activityIds: ActivityId[];
-};
-
-type ActivityVisual = {
-  icon: React.ReactNode;
+  /** Shared icon tint for every activity in this category. */
   tone: string;
 };
 
-const ACTIVITY_VISUALS: Record<ActivityId, ActivityVisual> = {
-  analyze: { icon: <ChartLine theme='outline' size='16' />, tone: styles.qsTeal },
-  assess: { icon: <CheckOne theme='outline' size='16' />, tone: styles.qsOrange },
-  proposal: { icon: <FolderOpen theme='outline' size='16' />, tone: styles.qsOrange },
-  report: { icon: <EditName theme='outline' size='16' />, tone: styles.qsBlue },
-  research: { icon: <Experiment theme='outline' size='16' />, tone: styles.qsTeal },
-  review: { icon: <CheckOne theme='outline' size='16' />, tone: styles.qsPurple },
-  teach: { icon: <BookOne theme='outline' size='16' />, tone: styles.qsBlue },
-  writing: { icon: <EditName theme='outline' size='16' />, tone: styles.qsBlue },
-  presentation: { icon: <Slide theme='outline' size='16' />, tone: styles.qsOrange },
-  supervision: { icon: <Peoples theme='outline' size='16' />, tone: styles.qsPurple },
-  laboratory: { icon: <Experiment theme='outline' size='16' />, tone: styles.qsTeal },
-  curriculum: { icon: <Book theme='outline' size='16' />, tone: styles.qsBlue },
-  studentSupport: { icon: <User theme='outline' size='16' />, tone: styles.qsPurple },
-  library: { icon: <Book theme='outline' size='16' />, tone: styles.qsOrange },
-  visualization: { icon: <ChartLine theme='outline' size='16' />, tone: styles.qsTeal },
-  simulation: { icon: <Brain theme='outline' size='16' />, tone: styles.qsBlue },
-  innovation: { icon: <Lightning theme='outline' size='16' />, tone: styles.qsOrange },
-  communityService: { icon: <Peoples theme='outline' size='16' />, tone: styles.qsTeal },
-  administration: { icon: <ListCheckbox theme='outline' size='16' />, tone: styles.qsPurple },
-  development: { icon: <BookOne theme='outline' size='16' />, tone: styles.qsBlue },
-  projectManagement: { icon: <Table theme='outline' size='16' />, tone: styles.qsTeal },
+const ACTIVITY_ICONS: Record<ActivityId, React.ReactNode> = {
+  analyze: <ChartLine theme='outline' size='20' />,
+  assess: <CheckOne theme='outline' size='20' />,
+  proposal: <FolderOpen theme='outline' size='20' />,
+  report: <EditName theme='outline' size='20' />,
+  research: <Experiment theme='outline' size='20' />,
+  review: <CheckOne theme='outline' size='20' />,
+  teach: <BookOne theme='outline' size='20' />,
+  writing: <EditName theme='outline' size='20' />,
+  presentation: <Slide theme='outline' size='20' />,
+  supervision: <Peoples theme='outline' size='20' />,
+  laboratory: <Experiment theme='outline' size='20' />,
+  curriculum: <Book theme='outline' size='20' />,
+  studentSupport: <User theme='outline' size='20' />,
+  library: <Book theme='outline' size='20' />,
+  visualization: <ChartLine theme='outline' size='20' />,
+  simulation: <Brain theme='outline' size='20' />,
+  innovation: <Lightning theme='outline' size='20' />,
+  communityService: <Peoples theme='outline' size='20' />,
+  administration: <ListCheckbox theme='outline' size='20' />,
+  development: <BookOne theme='outline' size='20' />,
+  projectManagement: <Table theme='outline' size='20' />,
 };
 
 // Two activity labels are phrased for the Quick Start context while keeping the
@@ -70,7 +67,6 @@ export type QuickStartItem = {
   titleKey: string;
   descKey: string;
   icon: React.ReactNode;
-  tone: string;
   /** Distinct activity assistants; Nora is added as the team leader. */
   assistantIds?: string[];
 };
@@ -80,14 +76,12 @@ const ACTIVITY_ITEMS = Object.fromEntries(
     const assistantIds = Array.from(
       new Set(activity.steps.map((step) => step.assistantId).filter((id) => id !== NORA_ASSISTANT_ID))
     );
-    const visual = ACTIVITY_VISUALS[activity.id];
     const item: QuickStartItem = {
       id: activity.id,
       titleKey: TITLE_KEY_OVERRIDES[activity.id] ?? `settings.skillsHub.activityMap.activities.${activity.id}`,
       descKey: `settings.skillsHub.activityMap.examples.${activity.id}`,
       assistantIds,
-      icon: visual.icon,
-      tone: visual.tone,
+      icon: ACTIVITY_ICONS[activity.id],
     };
     return [activity.id, item];
   })
@@ -100,26 +94,31 @@ export const QUICK_START_CATEGORIES: QuickStartCategory[] = [
     id: 'research',
     labelKey: 'workspace.home.quickStartCategoryResearch',
     activityIds: ['research', 'proposal', 'review', 'laboratory', 'supervision'],
+    tone: styles.qsBlue,
   },
   {
     id: 'teaching',
     labelKey: 'workspace.home.quickStartCategoryTeaching',
     activityIds: ['teach', 'assess', 'curriculum', 'presentation', 'studentSupport'],
+    tone: styles.qsTeal,
   },
   {
     id: 'analysis',
     labelKey: 'workspace.home.quickStartCategoryAnalysis',
     activityIds: ['analyze', 'visualization', 'simulation'],
+    tone: styles.qsOrange,
   },
   {
     id: 'writing',
     labelKey: 'workspace.home.quickStartCategoryWriting',
     activityIds: ['writing', 'report', 'library', 'development'],
+    tone: styles.qsPurple,
   },
   {
     id: 'others',
     labelKey: 'workspace.home.quickStartCategoryOthers',
     activityIds: ['administration', 'communityService', 'innovation', 'projectManagement'],
+    tone: styles.qsNeutral,
   },
 ];
 

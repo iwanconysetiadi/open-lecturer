@@ -220,12 +220,13 @@ const QuickStartAvatar: React.FC<{ assistant: Assistant }> = ({ assistant }) => 
 type QuickStartRowProps = {
   item: QuickStartItem;
   assistants: Assistant[];
+  tone: string;
   creating: boolean;
   disabled: boolean;
   onActivate: () => void;
 };
 
-const QuickStartRow: React.FC<QuickStartRowProps> = ({ item, assistants, creating, disabled, onActivate }) => {
+const QuickStartRow: React.FC<QuickStartRowProps> = ({ item, assistants, tone, creating, disabled, onActivate }) => {
   const { t } = useTranslation();
   const activate = () => {
     if (!disabled && !creating) onActivate();
@@ -250,7 +251,7 @@ const QuickStartRow: React.FC<QuickStartRowProps> = ({ item, assistants, creatin
         }
       }}
     >
-      <span className={classNames(styles.quickStartIcon, item.tone)}>{creating ? <Spin size={14} /> : item.icon}</span>
+      <span className={classNames(styles.quickStartIcon, tone)}>{creating ? <Spin size={16} /> : item.icon}</span>
       <span className={styles.quickStartCopy}>
         <span className={styles.quickStartTitle}>{t(item.titleKey)}</span>
         <span className={styles.quickStartDesc}>{t(item.descKey)}</span>
@@ -305,6 +306,9 @@ const Home: React.FC = () => {
   const recentConversations = conversations.slice(0, 3);
   const initials = initialsFor(user?.username);
   const quickStartItems = QUICK_START_ITEMS_BY_CATEGORY[quickStartCategory];
+  const quickStartTone =
+    QUICK_START_CATEGORIES.find((category) => category.id === quickStartCategory)?.tone ??
+    QUICK_START_CATEGORIES[0].tone;
 
   const runQuickStart = async (item: QuickStartItem) => {
     if (creatingActivityId || !item.assistantIds?.length) return;
@@ -461,6 +465,7 @@ const Home: React.FC = () => {
                     key={item.id}
                     item={item}
                     assistants={composer.agentSelection.assistants}
+                    tone={quickStartTone}
                     creating={creatingActivityId === item.id}
                     disabled={Boolean(creatingActivityId) && creatingActivityId !== item.id}
                     onActivate={() => void runQuickStart(item)}

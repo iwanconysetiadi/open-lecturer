@@ -521,12 +521,12 @@
 
 .quickStartIcon {
   display: flex;
-  width: 30px;
-  height: 30px;
+  width: 32px;
+  height: 32px;
   flex: 0 0 auto;
   align-items: center;
   justify-content: center;
-  border-radius: 8px;
+  border-radius: 9px;
 }
 
 .quickStartCopy {
@@ -596,8 +596,8 @@
 }
 
 .qsPurple {
-  background: color-mix(in srgb, var(--primary) 10%, var(--bg-base));
-  color: var(--primary);
+  background: color-mix(in srgb, var(--brand) 12%, var(--bg-base));
+  color: var(--brand);
 }
 
 .qsTeal {
@@ -613,6 +613,11 @@
 .qsOrange {
   background: color-mix(in srgb, var(--warning) 11%, var(--bg-base));
   color: var(--warning);
+}
+
+.qsNeutral {
+  background: var(--bg-1);
+  color: var(--text-secondary);
 }
 
 .list {
