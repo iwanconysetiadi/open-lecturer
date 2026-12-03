@@ -135,4 +135,19 @@ describe('createActivityTeam', () => {
 
     expect(createTeamInvokeMock).toHaveBeenCalledWith(expect.objectContaining({ workspace: 'D:\\Optika' }));
   });
+
+  it('creates a Nora-only team when an activity has no specialist', async () => {
+    await createActivityTeam({
+      name: 'Configure Open Lecturer',
+      assistantIds: [],
+      assistants: [assistant(NORA_ASSISTANT_ID, 'Nora')],
+      locale: 'en-US',
+      userId: 'user-1',
+      workspace: '',
+    });
+
+    const agents = createTeamInvokeMock.mock.calls[0][0].agents as Array<{ role: string; assistant_id: string }>;
+    expect(agents).toHaveLength(1);
+    expect(agents[0]).toMatchObject({ role: 'leader', assistant_id: NORA_ASSISTANT_ID });
+  });
 });

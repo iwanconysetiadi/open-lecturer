@@ -311,7 +311,7 @@ const Home: React.FC = () => {
     QUICK_START_CATEGORIES[0].tone;
 
   const runQuickStart = async (item: QuickStartItem) => {
-    if (creatingActivityId || !item.assistantIds?.length) return;
+    if (creatingActivityId) return;
 
     setCreatingActivityId(item.id);
     try {
