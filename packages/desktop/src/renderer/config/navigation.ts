@@ -128,7 +128,6 @@ export const NAVIGATION_GROUPS: readonly NavigationGroup[] = [
     id: 'collaboration',
     labelKey: 'common.navigation.groups.collaboration',
     items: [
-      { id: 'teams', group: 'collaboration', labelKey: 'team.sider.title', icon: 'Peoples', routeId: 'teams' },
       {
         id: 'automation',
         group: 'collaboration',

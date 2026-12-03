@@ -18,7 +18,8 @@
     "deleteSuccess": "团队已删除",
     "archive": "归档",
     "archiveSuccess": "已归档团队",
-    "archiveFailed": "归档团队失败"
+    "archiveFailed": "归档团队失败",
+    "empty": "暂无团队"
   },
   "newAgent": "新助手",
   "noMessages": "暂无消息。",

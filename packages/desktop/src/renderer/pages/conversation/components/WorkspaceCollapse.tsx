@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { FolderClose, FolderOpen } from '@icon-park/react';
+import { FolderClose, FolderOpen, Right } from '@icon-park/react';
 import classNames from 'classnames';
 import React from 'react';
 
@@ -58,7 +58,7 @@ const WorkspaceCollapse: React.FC<WorkspaceCollapseProps> = ({
           style={stickyEnabled ? { top: stickyTop ?? 0 } : undefined}
         >
           <div
-            className='flex items-center gap-8px h-34px ps-10px pe-8px cursor-pointer hover:bg-fill-3 rd-8px transition-colors min-w-0 group'
+            className='flex items-center gap-8px h-36px ps-10px pe-8px cursor-pointer hover:bg-fill-3 rd-8px transition-colors min-w-0 group'
             onClick={onToggle}
           >
             <span className='size-22px flex items-center justify-center shrink-0 text-t-primary'>
@@ -72,9 +72,16 @@ const WorkspaceCollapse: React.FC<WorkspaceCollapseProps> = ({
             {/* 标题内容 — flex 容器让内部 header span 的 truncate 生效 */}
             <div className='flex-1 min-w-0 flex items-center overflow-hidden'>{header}</div>
 
+            <Right
+              theme='outline'
+              size={12}
+              className={classNames('shrink-0 text-t-tertiary transition-transform', expanded ? 'rotate-90' : '')}
+              aria-hidden='true'
+            />
+
             {/* 尾部操作槽 — 固定宽度让文本提前截断；按钮 hover 才出现时允许左溢出到文本区覆盖最后 1-2 字 */}
             {trailing && (
-              <div className='shrink-0 flex items-center justify-end w-22px' onClick={(e) => e.stopPropagation()}>
+              <div className='shrink-0 flex items-center justify-end w-48px' onClick={(e) => e.stopPropagation()}>
                 {trailing}
               </div>
             )}

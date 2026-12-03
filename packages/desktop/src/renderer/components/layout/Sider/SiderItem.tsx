@@ -59,9 +59,10 @@ const SiderItem: React.FC<SiderItemProps> = ({
           'h-34px rd-8px flex items-center gap-8px ps-10px pe-8px cursor-pointer relative overflow-hidden shrink-0 group min-w-0 transition-colors',
           {
             'hover:bg-fill-3': !selected,
-            '!bg-fill-3': selected,
+            'bg-[rgba(var(--primary-6),0.08)]': selected,
           }
         )}
+        style={selected ? { boxShadow: 'inset 2px 0 0 var(--primary)' } : undefined}
         onClick={onClick}
         onContextMenu={onContextMenu}
       >

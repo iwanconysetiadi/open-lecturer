@@ -56,9 +56,8 @@ describe('navigation registry', () => {
       expect(isNavigable(getRouteStatus(item.routeId))).toBe(true);
     }
 
-    // Figure and the authoring studios are reachable now; Teams joins via its landing page.
+    // Figure and the authoring studios are reachable now.
     expect(visibleIds).toContain('figure');
-    expect(visibleIds).toContain('teams');
     expect(visibleIds).toContain('scientificData');
     expect(visibleIds).toContain('latex');
     expect(visibleIds).toContain('presentation');

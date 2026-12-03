@@ -12,7 +12,7 @@ import { CronJobIndicator } from '@/renderer/pages/cron';
 import { resolveConversationLeadingMark } from '@/renderer/pages/conversation/utils/conversationAssistantIdentity';
 import { cleanupSiderTooltips, getSiderTooltipProps } from '@/renderer/utils/ui/siderTooltip';
 import { useLayoutContext } from '@/renderer/hooks/context/LayoutContext';
-import { Checkbox, Dropdown, Menu, Spin, Tooltip } from '@arco-design/web-react';
+import { Checkbox, Dropdown, Menu, Tooltip } from '@arco-design/web-react';
 import {
   Attention,
   EditOne,
@@ -176,15 +176,15 @@ const ConversationRow: React.FC<ConversationRowProps> = (props) => {
         id={'c-' + conversation.id}
         className={classNames(
           'chat-history__item rd-8px flex items-center group cursor-pointer relative overflow-hidden shrink-0 conversation-item [&.conversation-item+&.conversation-item]:mt-2px min-w-0 transition-colors',
-          collapsed ? 'h-34px justify-center px-0' : 'h-52px justify-start gap-10px pe-16px',
+          collapsed ? 'h-34px justify-center px-0' : 'h-44px justify-start gap-8px pe-12px',
           // dimIcon means this row sits inside a project/cron parent — visually indent the row content while keeping the bg full-width
-          !collapsed && (dimIcon ? 'ps-34px' : 'ps-10px'),
+          !collapsed && (dimIcon ? 'ps-28px' : 'ps-10px'),
           {
             'hover:bg-fill-3': !batchMode && !selected,
-            '!bg-fill-3': selected,
-            'bg-[rgba(var(--primary-6),0.08)]': batchMode && checked,
+            'bg-[rgba(var(--primary-6),0.08)]': selected || (batchMode && checked),
           }
         )}
+        style={selected ? { boxShadow: 'inset 2px 0 0 var(--primary)' } : undefined}
         onClick={handleRowClick}
         onContextMenu={handleRowContextMenu}
       >
@@ -213,7 +213,11 @@ const ConversationRow: React.FC<ConversationRowProps> = (props) => {
               data-testid={`conversation-waiting-confirmation-${conversation.id}`}
             />
           ) : isGenerating && !batchMode ? (
-            <Spin size={16} />
+            <span
+              data-testid='conversation-generating-skeleton'
+              className='block size-full rounded-full bg-fill-2 animate-pulse'
+              aria-hidden='true'
+            />
           ) : (
             renderLeadingIcon()
           )}
@@ -233,7 +237,7 @@ const ConversationRow: React.FC<ConversationRowProps> = (props) => {
             ))}
         </span>
         <FlexFullContainer
-          className='h-38px min-w-0 flex-1 collapsed-hidden'
+          className='h-32px min-w-0 flex-1 collapsed-hidden'
           containerClassName='flex flex-col justify-center gap-1px min-w-0'
         >
           {assistantInfo?.name && (

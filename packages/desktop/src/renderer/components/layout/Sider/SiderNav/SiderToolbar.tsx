@@ -39,7 +39,7 @@ const SiderToolbar: React.FC<SiderToolbarProps> = ({
         <Tooltip {...siderTooltipProps} content={t('conversation.welcome.newConversation')} position='right'>
           <div
             className={classNames(
-              'w-full h-34px flex items-center justify-center cursor-pointer transition-colors text-t-primary rd-8px hover:bg-fill-3 active:bg-fill-4',
+              'w-full h-36px flex items-center justify-center cursor-pointer transition-colors text-t-primary rd-8px hover:bg-fill-3 active:bg-fill-4',
               styles.newChatTrigger
             )}
             onClick={onNewChat}
@@ -63,7 +63,7 @@ const SiderToolbar: React.FC<SiderToolbarProps> = ({
         <div
           className={classNames(
             styles.newChatTrigger,
-            'h-34px flex-1 flex items-center justify-start gap-8px ps-10px pe-8px rd-8px cursor-pointer group transition-all bg-base border border-solid border-[var(--color-border-2)] text-t-primary hover:bg-fill-2 active:bg-fill-3',
+            'h-36px flex-1 flex items-center justify-start gap-8px ps-10px pe-8px rd-8px cursor-pointer group transition-all bg-base border border-solid border-[var(--color-border-2)] text-t-primary hover:bg-fill-2 active:bg-fill-3',
             isMobile && 'sider-action-btn-mobile'
           )}
           onClick={onNewChat}
@@ -77,7 +77,7 @@ const SiderToolbar: React.FC<SiderToolbarProps> = ({
               style={{ lineHeight: 0 }}
             />
           </span>
-          <span className='collapsed-hidden text-t-primary text-13px font-[500] leading-24px'>
+          <span className='collapsed-hidden text-t-primary text-14px font-600 leading-24px'>
             {t('conversation.welcome.newConversation')}
           </span>
         </div>

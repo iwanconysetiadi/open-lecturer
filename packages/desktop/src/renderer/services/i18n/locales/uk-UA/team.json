@@ -18,7 +18,8 @@
     "deleteSuccess": "Команду видалено",
     "archive": "Archive",
     "archiveSuccess": "Team archived",
-    "archiveFailed": "Failed to archive team"
+    "archiveFailed": "Failed to archive team",
+    "empty": "Ще немає команд"
   },
   "newAgent": "Новий асистент",
   "noMessages": "Повідомлень ще немає.",

@@ -97,8 +97,9 @@ const UpdateModal = React.lazy(() => import('@/renderer/components/settings/Upda
 const DEFAULT_SIDER_WIDTH = 232;
 const DESKTOP_COLLAPSED_WIDTH = 0;
 // 桌面侧栏连续可调：下限 200；低于此值拖拽即吸附收起（消灭旧 130 死区）。
-// 上限 = 窗口宽 50%（动态随窗口）。
+// 上限 260，避免侧栏宽过内容区。
 const SIDER_MIN_WIDTH = 200;
+const SIDER_MAX_WIDTH = 260;
 const MOBILE_SIDER_WIDTH_RATIO = 0.67;
 const MOBILE_SIDER_MIN_WIDTH = 260;
 const MOBILE_SIDER_MAX_WIDTH = 420;
@@ -242,7 +243,7 @@ const Layout: React.FC<{
     unit: 'px',
     defaultWidth: DEFAULT_SIDER_WIDTH,
     minWidth: SIDER_MIN_WIDTH,
-    maxWidth: Math.max(SIDER_MIN_WIDTH, Math.round(viewportWidth * 0.5)),
+    maxWidth: Math.max(SIDER_MIN_WIDTH, Math.min(SIDER_MAX_WIDTH, Math.round(viewportWidth * 0.5))),
     storageKey: 'sider-width-px',
     collapseThreshold: SIDER_MIN_WIDTH,
     collapsedWidth: DESKTOP_COLLAPSED_WIDTH,

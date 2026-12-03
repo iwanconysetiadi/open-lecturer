@@ -20,6 +20,7 @@ import TeamCreateModal from '@renderer/pages/team/components/TeamCreateModal';
 import { ipcBridge } from '@/common';
 import SiderItem from './SiderItem';
 import type { SiderMenuItem } from './SiderItem';
+import SiderRowSkeleton from './SiderRowSkeleton';
 import { useSiderTeamRunning } from './useSiderTeamRunning';
 
 const TEAM_PINNED_KEY = 'team-pinned-ids';
@@ -41,7 +42,7 @@ const TeamSiderSection: React.FC<TeamSiderSectionProps> = ({
 }) => {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const { teams, mutate: refreshTeams } = useTeamList();
+  const { teams, isLoading, mutate: refreshTeams } = useTeamList();
   const teamBadgeCounts = useSiderTeamBadges(teams);
   const isTeamRunning = useSiderTeamRunning(teams);
   const { mutate: globalMutate } = useSWRConfig();
@@ -180,11 +181,11 @@ const TeamSiderSection: React.FC<TeamSiderSectionProps> = ({
       ) : (
         <div className='shrink-0 flex flex-col gap-2px'>
           <div
-            className='group/label sider-section-label flex items-center px-12px h-28px select-none sticky top-0 z-10 mt-8px cursor-pointer'
+            className='group/label sider-section-label flex items-center px-12px h-26px select-none sticky top-0 z-10 mt-8px cursor-pointer'
             data-testid='team-section-toggle'
             onClick={() => setExpanded((v) => !v)}
           >
-            <span className='text-14px text-t-tertiary sider-section-title group-hover/label:text-t-primary transition-colors font-[500] leading-none'>
+            <span className='text-11px text-t-tertiary sider-section-title group-hover/label:text-t-primary transition-colors font-600 uppercase tracking-[0.06em] leading-none'>
               {t('team.sider.title')}
             </span>
             <span className='ms-2px flex items-center justify-center opacity-0 group-hover/label:opacity-100 transition-opacity text-t-tertiary shrink-0'>
@@ -215,6 +216,14 @@ const TeamSiderSection: React.FC<TeamSiderSectionProps> = ({
               </div>
             </Tooltip>
           </div>
+          {isLoading && expanded ? (
+            <div className='flex flex-col gap-2px pb-2px'>
+              <SiderRowSkeleton avatarSize={22} rowHeight={34} />
+              <SiderRowSkeleton avatarSize={22} rowHeight={34} />
+            </div>
+          ) : !isLoading && sortedTeams.length === 0 ? (
+            <div className='px-12px pb-6px pt-1px text-11px leading-16px text-t-tertiary'>{t('team.sider.empty')}</div>
+          ) : null}
           {expanded &&
             sortedTeams.length > 0 &&
             sortedTeams.map((team) => {

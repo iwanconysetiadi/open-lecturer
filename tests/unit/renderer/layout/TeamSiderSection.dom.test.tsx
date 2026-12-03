@@ -11,6 +11,7 @@ const fixtures = vi.hoisted(() => ({
   removeTeam: vi.fn(),
   navigate: vi.fn(),
   globalMutate: vi.fn(),
+  empty: false,
 }));
 
 const teams: TTeam[] = [
@@ -40,7 +41,8 @@ const teams: TTeam[] = [
 
 vi.mock('@renderer/pages/team/hooks/useTeamList', () => ({
   useTeamList: () => ({
-    teams,
+    teams: fixtures.empty ? [] : teams,
+    isLoading: false,
     mutate: fixtures.refreshTeams,
     removeTeam: fixtures.removeTeam,
   }),
@@ -122,6 +124,7 @@ const renderSection = (collapsed: boolean) =>
 describe('TeamSiderSection running state', () => {
   beforeEach(() => {
     localStorage.clear();
+    fixtures.empty = false;
     fixtures.runningTeamIds.clear();
     fixtures.runningTeamIds.add('running-team');
     fixtures.teamBadgeCounts.clear();
@@ -175,5 +178,13 @@ describe('TeamSiderSection running state', () => {
 
     expect(screen.getByTestId('collapsed-team-icon-idle-team')).toHaveAttribute('data-mock-icon', 'Peoples');
     expect(screen.queryByTestId('collapsed-team-spinner-idle-team')).not.toBeInTheDocument();
+  });
+
+  it('keeps the Teams header and shows an empty message when there are no teams', () => {
+    fixtures.empty = true;
+    renderSection(false);
+
+    expect(screen.getByTestId('team-section-toggle')).toBeInTheDocument();
+    expect(screen.getByText('team.sider.empty')).toBeInTheDocument();
   });
 });

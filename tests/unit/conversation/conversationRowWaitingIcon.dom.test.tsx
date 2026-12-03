@@ -59,22 +59,22 @@ const baseProps: ConversationRowProps = {
 const renderRow = (props: Partial<ConversationRowProps>) => render(<ConversationRow {...baseProps} {...props} />);
 
 describe('ConversationRow leading icon', () => {
-  it('shows the waiting-confirmation icon (not the spinner) when waiting takes precedence over generating', () => {
+  it('shows the waiting-confirmation icon (not the generating skeleton) when waiting takes precedence over generating', () => {
     const { container } = renderRow({ isWaitingConfirmation: true, isGenerating: true });
     expect(screen.getByTestId('conversation-waiting-confirmation-conv-1')).toBeInTheDocument();
-    expect(container.querySelector('.arco-spin')).toBeNull();
+    expect(screen.queryByTestId('conversation-generating-skeleton')).toBeNull();
   });
 
-  it('shows the generating spinner when generating but not waiting', () => {
+  it('shows the generating skeleton when generating but not waiting', () => {
     const { container } = renderRow({ isWaitingConfirmation: false, isGenerating: true });
     expect(screen.queryByTestId('conversation-waiting-confirmation-conv-1')).toBeNull();
-    expect(container.querySelector('.arco-spin')).not.toBeNull();
+    expect(container.querySelector('[data-testid="conversation-generating-skeleton"]')).not.toBeNull();
   });
 
-  it('shows neither the waiting icon nor the spinner when idle', () => {
+  it('shows neither the waiting icon nor the generating skeleton when idle', () => {
     const { container } = renderRow({ isWaitingConfirmation: false, isGenerating: false });
     expect(screen.queryByTestId('conversation-waiting-confirmation-conv-1')).toBeNull();
-    expect(container.querySelector('.arco-spin')).toBeNull();
+    expect(container.querySelector('[data-testid="conversation-generating-skeleton"]')).toBeNull();
   });
 
   it('does not show the waiting icon in batch mode (selection UI takes over)', () => {

@@ -63,10 +63,10 @@ const WorkspaceGroupedHistory: React.FC<WorkspaceGroupedHistoryProps> = ({
       const isCollapsed = collapsedSections.has(sectionKey);
       return (
         <div
-          className='group/label sider-section-label flex items-center px-12px h-28px select-none sticky top-0 z-10 mt-8px cursor-pointer'
+          className='group/label sider-section-label flex items-center px-12px h-26px select-none sticky top-0 z-10 mt-8px cursor-pointer'
           onClick={() => toggleSection(sectionKey)}
         >
-          <span className='text-14px text-t-tertiary sider-section-title group-hover/label:text-t-primary transition-colors font-[500] leading-none'>
+          <span className='text-11px text-t-tertiary sider-section-title group-hover/label:text-t-primary transition-colors font-600 uppercase tracking-[0.06em] leading-none'>
             {label}
           </span>
           <span className='ms-2px flex items-center justify-center opacity-0 group-hover/label:opacity-100 transition-opacity text-t-tertiary shrink-0'>
@@ -442,9 +442,9 @@ const WorkspaceGroupedHistory: React.FC<WorkspaceGroupedHistoryProps> = ({
                       onToggle={() => handleToggleWorkspace(group.workspace)}
                       siderCollapsed={collapsed}
                       stickyHeader
-                      stickyTop={28}
+                      stickyTop={26}
                       header={
-                        <span className='text-14px font-[500] truncate flex-1 text-t-primary min-w-0'>
+                        <span className='text-13px font-600 truncate flex-1 text-t-primary min-w-0'>
                           {group.displayName}
                         </span>
                       }
@@ -495,7 +495,13 @@ const WorkspaceGroupedHistory: React.FC<WorkspaceGroupedHistoryProps> = ({
                         </span>
                       }
                     >
-                      <div className={classNames('flex flex-col min-w-0', { 'mt-1px': !collapsed })}>
+                      <div className={classNames('relative flex flex-col min-w-0', { 'mt-1px': !collapsed })}>
+                        {!collapsed && (
+                          <span
+                            aria-hidden='true'
+                            className='pointer-events-none absolute start-20px top-1px bottom-1px w-1px bg-[var(--color-border-2)]'
+                          />
+                        )}
                         {group.conversations.map((conversation) => renderConversation(conversation, true))}
                       </div>
                     </WorkspaceCollapse>
@@ -516,7 +522,7 @@ const WorkspaceGroupedHistory: React.FC<WorkspaceGroupedHistoryProps> = ({
                 <div key={section.timeline} className='min-w-0'>
                   {!collapsed && conversationOnlySections.length > 1 && (
                     <div className='flex items-center px-16px h-24px select-none'>
-                      <span className='text-12px text-t-secondary font-[500] leading-none'>{section.timeline}</span>
+                      <span className='text-11px text-t-secondary font-[500] leading-none'>{section.timeline}</span>
                     </div>
                   )}
                   {section.items.map((item) =>

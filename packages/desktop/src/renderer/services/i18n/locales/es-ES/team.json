@@ -18,7 +18,8 @@
     "deleteSuccess": "Equipo eliminado",
     "archive": "Archive",
     "archiveSuccess": "Team archived",
-    "archiveFailed": "Failed to archive team"
+    "archiveFailed": "Failed to archive team",
+    "empty": "Aún no hay equipos"
   },
   "newAgent": "Nuevo agente",
   "noMessages": "Sin mensajes aún.",

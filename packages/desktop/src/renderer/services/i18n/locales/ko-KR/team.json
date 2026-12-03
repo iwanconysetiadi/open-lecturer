@@ -18,7 +18,8 @@
     "deleteSuccess": "팀이 삭제되었습니다",
     "archive": "Archive",
     "archiveSuccess": "Team archived",
-    "archiveFailed": "Failed to archive team"
+    "archiveFailed": "Failed to archive team",
+    "empty": "아직 팀이 없습니다"
   },
   "newAgent": "새 어시스턴트",
   "noMessages": "No messages yet.",

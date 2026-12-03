@@ -18,7 +18,8 @@
     "deleteSuccess": "Tim dihapus",
     "archive": "Arsipkan",
     "archiveSuccess": "Tim diarsipkan",
-    "archiveFailed": "Gagal mengarsipkan tim"
+    "archiveFailed": "Gagal mengarsipkan tim",
+    "empty": "Belum ada tim"
   },
   "newAgent": "Asisten Baru",
   "noMessages": "Belum ada pesan.",
