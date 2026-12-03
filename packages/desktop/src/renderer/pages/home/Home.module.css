@@ -483,20 +483,20 @@
 .quickStartGrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  margin-top: 20px;
+  gap: 8px;
+  margin-top: 16px;
 }
 
 .quickStartRow {
   display: flex;
   min-width: 0;
-  min-height: 56px;
+  min-height: 48px;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   border: 1px solid color-mix(in srgb, var(--text-primary) 8%, transparent);
-  border-radius: 10px;
+  border-radius: 9px;
   background: var(--bg-base);
-  padding: 8px 12px;
+  padding: 6px 10px;
   cursor: pointer;
   text-align: start;
   transition:
@@ -521,12 +521,12 @@
 
 .quickStartIcon {
   display: flex;
-  width: 32px;
-  height: 32px;
+  width: 28px;
+  height: 28px;
   flex: 0 0 auto;
   align-items: center;
   justify-content: center;
-  border-radius: 9px;
+  border-radius: 8px;
 }
 
 .quickStartCopy {
@@ -534,23 +534,23 @@
   min-width: 0;
   flex: 1;
   flex-direction: column;
-  gap: 1px;
+  gap: 0;
 }
 
 .quickStartTitle {
   color: var(--text-primary);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
-  line-height: 18px;
+  line-height: 17px;
   overflow-wrap: anywhere;
 }
 
 .quickStartDesc {
   overflow: hidden;
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 400;
-  line-height: 16px;
+  line-height: 14px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
