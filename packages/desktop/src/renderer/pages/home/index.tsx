@@ -1,5 +1,5 @@
 import { Button, Dropdown, Menu, Message, Radio, Spin } from '@arco-design/web-react';
-import { Down, FolderOpen, MessageOne, More, Right, Robot, Search, User } from '@icon-park/react';
+import { Down, FolderOpen, More, Right, Robot, Search, User } from '@icon-park/react';
 import classNames from 'classnames';
 import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -176,6 +176,34 @@ const ProjectRow: React.FC<{ project: SidebarProject; onOpen: () => void }> = ({
   );
 };
 
+const HomeAvatar: React.FC<{ avatar?: string; name: string; size: number; className?: string }> = ({
+  avatar: avatarToken,
+  name,
+  size,
+  className,
+}) => {
+  const avatar = resolveAssistantAvatar(avatarToken);
+
+  return (
+    <span
+      className={classNames(styles.homeAvatar, className)}
+      style={{ width: size, height: size }}
+      title={name}
+      aria-hidden='true'
+    >
+      {avatar.kind === 'image' ? (
+        <ThemedLogo src={avatar.value} alt='' className={styles.homeAvatarImage} />
+      ) : avatar.kind === 'emoji' ? (
+        <span className={styles.homeAvatarEmoji} style={{ fontSize: Math.round(size * 0.6) }}>
+          {avatar.value}
+        </span>
+      ) : (
+        <Robot theme='outline' size={Math.round(size * 0.45)} />
+      )}
+    </span>
+  );
+};
+
 const ConversationRow: React.FC<{ conversation: TChatConversation; onOpen: () => void }> = ({
   conversation,
   onOpen,
@@ -185,9 +213,7 @@ const ConversationRow: React.FC<{ conversation: TChatConversation; onOpen: () =>
 
   return (
     <Button type='text' className={styles.listRow} onClick={onOpen}>
-      <span className={styles.conversationIcon}>
-        <MessageOne theme='outline' size='14' />
-      </span>
+      <HomeAvatar avatar={conversation.assistant?.avatar} name={assistantName} size={32} />
       <span className={styles.rowCopy}>
         <span className={styles.rowTitle}>
           {conversationTitle(conversation, t('conversation.historySearch.untitled'))}
@@ -198,22 +224,6 @@ const ConversationRow: React.FC<{ conversation: TChatConversation; onOpen: () =>
       </span>
       <Right theme='outline' size='13' className={styles.rowChevron} />
     </Button>
-  );
-};
-
-const QuickStartAvatar: React.FC<{ assistant: Assistant }> = ({ assistant }) => {
-  const avatar = resolveAssistantAvatar(assistant.avatar);
-
-  return (
-    <span className={styles.quickStartAvatar} title={assistant.name}>
-      {avatar.kind === 'image' ? (
-        <ThemedLogo src={avatar.value} alt={assistant.name} className={styles.quickStartAvatarImage} />
-      ) : avatar.kind === 'emoji' ? (
-        <span className={styles.quickStartAvatarEmoji}>{avatar.value}</span>
-      ) : (
-        <Robot theme='outline' size={12} />
-      )}
-    </span>
   );
 };
 
@@ -259,7 +269,13 @@ const QuickStartRow: React.FC<QuickStartRowProps> = ({ item, assistants, tone, c
       {involvedAssistants.length > 0 ? (
         <span className={styles.quickStartAvatars} aria-hidden='true'>
           {involvedAssistants.map((assistant) => (
-            <QuickStartAvatar key={assistant.id} assistant={assistant} />
+            <HomeAvatar
+              key={assistant.id}
+              avatar={assistant.avatar}
+              name={assistant.name}
+              size={20}
+              className={styles.quickStartAvatar}
+            />
           ))}
         </span>
       ) : null}
@@ -367,7 +383,7 @@ const Home: React.FC = () => {
           <FolderOpen theme='outline' size='16' />
           <span className={styles.projectContext}>
             <span className={styles.projectEyebrow}>
-              {activeProject ? t('workspace.home.contextProject') : t('workspace.home.contextWorkspace')}
+              {activeProject ? t('common.navigation.projects') : t('workspace.home.contextWorkspace')} /
             </span>
             <span className={styles.projectName}>{activeProjectName}</span>
           </span>

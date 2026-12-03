@@ -12,11 +12,11 @@
 
 .projectControl:global(.arco-btn) {
   display: flex;
-  height: 42px;
+  height: 40px;
   align-items: center;
-  gap: 9px;
+  gap: 8px;
   border-radius: 8px;
-  padding: 0 10px;
+  padding: 0 9px;
   color: var(--text-primary);
   text-align: start;
 }
@@ -28,18 +28,16 @@
 .projectContext {
   display: flex;
   min-width: 0;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 1px;
+  align-items: baseline;
+  gap: 5px;
 }
 
 .projectEyebrow {
+  flex-shrink: 0;
   color: var(--text-secondary);
-  font-size: 9px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  line-height: 10px;
-  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
 }
 
 .projectName {
@@ -48,7 +46,7 @@
   color: var(--text-primary);
   font-size: 13px;
   font-weight: 600;
-  line-height: 16px;
+  line-height: 18px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -562,30 +560,32 @@
 }
 
 .quickStartAvatar {
-  display: flex;
-  width: 20px;
-  height: 20px;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
   border: 1px solid var(--bg-base);
-  border-radius: 50%;
-  background: var(--bg-2);
-  color: var(--text-secondary);
 }
 
 .quickStartAvatar + .quickStartAvatar {
   margin-inline-start: -6px;
 }
 
-.quickStartAvatarImage {
+.homeAvatar {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--bg-2);
+  color: var(--text-secondary);
+}
+
+.homeAvatarImage {
   width: 100%;
   height: 100%;
+  border-radius: 50%;
   object-fit: cover;
 }
 
-.quickStartAvatarEmoji {
-  font-size: 11px;
+.homeAvatarEmoji {
   line-height: 1;
 }
 
@@ -629,7 +629,7 @@
   display: flex;
   width: 100%;
   height: auto;
-  min-height: 54px;
+  min-height: 56px;
   align-items: center;
   justify-content: flex-start;
   gap: 12px;
@@ -647,30 +647,6 @@
 
 .listRow:last-child {
   border-bottom: 0;
-}
-
-.rowIconWrap {
-  display: flex;
-  width: 28px;
-  height: 28px;
-  flex: 0 0 auto;
-  align-items: center;
-  justify-content: center;
-  border-radius: 7px;
-  background: var(--bg-1);
-  color: var(--text-secondary);
-}
-
-.conversationIcon {
-  display: flex;
-  width: 24px;
-  height: 24px;
-  flex: 0 0 auto;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  background: var(--bg-1);
-  color: var(--text-secondary);
 }
 
 .rowCopy {
