@@ -62,7 +62,6 @@ const SiderItem: React.FC<SiderItemProps> = ({
             'bg-[rgba(var(--primary-6),0.08)]': selected,
           }
         )}
-        style={selected ? { boxShadow: 'inset 2px 0 0 var(--primary)' } : undefined}
         onClick={onClick}
         onContextMenu={onContextMenu}
       >

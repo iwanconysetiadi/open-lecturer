@@ -24,9 +24,9 @@
 }
 
 .navItem[aria-current='page'] {
-  background: var(--workspace-selection, var(--bg-active));
+  background: color-mix(in srgb, var(--primary) 7%, transparent);
   color: var(--primary);
-  box-shadow: inset 2px 0 var(--primary);
+  box-shadow: none;
 }
 
 .navItem:focus-visible,

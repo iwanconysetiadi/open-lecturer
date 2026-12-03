@@ -19,6 +19,7 @@ import {
   Export,
   FolderClose,
   Inbox,
+  Loading,
   MessageOne,
   MoreOne,
   Pushpin,
@@ -184,7 +185,6 @@ const ConversationRow: React.FC<ConversationRowProps> = (props) => {
             'bg-[rgba(var(--primary-6),0.08)]': selected || (batchMode && checked),
           }
         )}
-        style={selected ? { boxShadow: 'inset 2px 0 0 var(--primary)' } : undefined}
         onClick={handleRowClick}
         onContextMenu={handleRowContextMenu}
       >
@@ -212,15 +212,18 @@ const ConversationRow: React.FC<ConversationRowProps> = (props) => {
               className='line-height-0 flex-shrink-0 text-warning animate-wiggle'
               data-testid={`conversation-waiting-confirmation-${conversation.id}`}
             />
-          ) : isGenerating && !batchMode ? (
-            <span
-              data-testid='conversation-generating-skeleton'
-              className='block size-full rounded-full bg-fill-2 animate-pulse'
-              aria-hidden='true'
-            />
           ) : (
             renderLeadingIcon()
           )}
+          {isGenerating && !batchMode && !isWaitingConfirmation ? (
+            <span
+              data-testid='conversation-generating-indicator'
+              className='absolute -bottom-2px -right-2px z-1 flex-center size-18px rounded-full border border-[var(--color-border-2)] bg-[var(--color-bg-1)] text-[var(--color-primary-6)] shadow-sm'
+              aria-hidden='true'
+            >
+              <Loading theme='outline' size='12' className='animate-spin' />
+            </span>
+          ) : null}
           {/* Hover overlay on the leading icon: drag handle for sortable pinned rows, pushpin marker otherwise */}
           {!batchMode &&
             isPinned &&
