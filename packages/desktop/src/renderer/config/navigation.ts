@@ -95,7 +95,7 @@ export const NAVIGATION_GROUPS: readonly NavigationGroup[] = [
       {
         id: 'scientificData',
         group: 'studios',
-        labelKey: 'common.visualization.title',
+        labelKey: 'common.navigation.data',
         icon: 'ChartLine',
         routeId: 'scientificData',
       },

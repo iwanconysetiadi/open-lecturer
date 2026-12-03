@@ -344,6 +344,7 @@ export type I18nKey =
   | 'common.name'
   | 'common.navigation.assistantsSkills'
   | 'common.navigation.automation'
+  | 'common.navigation.data'
   | 'common.navigation.figure'
   | 'common.navigation.groups.collaboration'
   | 'common.navigation.groups.main'
