@@ -49,10 +49,6 @@ const ProjectTopBar: React.FC<ProjectTopBarProps> = ({
       className={styles.projectMenu}
       selectedKeys={[activeProjectId]}
       onClickMenuItem={(key) => {
-        if (key === '__all__') {
-          navigate('/projects');
-          return;
-        }
         onSelectProject(key);
       }}
     >
@@ -69,7 +65,6 @@ const ProjectTopBar: React.FC<ProjectTopBarProps> = ({
           </Menu.Item>
         ))}
       </Menu.ItemGroup>
-      <Menu.Item key='__all__'>{t('workspace.home.allProjects')}</Menu.Item>
     </Menu>
   );
 

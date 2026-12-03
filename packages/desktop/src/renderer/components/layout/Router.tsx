@@ -6,10 +6,10 @@ import { useCrossSessionRateLimitNotice } from '@/renderer/hooks/system/useCross
 import { useAuth } from '@renderer/hooks/context/AuthContext';
 import { TEAM_MODE_ENABLED } from '@/common/config/constants';
 import { ROUTE_PATHS } from '@renderer/config';
+import ProjectsRedirect from '@renderer/pages/projects/ProjectsRedirect';
 const Conversation = React.lazy(() => import('@renderer/pages/conversation'));
 const Guid = React.lazy(() => import('@renderer/pages/guid'));
 const Home = React.lazy(() => import('@renderer/pages/home'));
-const ProjectsPage = React.lazy(() => import('@renderer/pages/projects'));
 const ProjectDetail = React.lazy(() => import('@renderer/pages/projects/ProjectDetail'));
 const ResearchPage = React.lazy(() => import('@renderer/pages/workspaces/ResearchPage'));
 const TeachingPage = React.lazy(() => import('@renderer/pages/workspaces/TeachingPage'));
@@ -88,7 +88,7 @@ const PanelRoute: React.FC<{ layout: React.ReactElement }> = ({ layout }) => {
         <Route element={<ProtectedLayout layout={layout} />}>
           <Route index element={<Navigate to={ROUTE_PATHS.home} replace />} />
           <Route path={ROUTE_PATHS.home} element={withRouteFallback(Home)} />
-          <Route path={ROUTE_PATHS.projects} element={withRouteFallback(ProjectsPage)} />
+          <Route path={ROUTE_PATHS.projects} element={<ProjectsRedirect />} />
           <Route path={ROUTE_PATHS.projectDetail} element={withRouteFallback(ProjectDetail)} />
           <Route path={ROUTE_PATHS.research} element={withRouteFallback(ResearchPage)} />
           <Route path={ROUTE_PATHS.teaching} element={withRouteFallback(TeachingPage)} />
