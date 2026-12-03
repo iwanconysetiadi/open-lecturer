@@ -595,9 +595,9 @@
   opacity: 0.55;
 }
 
-.qsPurple {
-  background: color-mix(in srgb, var(--brand) 12%, var(--bg-base));
-  color: var(--brand);
+.qsRed {
+  background: color-mix(in srgb, var(--danger) 10%, var(--bg-base));
+  color: var(--danger);
 }
 
 .qsTeal {

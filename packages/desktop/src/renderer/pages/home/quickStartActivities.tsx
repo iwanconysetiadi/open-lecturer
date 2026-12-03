@@ -112,7 +112,7 @@ export const QUICK_START_CATEGORIES: QuickStartCategory[] = [
     id: 'writing',
     labelKey: 'workspace.home.quickStartCategoryWriting',
     activityIds: ['writing', 'report', 'library', 'development'],
-    tone: styles.qsPurple,
+    tone: styles.qsRed,
   },
   {
     id: 'others',
