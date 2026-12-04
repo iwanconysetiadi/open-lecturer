@@ -181,5 +181,36 @@
     "research": "Baca literatur, susun metodologi, dan kembangkan tulisan berbasis bukti.",
     "teaching": "Rancang perkuliahan, materi, presentasi, dan asesmen yang selaras.",
     "workspace": "Kelola data, visualisasi, dokumen, dan hasil kerja bersama asisten."
+  },
+  "templates": {
+    "title": "Templates",
+    "description": "Kelola template yang sudah ada dan default untuk buku, paper, slide, serta laporan.",
+    "add": "Tambah template",
+    "all": "Semua template",
+    "categories": {
+      "book": "Buku",
+      "paper": "Paper",
+      "slides": "Slide",
+      "report": "Laporan"
+    },
+    "priorityHint": "Teams mengutamakan instruksi Anda atau template project yang sudah ada, lalu default untuk jenis output tersebut. File template tetap berada di lokasi asal.",
+    "saved": "Pengaturan template disimpan.",
+    "saveFailed": "Pengaturan template gagal disimpan.",
+    "browseFailed": "Pemilih folder tidak dapat dibuka.",
+    "loadFailed": "Pengaturan template tidak dapat dimuat.",
+    "empty": "Belum ada template terdaftar untuk kategori ini.",
+    "name": "Nama template",
+    "default": "Default",
+    "builtin": "Template dari skill bawaan",
+    "folder": "Folder terdaftar",
+    "category": "Kategori",
+    "location": "Folder template",
+    "actions": "Tindakan",
+    "useDefault": "Jadikan default",
+    "edit": "Edit template",
+    "remove": "Hapus pendaftaran",
+    "browse": "Pilih folder template",
+    "entrypoint": "File utama atau file style",
+    "existingHint": "Daftarkan template yang sudah ada tanpa mengunggah ulang. Include, style, aset, dan lisensi dipertahankan. Teams memeriksa akses file dan dependensi sebelum memakai template; menghapus pendaftaran tidak menghapus file aslinya."
   }
 }

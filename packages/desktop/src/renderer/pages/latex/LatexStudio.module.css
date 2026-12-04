@@ -1,0 +1,744 @@
+.studio {
+  --studio-line: var(--workspace-line, var(--border-base));
+  position: relative;
+  container-type: inline-size;
+  background: var(--bg-base);
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 18px;
+}
+.breadcrumb > span {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.breadcrumb > :nth-child(even) {
+  color: var(--text-disabled);
+}
+.breadcrumb > :last-child {
+  flex-shrink: 1;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--studio-line);
+  flex-shrink: 0;
+}
+.contextControls,
+.compileControls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.contextControls {
+  flex: 1;
+}
+.compileControls {
+  flex-shrink: 0;
+  margin-inline-start: auto;
+  padding-inline-start: 12px;
+  border-inline-start: 1px solid var(--studio-line);
+}
+.field {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  height: 32px;
+  box-sizing: border-box;
+  padding-inline-start: 10px;
+  border: 1px solid var(--studio-line);
+  border-radius: 6px;
+  background: var(--bg-base);
+  color: var(--text-secondary);
+  font-size: 11px;
+  line-height: 16px;
+  transition: border-color 120ms ease;
+}
+.field > span {
+  flex-shrink: 0;
+  padding-inline-end: 8px;
+  border-inline-end: 1px solid var(--studio-line);
+  white-space: nowrap;
+}
+.field:hover {
+  border-color: var(--text-disabled);
+}
+.field:focus-within {
+  border-color: var(--primary);
+  box-shadow: var(--workspace-focus);
+}
+.projectField {
+  flex: 0 1 230px;
+  min-width: 175px;
+}
+.documentField {
+  flex: 1 1 240px;
+  max-width: 430px;
+  min-width: 180px;
+}
+.projectSelect,
+.documentSelect {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+}
+.studio .field :global(.arco-select.arco-select-single .arco-select-view) {
+  height: 30px;
+  padding-inline: 9px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent !important;
+  box-shadow: none;
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 30px;
+  font-weight: 500;
+}
+.studio .field :global(.arco-select-view-value),
+.studio .field :global(.arco-select-view-input) {
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+}
+.studio .field :global(.arco-select-arrow-icon) {
+  font-size: 11px;
+}
+.rootSelect {
+  width: clamp(110px, 10cqw, 160px);
+}
+.engineSelect {
+  width: 100px;
+}
+.studio .toolbar :global(.arco-btn) {
+  flex-shrink: 0;
+  height: 32px;
+  padding-inline: 12px;
+  font-size: 12px;
+  line-height: 18px;
+}
+.studio .compileButton {
+  min-width: 102px;
+  font-weight: 600;
+}
+.saveState {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+  padding-inline: 2px;
+  font-size: 11px;
+  line-height: 16px;
+  white-space: nowrap;
+  color: var(--text-secondary);
+}
+.saveState :global(.i-icon) {
+  color: var(--success);
+}
+.unsaved,
+.unsaved :global(.i-icon) {
+  color: var(--warning);
+}
+.studio :global(.arco-select-view),
+.studio :global(.arco-btn) {
+  font-size: 12px;
+}
+.studio :global(.arco-btn) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.studio :global(.arco-btn-text) {
+  color: var(--text-secondary);
+}
+.studio :global(.arco-btn-text:hover) {
+  color: var(--primary);
+  background: var(--bg-hover);
+}
+.studio :global(.arco-btn-disabled) {
+  color: var(--text-disabled);
+}
+.studio .compileButton:not(:global(.arco-btn-disabled)) {
+  background: var(--primary);
+  color: var(--color-white);
+  border-color: var(--primary);
+}
+.studio .compileButton :global(.i-icon) {
+  color: inherit;
+}
+.main {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+.assetPane {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  min-height: 0;
+  border-inline-end: 1px solid var(--studio-line);
+}
+.authoring {
+  min-width: 0;
+  flex: 1;
+  height: 100%;
+}
+.split {
+  height: 100%;
+}
+.split :global(.arco-resizebox-split-pane) {
+  overflow: hidden;
+}
+.split :global(.arco-resizebox-trigger) {
+  background: var(--studio-line);
+}
+.split :global(.arco-resizebox-trigger:hover) {
+  background: var(--primary);
+}
+.navigator {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 0;
+}
+.navigatorHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px;
+  border-bottom: 1px solid var(--studio-line);
+}
+.navigatorHeader :global(.arco-radio-group-button) {
+  display: flex;
+}
+.navigatorHeader :global(.arco-radio-button) {
+  flex: 1;
+  text-align: center;
+  padding-inline: 7px;
+  font-size: 11px;
+}
+.scrollPane {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding-block: 6px;
+}
+.assetGroup {
+  padding: 1px 6px;
+}
+.studio .groupHeader {
+  height: 30px;
+  padding: 0 6px;
+  justify-content: flex-start;
+  font-size: 12px;
+  color: var(--text-primary);
+  font-weight: 550;
+}
+.count {
+  margin-inline-start: auto;
+  flex-shrink: 0;
+  min-width: 16px;
+  font-size: 10px;
+  font-weight: 400;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+.groupFiles {
+  padding-inline-start: 14px;
+}
+.studio .fileRow {
+  display: flex;
+  height: 30px;
+  padding: 0 7px;
+  justify-content: flex-start;
+  gap: 7px;
+  border-radius: 6px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 400;
+}
+.fileRow > :global(.i-icon) {
+  flex-shrink: 0;
+}
+.studio .selected {
+  color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 9%, var(--bg-base));
+}
+.treeTitle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: 12px;
+}
+.treeTitle :global(.i-icon) {
+  flex-shrink: 0;
+}
+.navigator :global(.arco-tree-node-title) {
+  overflow: hidden;
+}
+.navigator :global(.arco-tree-node-title-text) {
+  min-width: 0;
+  width: 100%;
+}
+.navigator :global(.arco-tree-node) {
+  min-height: 30px;
+  padding-inline-end: 5px;
+}
+.navigatorFooter {
+  padding: 6px 12px;
+  border-top: 1px solid var(--studio-line);
+  color: var(--text-secondary);
+  font-size: 10px;
+}
+.studio .showMore {
+  margin: 3px 0 5px;
+  color: var(--primary);
+  font-size: 11px;
+}
+.muted {
+  display: block;
+  padding: 6px;
+  color: var(--text-disabled);
+}
+.editorPane,
+.previewPane {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  background: var(--bg-base);
+}
+.paneHeader {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 10px;
+  border-bottom: 1px solid var(--studio-line);
+  flex-shrink: 0;
+}
+.fileTitle {
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 550;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.subtleLabel {
+  margin-inline-start: auto;
+  color: var(--text-secondary);
+  font-size: 10px;
+  font-weight: 400;
+}
+.editorTools {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px 8px;
+  border-bottom: 1px solid var(--studio-line);
+  flex-shrink: 0;
+}
+.editorContent {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+.editorContent > :global(.cm-theme) {
+  height: 100%;
+}
+.problemGutter {
+  width: 13px;
+}
+.errorMarker,
+.warningMarker {
+  font-size: 9px;
+  padding-inline: 2px;
+}
+.errorMarker {
+  color: var(--danger);
+}
+.warningMarker {
+  color: var(--warning);
+}
+.errorUnderline {
+  text-decoration: underline wavy var(--danger);
+  text-underline-offset: 3px;
+}
+.warningUnderline {
+  text-decoration: underline wavy var(--warning);
+  text-underline-offset: 3px;
+}
+.zoomSelect {
+  width: 90px;
+}
+.pdfCanvas {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  background: var(--bg-1);
+}
+.pdfFrame {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.previewEmpty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 32px;
+  text-align: center;
+}
+.previewEmpty h2 {
+  margin: 16px 0 8px;
+  font-size: 15px;
+  font-weight: 550;
+  letter-spacing: -0.015em;
+}
+.previewEmpty p {
+  margin: 0;
+  max-width: 330px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.errorLocation {
+  margin-top: 10px;
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+.previewExpanded {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+}
+.inspector {
+  display: flex;
+  flex-direction: column;
+  width: 270px;
+  flex-shrink: 0;
+  border-inline-start: 1px solid var(--studio-line);
+  background: var(--bg-base);
+  min-height: 0;
+}
+.inspector .paneHeader {
+  justify-content: space-between;
+  padding-inline: 6px;
+  gap: 2px;
+}
+.inspector :global(.arco-radio-button) {
+  padding-inline: 8px;
+  font-size: 11px;
+}
+.inspectorHeading {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 12px 12px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+.studio .outlineRow {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  min-height: 28px;
+  height: auto;
+  padding: 5px 12px;
+  font-size: 11px;
+  border-radius: 0;
+}
+.outlineRow code {
+  font-size: 11px;
+}
+.inspectorHint {
+  padding: 0 12px;
+  margin: 6px 0 10px;
+  color: var(--text-secondary);
+  font-size: 11px;
+  line-height: 1.6;
+}
+.citationKey {
+  padding: 4px 12px;
+  font-family: monospace;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+.resourceRow {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 7px 12px;
+  border-bottom: 1px solid var(--border-light);
+}
+.resourceName {
+  display: block;
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.resourcePath {
+  display: block;
+  margin-top: 3px;
+  font-size: 10px;
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.buildDrawer {
+  flex-shrink: 0;
+  border-top: 1px solid var(--studio-line);
+  background: var(--bg-base);
+}
+.buildHeader {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 35px;
+  padding-inline: 8px;
+}
+.buildTabs {
+  display: flex;
+  align-self: stretch;
+  min-width: 0;
+}
+.studio .buildTab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 35px;
+  padding: 0 10px;
+  font-size: 11px;
+  border-radius: 0;
+  border-bottom: 2px solid transparent;
+}
+.studio .activeTab {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+}
+.errorCount {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 17px;
+  padding: 0 3px;
+  border-radius: 4px;
+  color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 8%, var(--bg-base));
+  font-size: 10px;
+}
+.buildStatus {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-inline-start: auto;
+  font-size: 11px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+.success {
+  color: var(--success);
+}
+.failed {
+  color: var(--danger);
+}
+.duration {
+  margin-inline-start: 6px;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+  font-size: 10px;
+}
+.buildContent {
+  height: clamp(120px, 23vh, 210px);
+  overflow: auto;
+  border-top: 1px solid var(--studio-line);
+  overscroll-behavior: contain;
+}
+.problemList {
+  padding: 4px 12px;
+}
+.problemRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 3px;
+  border-bottom: 1px solid var(--border-light);
+  font-size: 12px;
+}
+.problemRow > :global(.i-icon) {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.problemMessage {
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.problemLocation {
+  color: var(--text-secondary);
+  font-size: 11px;
+  margin-top: 3px;
+  overflow-wrap: anywhere;
+}
+.sourceSnippet {
+  margin: 6px 0 0;
+  padding: 5px 8px;
+  border-radius: 4px;
+  background: var(--bg-1);
+  font-size: 11px;
+  overflow-x: auto;
+}
+.log {
+  margin: 0;
+  padding: 12px 16px;
+  font-size: 11px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.output {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 16px;
+  font-size: 12px;
+}
+.output .subtleLabel {
+  margin: 0;
+}
+.output code {
+  overflow-wrap: anywhere;
+}
+.drawerEmpty {
+  padding: 18px 4px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+.spinning {
+  animation: studio-spin 1.5s linear infinite;
+}
+@keyframes studio-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@container (max-width: 1200px) {
+  .inspector {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    z-index: 25;
+    width: 280px;
+    border-inline-start: 1px solid var(--primary);
+  }
+  .contextControls {
+    flex-basis: 100%;
+  }
+  .documentField {
+    max-width: none;
+  }
+  .compileControls {
+    padding-inline-start: 0;
+    border-inline-start: 0;
+  }
+  .saveState {
+    margin-inline-start: auto;
+  }
+}
+@container (max-width: 850px) {
+  .breadcrumb {
+    display: none;
+  }
+  .toolbar {
+    padding: 8px 12px;
+  }
+  .contextControls,
+  .compileControls {
+    gap: 6px;
+  }
+  .projectField {
+    flex-basis: 160px;
+    min-width: 100px;
+  }
+  .documentField {
+    min-width: 120px;
+  }
+  .projectField > span,
+  .documentField > span {
+    display: none;
+  }
+  .projectField,
+  .documentField {
+    padding-inline-start: 0;
+  }
+  .buildStatus {
+    font-size: 0;
+    gap: 0;
+  }
+  .buildStatus .duration {
+    display: none;
+  }
+  .studio .buildTab {
+    padding-inline: 6px;
+    font-size: 10px;
+  }
+}
+@container (max-width: 560px) {
+  .contextControls {
+    flex-wrap: wrap;
+  }
+  .saveState {
+    flex-basis: 100%;
+    margin-inline-start: 0;
+  }
+  .compileControls {
+    flex: 1;
+    flex-wrap: wrap;
+  }
+  .compileControls .field {
+    flex: 1;
+    min-width: 0;
+    padding-inline-start: 0;
+  }
+  .compileControls .field > span {
+    display: none;
+  }
+  .rootSelect,
+  .engineSelect {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spinning {
+    animation: none;
+  }
+}

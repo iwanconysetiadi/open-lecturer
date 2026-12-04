@@ -1,4 +1,4 @@
-import FlexFullContainer from '@/renderer/components/layout/FlexFullContainer';
+import siderStyles from '@renderer/components/layout/Sider/Sider.module.css';
 import { isElectronDesktop, resolveExtensionAssetUrl } from '@/renderer/utils/platform';
 import { type IExtensionSettingsTab } from '@/common/adapter/ipcBridge';
 import { useExtI18n } from '@/renderer/hooks/system/useExtI18n';
@@ -16,6 +16,7 @@ import {
   Speed,
   System,
   Toolkit,
+  FileText,
 } from '@icon-park/react';
 import classNames from 'classnames';
 import React, { useMemo } from 'react';
@@ -30,6 +31,7 @@ export const BUILTIN_TAB_IDS = [
   'model',
   'skills',
   'tools',
+  'templates',
   'appearance',
   'webui',
   'pet',
@@ -104,6 +106,7 @@ const SettingsSider: React.FC<{ collapsed?: boolean; tooltipEnabled?: boolean }>
         icon: <Toolkit />,
         path: 'tools',
       },
+      templates: { id: 'templates', label: t('settings.templates.title'), icon: <FileText />, path: 'templates' },
       appearance: { id: 'appearance', label: t('settings.appearancePanel'), icon: <Computer />, path: 'appearance' },
       webui: {
         id: 'webui',
@@ -211,7 +214,12 @@ const SettingsSider: React.FC<{ collapsed?: boolean; tooltipEnabled?: boolean }>
         const groupHeaderKey = groupHeaderAt.get(index);
         const groupHeader =
           groupHeaderKey && !collapsed ? (
-            <div className='settings-sider__group-header px-12px mt-8px h-28px flex items-center text-14px font-[500] text-t-tertiary select-none'>
+            <div
+              className={classNames(
+                siderStyles.groupTitle,
+                'settings-sider__group-header px-10px mt-8px flex items-center select-none'
+              )}
+            >
               {t(groupHeaderKey)}
             </div>
           ) : null;
@@ -222,12 +230,13 @@ const SettingsSider: React.FC<{ collapsed?: boolean; tooltipEnabled?: boolean }>
               <div
                 data-settings-id={item.id}
                 data-settings-path={item.path}
+                aria-current={isSelected ? 'page' : undefined}
                 className={classNames(
+                  siderStyles.navItem,
                   'settings-sider__item h-34px rd-8px flex items-center gap-8px group cursor-pointer relative overflow-hidden shrink-0 conversation-item [&.conversation-item+&.conversation-item]:mt-2px transition-colors',
                   collapsed ? 'w-full justify-center px-0' : 'justify-start px-10px',
                   {
                     'hover:bg-fill-3': !isSelected,
-                    '!bg-fill-3': isSelected,
                   }
                 )}
                 onClick={() => {
@@ -247,21 +256,25 @@ const SettingsSider: React.FC<{ collapsed?: boolean; tooltipEnabled?: boolean }>
                         size?: string | number;
                         className?: string;
                         strokeWidth?: number;
+                        fill?: string;
                       }>,
                       {
                         theme: 'outline',
                         size: '16',
-                        strokeWidth: 3,
-                        className: 'block leading-none text-t-secondary',
+                        fill: 'currentColor',
+                        className: 'block leading-none',
                       }
                     )
                   )}
                 </span>
-                <FlexFullContainer className='h-24px collapsed-hidden'>
-                  <div className='settings-sider__item-label text-nowrap overflow-hidden inline-block w-full text-14px font-[500] lh-24px whitespace-nowrap text-t-primary'>
-                    {item.label}
-                  </div>
-                </FlexFullContainer>
+                <span
+                  className={classNames(
+                    siderStyles.navLabel,
+                    'settings-sider__item-label collapsed-hidden flex-1 min-w-0 truncate'
+                  )}
+                >
+                  {item.label}
+                </span>
               </div>
             </Tooltip>
           </React.Fragment>

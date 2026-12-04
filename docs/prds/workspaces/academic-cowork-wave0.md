@@ -6,9 +6,9 @@ Parent plan: [academic-cowork-ui-plan.md](./academic-cowork-ui-plan.md).
 
 ## Baseline
 
-| Repo | Branch | Commit | Notes |
-| --- | --- | --- | --- |
-| `Open-Lecturer` (root) | `main` | `f3a1dcf` | Baseline commit. `core/` is ignored here. |
+| Repo                    | Branch               | Commit    | Notes                                                                                               |
+| ----------------------- | -------------------- | --------- | --------------------------------------------------------------------------------------------------- |
+| `Open-Lecturer` (root)  | `main`               | `f3a1dcf` | Baseline commit. `core/` is ignored here.                                                           |
 | `core/` (AionCore fork) | `open-lecturer-core` | `ce3ee8e` | Working tree committed here. This is the backend in use; `AionCore` is only the upstream reference. |
 
 `core/` is a separate git repository. The root repo does not track it as a
@@ -24,23 +24,23 @@ Status meanings:
 - `planned` — in scope, not built yet; hidden from navigation.
 - `unavailable` — out of scope or no engine; hidden from navigation.
 
-| Page | Route | Current capability | Status |
-| --- | --- | --- | --- |
-| Home | `/home` | Composer exists at `/guid`; recent/continue work not built | `planned` |
-| Projects | `/projects`, `/projects/:id` | Sidebar read model + project detail API exist; pages not built | `planned` |
-| Research | `/research` | Assistant/skill flows exist; no page | `planned` |
-| Teaching | `/teaching` | Assistant/skill flows exist; no page | `planned` |
-| Writing | `/writing` | `academic-paper` assistant; no document editor/model | `planned` |
-| Review | `/review` | `reviewer-response` assistant; no findings model | `planned` |
-| Scientific Data | `/visualization` | Data, Explore, Statistics, Fit, Signal, Figure, Notebook, Report, undo, lineage, provenance | `ready` |
-| Figure | `/figure` (tab today) | Figure engine + renderer exist; route and shared store pending | `partial` |
-| LaTeX | `/latex` | **No TeX engine**; editor/preview primitives exist | `planned` |
-| Presentation | `/presentation` | **No authoring engine**; PPTX preview + `pptx2json` export exist | `planned` |
-| References | `/zotero` | Zotero status, collections, references, BibTeX (read-only) | `partial` |
-| Assistants & Skills | `/assistants` | Skill listing, file read/write, materialize for agent | `ready` |
-| Teams | `/team/:id` | Create/get/list, agents, session, run-state, mailbox, activity | `ready` |
-| Automation | `/scheduled` | Cron jobs CRUD, run-now, skill attach | `ready` |
-| Settings | `/settings/*` | Complete | `ready` |
+| Page                | Route                        | Current capability                                                                          | Status    |
+| ------------------- | ---------------------------- | ------------------------------------------------------------------------------------------- | --------- |
+| Home                | `/home`                      | Composer exists at `/guid`; recent/continue work not built                                  | `planned` |
+| Projects            | `/projects`, `/projects/:id` | Sidebar read model + project detail API exist; pages not built                              | `planned` |
+| Research            | `/research`                  | Assistant/skill flows exist; no page                                                        | `planned` |
+| Teaching            | `/teaching`                  | Assistant/skill flows exist; no page                                                        | `planned` |
+| Writing             | `/writing`                   | `academic-paper` assistant; no document editor/model                                        | `planned` |
+| Review              | `/review`                    | `reviewer-response` assistant; no findings model                                            | `planned` |
+| Scientific Data     | `/visualization`             | Data, Explore, Statistics, Fit, Signal, Figure, Notebook, Report, undo, lineage, provenance | `ready`   |
+| Figure              | `/figure` (tab today)        | Figure engine + renderer exist; route and shared store pending                              | `partial` |
+| LaTeX               | `/latex`                     | **No TeX engine**; editor/preview primitives exist                                          | `planned` |
+| Presentation        | `/presentation`              | **No authoring engine**; PPTX preview + `pptx2json` export exist                            | `planned` |
+| References          | `/zotero`                    | Zotero status, collections, references, BibTeX (read-only)                                  | `partial` |
+| Assistants & Skills | `/assistants`                | Skill listing, file read/write, materialize for agent                                       | `ready`   |
+| Teams               | `/team/:id`                  | Create/get/list, agents, session, run-state, mailbox, activity                              | `ready`   |
+| Automation          | `/scheduled`                 | Cron jobs CRUD, run-now, skill attach                                                       | `ready`   |
+| Settings            | `/settings/*`                | Complete                                                                                    | `ready`   |
 
 > Capability status above describes what the backend supports. Navigation
 > visibility follows `ROUTE_STATUS`: Figure and Teams are `planned` there until
@@ -80,12 +80,12 @@ Engine plan:
 
 New files:
 
-| File | Purpose |
-| --- | --- |
-| `renderer/config/capabilities.ts` | `CapabilityStatus` + `isNavigable` policy. |
-| `renderer/config/routes.ts` | Canonical `ROUTE_PATHS` + `ROUTE_STATUS`. |
-| `renderer/config/navigation.ts` | Sidebar groups, items, visibility helpers. |
-| `renderer/config/index.ts` | Barrel export. |
+| File                                               | Purpose                                             |
+| -------------------------------------------------- | --------------------------------------------------- |
+| `renderer/config/capabilities.ts`                  | `CapabilityStatus` + `isNavigable` policy.          |
+| `renderer/config/routes.ts`                        | Canonical `ROUTE_PATHS` + `ROUTE_STATUS`.           |
+| `renderer/config/navigation.ts`                    | Sidebar groups, items, visibility helpers.          |
+| `renderer/config/index.ts`                         | Barrel export.                                      |
 | `renderer/components/workspace/WorkspaceShell.tsx` | Header + artifact area + optional contextual panel. |
 
 Rules:

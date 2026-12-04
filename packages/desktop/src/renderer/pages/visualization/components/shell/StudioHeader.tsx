@@ -2,6 +2,7 @@ import { Button, Dropdown, Menu, Select, Tooltip } from '@arco-design/web-react'
 import { ChartLine, Plus, Robot, Search } from '@icon-park/react';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
+import { WorkspaceHeader } from '@renderer/components/workspace/WorkspaceShell';
 import type { ComputeRuntime } from '../../notebook';
 
 type StudioHeaderProps = {
@@ -42,77 +43,75 @@ const StudioHeader: React.FC<StudioHeaderProps> = ({
   const clean = missingCount === 0;
 
   return (
-    <header data-studio='header' className='shrink-0 border-b border-border-2 bg-base'>
-      <div data-studio='header-main' className='flex h-48px min-w-0 items-center gap-9px px-14px'>
-        <span className='flex h-24px w-24px shrink-0 items-center justify-center rounded-5px bg-2 text-t-secondary'>
-          <ChartLine theme='outline' size='15' />
-        </span>
-        <h1 className='m-0 truncate text-15px font-600 tracking-tight text-t-primary'>
-          {t('common.visualization.title')}
-        </h1>
-        <div data-studio='global-actions' className='ml-auto flex min-w-0 items-center gap-8px'>
-          <Tooltip
-            content={`${t('common.visualization.command.title')} · ${t('common.visualization.command.shortcut')}`}
-          >
-            <Button
-              type='text'
+    <div data-studio='header' className='shrink-0 bg-base'>
+      <WorkspaceHeader
+        title={t('common.visualization.title')}
+        icon={<ChartLine size={18} />}
+        actions={
+          <>
+            <Tooltip
+              content={`${t('common.visualization.command.title')} · ${t('common.visualization.command.shortcut')}`}
+            >
+              <Button
+                type='text'
+                size='small'
+                icon={<Search />}
+                onClick={onOpenCommand}
+                aria-label={t('common.visualization.command.title')}
+                className='!px-7px'
+              />
+            </Tooltip>
+            <div className='mx-1px hidden h-16px w-1px bg-border-2 sm:block' />
+            <span className='hidden text-11px text-t-tertiary lg:inline'>
+              {t('common.visualization.compute.runWith')}
+            </span>
+            <Select
               size='small'
-              icon={<Search />}
-              onClick={onOpenCommand}
-              aria-label={t('common.visualization.command.title')}
-              className='!px-7px'
-            />
-          </Tooltip>
-          <div className='mx-1px hidden h-16px w-1px bg-border-2 sm:block' />
-          <span className='hidden text-11px text-t-tertiary lg:inline'>
-            {t('common.visualization.compute.runWith')}
-          </span>
-          <Select
-            size='small'
-            className='w-128px'
-            value={runtime}
-            onChange={(value: ComputeRuntime) => onRuntimeChange(value)}
-            aria-label={t('common.visualization.compute.runWith')}
-          >
-            {(['local', 'jupyter', 'colab', 'kaggle'] as const).map((item) => (
-              <Select.Option key={item} value={item}>
-                {t(`common.visualization.compute.runtimes.${item}`)}
-              </Select.Option>
-            ))}
-          </Select>
-          <div className='mx-1px hidden h-16px w-1px bg-border-2 sm:block' />
-          <Button
-            size='small'
-            icon={<Robot theme='outline' />}
-            onClick={onAskGita}
-            type={assistantOpen ? 'primary' : 'default'}
-            disabled={!rowCount}
-          >
-            {t('common.visualization.askGita')}
-          </Button>
-          <Dropdown
-            trigger='click'
-            position='br'
-            droplist={
-              <Menu>
-                <Menu.Item key='upload' onClick={onUpload}>
-                  {t('common.visualization.addData.upload')}
-                </Menu.Item>
-                <Menu.Item key='kaggle' onClick={onKaggle}>
-                  {t('common.visualization.addData.kaggle')}
-                </Menu.Item>
-                <Menu.Item key='sample' onClick={onSample}>
-                  {t('common.visualization.addData.sample')}
-                </Menu.Item>
-              </Menu>
-            }
-          >
-            <Button type='primary' size='small' icon={<Plus />} loading={isImporting}>
-              {t('common.visualization.kaggle.addData')}
+              className='w-128px'
+              value={runtime}
+              onChange={(value: ComputeRuntime) => onRuntimeChange(value)}
+              aria-label={t('common.visualization.compute.runWith')}
+            >
+              {(['local', 'jupyter', 'colab', 'kaggle'] as const).map((item) => (
+                <Select.Option key={item} value={item}>
+                  {t(`common.visualization.compute.runtimes.${item}`)}
+                </Select.Option>
+              ))}
+            </Select>
+            <div className='mx-1px hidden h-16px w-1px bg-border-2 sm:block' />
+            <Button
+              size='small'
+              icon={<Robot theme='outline' />}
+              onClick={onAskGita}
+              type={assistantOpen ? 'primary' : 'default'}
+              disabled={!rowCount}
+            >
+              {t('common.visualization.askGita')}
             </Button>
-          </Dropdown>
-        </div>
-      </div>
+            <Dropdown
+              trigger='click'
+              position='br'
+              droplist={
+                <Menu>
+                  <Menu.Item key='upload' onClick={onUpload}>
+                    {t('common.visualization.addData.upload')}
+                  </Menu.Item>
+                  <Menu.Item key='kaggle' onClick={onKaggle}>
+                    {t('common.visualization.addData.kaggle')}
+                  </Menu.Item>
+                  <Menu.Item key='sample' onClick={onSample}>
+                    {t('common.visualization.addData.sample')}
+                  </Menu.Item>
+                </Menu>
+              }
+            >
+              <Button type='primary' size='small' icon={<Plus />} loading={isImporting}>
+                {t('common.visualization.kaggle.addData')}
+              </Button>
+            </Dropdown>
+          </>
+        }
+      />
 
       <div
         data-studio='dataset-strip'
@@ -141,7 +140,7 @@ const StudioHeader: React.FC<StudioHeaderProps> = ({
           {source}
         </span>
       </div>
-    </header>
+    </div>
   );
 };
 

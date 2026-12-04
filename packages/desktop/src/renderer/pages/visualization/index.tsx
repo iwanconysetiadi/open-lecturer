@@ -90,8 +90,7 @@ const ScientificDataStudio: React.FC = () => {
   const [isImporting, setIsImporting] = useState(false);
   const [figureSpec, setFigureSpec] = useState<ScientificFigureSpec>(initialStudio.figureSpec);
 
-  // Mirror the studio state into the shared store so `/figure` and
-  // `/visualization` stay in sync across route changes.
+  // Keep shared studio state and project persistence synchronized.
   useEffect(() => {
     setStudioState({ dataset, figureSpec, xColumn, yColumns, plotKind, showUncertainty, showFit, operations });
     persistStudioState(getSelectedStudioProjectId(), getStudioState());

@@ -197,5 +197,17 @@
     "subtitle": "Координируйте нескольких ассистентов для одной цели.",
     "empty": "Команд пока нет. Создайте команду, чтобы координировать ассистентов.",
     "memberCount": "Участников: {{count}}"
+  },
+  "paperOrchestra": {
+    "title": "Paper Orchestra",
+    "description": "Coordinate a paper through intake, outline, literature, section writing and bounded review using this team.",
+    "prepare": "Prepare leader brief",
+    "brief": "Research objective and deliverable",
+    "materials": "Project materials",
+    "materialsHint": "List existing workspace paths, datasets, notes and evidence. You can also attach files through the normal team composer.",
+    "guidelines": "Target format, template or submission guidelines",
+    "plotting": "Generate figures from project data",
+    "rounds": "Maximum review/revision rounds",
+    "draftHint": "Adds the workflow to the leader?s draft. Review and send it through the existing team composer. Current drafts are preserved; configured models and team permissions apply."
   }
 }

@@ -2,9 +2,34 @@ import React from 'react';
 import classNames from 'classnames';
 import styles from './WorkspaceShell.module.css';
 
+export type WorkspaceHeaderProps = {
+  title: React.ReactNode;
+  icon?: React.ReactNode;
+  context?: React.ReactNode;
+  actions?: React.ReactNode;
+};
+
+/** Shared page chrome with consistent identity, context controls, and trailing actions. */
+export const WorkspaceHeader: React.FC<WorkspaceHeaderProps> = ({ title, icon, context, actions }) => (
+  <header className={styles.header} data-workspace-header>
+    <div className={styles.identity}>
+      {icon ? (
+        <span className={styles.headerIcon} aria-hidden='true'>
+          {icon}
+        </span>
+      ) : null}
+      <h1 className={styles.title}>{title}</h1>
+    </div>
+    {context ? <div className={styles.headerContext}>{context}</div> : null}
+    {actions ? <div className={styles.headerActions}>{actions}</div> : null}
+  </header>
+);
+
 export type WorkspaceShellProps = {
   /** Page title; the page owns the translated string. */
   title: React.ReactNode;
+  /** Page identity icon, rendered using the shared header dimensions. */
+  icon?: React.ReactNode;
   /** Optional custom header that replaces the default title bar. */
   header?: React.ReactNode;
   /** Active project name shown next to the title. */
@@ -32,6 +57,7 @@ export type WorkspaceShellProps = {
  */
 export const WorkspaceShell: React.FC<WorkspaceShellProps> = ({
   title,
+  icon,
   header,
   projectName,
   badge,
@@ -45,16 +71,19 @@ export const WorkspaceShell: React.FC<WorkspaceShellProps> = ({
   return (
     <div className={classNames('size-full min-h-0 flex flex-col bg-base text-t-primary', styles.shell, className)}>
       {header ?? (
-        <header className={classNames('shrink-0 flex items-center border-b border-[var(--bg-3)]', styles.header)}>
-          <div className='flex min-w-0 items-center gap-8px'>
-            <h1 className='m-0 truncate text-16px font-600 leading-24px'>{title}</h1>
-            {projectName ? (
-              <span className={classNames('shrink-0 text-12px text-t-secondary', styles.project)}>{projectName}</span>
-            ) : null}
-            {badge}
-          </div>
-          {actions ? <div className='ms-auto flex shrink-0 items-center gap-8px'>{actions}</div> : null}
-        </header>
+        <WorkspaceHeader
+          title={title}
+          icon={icon}
+          context={
+            projectName || badge ? (
+              <>
+                {projectName ? <span className={styles.project}>{projectName}</span> : null}
+                {badge}
+              </>
+            ) : undefined
+          }
+          actions={actions}
+        />
       )}
 
       <div className={classNames('flex min-h-0 flex-1', styles.body)}>

@@ -419,7 +419,7 @@ const Layout: React.FC<{
                       alt='Open Lecturer'
                       className={classNames(
                         'max-w-full object-contain block',
-                        collapsed ? 'w-28px h-28px' : 'w-220px h-auto'
+                        collapsed ? 'w-28px h-28px' : 'w-252px h-auto'
                       )}
                     />
                   </Button>

@@ -5,6 +5,7 @@
 }
 
 .navItem {
+  font-family: inherit;
   height: 32px;
   border-radius: 6px;
   color: var(--text-secondary);
@@ -21,6 +22,14 @@
 .navItem > span:last-child {
   font-size: 13px;
   font-weight: 500;
+}
+
+.navLabel {
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 24px;
+  color: inherit;
 }
 
 .navItem[aria-current='page'] {

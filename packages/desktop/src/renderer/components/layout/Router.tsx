@@ -17,13 +17,13 @@ const WritingWorkspace = React.lazy(() => import('@renderer/pages/writing'));
 const ReviewWorkspace = React.lazy(() => import('@renderer/pages/review'));
 const LatexStudio = React.lazy(() => import('@renderer/pages/latex'));
 const PresentationStudio = React.lazy(() => import('@renderer/pages/presentation'));
-const FigureStudio = React.lazy(() => import('@renderer/pages/figure'));
 const AgentSettings = React.lazy(() => import('@renderer/pages/settings/AgentSettings'));
 const AgentRepairPage = React.lazy(() => import('@renderer/pages/settings/AgentSettings/AgentRepairPage'));
 const AssistantSettings = React.lazy(() => import('@renderer/pages/settings/AssistantSettings'));
 const SkillsSettings = React.lazy(() => import('@renderer/pages/settings/SkillsSettings/SkillsHubSettings'));
 const SkillDetailPage = React.lazy(() => import('@renderer/pages/settings/SkillsSettings/SkillDetailPage'));
 const ToolsSettings = React.lazy(() => import('@renderer/pages/settings/ToolsSettings'));
+const TemplateSettings = React.lazy(() => import('@renderer/pages/settings/ToolsSettings/templates'));
 const AppearanceSettings = React.lazy(() => import('@renderer/pages/settings/AppearanceSettings'));
 const ModeSettings = React.lazy(() => import('@renderer/pages/settings/ModeSettings'));
 const SystemSettings = React.lazy(() => import('@renderer/pages/settings/SystemSettings'));
@@ -96,7 +96,7 @@ const PanelRoute: React.FC<{ layout: React.ReactElement }> = ({ layout }) => {
           <Route path={ROUTE_PATHS.review} element={withRouteFallback(ReviewWorkspace)} />
           <Route path={ROUTE_PATHS.latex} element={withRouteFallback(LatexStudio)} />
           <Route path={ROUTE_PATHS.presentation} element={withRouteFallback(PresentationStudio)} />
-          <Route path={ROUTE_PATHS.figure} element={withRouteFallback(FigureStudio)} />
+          <Route path='/figure' element={<Navigate to={ROUTE_PATHS.scientificData} replace />} />
           <Route path='/guid' element={withRouteFallback(Guid)} />
           <Route path={ROUTE_PATHS.references} element={withRouteFallback(ZoteroLibrary)} />
           <Route path={ROUTE_PATHS.scientificData} element={withRouteFallback(ScientificDataStudio)} />
@@ -121,6 +121,7 @@ const PanelRoute: React.FC<{ layout: React.ReactElement }> = ({ layout }) => {
           <Route path='/settings/skills/import-history' element={withRouteFallback(SkillsSettings)} />
           <Route path='/settings/skills/detail/:skillName' element={withRouteFallback(SkillDetailPage)} />
           <Route path='/settings/tools' element={withRouteFallback(ToolsSettings)} />
+          <Route path='/settings/templates' element={withRouteFallback(TemplateSettings)} />
           {/* Legacy routes — the previous combined "Capabilities" page is now two pages. */}
           <Route path='/settings/capabilities' element={<CapabilitiesRedirect />} />
           <Route

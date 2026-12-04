@@ -21,6 +21,7 @@ import {
   Robot,
   System,
   Toolkit,
+  FileText,
 } from '@icon-park/react';
 import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -64,6 +65,12 @@ export function getBuiltinSettingsNavItems(isDesktop: boolean, t: TranslateFn): 
       label: t('settings.tools', { defaultValue: 'Tools' }),
       icon: <Toolkit theme='outline' size='16' />,
       path: 'tools',
+    },
+    templates: {
+      id: 'templates',
+      label: t('settings.templates.title'),
+      icon: <FileText theme='outline' size='16' />,
+      path: 'templates',
     },
     appearance: {
       id: 'appearance',

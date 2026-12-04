@@ -1,5 +1,5 @@
 import { Alert, Button, Empty, Input, Radio, Select } from '@arco-design/web-react';
-import { Delete, Download, Down, Left, PlayOne, Plus, Right, Up } from '@icon-park/react';
+import { Delete, Download, Down, Left, PlayOne, Plus, Right, Slide, Up } from '@icon-park/react';
 import classNames from 'classnames';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -7,7 +7,9 @@ import useSWR from 'swr';
 import { ipcBridge } from '@/common';
 import { WorkspaceShell } from '@renderer/components/workspace/WorkspaceShell';
 import { usePdfBlobUrl } from '@renderer/hooks/ui/usePdfBlobUrl';
-import { useSidebarProjects } from '@renderer/hooks/workspace/useSidebarProjects';
+import ProjectSourceBrowser, { type ProjectSourceFile } from '@renderer/components/workspace/ProjectSourceBrowser';
+import { projectFileRef } from '@/common/types/chatFile';
+import PptViewer from '@renderer/pages/conversation/Preview/components/viewers/PptViewer';
 import {
   getSelectedStudioProjectId,
   setSelectedStudioProjectId,
@@ -23,6 +25,7 @@ import {
 } from './deck';
 import { buildPptxBlob, downloadPresentationFile } from './pptx';
 import BeamerSourcePane from './BeamerSourcePane';
+import { importDeck } from './importDeck';
 
 const STORAGE_KEY = 'presentation-deck-v2';
 
@@ -97,10 +100,10 @@ const SlidePreview: React.FC<{
 
 const PresentationStudio: React.FC = () => {
   const { t } = useTranslation();
-  const { projects } = useSidebarProjects();
   const [projectId, setProjectId] = useState<string | null>(() => getSelectedStudioProjectId());
   const [deck, setDeck] = useState<PresentationDeck>(() => loadDeck(projectId));
-  const [mode, setMode] = useState<'slides' | 'beamer'>('slides');
+  const [mode, setMode] = useState<'slides' | 'beamer' | 'json' | 'project'>('slides');
+  const [projectPresentation, setProjectPresentation] = useState<ProjectSourceFile | null>(null);
   const [beamerSource, setBeamerSource] = useState<string | null>(() => loadBeamerSource(projectId));
   const [selectedId, setSelectedId] = useState<string>(() => deck.slides[0]?.id ?? '');
   const [presenting, setPresenting] = useState(false);
@@ -170,6 +173,8 @@ const PresentationStudio: React.FC = () => {
     setBeamerSource(loadBeamerSource(next));
     setPdfBase64(null);
     setExportError(null);
+    setProjectPresentation(null);
+    setMode('slides');
   };
 
   const updateDeck = (patch: Partial<PresentationDeck>) => {
@@ -209,7 +214,7 @@ const PresentationStudio: React.FC = () => {
     setPdfBase64(null);
     try {
       const result = await ipcBridge.authoring.compileLatex.invoke({
-        source: beamerSource ?? buildBeamerSource(deck),
+        source: mode === 'beamer' ? (beamerSource ?? buildBeamerSource(deck)) : buildBeamerSource(deck),
         engine: engineData?.preferred ?? undefined,
       });
       if (!result.ok || !result.pdf_base64) {
@@ -252,11 +257,35 @@ const PresentationStudio: React.FC = () => {
     <>
       <WorkspaceShell
         title={t('common.navigation.presentation')}
+        icon={<Slide size={18} />}
         actions={
-          <div className='flex items-center gap-8px'>
+          <div className='flex flex-wrap items-center gap-8px'>
+            <ProjectSourceBrowser
+              disabled={exporting || exportingPptx}
+              projectId={projectId}
+              onProjectChange={changeProject}
+              importExtensions={['tex', 'md', 'txt', 'json', 'pptx']}
+              onImport={(file, content) => {
+                if (/\.pptx$/i.test(file.name)) {
+                  setProjectPresentation(file);
+                  setMode('project');
+                } else if (/\.tex$/i.test(file.name)) {
+                  setBeamerSource(content);
+                  setMode('beamer');
+                } else {
+                  const imported = importDeck(content, file.name, t('studio.sources.invalidDeck'));
+                  setDeck(imported);
+                  setSelectedId(imported.slides[0]?.id ?? '');
+                  setBeamerSource(null);
+                  setMode('slides');
+                }
+                setPdfBase64(null);
+                setExportError(null);
+              }}
+            />
             <Button
               icon={<PlayOne theme='outline' size='14' />}
-              disabled={deck.slides.length === 0}
+              disabled={mode === 'project' || mode === 'beamer' || deck.slides.length === 0}
               onClick={startPresenting}
             >
               {t('studio.presentation.present')}
@@ -264,7 +293,7 @@ const PresentationStudio: React.FC = () => {
             <Button
               icon={<Download theme='outline' size='14' />}
               loading={exportingPptx}
-              disabled={deck.slides.length === 0}
+              disabled={mode === 'project' || mode === 'beamer' || deck.slides.length === 0}
               onClick={() => void exportPptx()}
             >
               {exportingPptx ? t('studio.presentation.exporting') : t('studio.presentation.exportPptx')}
@@ -272,7 +301,11 @@ const PresentationStudio: React.FC = () => {
             <Button
               type='primary'
               loading={exporting}
-              disabled={!hasEngine || deck.slides.length === 0}
+              disabled={
+                !hasEngine ||
+                mode === 'project' ||
+                (mode === 'beamer' ? !beamerSource?.trim() : deck.slides.length === 0)
+              }
               onClick={() => void exportPdf()}
             >
               {exporting ? t('studio.presentation.exporting') : t('studio.presentation.exportPdf')}
@@ -283,7 +316,7 @@ const PresentationStudio: React.FC = () => {
         <div className='flex h-full min-h-0 flex-col'>
           <p className='mx-16px mt-12px text-13px text-t-secondary'>{t('studio.presentation.description')}</p>
 
-          {!hasEngine ? (
+          {!hasEngine && mode !== 'project' ? (
             <div className='mx-16px mt-8px'>
               <Alert
                 type='warning'
@@ -298,14 +331,11 @@ const PresentationStudio: React.FC = () => {
           ) : null}
 
           <div className='mx-16px mt-12px flex items-center gap-8px'>
-            <Radio.Group
-              type='button'
-              size='small'
-              value={mode}
-              onChange={(value) => setMode(value as 'slides' | 'beamer')}
-            >
+            <Radio.Group type='button' size='small' value={mode} onChange={(value) => setMode(value as typeof mode)}>
               <Radio value='slides'>{t('studio.presentation.tabSlides')}</Radio>
               <Radio value='beamer'>{t('studio.presentation.tabBeamer')}</Radio>
+              <Radio value='json'>{t('studio.sources.deckSource')}</Radio>
+              {projectPresentation ? <Radio value='project'>{projectPresentation.name}</Radio> : null}
             </Radio.Group>
           </div>
 
@@ -381,7 +411,7 @@ const PresentationStudio: React.FC = () => {
               </section>
 
               <section className='flex min-w-0 flex-1 flex-col gap-8px overflow-auto p-12px'>
-                <div className='grid gap-8px' style={{ gridTemplateColumns: 'minmax(0, 1fr) 180px 200px' }}>
+                <div className='grid gap-8px' style={{ gridTemplateColumns: 'minmax(0, 1fr) 180px' }}>
                   <div>
                     <div className='mb-4px text-12px text-t-secondary'>{t('studio.presentation.deckTitle')}</div>
                     <Input
@@ -396,16 +426,6 @@ const PresentationStudio: React.FC = () => {
                       value={deck.audience}
                       onChange={(value) => updateDeck({ audience: value })}
                       placeholder={t('studio.presentation.audience')}
-                    />
-                  </div>
-                  <div>
-                    <div className='mb-4px text-12px text-t-secondary'>{t('workspace.entry.projectLabel')}</div>
-                    <Select
-                      allowClear
-                      placeholder={t('workspace.entry.noProject')}
-                      value={projectId ?? undefined}
-                      onChange={changeProject}
-                      options={projects.map((project) => ({ label: project.name, value: project.projectId }))}
                     />
                   </div>
                 </div>
@@ -470,8 +490,37 @@ const PresentationStudio: React.FC = () => {
                 ) : null}
               </section>
             </div>
+          ) : mode === 'project' && projectPresentation ? (
+            <section className='mt-12px flex min-h-0 flex-1 flex-col'>
+              <Alert type='info' content={t('studio.sources.pptxHint')} className='mx-16px mb-8px' />
+              <div className='min-h-0 flex-1'>
+                <PptViewer
+                  key={`${projectPresentation.peId}:${projectPresentation.relativePath}`}
+                  fileRef={projectFileRef(projectPresentation.peId, projectPresentation.relativePath)}
+                />
+              </div>
+            </section>
+          ) : mode === 'json' ? (
+            <section className='m-16px flex min-h-0 flex-1 flex-col gap-8px'>
+              <Button
+                className='self-start'
+                icon={<Download size={14} />}
+                onClick={() =>
+                  downloadPresentationFile(
+                    new Blob([JSON.stringify(deck, null, 2)], { type: 'application/json' }),
+                    presentationFileName(deck).replace(/\.pptx$/, '.json')
+                  )
+                }
+              >
+                {t('studio.sources.exportSource')}
+              </Button>
+              <pre className='m-0 min-h-0 flex-1 overflow-auto rounded-8px bg-1 p-16px font-mono text-12px text-t-primary'>
+                {JSON.stringify(deck, null, 2)}
+              </pre>
+            </section>
           ) : (
             <BeamerSourcePane
+              key={projectId ?? 'global'}
               source={beamerSource ?? buildBeamerSource(deck)}
               detached={beamerSource !== null}
               onSourceChange={setBeamerSource}

@@ -8,6 +8,7 @@ import type { AssistantListItem } from '../types';
 import { resolveAssistantSourceTag } from '../assistantUtils';
 import AssistantAvatar from '../AssistantAvatar';
 import RuntimeBadge from './RuntimeBadge';
+import styles from './AssistantHome.module.css';
 import {
   DndContext,
   KeyboardSensor,
@@ -17,12 +18,7 @@ import {
   useSensors,
   type DragEndEvent,
 } from '@dnd-kit/core';
-import {
-  SortableContext,
-  sortableKeyboardCoordinates,
-  useSortable,
-  verticalListSortingStrategy,
-} from '@dnd-kit/sortable';
+import { SortableContext, sortableKeyboardCoordinates, useSortable, rectSortingStrategy } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { Button, Empty, Switch, Tag } from '@arco-design/web-react';
 import { Drag } from '@icon-park/react';
@@ -85,7 +81,7 @@ const EnabledAssistantRow: React.FC<EnabledAssistantRowProps> = ({
       ref={setNodeRef}
       style={style}
       data-testid={`enabled-assistant-row-${assistant.id}`}
-      className='group flex cursor-pointer items-center justify-between gap-12px rounded-12px border border-solid border-transparent bg-base px-14px py-12px transition-all duration-180 hover:border-border-2'
+      className={`${styles.row} group flex cursor-pointer items-center justify-between gap-12px rounded-12px border border-solid border-transparent bg-base px-14px py-14px transition-all duration-180 hover:border-border-2`}
       onClick={() => onOpenDetail(assistant)}
     >
       <div className='flex min-w-0 flex-1 items-center gap-12px'>
@@ -106,22 +102,28 @@ const EnabledAssistantRow: React.FC<EnabledAssistantRowProps> = ({
         >
           <Drag size={16} fill='currentColor' />
         </Button>
-        <AssistantAvatar assistant={assistant} imageFit='contain' shape='circle' size={20} />
-        <div className='flex min-w-0 flex-1 items-center gap-8px'>
-          <span className='truncate font-medium text-t-primary' title={role ? `${name} | ${role}` : name}>
-            {name}
-            {role ? <span className='font-normal text-t-secondary'> | {role}</span> : null}
-          </span>
-          <Tag
-            size='small'
-            bordered={false}
-            className='!shrink-0 !rounded-10px !bg-fill-2 !px-8px !py-1px !text-10px !font-600 !leading-16px !text-t-secondary'
-          >
-            {sourceLabel}
-          </Tag>
+        <span className={styles.avatar}>
+          <AssistantAvatar assistant={assistant} shape='circle' size={64} />
+        </span>
+        <div className={styles.identity}>
+          <div className={styles.name}>
+            <span title={name}>{name}</span>
+            <Tag
+              size='small'
+              bordered={false}
+              className='!shrink-0 !rounded-10px !bg-fill-2 !px-8px !py-1px !text-10px !font-600 !leading-16px !text-t-secondary'
+            >
+              {sourceLabel}
+            </Tag>
+          </div>
+          {role && (
+            <span className={styles.role} title={role}>
+              {role}
+            </span>
+          )}
         </div>
       </div>
-      <div className='ms-10px flex flex-shrink-0 items-center gap-8px sm:gap-14px' onClick={(e) => e.stopPropagation()}>
+      <div className={styles.controls} onClick={(e) => e.stopPropagation()}>
         {assistant.enabled !== false ? (
           <Button
             type='text'
@@ -201,11 +203,8 @@ const EnabledAssistantsList: React.FC<EnabledAssistantsListProps> = ({
         </div>
       ) : (
         <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
-          <SortableContext
-            items={enabledAssistants.map((assistant) => assistant.id)}
-            strategy={verticalListSortingStrategy}
-          >
-            <div className='space-y-8px'>
+          <SortableContext items={enabledAssistants.map((assistant) => assistant.id)} strategy={rectSortingStrategy}>
+            <div className={styles.grid}>
               {enabledAssistants.map((assistant) => (
                 <EnabledAssistantRow
                   key={assistant.id}

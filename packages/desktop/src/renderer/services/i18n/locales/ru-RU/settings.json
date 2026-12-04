@@ -1606,5 +1606,36 @@
     "research": "Read literature, develop methods, and write with evidence.",
     "teaching": "Design aligned courses, materials, presentations, and assessments.",
     "workspace": "Bring data, figures, documents, and specialist assistance together."
+  },
+  "templates": {
+    "title": "Templates",
+    "description": "Manage existing document templates and defaults for books, papers, slides and reports.",
+    "add": "Add template",
+    "all": "All templates",
+    "categories": {
+      "book": "Books",
+      "paper": "Papers",
+      "slides": "Slides",
+      "report": "Reports"
+    },
+    "priorityHint": "Teams use your explicit requirements or the existing project template first, then the configured default for that output type. Template files remain in their original location.",
+    "saved": "Template settings saved.",
+    "saveFailed": "Could not save template settings.",
+    "browseFailed": "Could not open the folder picker.",
+    "loadFailed": "Could not load template settings.",
+    "empty": "No templates registered for this category.",
+    "name": "Template name",
+    "default": "Default",
+    "builtin": "Bundled skill template",
+    "folder": "Registered folder",
+    "category": "Category",
+    "location": "Template folder",
+    "actions": "Actions",
+    "useDefault": "Set as default",
+    "edit": "Edit template",
+    "remove": "Remove registration",
+    "browse": "Choose template folder",
+    "entrypoint": "Main file or style file",
+    "existingHint": "Register existing templates rather than uploading them again. Includes, styles, assets and licenses are preserved. Teams check file access and dependencies before using a template; removing a registration does not delete its files."
   }
 }

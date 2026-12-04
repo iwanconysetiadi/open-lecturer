@@ -1,8 +1,8 @@
-import type { TChatConversation } from '@/common/config/storage';
+import type { TChatConversation, TConversationAssistantIdentity } from '@/common/config/storage';
 import type { ProjectDetailDto } from '@/common/types/project';
 import type { PresentationDeck } from '@renderer/pages/presentation/deck';
 import { loadFindings } from '@renderer/pages/review/reviewStore';
-import { loadDocuments, wordCount } from '@renderer/pages/writing/documentStore';
+import { loadDocuments } from '@renderer/pages/writing/documentStore';
 
 export type ProjectKind = 'manuscript' | 'teaching' | 'research' | 'data' | 'presentation' | 'project';
 
@@ -38,22 +38,50 @@ export function latestConversation(conversations: TChatConversation[]): TChatCon
   );
 }
 
-export function workspacePath(detail: ProjectDetailDto | undefined, projectWorkspace?: string | null): string {
-  if (projectWorkspace) return projectWorkspace;
-  return detail?.explorer.entries.find((entry) => entry.role === 'workspace')?.display_path ?? '';
+export function latestProjectFiles<T extends { lastModified: number; relativePath: string }>(
+  files: T[],
+  limit = 5
+): T[] {
+  return files
+    .toSorted((a, b) => b.lastModified - a.lastModified || a.relativePath.localeCompare(b.relativePath))
+    .slice(0, Math.max(0, limit));
 }
 
-export type ProjectArtifactKind = 'document' | 'presentation' | 'review';
+export type ProjectAssistantMember = TConversationAssistantIdentity & { conversations: TChatConversation[] };
 
-export type ProjectArtifact = {
-  id: string;
-  kind: ProjectArtifactKind;
-  title: string;
-  updatedAt: number;
-  wordCount?: number;
-  slideCount?: number;
-  findingCount?: number;
-};
+export function projectTeamFromConversations(conversations: TChatConversation[]): ProjectAssistantMember[] {
+  const members = new Map<string, ProjectAssistantMember>();
+  for (const conversation of conversations) {
+    const assistant = conversation.assistant;
+    if (!assistant) continue;
+    const member = members.get(assistant.id);
+    if (member) member.conversations.push(conversation);
+    else {
+      members.set(assistant.id, {
+        ...assistant,
+        name: assistant.name || assistant.id,
+        conversations: [conversation],
+      });
+    }
+  }
+  return [...members.values()];
+}
+
+export function workspacePath(detail: ProjectDetailDto | undefined, projectWorkspace?: string | null): string {
+  const displayPath = detail?.explorer.entries.find((entry) => entry.role === 'workspace')?.display_path;
+  if (displayPath) return displayPath;
+  if (!projectWorkspace) return '';
+  if (!projectWorkspace.startsWith('file://')) return projectWorkspace;
+  try {
+    const url = new URL(projectWorkspace);
+    const pathname = decodeURIComponent(url.pathname);
+    return url.hostname
+      ? `\\\\${url.hostname}${pathname.replaceAll('/', '\\')}`
+      : pathname.replace(/^\/(\w:)/, '$1').replaceAll('/', '\\');
+  } catch {
+    return '';
+  }
+}
 
 export type ProjectResourceCounts = {
   documents: number;
@@ -80,44 +108,6 @@ function loadPresentationDeck(projectId: string): PresentationDeck | null {
   } catch {
     return null;
   }
-}
-
-export function loadProjectArtifacts(projectId: string, untitled: string): ProjectArtifact[] {
-  const artifacts: ProjectArtifact[] = [];
-
-  for (const document of loadDocuments(projectId)) {
-    artifacts.push({
-      id: `document:${document.id}`,
-      kind: 'document',
-      title: document.title.trim() || untitled,
-      updatedAt: document.updatedAt,
-      wordCount: wordCount(document.markdown),
-    });
-  }
-
-  const deck = loadPresentationDeck(projectId);
-  if (deck && (deck.title.trim() || deck.slides.length > 1)) {
-    artifacts.push({
-      id: 'presentation:deck',
-      kind: 'presentation',
-      title: deck.title.trim() || untitled,
-      updatedAt: 0,
-      slideCount: deck.slides.length,
-    });
-  }
-
-  const findings = loadFindings(projectId);
-  if (findings.length > 0) {
-    artifacts.push({
-      id: 'review:findings',
-      kind: 'review',
-      title: untitled,
-      updatedAt: Math.max(...findings.map((finding) => finding.createdAt)),
-      findingCount: findings.length,
-    });
-  }
-
-  return artifacts.toSorted((a, b) => b.updatedAt - a.updatedAt);
 }
 
 export function loadProjectResourceCounts(projectId: string): ProjectResourceCounts {

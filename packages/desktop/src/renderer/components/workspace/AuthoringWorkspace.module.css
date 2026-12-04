@@ -1,0 +1,78 @@
+.workspace {
+  font-family: inherit;
+}
+.workspace :global(.arco-btn) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 8px;
+}
+.workspace :global(.arco-btn) > span {
+  margin: 0;
+}
+.workspace :global(.i-icon) {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  line-height: 1;
+  color: inherit;
+}
+.workspace :global(.arco-select-view),
+.workspace :global(.arco-input) {
+  font-family: inherit;
+  font-size: 13px;
+}
+.workspace :global(.arco-btn-primary) {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--color-white);
+}
+.panels {
+  display: flex;
+  height: 100%;
+  min-height: 0;
+  padding: 12px;
+  gap: 12px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+.panels > section {
+  min-height: 0;
+  border: 1px solid var(--border-base);
+  border-radius: 12px;
+  background: var(--color-bg-1);
+  overflow: hidden;
+}
+.panels > section:first-child {
+  width: 210px;
+  background: var(--color-fill-1);
+}
+.panels > section:last-child {
+  width: clamp(260px, 29%, 400px);
+}
+.panels > section:nth-child(2) {
+  box-shadow: 0 4px 20px color-mix(in srgb, var(--text-primary) 4%, transparent);
+}
+.tabLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 500;
+}
+@media (max-width: 1100px) {
+  .panels {
+    gap: 8px;
+    padding: 8px;
+  }
+  .panels > section:first-child {
+    width: 175px;
+  }
+  .panels > section:last-child {
+    width: 260px;
+  }
+}

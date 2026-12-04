@@ -195,5 +195,17 @@
     "subtitle": "在同一个目标下协调多个助手。",
     "empty": "还没有团队。创建一个来协调助手。",
     "memberCount": "{{count}} 名成员"
+  },
+  "paperOrchestra": {
+    "title": "Paper Orchestra",
+    "description": "Coordinate a paper through intake, outline, literature, section writing and bounded review using this team.",
+    "prepare": "Prepare leader brief",
+    "brief": "Research objective and deliverable",
+    "materials": "Project materials",
+    "materialsHint": "List existing workspace paths, datasets, notes and evidence. You can also attach files through the normal team composer.",
+    "guidelines": "Target format, template or submission guidelines",
+    "plotting": "Generate figures from project data",
+    "rounds": "Maximum review/revision rounds",
+    "draftHint": "Adds the workflow to the leader?s draft. Review and send it through the existing team composer. Current drafts are preserved; configured models and team permissions apply."
   }
 }

@@ -3,20 +3,177 @@
 }
 
 .header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  flex-shrink: 0;
   box-sizing: border-box;
-  min-height: 64px;
-  height: auto;
-  padding: 14px 28px;
-  border-bottom-color: var(--workspace-line, var(--border-base));
+  min-height: 52px;
+  padding: 9px 16px;
+  border-bottom: 1px solid var(--workspace-line, var(--border-base));
   background: var(--bg-base);
-  gap: 16px;
+  color: var(--text-primary);
+  font-family: var(--app-font-family, -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif);
+  font-size: 12px;
+  line-height: 18px;
+  gap: 8px 16px;
 }
-
-.header h1 {
-  font-size: 18px;
-  line-height: 26px;
-  letter-spacing: -0.025em;
+.identity {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 9px;
+  min-width: 0;
+}
+.headerIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  background: var(--workspace-selection, var(--bg-1));
+  color: var(--primary);
+}
+.header .title {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 15px;
+  line-height: 22px;
+  letter-spacing: -0.02em;
   font-weight: 600;
+}
+.headerContext,
+.headerActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  min-width: 0;
+  gap: 8px;
+}
+.headerContext {
+  flex: 1 1 280px;
+  flex-wrap: nowrap;
+}
+.headerContext > :global(.arco-select) {
+  flex-shrink: 1;
+  min-width: 0;
+  max-width: 100%;
+}
+.headerActions {
+  margin-inline-start: auto;
+  justify-content: flex-end;
+}
+.header[data-workspace-header] :global(.arco-btn),
+.header[data-workspace-header] :global(.arco-select-view),
+.header[data-workspace-header] :global(.arco-select-view-value),
+.header[data-workspace-header] :global(.arco-select-view-input),
+.header[data-workspace-header] :global(.arco-input) {
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+}
+.header[data-workspace-header] :global(.arco-btn) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  gap: 6px;
+  height: 32px;
+  padding-inline: 12px;
+  border-radius: 6px;
+  line-height: 18px;
+}
+.header[data-workspace-header] :global(.arco-btn) > span {
+  margin-inline: 0;
+}
+.header[data-workspace-header] :global(.arco-btn-primary) {
+  font-weight: 600;
+}
+.header[data-workspace-header] :global(.arco-btn-primary:not(.arco-btn-disabled)) {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--color-white);
+}
+.header[data-workspace-header] :global(.arco-btn-secondary:not(.arco-btn-disabled)) {
+  border: 1px solid var(--workspace-line, var(--border-base));
+  background: var(--bg-1);
+  color: var(--text-primary);
+}
+.header[data-workspace-header] :global(.arco-btn-secondary:hover:not(.arco-btn-disabled)) {
+  border-color: var(--text-disabled);
+  background: var(--bg-hover);
+}
+.header[data-workspace-header] :global(.arco-btn-secondary[aria-pressed='true']:not(.arco-btn-disabled)) {
+  border-color: transparent;
+  background: var(--workspace-selection, var(--bg-1));
+  color: var(--primary);
+}
+.header[data-workspace-header] :global(.arco-btn-text:not(.arco-btn-disabled)) {
+  color: var(--text-secondary);
+}
+.header[data-workspace-header] :global(.arco-btn-text:hover:not(.arco-btn-disabled)) {
+  background: var(--bg-hover);
+  color: var(--primary);
+}
+.header[data-workspace-header] :global(.arco-btn-text[aria-pressed='true']:not(.arco-btn-disabled)) {
+  background: var(--workspace-selection, var(--bg-1));
+  color: var(--primary);
+}
+.header[data-workspace-header] :global(.arco-btn-icon-only),
+.header[data-workspace-header] :global(.arco-btn-shape-circle) {
+  width: 32px;
+  padding: 0;
+}
+.header[data-workspace-header] :global(.arco-btn-shape-circle) {
+  border-radius: 50%;
+}
+.header[data-workspace-header] :global(.arco-select.arco-select-single .arco-select-view) {
+  height: 32px;
+  padding-inline: 10px;
+  border: 1px solid var(--workspace-line, var(--border-base));
+  border-radius: 6px;
+  line-height: 30px;
+}
+.header[data-workspace-header] :global(.arco-select:hover .arco-select-view) {
+  border-color: var(--text-disabled);
+}
+.header[data-workspace-header] :global(.arco-select.arco-select-focused .arco-select-view) {
+  border-color: var(--primary);
+}
+.header[data-workspace-header] :global(.arco-select-arrow-icon) {
+  font-size: 11px;
+}
+.header[data-workspace-header] :global(.i-icon) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: inherit;
+  line-height: 1;
+  cursor: inherit;
+}
+.header[data-workspace-header] :global(.i-icon svg) {
+  width: 16px;
+  height: 16px;
+}
+.header[data-workspace-header] :global(.i-icon svg [stroke]) {
+  stroke: currentColor;
+  stroke-width: 2;
+}
+.header[data-workspace-header] :global(.i-icon svg [fill]:not([fill='none'])) {
+  fill: currentColor;
+}
+.header .headerIcon :global(.i-icon svg) {
+  width: 18px;
+  height: 18px;
+}
+.header[data-workspace-header] :global(.arco-btn:focus-visible) {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
 }
 
 .project {
@@ -28,6 +185,9 @@
   border-radius: 6px;
   padding: 3px 8px;
   background: var(--bg-1);
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--text-secondary);
 }
 
 .body {
@@ -109,22 +269,10 @@
   padding-block: 32px;
 }
 
-@media (max-width: 1000px) {
-  .header {
-    padding-inline: 20px;
-  }
-}
-
 @media (max-width: 767px) {
   .header {
-    min-height: 56px;
-    padding: 12px 16px;
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-
-  .header h1 {
-    font-size: 16px;
+    padding-inline: 12px;
+    gap: 8px;
   }
 
   .project {

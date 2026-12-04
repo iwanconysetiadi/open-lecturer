@@ -57,7 +57,7 @@ describe('navigation registry', () => {
     }
 
     // Figure and the authoring studios are reachable now.
-    expect(visibleIds).toContain('figure');
+    expect(visibleIds).not.toContain('figure');
     expect(visibleIds).toContain('scientificData');
     expect(visibleIds).toContain('latex');
     expect(visibleIds).toContain('presentation');

@@ -2,6 +2,7 @@ import {
   Book,
   BookOne,
   ChartLine,
+  ChartHistogram,
   CheckOne,
   EditName,
   Experiment,
@@ -31,6 +32,7 @@ const NAV_ICONS: Record<NavigationIconName, typeof Home> = {
   CheckOne,
   ChartLine,
   Pic,
+  ChartHistogram,
   FileCode,
   Slide,
   Book,
@@ -119,7 +121,7 @@ const SiderNavItem: React.FC<SiderNavItemProps> = ({
             style={{ lineHeight: 0 }}
           />
         </span>
-        <span className='collapsed-hidden text-t-primary text-14px font-[500] leading-24px'>{label}</span>
+        <span className={classNames(styles.navLabel, 'collapsed-hidden')}>{label}</span>
       </div>
     </Tooltip>
   );

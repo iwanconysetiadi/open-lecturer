@@ -45,6 +45,8 @@ import { setCurrentProject } from '@/renderer/pages/conversation/explorer/curren
 import { setCurrentConversation } from '@/renderer/pages/conversation/explorer/currentConversationStore';
 import { getSnapshotConversationProjectId } from '@/renderer/pages/conversation/GroupedHistory/hooks/useConversationListSync';
 import { isBackendHttpError } from '@/common/adapter/httpBridge';
+import PaperOrchestraButton from './workflows/PaperOrchestraButton';
+import { requestConversationSendBoxPrefill } from '@renderer/hooks/chat/useSendBoxDraft';
 
 type Props = {
   team: TTeam;
@@ -813,7 +815,20 @@ const TeamPageContent: React.FC<TeamPageContentProps> = ({
           isTemporaryWorkspace={isTeamWorkspaceTemporary}
           workspacePreferenceKey={team.id}
           onRenameTitle={onRenameTeam}
-          headerExtra={assistants.length > 1 ? <TeamViewToggle value={viewMode} onChange={setViewMode} /> : undefined}
+          headerExtra={
+            <div className='flex items-center gap-8px'>
+              <PaperOrchestraButton
+                disabled={!leadAssistant || isWarmingUp}
+                onPrepare={(prompt) => {
+                  if (!leadAssistant) return;
+                  switchTab(leadAssistant.slot_id);
+                  setViewMode('single');
+                  requestConversationSendBoxPrefill(leadAssistant.conversation_id, prompt);
+                }}
+              />
+              {assistants.length > 1 ? <TeamViewToggle value={viewMode} onChange={setViewMode} /> : null}
+            </div>
+          }
           headerLeading={
             <span className='inline-flex w-16px h-16px items-center justify-center shrink-0 leading-none text-t-primary'>
               <Peoples theme='outline' size='16' fill='currentColor' style={{ lineHeight: 0 }} />

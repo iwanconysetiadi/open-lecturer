@@ -228,6 +228,138 @@ let backendStartupFailed = false;
 let backendStartupFailureInfo: BackendStartupFailureInfo | null = null;
 let rendererInitialLanguage: string | null = null;
 let backendMigrationsScheduled = false;
+let startupSplashWindow: BrowserWindow | null = null;
+
+const closeStartupSplash = (): void => {
+  const splash = startupSplashWindow;
+  startupSplashWindow = null;
+  if (splash && !splash.isDestroyed()) splash.close();
+};
+
+const createStartupSplash = (): void => {
+  if (startupSplashWindow && !startupSplashWindow.isDestroyed()) return;
+
+  const logoPath = app.isPackaged
+    ? path.join(process.resourcesPath, 'app.png')
+    : path.join(process.cwd(), 'resources', 'app.png');
+  let logoDataUrl = '';
+  try {
+    const logo = nativeImage.createFromPath(logoPath);
+    if (!logo.isEmpty()) logoDataUrl = logo.toDataURL();
+  } catch {
+    // The splash remains branded with its wordmark if the image is unavailable.
+  }
+
+  const splash = new BrowserWindow({
+    width: 440,
+    height: 280,
+    center: true,
+    frame: false,
+    resizable: false,
+    movable: false,
+    minimizable: false,
+    maximizable: false,
+    show: false,
+    skipTaskbar: true,
+    backgroundColor: '#f4f6fa',
+    webPreferences: {
+      contextIsolation: true,
+      sandbox: true,
+    },
+  });
+  startupSplashWindow = splash;
+
+  splash.once('ready-to-show', () => {
+    if (startupSplashWindow === splash && !splash.isDestroyed()) splash.show();
+  });
+  splash.once('closed', () => {
+    if (startupSplashWindow === splash) startupSplashWindow = null;
+  });
+  splash.webContents.once('did-fail-load', () => {
+    if (startupSplashWindow === splash) closeStartupSplash();
+  });
+
+  const splashHtml = `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      * { box-sizing: border-box; }
+      html, body { width: 100%; height: 100%; margin: 0; }
+      body {
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        color: #172554;
+        background: radial-gradient(ellipse at 50% 20%, #ffffff 0%, #f8faff 48%, #eef2fb 100%);
+        font-family: "Segoe UI", Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+        -webkit-app-region: drag;
+      }
+      .content { display: flex; flex-direction: column; align-items: center; padding-bottom: 4px; }
+      .mark {
+        display: grid;
+        width: 100px;
+        height: 100px;
+        place-items: center;
+        margin-bottom: 18px;
+        border: 1px solid rgba(148, 163, 184, .18);
+        border-radius: 30px;
+        background: rgba(255, 255, 255, .84);
+        box-shadow: 0 18px 48px rgba(30, 64, 175, .12), 0 2px 8px rgba(15, 23, 42, .05);
+        animation: appear .55s cubic-bezier(.2,.75,.25,1) both;
+      }
+      .mark img { width: 76px; height: 76px; object-fit: contain; }
+      .wordmark { font-size: 23px; font-weight: 650; letter-spacing: -.8px; }
+      .wordmark span { color: #2563eb; }
+      .tagline { margin-top: 7px; color: #64748b; font-size: 12px; font-weight: 500; letter-spacing: .55px; }
+      .progress {
+        width: 132px;
+        height: 3px;
+        margin-top: 27px;
+        overflow: hidden;
+        border-radius: 999px;
+        background: #dce5f6;
+      }
+      .progress::after {
+        display: block;
+        width: 42%;
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, #60a5fa, #2563eb);
+        content: "";
+        animation: loading 1.35s ease-in-out infinite;
+      }
+      @keyframes loading {
+        from { transform: translateX(-110%); }
+        to { transform: translateX(250%); }
+      }
+      @keyframes appear {
+        from { opacity: 0; transform: translateY(7px) scale(.97); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="content" role="status">
+      <div class="mark">${logoDataUrl ? `<img src="${logoDataUrl}" alt="" />` : ''}</div>
+      <div class="wordmark">Open <span>Lecturer</span></div>
+      <div class="tagline">Open. Academic. Cowork</div>
+      <div class="progress" aria-hidden="true"></div>
+    </main>
+  </body>
+</html>`;
+
+  void splash
+    .loadURL(`data:text/html;charset=utf-8,${encodeURIComponent(splashHtml)}`)
+    .catch((error: unknown) => {
+      console.warn('[Open Lecturer] Failed to load startup splash:', error);
+      if (startupSplashWindow === splash) closeStartupSplash();
+    });
+};
 let ensureAdminUserPromise: Promise<void> | null = null;
 
 ipcMain.on('get-backend-port', (event) => {
@@ -518,6 +650,7 @@ const createWindow = ({ showOnReady = true }: { showOnReady?: boolean } = {}): v
         mainWindow.show();
         mainWindow.focus();
       }
+      closeStartupSplash();
     };
     mainWindow.once('ready-to-show', () => {
       console.log('[Open Lecturer] Window ready-to-show');
@@ -531,8 +664,11 @@ const createWindow = ({ showOnReady = true }: { showOnReady?: boolean } = {}): v
     });
     // Fallback: show window after 5s even if events don't fire (e.g. loadURL failure)
     setTimeout(showWindow, 5000);
-  } else if (process.platform === 'darwin' && app.dock) {
-    void app.dock.hide();
+  } else {
+    closeStartupSplash();
+    if (process.platform === 'darwin' && app.dock) {
+      void app.dock.hide();
+    }
   }
 
   initMainAdapterWithWindow(mainWindow);
@@ -684,6 +820,10 @@ const handleAppReady = async (): Promise<void> => {
   const mark = (label: string) =>
     console.log(`[Open Lecturer:ready] ${label} +${Math.round(performance.now() - t0)}ms`);
   mark('start');
+
+  if (!isVersionMode && !isWebUIMode && !isResetPasswordMode && !isE2ETestMode && !wasLaunchedAtLogin()) {
+    createStartupSplash();
+  }
 
   if (!app.isPackaged) {
     try {

@@ -1,13 +1,6 @@
 import React from 'react';
-import WorkspaceEntryPage from './WorkspaceEntryPage';
-import { WORKSPACE_ACTIVITIES } from './workspaceActivities';
+import AcademicRoom from './AcademicRoom';
 
-const ResearchPage: React.FC = () => (
-  <WorkspaceEntryPage
-    titleKey='common.navigation.research'
-    descriptionKey='workspace.research.description'
-    activities={WORKSPACE_ACTIVITIES.research}
-  />
-);
+const ResearchPage: React.FC = () => <AcademicRoom kind='research' />;
 
 export default ResearchPage;

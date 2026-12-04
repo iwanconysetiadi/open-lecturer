@@ -1,14 +1,22 @@
-import { Badge, Button, Dropdown, Empty, Menu, Spin, Tabs } from '@arco-design/web-react';
+import { Badge, Button, Dropdown, Empty, Input, Menu, Message, Spin, Tabs } from '@arco-design/web-react';
 import {
   ArrowRight,
   CheckOne,
+  Code,
   EditName,
+  FilePdf,
+  FileText,
   FolderOpen,
+  ImageFiles,
+  Loading,
   MessageOne,
   More,
   PlayOne,
+  Ppt,
   Robot,
+  Search,
   Slide,
+  TableFile,
   Time,
 } from '@icon-park/react';
 import React, { useEffect, useMemo, useState } from 'react';
@@ -16,23 +24,32 @@ import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router-dom';
 import useSWR from 'swr';
 import { ipcBridge } from '@/common';
+import { resolveLocaleKey } from '@/common/utils';
+import type { Assistant } from '@/common/types/agent/assistantTypes';
 import type { ProjectEntryDto, ProjectRuntimeStatus } from '@/common/types/project';
+import { projectFileRef } from '@/common/types/chatFile';
+import type { IWorkspaceFlatFile } from '@/common/adapter/ipcBridge';
 import type { TChatConversation } from '@/common/config/storage';
 import { WorkspaceShell } from '@renderer/components/workspace/WorkspaceShell';
+import ThemedLogo from '@renderer/components/agent/ThemedLogo';
+import { usePresetAssistantInfo } from '@renderer/hooks/agent/usePresetAssistantInfo';
 import { useSidebarProjects } from '@renderer/hooks/workspace/useSidebarProjects';
 import { NORA_ASSISTANT_ID } from '@renderer/pages/home/createActivityTeam';
 import { setSelectedStudioProjectId } from '@renderer/pages/visualization/studioPersistence';
+import NoraAvatar from '@renderer/pages/home/NoraAvatar';
+import { resolveConversationLeadingMark } from '@renderer/pages/conversation/utils/conversationAssistantIdentity';
+import { useAgentLogos } from '@renderer/utils/model/agentLogo';
 import { formatRelativeTime } from '@renderer/utils/chat/relativeTime';
-import ProjectSidebar, { type ProjectSection } from './ProjectSidebar';
+import { resolveAssistantAvatar } from '@renderer/utils/model/assistantAvatar';
 import ProjectTopBar from './ProjectTopBar';
 import {
   inferProjectKind,
   latestConversation,
-  loadProjectArtifacts,
+  latestProjectFiles,
   loadProjectResourceCounts,
   PROJECT_KIND_LABEL,
+  projectTeamFromConversations,
   workspacePath,
-  type ProjectArtifact,
 } from './projectData';
 import styles from './ProjectDetail.module.css';
 
@@ -41,6 +58,55 @@ const RUNTIME_STATUS_KEY: Record<ProjectRuntimeStatus, string> = {
   missing: 'workspace.projects.statusMissing',
   permission_denied: 'workspace.projects.statusPermissionDenied',
   disconnected: 'workspace.projects.statusDisconnected',
+};
+
+type ProjectSection = 'overview' | 'activity' | 'artifacts' | 'team' | 'settings';
+type ProjectFile = IWorkspaceFlatFile & { root: ProjectEntryDto; lastModified: number };
+
+type ProjectActivityRowProps = {
+  conversation: TChatConversation;
+  onClick: () => void;
+  title: string;
+  modifiedAt: number;
+  locale: string;
+  fallbackName: string;
+};
+
+const ProjectActivityRow: React.FC<ProjectActivityRowProps> = ({
+  conversation,
+  onClick,
+  title,
+  modifiedAt,
+  locale,
+  fallbackName,
+}) => {
+  const logos = useAgentLogos();
+  const { info } = usePresetAssistantInfo(conversation);
+  const leadingMark = resolveConversationLeadingMark(conversation, info ?? undefined, logos);
+  const assistantRole = info?.description?.split(/[:：]/, 1)[0]?.trim();
+
+  return (
+    <Button type='text' className={styles.activityRow} onClick={onClick}>
+      <span className={styles.activityAvatar} aria-hidden='true'>
+        {leadingMark.kind === 'image' ? (
+          <ThemedLogo src={leadingMark.value} alt='' className='size-full rounded-full object-cover' />
+        ) : leadingMark.kind === 'emoji' ? (
+          leadingMark.value
+        ) : (
+          <Robot theme='outline' size='20' />
+        )}
+      </span>
+      <span className={styles.activityCopy}>
+        <span className={styles.activityAssistant}>
+          {info?.name || fallbackName}
+          {assistantRole ? <span className={styles.activityRole}> | {assistantRole}</span> : null}
+        </span>
+        <span className={styles.activityTitle}>{title}</span>
+        <span className={styles.activityMeta}>{formatRelativeTime(modifiedAt, locale)}</span>
+      </span>
+      <ArrowRight theme='outline' size='13' className={styles.rowChevron} aria-hidden='true' />
+    </Button>
+  );
 };
 
 function runtimeBadgeStatus(status: ProjectRuntimeStatus): 'success' | 'warning' | 'error' {
@@ -55,18 +121,39 @@ function conversationTitle(conversation: TChatConversation, fallback: string): s
   return conversation.desc?.trim() || fallback;
 }
 
-const ArtifactKindIcon: React.FC<{ artifact: ProjectArtifact }> = ({ artifact }) => {
-  if (artifact.kind === 'presentation') return <Slide theme='outline' size='16' />;
-  if (artifact.kind === 'review') return <CheckOne theme='outline' size='16' />;
-  return <EditName theme='outline' size='16' />;
-};
+function ProjectFileIcon({ name }: { name: string }) {
+  const extension = name.split('.').pop()?.toLowerCase();
+  if (extension === 'pdf') return <FilePdf theme='outline' size='16' />;
+  if (['ppt', 'pptx', 'key'].includes(extension ?? '')) return <Ppt theme='outline' size='16' />;
+  if (['csv', 'tsv', 'xlsx', 'xls', 'ods'].includes(extension ?? '')) return <TableFile theme='outline' size='16' />;
+  if (['png', 'jpg', 'jpeg', 'svg', 'webp', 'gif'].includes(extension ?? '')) {
+    return <ImageFiles theme='outline' size='16' />;
+  }
+  if (['tex', 'py', 'rs', 'js', 'ts', 'json', 'html', 'css', 'md'].includes(extension ?? '')) {
+    return <Code theme='outline' size='16' />;
+  }
+  return <FileText theme='outline' size='16' />;
+}
+
+function projectFileTypeClass(name: string, styles: Record<string, string>): string {
+  const extension = name.split('.').pop()?.toLowerCase();
+  if (extension === 'pdf') return styles.fileTypePdf;
+  if (['csv', 'tsv', 'xlsx', 'xls', 'ods'].includes(extension ?? '')) return styles.fileTypeSpreadsheet;
+  if (['ppt', 'pptx', 'key'].includes(extension ?? '')) return styles.fileTypePresentation;
+  if (['png', 'jpg', 'jpeg', 'svg', 'webp', 'gif'].includes(extension ?? '')) return styles.fileTypeImage;
+  if (['tex', 'py', 'rs', 'js', 'ts', 'json', 'html', 'css', 'md'].includes(extension ?? ''))
+    return styles.fileTypeCode;
+  if (['doc', 'docx', 'rtf', 'odt'].includes(extension ?? '')) return styles.fileTypeDocument;
+  return styles.fileTypeDefault;
+}
 
 const ProjectDetail: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
-  const { projects } = useSidebarProjects();
+  const { projects, isLoading: projectsLoading } = useSidebarProjects();
   const [activeSection, setActiveSection] = useState<ProjectSection>('overview');
+  const [fileSearch, setFileSearch] = useState('');
   const { data: detail, isLoading } = useSWR(id ? ['project', id] : null, () =>
     ipcBridge.project.get.invoke({ project_id: id! })
   );
@@ -77,19 +164,95 @@ const ProjectDetail: React.FC = () => {
 
   const project = projects.find((candidate) => candidate.projectId === id);
   const conversations = project?.conversations ?? [];
+  const conversationsNeedingAssistant = conversations.filter((conversation) => !conversation.assistant);
+  const conversationsNeedingAssistantKey = conversationsNeedingAssistant
+    .map(({ id: conversationId }) => conversationId)
+    .join('|');
+  const { data: conversationDetails = [], isLoading: teamLoading } = useSWR<TChatConversation[]>(
+    conversationsNeedingAssistantKey ? ['project-team-conversations', id, conversationsNeedingAssistantKey] : null,
+    async () => {
+      const details = await Promise.all(
+        conversationsNeedingAssistant.map(
+          async ({ id: conversationId }): Promise<TChatConversation | null> =>
+            ipcBridge.conversation.get.invoke({ id: conversationId }).catch((): null => null)
+        )
+      );
+      return details.filter((conversation): conversation is TChatConversation => Boolean(conversation?.assistant));
+    }
+  );
+  const conversationDetailsById = useMemo(
+    () => new Map(conversationDetails.map((conversation) => [conversation.id, conversation])),
+    [conversationDetails]
+  );
+  const teamConversations = useMemo(
+    () =>
+      conversations.map((conversation) =>
+        conversation.assistant ? conversation : (conversationDetailsById.get(conversation.id) ?? conversation)
+      ),
+    [conversationDetailsById, conversations]
+  );
+  const projectTeam = useMemo(() => projectTeamFromConversations(teamConversations), [teamConversations]);
+  const { data: assistantCatalog = [] } = useSWR<Assistant[]>(projectTeam.length > 0 ? 'assistants.list' : null, () =>
+    ipcBridge.assistants.list.invoke().catch((): Assistant[] => [])
+  );
+  const assistantLocale = resolveLocaleKey(i18n.language);
+  const assistantRole = (assistantId: string) => {
+    const profile = assistantCatalog.find((assistant) => assistant.id === assistantId);
+    const description =
+      profile?.description_i18n?.[assistantLocale]?.trim() ||
+      profile?.description?.trim() ||
+      (assistantId === NORA_ASSISTANT_ID ? t('workspace.home.noraRole') : t('workspace.projects.projectAssistant'));
+    return description.split(/[:：]/, 1)[0].trim();
+  };
+  const conversationById = useMemo(
+    () => new Map(teamConversations.map((conversation) => [conversation.id, conversation])),
+    [teamConversations]
+  );
   const latest = latestConversation(conversations);
   const kind = inferProjectKind(detail?.name ?? project?.name ?? '', conversations);
   const kindLabel = t(PROJECT_KIND_LABEL[kind]);
   const workspace = workspacePath(detail, project?.workspace);
   const entries = detail?.explorer.entries ?? [];
-  const artifacts = useMemo(
-    () => (id ? loadProjectArtifacts(id, t('conversation.historySearch.untitled')) : []),
-    [id, t]
-  );
+  const availableRoots = entries.filter((entry) => entry.runtime_status === 'available');
+  const rootsKey = availableRoots.map(({ pe_id, display_path }) => `${pe_id}:${display_path}`).join('|');
+  const {
+    data: projectFiles = [],
+    isLoading: filesLoading,
+    error: filesError,
+  } = useSWR<ProjectFile[]>(id && detail ? ['project-files', id, rootsKey] : null, async () => {
+    const filesByRoot = await Promise.all(
+      availableRoots.map(async (root) => {
+        const files = await ipcBridge.fs.listWorkspaceFiles.invoke({ root: root.display_path });
+        return files.map((file) => ({ ...file, root }));
+      })
+    );
+    const files = filesByRoot.flat();
+    const filesWithMetadata: ProjectFile[] = [];
+    for (let start = 0; start < files.length; start += 12) {
+      const batch = files.slice(start, start + 12);
+      const metadata = await Promise.all(
+        batch.map((file) =>
+          ipcBridge.fs.getFileMetadata
+            .invoke({ path: file.relativePath, workspace: file.root.display_path })
+            .catch((): null => null)
+        )
+      );
+      filesWithMetadata.push(
+        ...batch.map((file, index) => ({ ...file, lastModified: metadata[index]?.lastModified ?? 0 }))
+      );
+    }
+    return filesWithMetadata;
+  });
+  const recentArtifacts = latestProjectFiles(projectFiles, 4);
   const resources = useMemo(
     () => (id ? loadProjectResourceCounts(id) : { documents: 0, slides: 0, findings: 0 }),
     [id]
   );
+  const normalizedFileSearch = fileSearch.trim().toLocaleLowerCase();
+  const filteredProjectFiles = projectFiles.filter((file) =>
+    `${file.name} ${file.relativePath}`.toLocaleLowerCase().includes(normalizedFileSearch)
+  );
+  const visibleProjectFiles = filteredProjectFiles;
 
   if (!id) return null;
 
@@ -123,6 +286,14 @@ const ProjectDetail: React.FC = () => {
     navigate(path);
   };
 
+  const openProjectFile = async (file: ProjectFile) => {
+    try {
+      await ipcBridge.fs.openSystem.invoke({ file: projectFileRef(file.root.pe_id, file.relativePath) });
+    } catch {
+      Message.error(t('workspace.projects.openFileFailed'));
+    }
+  };
+
   const startConversation = () => {
     setSelectedStudioProjectId(id);
     navigate('/guid', {
@@ -145,22 +316,6 @@ const ProjectDetail: React.FC = () => {
     });
   };
 
-  const artifactMeta = (artifact: ProjectArtifact): string => {
-    const parts: string[] = [];
-    if (artifact.kind === 'presentation') {
-      parts.push(t('common.navigation.presentation'));
-      if (artifact.slideCount) parts.push(t('workspace.projects.slideCount', { count: artifact.slideCount }));
-    } else if (artifact.kind === 'review') {
-      parts.push(t('common.navigation.review'));
-      if (artifact.findingCount) parts.push(t('workspace.projects.findingCount', { count: artifact.findingCount }));
-    } else {
-      parts.push(t('authoring.review.document'));
-      if (artifact.wordCount) parts.push(t('authoring.writing.wordCount', { count: artifact.wordCount }));
-    }
-    if (artifact.updatedAt) parts.push(formatRelativeTime(artifact.updatedAt, i18n.language));
-    return parts.join(' · ');
-  };
-
   const projectMenu = (
     <Menu
       onClickMenuItem={(key) => {
@@ -176,10 +331,10 @@ const ProjectDetail: React.FC = () => {
   const resourceTiles = [
     {
       id: 'files',
-      label: t('workspace.projects.files'),
-      meta: t('workspace.projects.folderCount', { count: entries.length }),
+      label: t('workspace.projects.artifactsTab'),
+      meta: t('conversation.commandQueue.files', { count: projectFiles.length }),
       icon: <FolderOpen theme='outline' size='16' />,
-      onClick: () => setActiveSection('files'),
+      onClick: () => setActiveSection('artifacts'),
     },
     {
       id: 'manuscript',
@@ -207,24 +362,42 @@ const ProjectDetail: React.FC = () => {
       label: t('workspace.projects.conversations'),
       meta: t('workspace.projects.conversationCount', { count: conversations.length }),
       icon: <MessageOne theme='outline' size='16' />,
-      onClick: () => setActiveSection('conversations'),
+      onClick: () => setActiveSection('activity'),
     },
   ];
 
-  const renderFileRow = (entry: ProjectEntryDto) => (
-    <div key={entry.pe_id} className={styles.fileRow}>
-      <span className={styles.fileIcon} aria-hidden='true'>
-        <FolderOpen theme='outline' size='16' />
+  const renderProjectFile = (file: ProjectFile, showModified = false) => (
+    <Button
+      key={`${file.root.pe_id}:${file.relativePath}`}
+      type='text'
+      className={styles.row}
+      onClick={() => void openProjectFile(file)}
+      title={file.relativePath}
+    >
+      <span className={`${styles.rowIcon} ${projectFileTypeClass(file.name, styles)}`} aria-hidden='true'>
+        <ProjectFileIcon name={file.name} />
       </span>
       <span className={styles.rowCopy}>
-        <span className={styles.rowTitle}>{entry.display_name ?? entry.display_path}</span>
-        <span className={styles.rowMeta}>{entry.display_path}</span>
+        <span className={styles.rowTitle}>{file.name}</span>
+        <span className={styles.rowMeta}>
+          {file.relativePath}
+          {showModified && file.lastModified > 0 ? ` · ${formatRelativeTime(file.lastModified, i18n.language)}` : ''}
+        </span>
       </span>
-      <span className={styles.fileStatus} title={t(RUNTIME_STATUS_KEY[entry.runtime_status])}>
-        <Badge status={runtimeBadgeStatus(entry.runtime_status)} />
-        <span>{t(RUNTIME_STATUS_KEY[entry.runtime_status])}</span>
-      </span>
-    </div>
+      <ArrowRight theme='outline' size='13' className={styles.rowChevron} aria-hidden='true' />
+    </Button>
+  );
+
+  const renderConversationActivity = (conversation: TChatConversation) => (
+    <ProjectActivityRow
+      key={conversation.id}
+      conversation={conversationById.get(conversation.id) ?? conversation}
+      onClick={() => navigate(`/conversation/${conversation.id}`)}
+      title={conversationTitle(conversation, t('conversation.historySearch.untitled'))}
+      modifiedAt={conversation.modified_at}
+      locale={i18n.language}
+      fallbackName={t('common.aiAssistant')}
+    />
   );
 
   return (
@@ -241,14 +414,6 @@ const ProjectDetail: React.FC = () => {
       contentClassName='!overflow-hidden'
     >
       <div className={styles.layout}>
-        <ProjectSidebar
-          name={detail.name}
-          kindLabel={kindLabel}
-          activeSection={activeSection}
-          onSectionChange={setActiveSection}
-          onOpenRoute={openRoute}
-        />
-
         <div className={styles.body}>
           <main className={styles.main}>
             <div className={styles.mainInner}>
@@ -270,11 +435,29 @@ const ProjectDetail: React.FC = () => {
                     ) : null}
                   </div>
                   {workspace ? (
-                    <div className={styles.projectPath} title={workspace}>
-                      <FolderOpen theme='outline' size='12' />
+                    <div className={styles.projectLocation} title={workspace}>
+                      <FolderOpen theme='outline' size='13' aria-hidden='true' />
                       <span>{workspace}</span>
                     </div>
                   ) : null}
+                  <div className={styles.projectStats}>
+                    {!filesLoading && !filesError ? (
+                      <span className={styles.projectStat}>
+                        <FolderOpen theme='outline' size='13' aria-hidden='true' />
+                        {t('conversation.commandQueue.files', { count: projectFiles.length })}
+                      </span>
+                    ) : null}
+                    <span className={styles.projectStat}>
+                      <MessageOne theme='outline' size='13' aria-hidden='true' />
+                      {t('workspace.projects.conversationCount', { count: conversations.length })}
+                    </span>
+                    {projectTeam.length > 0 ? (
+                      <span className={styles.projectStat}>
+                        <Robot theme='outline' size='13' aria-hidden='true' />
+                        {t('workspace.projects.projectAssistantCount', { count: projectTeam.length })}
+                      </span>
+                    ) : null}
+                  </div>
                 </div>
                 <div className={styles.headerActions}>
                   <Dropdown droplist={projectMenu} trigger='click' position='br'>
@@ -286,7 +469,9 @@ const ProjectDetail: React.FC = () => {
                     />
                   </Dropdown>
                   <Button type='primary' className={styles.askButton} onClick={askNora}>
-                    <Robot theme='outline' size='15' />
+                    <span className={styles.askAvatar}>
+                      <NoraAvatar size={16} />
+                    </span>
                     {t('workspace.projects.askNora')}
                   </Button>
                 </div>
@@ -341,37 +526,27 @@ const ProjectDetail: React.FC = () => {
                     <section className={styles.panel}>
                       <div className={styles.panelHeader}>
                         <h2 className={styles.panelTitle}>{t('workspace.projects.recentArtifacts')}</h2>
+                        {projectFiles.length > 0 ? (
+                          <Button
+                            type='text'
+                            className={styles.panelLink}
+                            onClick={() => setActiveSection('artifacts')}
+                          >
+                            {t('workspace.home.viewAll')}
+                          </Button>
+                        ) : null}
                       </div>
-                      {artifacts.length === 0 ? (
-                        <div className={styles.emptyText}>{t('workspace.projects.artifactsEmpty')}</div>
+                      {filesLoading ? (
+                        <div className={styles.loadingState}>
+                          <Spin loading />
+                        </div>
+                      ) : filesError ? (
+                        <div className={styles.emptyText}>{t('workspace.projects.filesLoadFailed')}</div>
+                      ) : recentArtifacts.length === 0 ? (
+                        <div className={styles.emptyText}>{t('workspace.projects.noFiles')}</div>
                       ) : (
                         <div className={styles.rows}>
-                          {artifacts.slice(0, 5).map((artifact) => (
-                            <Button
-                              key={artifact.id}
-                              type='text'
-                              className={styles.row}
-                              onClick={() =>
-                                openRoute(
-                                  artifact.kind === 'presentation'
-                                    ? '/presentation'
-                                    : artifact.kind === 'review'
-                                      ? '/review'
-                                      : '/writing'
-                                )
-                              }
-                            >
-                              <span className={styles.rowIcon} aria-hidden='true'>
-                                <ArtifactKindIcon artifact={artifact} />
-                              </span>
-                              <span className={styles.rowCopy}>
-                                <span className={styles.rowTitle}>
-                                  {artifact.kind === 'review' ? t('authoring.review.findings') : artifact.title}
-                                </span>
-                                <span className={styles.rowMeta}>{artifactMeta(artifact)}</span>
-                              </span>
-                            </Button>
-                          ))}
+                          {recentArtifacts.map((file) => renderProjectFile(file, true))}
                         </div>
                       )}
                     </section>
@@ -380,11 +555,7 @@ const ProjectDetail: React.FC = () => {
                       <div className={styles.panelHeader}>
                         <h2 className={styles.panelTitle}>{t('workspace.home.recent')}</h2>
                         {conversations.length > 0 ? (
-                          <Button
-                            type='text'
-                            className={styles.panelLink}
-                            onClick={() => setActiveSection('conversations')}
-                          >
+                          <Button type='text' className={styles.panelLink} onClick={() => setActiveSection('activity')}>
                             {t('workspace.home.viewAll')}
                           </Button>
                         ) : null}
@@ -392,29 +563,7 @@ const ProjectDetail: React.FC = () => {
                       {conversations.length === 0 ? (
                         <div className={styles.emptyText}>{t('workspace.projects.noConversations')}</div>
                       ) : (
-                        <div className={styles.rows}>
-                          {conversations.slice(0, 5).map((conversation) => (
-                            <Button
-                              key={conversation.id}
-                              type='text'
-                              className={styles.row}
-                              onClick={() => navigate(`/conversation/${conversation.id}`)}
-                            >
-                              <span className={styles.rowIcon} aria-hidden='true'>
-                                <MessageOne theme='outline' size='16' />
-                              </span>
-                              <span className={styles.rowCopy}>
-                                <span className={styles.rowTitle}>
-                                  {conversationTitle(conversation, t('conversation.historySearch.untitled'))}
-                                </span>
-                                <span className={styles.rowMeta}>
-                                  {conversation.assistant?.name || t('common.aiAssistant')} ·{' '}
-                                  {formatRelativeTime(conversation.modified_at, i18n.language)}
-                                </span>
-                              </span>
-                            </Button>
-                          ))}
-                        </div>
+                        <div className={styles.rows}>{conversations.slice(0, 5).map(renderConversationActivity)}</div>
                       )}
                     </section>
                   </div>
@@ -438,43 +587,113 @@ const ProjectDetail: React.FC = () => {
                   </section>
                 </Tabs.TabPane>
 
-                <Tabs.TabPane key='conversations' title={t('workspace.projects.conversations')}>
+                <Tabs.TabPane key='activity' title={t('conversation.workspace.activity')}>
                   {conversations.length === 0 ? (
                     <Empty description={t('workspace.projects.noConversations')} />
                   ) : (
-                    <div className={styles.rows}>
-                      {conversations.map((conversation) => (
-                        <Button
-                          key={conversation.id}
-                          type='text'
-                          className={styles.row}
-                          onClick={() => navigate(`/conversation/${conversation.id}`)}
-                        >
-                          <span className={styles.rowIcon} aria-hidden='true'>
-                            <MessageOne theme='outline' size='16' />
-                          </span>
-                          <span className={styles.rowCopy}>
-                            <span className={styles.rowTitle}>
-                              {conversationTitle(conversation, t('conversation.historySearch.untitled'))}
-                            </span>
-                            <span className={styles.rowMeta}>
-                              {conversation.assistant?.name || t('common.aiAssistant')} ·{' '}
-                              {formatRelativeTime(conversation.modified_at, i18n.language)}
-                            </span>
-                          </span>
-                          <ArrowRight theme='outline' size='13' className={styles.rowChevron} aria-hidden='true' />
-                        </Button>
-                      ))}
+                    <div className={styles.activityList}>{conversations.map(renderConversationActivity)}</div>
+                  )}
+                </Tabs.TabPane>
+
+                <Tabs.TabPane key='artifacts' title={t('workspace.projects.artifactsTab')}>
+                  <div className={styles.fileToolbar}>
+                    <span className={styles.fileCount}>
+                      {t('conversation.commandQueue.files', { count: projectFiles.length })}
+                    </span>
+                    <Input
+                      allowClear
+                      value={fileSearch}
+                      onChange={setFileSearch}
+                      prefix={<Search theme='outline' size='14' />}
+                      placeholder={t('conversation.explorer.search.placeholder')}
+                      className={styles.fileSearch}
+                    />
+                  </div>
+                  {filesLoading ? (
+                    <div className={styles.loadingState}>
+                      <Spin loading />
+                    </div>
+                  ) : filesError ? (
+                    <div className={styles.emptyText}>{t('workspace.projects.filesLoadFailed')}</div>
+                  ) : filteredProjectFiles.length === 0 ? (
+                    <Empty description={t('workspace.projects.noFiles')} />
+                  ) : (
+                    <div className={styles.artifactList}>
+                      <div className={styles.rows}>{visibleProjectFiles.map((file) => renderProjectFile(file))}</div>
                     </div>
                   )}
                 </Tabs.TabPane>
 
-                <Tabs.TabPane key='files' title={t('workspace.projects.files')}>
-                  {entries.length === 0 ? (
-                    <Empty description={t('workspace.projects.noFiles')} />
-                  ) : (
-                    <div className={styles.rows}>{entries.map(renderFileRow)}</div>
-                  )}
+                <Tabs.TabPane key='team' title={t('workspace.projects.teamTab')}>
+                  <section className={styles.teamSection}>
+                    <div className={styles.sectionIntro}>
+                      <h2>{t('workspace.projects.projectTeam')}</h2>
+                      <p>{t('workspace.projects.projectTeamDescription')}</p>
+                    </div>
+                    {projectTeam.length === 0 ? (
+                      teamLoading || projectsLoading ? (
+                        <div className={styles.loadingState}>
+                          <Spin loading />
+                        </div>
+                      ) : (
+                        <Empty description={t('workspace.projects.projectTeamEmpty')} />
+                      )
+                    ) : (
+                      <div className={styles.teamGrid}>
+                        {projectTeam.map((member) => {
+                          const avatar = resolveAssistantAvatar(member.avatar);
+                          return (
+                            <div key={member.id} className={styles.teamMember}>
+                              <span className={styles.teamAvatar} aria-hidden='true'>
+                                {avatar.kind === 'image' ? (
+                                  <img src={avatar.value} alt='' />
+                                ) : avatar.kind === 'emoji' ? (
+                                  avatar.value
+                                ) : (
+                                  <Robot theme='outline' size='18' />
+                                )}
+                              </span>
+                              <span className={styles.teamMemberCopy}>
+                                <span className={styles.teamMemberName}>{member.name}</span>
+                                <span className={styles.teamMemberRole}>{assistantRole(member.id)}</span>
+                                <span className={styles.teamContributionCount}>
+                                  {t('workspace.projects.conversationCount', { count: member.conversations.length })}
+                                </span>
+                              </span>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </section>
+                </Tabs.TabPane>
+
+                <Tabs.TabPane key='settings' title={t('common.settings')}>
+                  <section className={styles.settingsSection}>
+                    <h2>{t('workspace.projects.projectInfo')}</h2>
+                    <div className={styles.infoList}>
+                      <div className={styles.infoRow}>
+                        <span className={styles.infoLabel}>{t('workspace.projects.type')}</span>
+                        <span className={styles.infoValue}>{kindLabel}</span>
+                      </div>
+                      {workspace ? (
+                        <div className={styles.infoRow}>
+                          <span className={styles.infoLabel}>{t('workspace.projects.workspacePath')}</span>
+                          <span className={styles.infoValue} title={workspace}>
+                            {workspace}
+                          </span>
+                        </div>
+                      ) : null}
+                      <div className={styles.infoRow}>
+                        <span className={styles.infoLabel}>{t('workspace.projects.folders')}</span>
+                        <span className={styles.infoValue}>{entries.length}</span>
+                      </div>
+                      <div className={styles.infoRow}>
+                        <span className={styles.infoLabel}>{t('workspace.projects.conversations')}</span>
+                        <span className={styles.infoValue}>{conversations.length}</span>
+                      </div>
+                    </div>
+                  </section>
                 </Tabs.TabPane>
               </Tabs>
             </div>
@@ -510,10 +729,60 @@ const ProjectDetail: React.FC = () => {
                   <span className={styles.infoValue}>{entries.length}</span>
                 </div>
                 <div className={styles.infoRow}>
+                  <span className={styles.infoLabel}>{t('workspace.projects.files')}</span>
+                  <span className={styles.infoValue}>{projectFiles.length}</span>
+                </div>
+                <div className={styles.infoRow}>
                   <span className={styles.infoLabel}>{t('workspace.projects.conversations')}</span>
                   <span className={styles.infoValue}>{conversations.length}</span>
                 </div>
               </div>
+            </section>
+
+            <section className={styles.railSection}>
+              <div className={styles.panelHeader}>
+                <h2 className={styles.railTitle}>{t('workspace.projects.projectTeam')}</h2>
+                {projectTeam.length > 4 ? (
+                  <Button type='text' className={styles.panelLink} onClick={() => setActiveSection('team')}>
+                    {t('workspace.home.viewAll')}
+                  </Button>
+                ) : null}
+              </div>
+              {projectTeam.length === 0 ? (
+                teamLoading || projectsLoading ? (
+                  <div className={styles.loadingState}>
+                    <Spin loading />
+                  </div>
+                ) : (
+                  <div className={styles.emptyText}>{t('workspace.projects.projectTeamEmpty')}</div>
+                )
+              ) : (
+                <div className={styles.rootList}>
+                  {projectTeam.slice(0, 4).map((member) => {
+                    const avatar = resolveAssistantAvatar(member.avatar);
+                    return (
+                      <div key={member.id} className={styles.projectTeamRow}>
+                        <span className={styles.miniTeamAvatar} aria-hidden='true'>
+                          {avatar.kind === 'image' ? (
+                            <img src={avatar.value} alt='' />
+                          ) : avatar.kind === 'emoji' ? (
+                            avatar.value
+                          ) : (
+                            <Robot theme='outline' size='14' />
+                          )}
+                        </span>
+                        <span className={styles.rootCopy}>
+                          <span className={styles.rootName}>{member.name}</span>
+                          <span className={styles.teamRoleCompact}>{assistantRole(member.id)}</span>
+                          <span className={styles.rootPath}>
+                            {t('workspace.projects.conversationCount', { count: member.conversations.length })}
+                          </span>
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
             </section>
 
             {entries.length > 0 ? (

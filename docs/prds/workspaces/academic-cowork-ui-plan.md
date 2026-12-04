@@ -29,11 +29,10 @@ WORKSPACES
   Research
   Teaching
   Writing
-  Review
+  Analysis
 
 STUDIOS
   Scientific Data
-  Figure
   LaTeX
   Presentation
 
@@ -83,23 +82,22 @@ files with identical basenames through path context.
 
 ## Page map
 
-| Page | Main experience | AI cowork |
-| --- | --- | --- |
-| Home | Request composer, work awaiting review, recent work and projects | Start or resume an assistant conversation |
-| Projects | Project list; Overview, Conversations, Files, Data, Figures, Documents | Shared project context and links to real work/results |
-| Research | Planning, reading, literature synthesis, evidence, methods, manuscript entry points | Sources, discussion, and results alongside relevant specialists |
-| Teaching | Courses; plans, materials, assessments, laboratory | Assistance within a course or teaching task |
-| Writing | Outline, manuscript editor, sources, revisions | Contextual discussion and review with Risa |
-| Review | Findings with evidence, locations, suggestions, and actions | Discuss findings and inspect proposed changes |
-| Scientific Data | Data, Explore, Statistics, Fit, Signal, Figure, Notebook, Report | Dataset-aware assistance from relevant specialists |
-| Figure | Data mapping, plot composition, panels, styles, annotations, render/export | Figure assistance from Gita |
-| LaTeX | Author documents from outline through complete LaTeX source and PDF | Writing and revision with Tera, plus compilation assistance |
-| Presentation | Author narrative, slide content, notes, visuals, and layouts | Develop and revise presentations with Lina |
-| References | Collections, search, metadata, attachments, project links | Reference assistance from Cita |
-| Assistants & Skills | Roles, active skills, model/provider, integrations, start conversation | Understand and configure available assistant capabilities |
-| Teams | Goals, members, tasks, conversations, outputs | Visible coordination supported by actual execution capabilities |
-| Automation | Schedules, inputs, destinations, run history, manual trial | Traceable recurring work and reviewable results |
-| Settings | Appearance, providers, integrations, compute, storage, permissions, updates | Configuration |
+| Page                | Main experience                                                                     | AI cowork                                                       |
+| ------------------- | ----------------------------------------------------------------------------------- | --------------------------------------------------------------- |
+| Home                | Request composer, work awaiting review, recent work and projects                    | Start or resume an assistant conversation                       |
+| Projects            | Project list; Overview, Conversations, Files, Data, Figures, Documents              | Shared project context and links to real work/results           |
+| Research            | Planning, reading, literature synthesis, evidence, methods, manuscript entry points | Sources, discussion, and results alongside relevant specialists |
+| Teaching            | Courses; plans, materials, assessments, laboratory                                  | Assistance within a course or teaching task                     |
+| Writing             | Shared room with a runnable brief, activity map, and manuscript editor access       | Nora-led writing team, live tasks, and activity monitoring      |
+| Analysis            | Shared room for data inspection, statistics, modeling, and interpretation           | Nora-led analysis team, live tasks, and activity monitoring     |
+| Scientific Data     | Data, Explore, Statistics, Fit, Signal, Figure, Notebook, Report                    | Dataset-aware assistance from relevant specialists              |
+| LaTeX               | Author documents from outline through complete LaTeX source and PDF                 | Writing and revision with Tera, plus compilation assistance     |
+| Presentation        | Author narrative, slide content, notes, visuals, and layouts                        | Develop and revise presentations with Lina                      |
+| References          | Collections, search, metadata, attachments, project links                           | Reference assistance from Cita                                  |
+| Assistants & Skills | Roles, active skills, model/provider, integrations, start conversation              | Understand and configure available assistant capabilities       |
+| Teams               | Goals, members, tasks, conversations, outputs                                       | Visible coordination supported by actual execution capabilities |
+| Automation          | Schedules, inputs, destinations, run history, manual trial                          | Traceable recurring work and reviewable results                 |
+| Settings            | Appearance, providers, integrations, compute, storage, permissions, updates         | Configuration                                                   |
 
 ### LaTeX and Presentation are authoring environments
 
@@ -117,7 +115,7 @@ layout or export.
 
 ### Studio context
 
-Scientific Data and Figure Studio share dataset references and analysis/figure
+Scientific Data includes figure editing with shared dataset references and analysis/figure
 definitions where supported. Switching views must not require reimporting the
 same data or rerunning an analysis merely to restore context.
 
@@ -170,11 +168,12 @@ conversation state survives layout changes; narrow-window layouts are usable.
 Acceptance: users can start a standalone chat, resume existing chats, open project
 work, and return without losing input or history.
 
-### Phase 3: Research, Teaching, Writing, and Review
+### Phase 3: Research, Teaching, Writing, and Analysis
 
 - Add/refine workspace entry pages and existing workflows.
 - Connect actions to real assistants, project context, sources, and artifacts.
-- Prioritize authoring in Writing and actionable findings in Review.
+- Use the shared room, runnable brief, activity map, and live team monitor for all four workspaces.
+- Keep the Writing editor and saved findings available as contextual tools inside their respective workspaces.
 - Place assessments and laboratory work inside Teaching.
 
 Acceptance: each exposed action leads to a working flow; artifact context and
@@ -182,7 +181,7 @@ review locations are clear; unsupported capabilities are recorded honestly.
 
 ### Phase 4: Studios and contextual AI authoring
 
-- Refine Scientific Data and Figure consistently while preserving existing
+- Refine Scientific Data and its Figure tab consistently while preserving existing
   scientific calculations, controls, and provenance.
 - Develop/refine LaTeX as an authoring environment with contextual assistant,
   source, PDF, and diagnostics.
@@ -221,3 +220,28 @@ profiles, or delete history to demonstrate UI changes. Do not terminate active
 user work simply to refresh a preview. Preserve existing backend execution,
 permissions, and scientific behavior unless a specific capability change is
 separately authorized.
+
+## Templates and team paper writing
+
+- Settings → Templates registers existing template folders, their main/style
+  files, and one default per output category: book, paper, slides, or report.
+  Registrations are stored in the current user's backend client preferences;
+  removing a registration leaves the source files intact. Academic Beamer reuses
+  the bundled skill assets. Book and paper templates come from registered folders
+  or an existing project rather than invented starter templates.
+- Team leaders receive the current template registry on ordinary wake turns.
+  Explicit user/project requirements take priority over a category default.
+  Leaders inspect real template files and preserve styles, assets, and licenses
+  within existing file permissions. Changes apply to subsequent turns.
+- Paper-writing requests use a native workflow inspired by
+  [Paper Orchestra](https://github.com/google-research/paper-orchestra): inventory,
+  outline, literature and relevant visuals, sections, bounded review/revision,
+  and delivery. Narrow edits keep their original scope. The team retains its
+  configured leader, assistants, models, task board, mailbox, and artifact tools.
+- The Teams header provides a detailed brief configurator for materials, output
+  guidelines, optional plotting, and one to three review rounds. It appends to
+  the normal leader composer; normal sending and runtime permissions apply.
+- These are coordination instructions executed by existing agents, rather than
+  an independent deterministic pipeline engine. Stage completion must be grounded
+  in real task and artifact outcomes. Model execution, available search/export
+  tools, source evidence, and human review determine the final manuscript quality.

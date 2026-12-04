@@ -12,6 +12,7 @@ export type NavigationIconName =
   | 'EditName'
   | 'CheckOne'
   | 'ChartLine'
+  | 'ChartHistogram'
   | 'Pic'
   | 'FileCode'
   | 'Slide'
@@ -85,7 +86,13 @@ export const NAVIGATION_GROUPS: readonly NavigationGroup[] = [
         icon: 'EditName',
         routeId: 'writing',
       },
-      { id: 'review', group: 'workspaces', labelKey: 'common.navigation.review', icon: 'CheckOne', routeId: 'review' },
+      {
+        id: 'review',
+        group: 'workspaces',
+        labelKey: 'common.navigation.analysis',
+        icon: 'ChartHistogram',
+        routeId: 'review',
+      },
     ],
   },
   {
@@ -99,7 +106,6 @@ export const NAVIGATION_GROUPS: readonly NavigationGroup[] = [
         icon: 'ChartLine',
         routeId: 'scientificData',
       },
-      { id: 'figure', group: 'studios', labelKey: 'common.navigation.figure', icon: 'Pic', routeId: 'figure' },
       { id: 'latex', group: 'studios', labelKey: 'common.navigation.latex', icon: 'FileCode', routeId: 'latex' },
       {
         id: 'presentation',

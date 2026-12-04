@@ -10,8 +10,10 @@ import type { TChatConversation } from '@/common/config/storage';
 import {
   inferProjectKind,
   latestConversation,
-  loadProjectArtifacts,
+  latestProjectFiles,
   loadProjectResourceCounts,
+  projectTeamFromConversations,
+  workspacePath,
 } from '@/renderer/pages/projects/projectData';
 import { saveFindings } from '@/renderer/pages/review/reviewStore';
 import { saveDocuments } from '@/renderer/pages/writing/documentStore';
@@ -38,6 +40,49 @@ describe('projectData', () => {
       conversation('c', 'Middle', 20),
     ]);
     expect(latest?.id).toBe('b');
+  });
+
+  it('returns the four most recently modified project artifacts', () => {
+    const files = [
+      { relativePath: 'old.pdf', lastModified: 1 },
+      { relativePath: 'new.csv', lastModified: 5 },
+      { relativePath: 'middle.tex', lastModified: 3 },
+      { relativePath: 'newest.png', lastModified: 8 },
+      { relativePath: 'next.json', lastModified: 7 },
+      { relativePath: 'fourth.md', lastModified: 6 },
+    ];
+
+    expect(latestProjectFiles(files, 4).map(({ relativePath }) => relativePath)).toEqual([
+      'newest.png',
+      'next.json',
+      'fourth.md',
+      'new.csv',
+    ]);
+  });
+
+  it('shows distinct assistants involved in project conversations', () => {
+    const assistant = { id: 'risa', source: 'builtin', name: 'Risa', avatar: '📝', backend: 'openai' };
+    const team = projectTeamFromConversations([
+      { ...conversation('a', 'Chapter review', 10), assistant },
+      { ...conversation('b', 'Outline revision', 20), assistant },
+      conversation('c', 'No assistant metadata', 30),
+    ]);
+
+    expect(team).toHaveLength(1);
+    expect(team[0].name).toBe('Risa');
+    expect(team[0].conversations.map(({ id }) => id)).toEqual(['a', 'b']);
+  });
+
+  it('prefers the project root display path over its stored file URI', () => {
+    const detail = {
+      explorer: { entries: [{ role: 'workspace', display_path: 'D:\\Optika' }] },
+    } as Parameters<typeof workspacePath>[0];
+
+    expect(workspacePath(detail, 'file:///D:/wrong-path')).toBe('D:\\Optika');
+  });
+
+  it('converts a stored Windows file URI to a filesystem path when project metadata is unavailable', () => {
+    expect(workspacePath(undefined, 'file:///D:/Open%20Lecturer')).toBe('D:\\Open Lecturer');
   });
 
   it('collects project-scoped artifacts from existing local stores', () => {
@@ -76,13 +121,10 @@ describe('projectData', () => {
       })
     );
 
-    const artifacts = loadProjectArtifacts('project-1', 'Untitled');
-    expect(artifacts.map((artifact) => artifact.kind)).toEqual(['review', 'document', 'presentation']);
-    expect(artifacts.find((artifact) => artifact.kind === 'document')?.wordCount).toBe(3);
     expect(loadProjectResourceCounts('project-1')).toEqual({ documents: 1, slides: 3, findings: 1 });
   });
 
-  it('returns no artifacts for an empty project', () => {
-    expect(loadProjectArtifacts('empty-project', 'Untitled')).toEqual([]);
+  it('returns zero resource counts for an empty project', () => {
+    expect(loadProjectResourceCounts('empty-project')).toEqual({ documents: 0, slides: 0, findings: 0 });
   });
 });

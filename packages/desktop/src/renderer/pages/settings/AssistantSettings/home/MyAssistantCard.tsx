@@ -6,6 +6,7 @@
 
 import type { AssistantListItem } from '../types';
 import AssistantAvatar from '../AssistantAvatar';
+import styles from './AssistantHome.module.css';
 import RuntimeBadge from './RuntimeBadge';
 import { Button, Dropdown, Menu, Switch, Tooltip } from '@arco-design/web-react';
 import { Attention, MoreOne } from '@icon-park/react';
@@ -68,7 +69,9 @@ const MyAssistantCard: React.FC<MyAssistantCardProps> = ({
       {/* Header row: avatar on the left, enable switch on the right. */}
       <div className='flex items-start justify-between'>
         <span className={enabled ? '' : 'opacity-55'}>
-          <AssistantAvatar assistant={assistant} size={42} />
+          <span className={styles.avatar}>
+            <AssistantAvatar assistant={assistant} shape='circle' size={64} />
+          </span>
         </span>
         <span onClick={(e) => e.stopPropagation()}>
           <Switch

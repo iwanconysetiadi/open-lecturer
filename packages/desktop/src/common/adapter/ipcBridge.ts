@@ -154,7 +154,9 @@ const httpGetClientSetting = <T>(key: string) => ({
 // ---------------------------------------------------------------------------
 export const shell = {
   openFile: httpPost<void, string>('/api/shell/open-file', (file_path) => ({ file_path })),
-  showItemInFolder: httpPost<void, string>('/api/shell/show-item-in-folder', (file_path) => ({ file_path })),
+  showItemInFolder: httpPost<void, string>('/api/shell/show-item-in-folder', (file_path) => ({
+    file_path,
+  })),
   openExternal: httpPost<void, string>('/api/shell/open-external', (url) => ({ url })),
   checkToolInstalled: httpPost<boolean, { tool: string }>('/api/shell/check-tool-installed'),
   openFolderWith: httpPost<void, { folder_path: string; tool: 'vscode' | 'terminal' | 'explorer' }>(
@@ -291,7 +293,9 @@ export const conversation = {
     fromApiConversation
   ),
   get: withResponseMap(
-    httpGet<TChatConversation, { id: string }>((p) => `/api/conversations/${p.id}`, { silentStatuses: [404] }),
+    httpGet<TChatConversation, { id: string }>((p) => `/api/conversations/${p.id}`, {
+      silentStatuses: [404],
+    }),
     fromApiConversation
   ),
   getAssociateConversation: withResponseMap(
@@ -310,7 +314,11 @@ export const conversation = {
   // 'auto' = frontend-derived default title (stays agent-overwritable).
   update: httpPatch<
     boolean,
-    { id: string; updates: Partial<TChatConversation> & { name_source?: 'user' | 'auto' }; merge_extra?: boolean }
+    {
+      id: string;
+      updates: Partial<TChatConversation> & { name_source?: 'user' | 'auto' };
+      merge_extra?: boolean;
+    }
   >(
     (p) => `/api/conversations/${p.id}`,
     (p) => {
@@ -512,7 +520,13 @@ export const conversation = {
   confirmation: {
     confirm: httpPost<
       void,
-      { conversation_id: string; msg_id: string; data: unknown; call_id: string; always_allow?: boolean }
+      {
+        conversation_id: string;
+        msg_id: string;
+        data: unknown;
+        call_id: string;
+        always_allow?: boolean;
+      }
     >(
       (p) => `/api/conversations/${p.conversation_id}/confirmations/${encodeURIComponent(p.call_id)}/confirm`,
       (p) => ({ msg_id: p.msg_id, data: p.data, always_allow: p.always_allow ?? false })
@@ -724,9 +738,12 @@ export const application = {
     'app.set-gpu-override'
   ),
   writeRendererLog: bridge.buildProvider<void, IRendererLogEntry>('app.write-renderer-log'),
-  logStream: bridge.buildEmitter<{ level: 'log' | 'warn' | 'error'; tag: string; message: string; data?: unknown }>(
-    'app.log-stream'
-  ),
+  logStream: bridge.buildEmitter<{
+    level: 'log' | 'warn' | 'error';
+    tag: string;
+    message: string;
+    data?: unknown;
+  }>('app.log-stream'),
   devToolsStateChanged: bridge.buildEmitter<{ isOpen: boolean }>('app.devtools-state-changed'),
 };
 
@@ -747,7 +764,9 @@ export const update = {
 
 export const autoUpdate = {
   check: bridge.buildProvider<
-    IBridgeResponse<{ updateInfo?: { version: string; releaseDate?: string; releaseNotes?: string } }>,
+    IBridgeResponse<{
+      updateInfo?: { version: string; releaseDate?: string; releaseNotes?: string };
+    }>,
     { includePrerelease?: boolean }
   >('auto-update.check'),
   restoreDownloaded: bridge.buildProvider<IBridgeResponse<AutoUpdateReadyResult>, void>(
@@ -764,7 +783,11 @@ export const autoUpdate = {
 // ---------------------------------------------------------------------------
 
 export type ShowOpenOptions =
-  | { defaultPath?: string; properties?: OpenDialogOptions['properties']; filters?: OpenDialogOptions['filters'] }
+  | {
+      defaultPath?: string;
+      properties?: OpenDialogOptions['properties'];
+      filters?: OpenDialogOptions['filters'];
+    }
   | undefined;
 
 export type ShowOpenHandler = (options: ShowOpenOptions) => Promise<string[] | undefined>;
@@ -874,12 +897,28 @@ export type ScientificFigureSpec = {
   filterOrder: number;
   elevation: number;
   azimuth: number;
-  parametric: { x: string; y: string; z: string; uMin: number; uMax: number; vMin: number; vMax: number };
+  parametric: {
+    x: string;
+    y: string;
+    z: string;
+    uMin: number;
+    uMax: number;
+    vMin: number;
+    vMax: number;
+  };
   uColumn: string;
   vColumn: string;
   eventColumn: string;
   distribution: 'norm' | 'expon' | 'lognorm';
-  annotations: Array<{ kind: string; text: string; x: number; y: number; x2: number; y2: number; panel?: number }>;
+  annotations: Array<{
+    kind: string;
+    text: string;
+    x: number;
+    y: number;
+    x2: number;
+    y2: number;
+    panel?: number;
+  }>;
   statisticalTest: 'none' | 'welch' | 'anova' | 'mannWhitney';
   image?: {
     data: string;
@@ -1289,7 +1328,11 @@ export const acpConversation = {
   >((p) => `/api/agents/${encodeURIComponent(p.id)}/overrides`),
   setAgentOverrides: httpPut<
     import('@/renderer/utils/model/agentTypes').ManagedAgent,
-    { id: string; command_override?: string | null; env_override?: { name: string; value: string }[] }
+    {
+      id: string;
+      command_override?: string | null;
+      env_override?: { name: string; value: string }[];
+    }
   >(
     (p) => `/api/agents/${encodeURIComponent(p.id)}/overrides`,
     (p) => ({ command_override: p.command_override, env_override: p.env_override })
@@ -1297,7 +1340,12 @@ export const acpConversation = {
   refreshCustomAgents: httpPost<void, void>('/api/agents/refresh'),
   testCustomAgent: httpPost<
     { step: 'success' } | { step: 'fail_cli'; error: string } | { step: 'fail_acp'; error: string },
-    { command: string; acp_args?: string[]; env?: Record<string, string>; runtime_scope_id?: string }
+    {
+      command: string;
+      acp_args?: string[];
+      env?: Record<string, string>;
+      runtime_scope_id?: string;
+    }
   >('/api/agents/custom/try-connect'),
   createCustomAgent: httpPost<
     AgentMetadata,
@@ -1368,7 +1416,9 @@ export const mcpService = {
   >('/api/mcp/servers'),
   importServers: httpPost<
     IMcpServer[],
-    { servers: Array<Pick<IMcpServer, 'name' | 'description' | 'transport' | 'original_json' | 'builtin'>> }
+    {
+      servers: Array<Pick<IMcpServer, 'name' | 'description' | 'transport' | 'original_json' | 'builtin'>>;
+    }
   >('/api/mcp/servers/import'),
   updateServer: httpPut<
     IMcpServer,
@@ -1474,7 +1524,10 @@ export const remoteAgent = {
   >('/api/remote-agents'),
   update: httpPut<
     boolean,
-    { id: string; updates: Partial<import('@/common/types/agent/remoteAgentTypes').RemoteAgentInput> }
+    {
+      id: string;
+      updates: Partial<import('@/common/types/agent/remoteAgentTypes').RemoteAgentInput>;
+    }
   >(
     (p) => `/api/remote-agents/${p.id}`,
     (p) => p.updates
@@ -1647,6 +1700,8 @@ export type LatexDiagnosticDto = {
 
 export type LatexCompileRequest = {
   source: string;
+  workspace?: string;
+  relative_path?: string;
   engine?: string;
 };
 
@@ -1654,11 +1709,28 @@ export type LatexCompileResponse = {
   ok: boolean;
   engine?: string | null;
   pdf_base64?: string | null;
+  artifact_path?: string | null;
   diagnostics: LatexDiagnosticDto[];
   log?: string | null;
 };
 
+export type AuthoringTemplate = {
+  id: string;
+  name: string;
+  category: 'book' | 'paper' | 'slides' | 'report';
+  source: 'folder' | 'builtin';
+  location: string;
+  entrypoint: string;
+  isDefault: boolean;
+};
+
+export type AuthoringTemplatePreferences = { version: 1; templates: AuthoringTemplate[] };
+
 export const authoring = {
+  getTemplates: httpGetClientSetting<AuthoringTemplatePreferences>('authoring.templates'),
+  setTemplates: httpPut<void, AuthoringTemplatePreferences>('/api/settings/client', (preferences) => ({
+    'authoring.templates': preferences,
+  })),
   listEngines: httpGet<AuthoringEnginesResponse, void>('/api/authoring/engines'),
   compileLatex: httpPost<LatexCompileResponse, LatexCompileRequest>('/api/authoring/latex/compile'),
 };
@@ -1716,8 +1788,12 @@ export const systemSettings = {
     cronNotificationEnabled: p.enabled,
   })),
   getKeepAwake: httpGetClientSetting<boolean>('keepAwake'),
-  setKeepAwake: httpPut<void, { enabled: boolean }>('/api/settings/client', (p) => ({ keepAwake: p.enabled })),
-  changeLanguage: httpPatch<void, { language: string }>('/api/settings', (p) => ({ language: p.language })),
+  setKeepAwake: httpPut<void, { enabled: boolean }>('/api/settings/client', (p) => ({
+    keepAwake: p.enabled,
+  })),
+  changeLanguage: httpPatch<void, { language: string }>('/api/settings', (p) => ({
+    language: p.language,
+  })),
   // Cross-session messaging master switch. NOTE the channel differs from the
   // sibling switches above: this one is a TYPED COLUMN on `system_settings`
   // (migration 040), so it goes through `/api/settings`, not the
@@ -1766,7 +1842,10 @@ export const notification = {
 // ---------------------------------------------------------------------------
 
 export const task = {
-  stopAll: stubProvider<{ success: boolean; count: number }, void>('task.stopAll', { success: true, count: 0 }),
+  stopAll: stubProvider<{ success: boolean; count: number }, void>('task.stopAll', {
+    success: true,
+    count: 0,
+  }),
   getRunningCount: stubProvider<{ success: boolean; count: number }, void>('task.getRunningCount', {
     success: true,
     count: 0,
@@ -1861,9 +1940,11 @@ export const cron = {
   onJobCreated: wsEmitter<ICronJob>('cron.job-created'),
   onJobUpdated: wsEmitter<ICronJob>('cron.job-updated'),
   onJobRemoved: wsEmitter<{ job_id: string }>('cron.job-removed'),
-  onJobExecuted: wsEmitter<{ job_id: string; status: 'ok' | 'error' | 'skipped' | 'missed'; error?: string }>(
-    'cron.job-executed'
-  ),
+  onJobExecuted: wsEmitter<{
+    job_id: string;
+    status: 'ok' | 'error' | 'skipped' | 'missed';
+    error?: string;
+  }>('cron.job-executed'),
 };
 
 // ---------------------------------------------------------------------------

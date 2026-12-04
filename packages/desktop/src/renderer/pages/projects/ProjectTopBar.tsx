@@ -7,6 +7,7 @@ import { useAuth } from '@renderer/hooks/context/AuthContext';
 import type { SidebarProject } from '@renderer/hooks/workspace/useSidebarProjects';
 import ConversationSearchPopover from '@renderer/pages/conversation/GroupedHistory/ConversationSearchPopover';
 import { isMacOS } from '@renderer/utils/platform';
+import { WorkspaceHeader } from '@renderer/components/workspace/WorkspaceShell';
 import styles from './ProjectDetail.module.css';
 
 type ProjectTopBarProps = {
@@ -79,47 +80,53 @@ const ProjectTopBar: React.FC<ProjectTopBarProps> = ({
   );
 
   return (
-    <div className={styles.topBar}>
-      <Dropdown droplist={projectMenu} trigger='click' position='bl'>
-        <Button type='text' className={styles.projectControl}>
-          <FolderOpen theme='outline' size='16' />
-          <span className={styles.projectContext}>
-            <span className={styles.projectEyebrow}>{t('common.navigation.projects')} /</span>
-            <span className={styles.projectName}>{activeProjectName}</span>
-          </span>
-          <Down theme='outline' size='12' />
-        </Button>
-      </Dropdown>
-
-      <div className={styles.searchSlot}>
-        <ConversationSearchPopover
-          renderTrigger={({ onClick }) => (
-            <Button
-              type='text'
-              className={styles.searchTrigger}
-              onClick={onClick}
-              aria-label={t('workspace.home.searchPlaceholder')}
-            >
-              <Search theme='outline' size='15' />
-              <span className={styles.searchPlaceholder}>{t('workspace.home.searchPlaceholder')}</span>
-              <kbd className={styles.searchKbd}>{isMacOS() ? '⌘K' : 'Ctrl K'}</kbd>
+    <WorkspaceHeader
+      title={t('common.navigation.projects')}
+      icon={<FolderOpen size={18} />}
+      context={
+        <>
+          <Dropdown droplist={projectMenu} trigger='click' position='bl'>
+            <Button type='text' className={styles.projectControl}>
+              <FolderOpen theme='outline' size='16' />
+              <span className={styles.projectContext}>
+                <span className={styles.projectName}>{activeProjectName}</span>
+              </span>
+              <Down theme='outline' size='12' />
             </Button>
-          )}
-        />
-      </div>
+          </Dropdown>
 
-      <Dropdown droplist={profileMenu} trigger='click' position='br'>
-        <Button
-          type='text'
-          shape='circle'
-          className={styles.profileButton}
-          title={user?.username || t('common.settings')}
-          aria-label={t('common.settings')}
-        >
-          {initialsFor(user?.username) || <User theme='outline' size='16' />}
-        </Button>
-      </Dropdown>
-    </div>
+          <div className={styles.searchSlot}>
+            <ConversationSearchPopover
+              renderTrigger={({ onClick }) => (
+                <Button
+                  type='text'
+                  className={styles.searchTrigger}
+                  onClick={onClick}
+                  aria-label={t('workspace.home.searchPlaceholder')}
+                >
+                  <Search theme='outline' size='15' />
+                  <span className={styles.searchPlaceholder}>{t('workspace.home.searchPlaceholder')}</span>
+                  <kbd className={styles.searchKbd}>{isMacOS() ? '⌘K' : 'Ctrl K'}</kbd>
+                </Button>
+              )}
+            />
+          </div>
+        </>
+      }
+      actions={
+        <Dropdown droplist={profileMenu} trigger='click' position='br'>
+          <Button
+            type='text'
+            shape='circle'
+            className={styles.profileButton}
+            title={user?.username || t('common.settings')}
+            aria-label={t('common.settings')}
+          >
+            {initialsFor(user?.username) || <User theme='outline' size='16' />}
+          </Button>
+        </Dropdown>
+      }
+    />
   );
 };
 

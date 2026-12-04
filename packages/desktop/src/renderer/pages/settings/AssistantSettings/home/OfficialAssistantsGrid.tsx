@@ -7,6 +7,7 @@
 import type { AssistantListItem } from '../types';
 import { type AssistantEnabledFilter, filterByEnabled } from '../assistantUtils';
 import AssistantAvatar from '../AssistantAvatar';
+import styles from './AssistantHome.module.css';
 import RuntimeBadge from './RuntimeBadge';
 import { Button, Dropdown, Menu, Switch } from '@arco-design/web-react';
 import { AllApplication, Down, MoreOne } from '@icon-park/react';
@@ -92,7 +93,7 @@ const OfficialAssistantsGrid: React.FC<OfficialAssistantsGridProps> = ({
         </Dropdown>
       </div>
 
-      <div className='grid grid-cols-1 gap-14px sm:grid-cols-2 lg:grid-cols-3'>
+      <div className={styles.grid}>
         {officialAssistants.length === 0 ? (
           <div className='col-span-full rounded-14px border border-dashed border-border-2 bg-fill-1/40 px-20px py-28px text-center text-13px text-t-secondary'>
             {searchActive
@@ -132,7 +133,9 @@ const OfficialAssistantsGrid: React.FC<OfficialAssistantsGridProps> = ({
               {/* Header row: avatar on the left, enable switch on the right. */}
               <div className='flex items-start justify-between'>
                 <span className={enabled ? '' : 'opacity-55'}>
-                  <AssistantAvatar assistant={assistant} size={42} />
+                  <span className={styles.avatar}>
+                    <AssistantAvatar assistant={assistant} shape='circle' size={64} />
+                  </span>
                 </span>
                 <span onClick={(e) => e.stopPropagation()}>
                   <Switch

@@ -1,5 +1,5 @@
 import { Button, Dropdown, Menu, Message, Radio, Spin } from '@arco-design/web-react';
-import { Down, FolderOpen, More, Right, Robot, Search, User } from '@icon-park/react';
+import { Down, FolderOpen, Home, More, Right, Robot, Search, User } from '@icon-park/react';
 import classNames from 'classnames';
 import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -8,7 +8,7 @@ import type { TChatConversation } from '@/common/config/storage';
 import type { Assistant } from '@/common/types/agent/assistantTypes';
 import { resolveLocaleKey } from '@/common/utils';
 import ThemedLogo from '@renderer/components/agent/ThemedLogo';
-import { WorkspaceShell } from '@renderer/components/workspace/WorkspaceShell';
+import { WorkspaceHeader, WorkspaceShell } from '@renderer/components/workspace/WorkspaceShell';
 import { useAuth } from '@renderer/hooks/context/AuthContext';
 import { useRecentConversations } from '@renderer/hooks/workspace/useRecentConversations';
 import { useSidebarProjects, type SidebarProject } from '@renderer/hooks/workspace/useSidebarProjects';
@@ -284,7 +284,7 @@ const QuickStartRow: React.FC<QuickStartRowProps> = ({ item, assistants, tone, c
   );
 };
 
-const Home: React.FC = () => {
+const HomePage: React.FC = () => {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const locale = resolveLocaleKey(i18n.language);
@@ -377,52 +377,59 @@ const Home: React.FC = () => {
   );
 
   const topBar = (
-    <div className={styles.topBar}>
-      <Dropdown droplist={projectMenu} trigger='click' position='bl'>
-        <Button type='text' className={styles.projectControl}>
-          <FolderOpen theme='outline' size='16' />
-          <span className={styles.projectContext}>
-            <span className={styles.projectEyebrow}>
-              {activeProject ? t('common.navigation.projects') : t('workspace.home.contextWorkspace')} /
-            </span>
-            <span className={styles.projectName}>{activeProjectName}</span>
-          </span>
-          <Down theme='outline' size='12' />
-        </Button>
-      </Dropdown>
+    <WorkspaceHeader
+      title={t('common.navigation.home')}
+      icon={<Home size={18} />}
+      context={
+        <>
+          <Dropdown droplist={projectMenu} trigger='click' position='bl'>
+            <Button type='text' className={styles.projectControl}>
+              <FolderOpen theme='outline' size='16' />
+              <span className={styles.projectContext}>
+                <span className={styles.projectEyebrow}>
+                  {activeProject ? t('common.navigation.projects') : t('workspace.home.contextWorkspace')} /
+                </span>
+                <span className={styles.projectName}>{activeProjectName}</span>
+              </span>
+              <Down theme='outline' size='12' />
+            </Button>
+          </Dropdown>
 
-      <div className={styles.searchSlot}>
-        <ConversationSearchPopover
-          renderTrigger={({ onClick }) => {
-            openSearchRef.current = onClick;
-            return (
-              <Button
-                type='text'
-                className={styles.searchTrigger}
-                onClick={onClick}
-                aria-label={t('workspace.home.searchPlaceholder')}
-              >
-                <Search theme='outline' size='15' />
-                <span className={styles.searchPlaceholder}>{t('workspace.home.searchPlaceholder')}</span>
-                <kbd className={styles.searchKbd}>{isMacOS() ? '⌘K' : 'Ctrl K'}</kbd>
-              </Button>
-            );
-          }}
-        />
-      </div>
-
-      <Dropdown droplist={profileMenu} trigger='click' position='br'>
-        <Button
-          type='text'
-          shape='circle'
-          className={styles.profileButton}
-          title={user?.username || t('common.settings')}
-          aria-label={t('common.settings')}
-        >
-          {initials || <User theme='outline' size='16' />}
-        </Button>
-      </Dropdown>
-    </div>
+          <div className={styles.searchSlot}>
+            <ConversationSearchPopover
+              renderTrigger={({ onClick }) => {
+                openSearchRef.current = onClick;
+                return (
+                  <Button
+                    type='text'
+                    className={styles.searchTrigger}
+                    onClick={onClick}
+                    aria-label={t('workspace.home.searchPlaceholder')}
+                  >
+                    <Search theme='outline' size='15' />
+                    <span className={styles.searchPlaceholder}>{t('workspace.home.searchPlaceholder')}</span>
+                    <kbd className={styles.searchKbd}>{isMacOS() ? '⌘K' : 'Ctrl K'}</kbd>
+                  </Button>
+                );
+              }}
+            />
+          </div>
+        </>
+      }
+      actions={
+        <Dropdown droplist={profileMenu} trigger='click' position='br'>
+          <Button
+            type='text'
+            shape='circle'
+            className={styles.profileButton}
+            title={user?.username || t('common.settings')}
+            aria-label={t('common.settings')}
+          >
+            {initials || <User theme='outline' size='16' />}
+          </Button>
+        </Dropdown>
+      }
+    />
   );
 
   return (
@@ -550,4 +557,4 @@ const Home: React.FC = () => {
   );
 };
 
-export default Home;
+export default HomePage;

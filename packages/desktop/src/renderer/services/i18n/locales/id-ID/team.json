@@ -195,5 +195,17 @@
     "subtitle": "Koordinasikan beberapa asisten untuk satu tujuan.",
     "empty": "Belum ada tim. Buat satu untuk mengoordinasikan asisten.",
     "memberCount": "{{count}} anggota"
+  },
+  "paperOrchestra": {
+    "title": "Paper Orchestra",
+    "description": "Koordinasikan paper melalui inventarisasi bahan, outline, literatur, penulisan bagian, dan review terbatas dengan team ini.",
+    "prepare": "Siapkan brief leader",
+    "brief": "Tujuan riset dan hasil yang diinginkan",
+    "materials": "Bahan project",
+    "materialsHint": "Cantumkan path workspace, dataset, catatan, dan bukti yang sudah ada. File juga dapat dilampirkan melalui composer team.",
+    "guidelines": "Format, template, atau panduan publikasi",
+    "plotting": "Buat gambar dari data project",
+    "rounds": "Batas putaran review/revisi",
+    "draftHint": "Workflow ditambahkan ke draft leader. Periksa dan kirim melalui composer team yang sudah ada. Draft sebelumnya dipertahankan; model dan izin team tetap berlaku."
   }
 }
