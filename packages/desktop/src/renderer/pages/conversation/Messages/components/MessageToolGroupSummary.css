@@ -222,6 +222,12 @@
   gap: 7px;
   min-width: 0;
   min-height: 22px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.activity-inline__summary-row:hover {
+  background: var(--color-fill-1);
 }
 
 .activity-inline__summary-toggle.arco-btn {
@@ -468,11 +474,17 @@
 }
 
 .activity-step--completed {
-  color: rgb(var(--success-7));
+  color: var(--text-secondary);
 }
 
 .activity-step--completed .activity-step__icon {
-  color: rgb(var(--success-6));
+  color: var(--text-tertiary);
+}
+
+.activity-step__done {
+  flex-shrink: 0;
+  color: var(--text-tertiary);
+  opacity: 0.7;
 }
 
 .activity-step--running,
@@ -532,7 +544,7 @@
   flex: 0 0 14px;
   width: 14px;
   height: 18px;
-  color: rgb(var(--success-6));
+  color: var(--text-tertiary);
 }
 
 .activity-inline__summary-icon.is-error {

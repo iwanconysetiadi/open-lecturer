@@ -112,11 +112,17 @@
     "pdf": "PDF",
     "dataset": "Dataset",
     "code": "Kode",
-    "needsAttention": "Perlu perhatian"
+    "needsAttention": "Perlu perhatian",
+    "updatedFile": "1 file diperbarui",
+    "viewDiff": "Lihat diff",
+    "openFile": "Buka file"
   },
   "focusMode": {
     "label": "Tata letak percakapan",
     "chat": "Fokus obrolan",
     "document": "Fokus dokumen"
+  },
+  "thinking": {
+    "completeWithDuration": "Berpikir selama {{duration}}"
   }
 }

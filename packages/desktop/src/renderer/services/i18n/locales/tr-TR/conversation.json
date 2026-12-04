@@ -366,7 +366,10 @@
     "pdf": "PDF",
     "dataset": "Dataset",
     "code": "Code",
-    "needsAttention": "Dikkat gerekiyor"
+    "needsAttention": "Dikkat gerekiyor",
+    "updatedFile": "1 file updated",
+    "viewDiff": "View diff",
+    "openFile": "Open file"
   },
   "minimap": {
     "searchAria": "Sohbeti ara",
@@ -520,7 +523,8 @@
   },
   "thinking": {
     "complete": "Düşünme tamamlandı",
-    "label": "Düşünüyor..."
+    "label": "Düşünüyor...",
+    "completeWithDuration": "{{duration}} düşünüldü"
   },
   "skills": {
     "loaded": "Yüklenen Beceriler",

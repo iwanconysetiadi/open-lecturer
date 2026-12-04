@@ -383,7 +383,10 @@
     "pdf": "PDF",
     "dataset": "Dataset",
     "code": "Code",
-    "needsAttention": "نیازمند بررسی"
+    "needsAttention": "نیازمند بررسی",
+    "updatedFile": "1 file updated",
+    "viewDiff": "View diff",
+    "openFile": "Open file"
   },
   "minimap": {
     "searchAria": "جستجوی مکالمه",
@@ -520,7 +523,8 @@
   },
   "thinking": {
     "complete": "تفکر کامل شد",
-    "label": "در حال فکر کردن..."
+    "label": "در حال فکر کردن...",
+    "completeWithDuration": "تفکر به مدت {{duration}}"
   },
   "skills": {
     "loaded": "مهارت‌های لود شده",

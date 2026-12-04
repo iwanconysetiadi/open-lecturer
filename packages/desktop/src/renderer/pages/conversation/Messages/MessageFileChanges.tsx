@@ -83,15 +83,18 @@ const MessageFileChanges: React.FC<MessageFileChangesProps> = ({
     return null;
   }
 
+  const updatedLabel =
+    fileChanges.length === 1
+      ? t('conversation.workspace.updatedFile', { defaultValue: '1 file updated' })
+      : t('conversation.workspace.updatedFiles', {
+          count: fileChanges.length,
+          defaultValue: '{{count}} files updated',
+        });
+
   return (
-    <section
-      className={classNames(styles.root, className)}
-      aria-label={t('conversation.workspace.updatedFiles', { count: fileChanges.length })}
-    >
+    <section className={classNames(styles.root, className)} aria-label={updatedLabel}>
       <div className={styles.header}>
-        <span className={styles.headerLabel}>
-          {t('conversation.workspace.updatedFiles', { count: fileChanges.length })}
-        </span>
+        <span className={styles.headerLabel}>{updatedLabel}</span>
       </div>
       <div className={styles.list}>
         {fileChanges.map((file) => {
@@ -127,7 +130,7 @@ const MessageFileChanges: React.FC<MessageFileChangesProps> = ({
                       : kind === 'diagram'
                         ? Connection
                         : FileText;
-          const fileName = file.file_name.split(/[\\/]/).pop() || file.file_name;
+          const displayPath = file.fullPath || file.file_name;
           return (
             <div key={file.fullPath} className={styles.row} data-testid={`artifact-file-${kind}`}>
               <span className={styles.icon} data-kind={kind} aria-hidden='true'>
@@ -135,16 +138,22 @@ const MessageFileChanges: React.FC<MessageFileChangesProps> = ({
               </span>
               <div className={styles.copy}>
                 <div className={styles.kind}>{t(`conversation.workspace.${kind}`)}</div>
-                <div className={styles.name} title={file.fullPath}>
-                  {fileName}
+                <div className={styles.name} title={displayPath}>
+                  {displayPath}
                 </div>
               </div>
+              {file.insertions > 0 || file.deletions > 0 ? (
+                <span className={styles.diffStat} aria-label={`+${file.insertions} −${file.deletions}`}>
+                  <span className={styles.additions}>+{file.insertions}</span>
+                  <span className={styles.deletions}>−{file.deletions}</span>
+                </span>
+              ) : null}
               <div className={styles.actions}>
                 <Button type='text' size='mini' className={styles.previewAction} onClick={() => handleFileClick(file)}>
-                  {t('conversation.workspace.preview')}
+                  {t('conversation.workspace.openFile', { defaultValue: 'Open file' })}
                 </Button>
                 <Button type='text' size='mini' className={styles.reviewAction} onClick={() => handleDiffClick(file)}>
-                  {t('conversation.workspace.review')}
+                  {t('conversation.workspace.viewDiff', { defaultValue: 'View diff' })}
                 </Button>
               </div>
             </div>

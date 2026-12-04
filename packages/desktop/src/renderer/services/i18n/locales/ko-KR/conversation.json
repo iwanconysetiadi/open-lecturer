@@ -383,7 +383,10 @@
     "pdf": "PDF",
     "dataset": "Dataset",
     "code": "Code",
-    "needsAttention": "확인이 필요합니다"
+    "needsAttention": "확인이 필요합니다",
+    "updatedFile": "1 file updated",
+    "viewDiff": "View diff",
+    "openFile": "Open file"
   },
   "minimap": {
     "searchAria": "대화 검색",
@@ -520,7 +523,8 @@
   },
   "thinking": {
     "complete": "사고 완료",
-    "label": "생각 중..."
+    "label": "생각 중...",
+    "completeWithDuration": "{{duration}} 동안 생각함"
   },
   "skills": {
     "loaded": "로드된 스킬",

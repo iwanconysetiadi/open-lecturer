@@ -91,7 +91,7 @@ describe('MessageToolGroupSummary ACP image output', () => {
     };
 
     render(<MessageToolGroupSummary messages={[message]} />);
-    fireEvent.click(screen.getByText('conversation.activity.viewSteps'));
+    fireEvent.click(screen.getByTestId('activity-summary-toggle'));
 
     const image = screen.getByTestId('local-image');
     expect(image).toHaveAttribute('src', '/Users/test/.codex/generated_images/session/ig_test_image.png');
@@ -122,7 +122,7 @@ describe('MessageToolGroupSummary ACP image output', () => {
     };
 
     render(<MessageToolGroupSummary messages={[message]} />);
-    fireEvent.click(screen.getByText('conversation.activity.viewSteps'));
+    fireEvent.click(screen.getByTestId('activity-summary-toggle'));
     fireEvent.click(screen.getByLabelText('acp.image.download_aria'));
 
     expect(mockDownloadFileFromPath).toHaveBeenCalledWith(imagePath, 'ig_test_image.png');
@@ -154,7 +154,7 @@ describe('MessageToolGroupSummary ACP image output', () => {
     };
 
     render(<MessageToolGroupSummary messages={[message]} />);
-    fireEvent.click(screen.getByText('conversation.activity.viewSteps'));
+    fireEvent.click(screen.getByTestId('activity-summary-toggle'));
     fireEvent.click(screen.getByLabelText('acp.image.download_aria'));
 
     await waitFor(() => {
@@ -188,7 +188,7 @@ describe('MessageToolGroupSummary ACP image output', () => {
     };
 
     render(<MessageToolGroupSummary messages={[message]} />);
-    fireEvent.click(screen.getByText('conversation.activity.viewSteps'));
+    fireEvent.click(screen.getByTestId('activity-summary-toggle'));
 
     expect(screen.getByLabelText('acp.image.download_aria')).toBeInTheDocument();
   });
@@ -207,7 +207,7 @@ describe('MessageToolGroupSummary ACP image output', () => {
     };
 
     render(<MessageToolGroupSummary messages={[message]} />);
-    fireEvent.click(screen.getByText('conversation.activity.viewSteps'));
+    fireEvent.click(screen.getByTestId('activity-summary-toggle'));
 
     expect(screen.queryByTestId('local-image')).not.toBeInTheDocument();
     expect(screen.queryByLabelText('acp.image.download_aria')).not.toBeInTheDocument();
@@ -281,7 +281,7 @@ describe('MessageToolGroupSummary ACP image output', () => {
     expect(screen.queryByRole('list')).not.toBeInTheDocument();
   });
 
-  it('keeps completed progress collapsed until the user requests its steps', () => {
+  it('keeps completed progress collapsed until the user opens Activity', () => {
     const message: IMessageToolCall = {
       id: 'read',
       conversation_id: 'conv-1',
@@ -293,10 +293,11 @@ describe('MessageToolGroupSummary ACP image output', () => {
         args: { path: 'manuscript.tex' },
       },
     };
-    render(<MessageToolGroupSummary messages={[message]} agentName='Risa' />);
+    const onOpen = vi.fn();
+    render(<MessageToolGroupSummary messages={[message]} agentName='Risa' onOpen={onOpen} />);
     expect(screen.queryByRole('list')).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { expanded: false, name: 'conversation.activity.completedSteps' }));
-    expect(screen.getByRole('list')).toBeInTheDocument();
+    fireEvent.click(screen.getByTestId('activity-summary-toggle'));
+    expect(onOpen).toHaveBeenCalledOnce();
   });
 
   it('groups repeated edits of a file while preserving both diffs for Review', () => {
@@ -319,8 +320,8 @@ describe('MessageToolGroupSummary ACP image output', () => {
       },
     }));
     render(<WorkspaceActivityDrawer messages={messages} view='review' onViewChange={vi.fn()} onClose={vi.fn()} />);
-    expect(screen.getAllByText('ch06.tex')).toHaveLength(1);
-    fireEvent.click(screen.getByRole('button', { name: 'conversation.workspace.review' }));
+    expect(screen.getAllByText(/ch06\.tex/)).toHaveLength(1);
+    fireEvent.click(screen.getByRole('button', { name: 'conversation.workspace.viewDiff' }));
     expect(mockLaunchPreview).toHaveBeenCalledWith(
       expect.objectContaining({ diffContent: expect.stringContaining('after-0') })
     );

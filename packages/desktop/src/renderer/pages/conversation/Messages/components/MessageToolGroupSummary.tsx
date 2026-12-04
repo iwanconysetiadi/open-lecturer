@@ -1,6 +1,6 @@
 import { Button, Drawer, Empty, Message, Tabs, Tooltip } from '@arco-design/web-react';
 import { IconDown, IconRight } from '@arco-design/web-react/icon';
-import { CheckOne, CloseOne, Download } from '@icon-park/react';
+import { CheckOne, CloseOne, Download, Book, EditName, Search, Setting } from '@icon-park/react';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
@@ -100,7 +100,7 @@ const ToolItemDetail: React.FC<{ item: NormalizedToolCall; progressContext?: Act
       >
         <span className={`activity-step activity-step--${item.status}`}>
           <span className='activity-step__icon'>
-            <ActivityStepMarker status={item.status} />
+            <ActivityStepMarker status={item.status} kind={step?.kind ?? 'prepare'} />
           </span>
           <span className='activity-drawer__step-label'>{step ? resolveStepText(step, t) : displayItem.name}</span>
         </span>
@@ -198,9 +198,20 @@ const useElapsedSeconds = (messages: ExecutionMessage[], active: boolean): numbe
   return Math.max(0, Math.floor(((active ? now : bounds.finishedAt) - bounds.startedAt) / 1000));
 };
 
-const ActivityStepMarker: React.FC<{ status: ActivityStep['status'] }> = ({ status }) => {
+const StepKindIcon: React.FC<{ kind: ActivityStep['kind'] }> = ({ kind }) => {
+  if (kind === 'read') return <Book theme='outline' size={13} aria-hidden='true' />;
+  if (kind === 'search') return <Search theme='outline' size={13} aria-hidden='true' />;
+  if (kind === 'update') return <EditName theme='outline' size={13} aria-hidden='true' />;
+  if (kind === 'check') return <CheckOne theme='outline' size={13} aria-hidden='true' />;
+  return <Setting theme='outline' size={13} aria-hidden='true' />;
+};
+
+const ActivityStepMarker: React.FC<{ status: ActivityStep['status']; kind: ActivityStep['kind'] }> = ({
+  status,
+  kind,
+}) => {
   if (status === 'completed') {
-    return <CheckOne theme='outline' size={13} aria-hidden='true' />;
+    return <StepKindIcon kind={kind} />;
   }
   if (status === 'error') {
     return <CloseOne theme='outline' size={13} aria-hidden='true' />;
@@ -259,7 +270,6 @@ const MessageToolGroupSummary: React.FC<{
 }> = ({ messages, active = false, agentName, userTask, onOpen }) => {
   const { t } = useTranslation();
   const [localView, setLocalView] = useState<'activity' | 'review' | null>(null);
-  const [summaryExpanded, setSummaryExpanded] = useState(false);
   const toolMessages = messages.filter(isToolMessage);
   const tools = useMemo(() => normalizeToolMessages(toolMessages), [toolMessages]);
   const skills = useMemo(() => collectSkillUsage(tools), [tools]);
@@ -271,10 +281,6 @@ const MessageToolGroupSummary: React.FC<{
   const visibleSteps = steps.slice(-5);
   const earlierCount = Math.max(0, steps.length - visibleSteps.length);
   const openDetails = onOpen ?? (() => setLocalView('activity'));
-
-  useEffect(() => {
-    if (!active) setSummaryExpanded(hasError);
-  }, [active, hasError]);
 
   if (!active) {
     const summary =
@@ -299,65 +305,35 @@ const MessageToolGroupSummary: React.FC<{
             onClose={() => setLocalView(null)}
           />
         )}
-        <div className='activity-inline__summary-row'>
-          <Button
-            type='text'
-            size='mini'
-            className='activity-inline__summary-toggle'
-            aria-expanded={summaryExpanded}
-            onClick={() => setSummaryExpanded((expanded) => !expanded)}
+        <div
+          role='button'
+          tabIndex={0}
+          data-testid='activity-summary-toggle'
+          className='activity-inline__summary-row'
+          onClick={openDetails}
+          onKeyDown={(event) => {
+            if (event.key === 'Enter' || event.key === ' ') {
+              event.preventDefault();
+              openDetails();
+            }
+          }}
+        >
+          <span
+            className={hasError ? 'activity-inline__summary-icon is-error' : 'activity-inline__summary-icon'}
+            aria-hidden='true'
           >
-            <span
-              className={hasError ? 'activity-inline__summary-icon is-error' : 'activity-inline__summary-icon'}
-              aria-hidden='true'
-            >
-              {hasError ? <CloseOne theme='outline' size={13} /> : <CheckOne theme='outline' size={13} />}
-            </span>
-            <span className='activity-inline__summary-label'>{summary}</span>
-            {showElapsed && <span className='activity-inline__elapsed'>{formatElapsed(elapsedSeconds, t)}</span>}
-            <span
-              className={`activity-inline__summary-chevron${summaryExpanded ? ' is-expanded' : ''}`}
-              aria-hidden='true'
-            >
-              <IconRight />
-            </span>
-          </Button>
-          <Button type='text' size='mini' className='activity-inline__action' onClick={openDetails}>
-            {t('conversation.activity.viewSteps', { defaultValue: 'View steps' })}
-          </Button>
+            {hasError ? <CloseOne theme='outline' size={13} /> : <CheckOne theme='outline' size={13} />}
+          </span>
+          <span className='activity-inline__summary-label'>{summary}</span>
+          {showElapsed && <span className='activity-inline__elapsed'>{formatElapsed(elapsedSeconds, t)}</span>}
         </div>
         <SkillUsageList skills={skills} className='activity-skills--summary' />
-        {summaryExpanded && steps.length > 0 && (
-          <ol className='activity-inline__list activity-inline__list--expanded'>
-            {visibleSteps.map((step) => (
-              <li
-                key={step.key}
-                className={`activity-step activity-step--${step.status}`}
-                data-activity-step-kind={step.kind}
-              >
-                <span className='activity-step__icon'>
-                  <ActivityStepMarker status={step.status} />
-                </span>
-                <span className='activity-step__label'>{resolveStepText(step, t)}</span>
-              </li>
-            ))}
-          </ol>
-        )}
       </div>
     );
   }
 
   return (
     <div className='activity-inline' role='status' aria-live='polite' data-testid='activity-summary'>
-      {!onOpen && (
-        <WorkspaceActivityDrawer
-          messages={messages}
-          progressContext={{ agentName, userTask }}
-          view={localView}
-          onViewChange={setLocalView}
-          onClose={() => setLocalView(null)}
-        />
-      )}
       <div className='activity-inline__header'>
         <span className='activity-inline__heading' data-agent-tone={getAgentTone(agentName)}>
           {t('conversation.workspace.agentWorking', {
@@ -365,9 +341,6 @@ const MessageToolGroupSummary: React.FC<{
           })}
         </span>
         {showElapsed && <span className='activity-inline__elapsed'>{formatElapsed(elapsedSeconds, t)}</span>}
-        <Button type='text' size='mini' className='activity-inline__action' onClick={openDetails}>
-          {t('conversation.activity.viewSteps', { defaultValue: 'View steps' })}
-        </Button>
       </div>
       <SkillUsageList skills={skills} className='activity-skills--live' />
       <ol className='activity-inline__list'>
@@ -391,9 +364,12 @@ const MessageToolGroupSummary: React.FC<{
             data-activity-step-kind={step.kind}
           >
             <span className='activity-step__icon'>
-              <ActivityStepMarker status={step.status} />
+              <ActivityStepMarker status={step.status} kind={step.kind} />
             </span>
             <span className='activity-step__label'>{resolveStepText(step, t)}</span>
+            {step.status === 'completed' && (
+              <CheckOne theme='outline' size={11} className='activity-step__done' aria-hidden='true' />
+            )}
           </li>
         ))}
       </ol>

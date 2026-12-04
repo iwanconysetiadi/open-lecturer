@@ -389,7 +389,10 @@
     "pdf": "PDF",
     "dataset": "Dataset",
     "code": "Code",
-    "needsAttention": "Requer atenção"
+    "needsAttention": "Requer atenção",
+    "updatedFile": "1 file updated",
+    "viewDiff": "View diff",
+    "openFile": "Open file"
   },
   "minimap": {
     "searchAria": "Pesquisar na conversa",
@@ -526,7 +529,8 @@
   },
   "thinking": {
     "complete": "Pensamento completo",
-    "label": "Pensando..."
+    "label": "Pensando...",
+    "completeWithDuration": "Pensou por {{duration}}"
   },
   "skills": {
     "loaded": "Habilidades Carregadas",

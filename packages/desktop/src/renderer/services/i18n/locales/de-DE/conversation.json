@@ -383,7 +383,10 @@
     "pdf": "PDF",
     "dataset": "Dataset",
     "code": "Code",
-    "needsAttention": "Aufmerksamkeit erforderlich"
+    "needsAttention": "Aufmerksamkeit erforderlich",
+    "updatedFile": "1 file updated",
+    "viewDiff": "View diff",
+    "openFile": "Open file"
   },
   "minimap": {
     "searchAria": "Gespräch durchsuchen",
@@ -521,7 +524,8 @@
   },
   "thinking": {
     "complete": "Denken abgeschlossen",
-    "label": "Wird gedacht..."
+    "label": "Wird gedacht...",
+    "completeWithDuration": "Nachgedacht für {{duration}}"
   },
   "skills": {
     "loaded": "Geladene Skills",

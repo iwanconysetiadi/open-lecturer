@@ -383,7 +383,10 @@
     "pdf": "PDF",
     "dataset": "Dataset",
     "code": "Code",
-    "needsAttention": "需要注意"
+    "needsAttention": "需要注意",
+    "updatedFile": "1 file updated",
+    "viewDiff": "View diff",
+    "openFile": "Open file"
   },
   "minimap": {
     "searchAria": "搜尋對話",
@@ -520,7 +523,8 @@
   },
   "thinking": {
     "complete": "思考完成",
-    "label": "思考中..."
+    "label": "思考中...",
+    "completeWithDuration": "思考了 {{duration}}"
   },
   "skills": {
     "loaded": "已載入技能",

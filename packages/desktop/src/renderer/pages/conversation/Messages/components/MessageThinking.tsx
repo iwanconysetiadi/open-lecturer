@@ -45,6 +45,21 @@ const MessageThinking: React.FC<{ message: IMessageThinking }> = ({ message }) =
   });
   const startTimeRef = useRef<number>(message.created_at ?? Date.now());
   const bodyRef = useRef<HTMLDivElement>(null);
+  const paragraphs = text
+    .split(/\n\s*\n/)
+    .map((paragraph) => paragraph.trim())
+    .filter(Boolean);
+  const lastLine = text
+    .trim()
+    .split(/\n+/)
+    .map((line) => line.trim())
+    .filter(Boolean)
+    .pop();
+  const liveTitle = lastLine
+    ? lastLine.length > 90
+      ? `${lastLine.slice(0, 90)}…`
+      : lastLine
+    : subject || t('conversation.thinking.label', { defaultValue: 'Thinking...' });
 
   // Auto-collapse when status changes to done
   useEffect(() => {
@@ -74,20 +89,31 @@ const MessageThinking: React.FC<{ message: IMessageThinking }> = ({ message }) =
   }, [text, isDone, expanded]);
 
   const summaryText = isDone
-    ? `${t('conversation.thinking.complete', { defaultValue: 'Thought complete' })} · ${formatDuration(duration || 0)}`
-    : `${subject || t('conversation.thinking.label', { defaultValue: 'Thinking...' })} · ${formatElapsedTime(elapsedTime)}`;
+    ? t('conversation.thinking.completeWithDuration', {
+        duration: formatDuration(duration || 0),
+        defaultValue: 'Thought for {{duration}}',
+      })
+    : `${liveTitle} · ${formatElapsedTime(elapsedTime)}`;
 
   return (
     <div className={styles.container}>
       <div className={styles.header} onClick={() => setExpanded((v) => !v)}>
         <span className={styles.headerIcon}>{!isDone ? <Spin size={12} /> : <Brain theme='outline' size='14' />}</span>
-        <span className={styles.summary}>{summaryText}</span>
+        <span className={styles.summary} title={summaryText}>
+          {summaryText}
+        </span>
         <span className={`${styles.arrow} ${expanded ? styles.arrowExpanded : ''}`}>
           <Right theme='outline' size='12' />
         </span>
       </div>
       <div ref={bodyRef} className={`${styles.body} ${!expanded ? styles.collapsed : ''}`}>
-        {text}
+        {paragraphs.length > 0
+          ? paragraphs.map((paragraph, index) => (
+              <p key={`${index}-${paragraph.slice(0, 24)}`} className={styles.paragraph}>
+                {paragraph}
+              </p>
+            ))
+          : text}
       </div>
     </div>
   );

@@ -387,7 +387,10 @@
     "pdf": "PDF",
     "dataset": "Dataset",
     "code": "Code",
-    "needsAttention": "Потрібна увага"
+    "needsAttention": "Потрібна увага",
+    "updatedFile": "1 file updated",
+    "viewDiff": "View diff",
+    "openFile": "Open file"
   },
   "minimap": {
     "searchAria": "Пошук по діалогу",
@@ -528,7 +531,8 @@
   },
   "thinking": {
     "complete": "Роздуми завершено",
-    "label": "Розмірковує..."
+    "label": "Розмірковує...",
+    "completeWithDuration": "Роздуми {{duration}}"
   },
   "skills": {
     "loaded": "Завантажені навички",

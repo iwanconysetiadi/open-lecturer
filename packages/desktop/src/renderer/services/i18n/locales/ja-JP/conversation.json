@@ -383,7 +383,10 @@
     "pdf": "PDF",
     "dataset": "Dataset",
     "code": "Code",
-    "needsAttention": "確認が必要です"
+    "needsAttention": "確認が必要です",
+    "updatedFile": "1 file updated",
+    "viewDiff": "View diff",
+    "openFile": "Open file"
   },
   "minimap": {
     "searchAria": "会話を検索",
@@ -520,7 +523,8 @@
   },
   "thinking": {
     "complete": "思考完了",
-    "label": "思考中..."
+    "label": "思考中...",
+    "completeWithDuration": "{{duration}} 考えました"
   },
   "skills": {
     "loaded": "ロード済みスキル",

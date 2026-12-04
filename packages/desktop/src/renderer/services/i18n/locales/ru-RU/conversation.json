@@ -387,7 +387,10 @@
     "pdf": "PDF",
     "dataset": "Dataset",
     "code": "Code",
-    "needsAttention": "Требует внимания"
+    "needsAttention": "Требует внимания",
+    "updatedFile": "1 file updated",
+    "viewDiff": "View diff",
+    "openFile": "Open file"
   },
   "minimap": {
     "searchAria": "Поиск по диалогу",
@@ -528,7 +531,8 @@
   },
   "thinking": {
     "complete": "Размышление завершено",
-    "label": "Размышляет..."
+    "label": "Размышляет...",
+    "completeWithDuration": "Размышление {{duration}}"
   },
   "skills": {
     "loaded": "Загруженные навыки",

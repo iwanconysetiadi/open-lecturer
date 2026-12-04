@@ -75,10 +75,9 @@
 
 .copy {
   display: flex;
-  flex: 0 1 auto;
+  flex: 1;
   flex-direction: column;
   min-width: 0;
-  max-width: 400px;
   gap: 1px;
 }
 
@@ -99,6 +98,25 @@
   font-weight: 500;
   line-height: 18px;
   color: var(--text-primary);
+}
+
+.diffStat {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 16px;
+}
+
+.additions {
+  color: rgb(var(--success-6));
+}
+
+.deletions {
+  color: rgb(var(--danger-6));
 }
 
 .actions {
@@ -173,6 +191,10 @@
 
   .copy {
     max-width: 45%;
+  }
+
+  .diffStat {
+    display: none;
   }
 
   .actions :global(.arco-btn) {

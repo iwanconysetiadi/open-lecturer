@@ -33,16 +33,16 @@ describe('MessageFileChanges artifact rows', () => {
   it('presents a changed file as a compact artifact with explicit actions', () => {
     render(<MessageFileChanges diffsChanges={[changedFile]} />);
 
-    expect(screen.getByText('make_html.py')).toBeInTheDocument();
+    expect(screen.getByText('slides/make_html.py')).toBeInTheDocument();
     expect(screen.getByTestId('artifact-file-code')).toBeInTheDocument();
-    expect(screen.getByText('conversation.workspace.preview')).toBeInTheDocument();
-    expect(screen.getByText('conversation.workspace.review')).toBeInTheDocument();
+    expect(screen.getByText('Open file')).toBeInTheDocument();
+    expect(screen.getByText('View diff')).toBeInTheDocument();
   });
 
   it('opens the file preview without exposing the diff by default', () => {
     render(<MessageFileChanges diffsChanges={[changedFile]} />);
 
-    fireEvent.click(screen.getByText('conversation.workspace.preview'));
+    fireEvent.click(screen.getByText('Open file'));
 
     expect(launchPreview).toHaveBeenCalledWith(
       expect.objectContaining({
@@ -57,7 +57,7 @@ describe('MessageFileChanges artifact rows', () => {
   it('opens the full diff only when Review changes is requested', () => {
     render(<MessageFileChanges diffsChanges={[changedFile]} />);
 
-    fireEvent.click(screen.getByText('conversation.workspace.review'));
+    fireEvent.click(screen.getByText('View diff'));
 
     expect(launchPreview).toHaveBeenCalledWith(
       expect.objectContaining({

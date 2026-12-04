@@ -150,12 +150,12 @@ export const deriveActivitySteps = (
     const kind = classifyActivityStep(tool);
     const targetPath = resolveTarget(tool, input, output);
     const explicit = metadataLabel(input, output);
-    const descriptionLabel = !targetPath ? safeLabel(tool.description) : undefined;
-    const titleLabel = !targetPath ? safeLabel(tool.name) : undefined;
+    const descriptionLabel = safeLabel(tool.description);
+    const titleLabel = safeLabel(tool.name);
     const label =
       explicit ??
       (titleLabel || descriptionLabel
-        ? { active: titleLabel ?? descriptionLabel, done: titleLabel ?? descriptionLabel }
+        ? { active: descriptionLabel ?? titleLabel, done: descriptionLabel ?? titleLabel }
         : undefined);
     const targetKind = targetPath
       ? 'file'
