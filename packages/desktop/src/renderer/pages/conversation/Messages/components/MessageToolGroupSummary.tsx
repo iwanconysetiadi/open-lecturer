@@ -158,25 +158,6 @@ const formatElapsed = (seconds: number, t: TFunction): string => {
   return `${minutes}${minuteUnit} ${remaining}${secondUnit}`;
 };
 
-const getAgentTone = (name?: string): string => {
-  const tones = ['primary', 'success', 'warning', 'danger'];
-  const normalizedName = name?.trim().toLowerCase();
-  if (!normalizedName) return 'primary';
-  const namedTones: Record<string, string> = {
-    risa: 'primary',
-    lita: 'success',
-    rita: 'primary',
-    cita: 'warning',
-    tera: 'primary',
-    gita: 'danger',
-    sita: 'warning',
-    lina: 'danger',
-  };
-  if (namedTones[normalizedName]) return namedTones[normalizedName];
-  const hash = Array.from(normalizedName).reduce((value, character) => value + character.charCodeAt(0), 0);
-  return tones[hash % tones.length];
-};
-
 const useElapsedSeconds = (messages: ExecutionMessage[], active: boolean): number => {
   const bounds = useMemo(() => {
     const timestamps = messages
@@ -335,7 +316,7 @@ const MessageToolGroupSummary: React.FC<{
   return (
     <div className='activity-inline' role='status' aria-live='polite' data-testid='activity-summary'>
       <div className='activity-inline__header'>
-        <span className='activity-inline__heading' data-agent-tone={getAgentTone(agentName)}>
+        <span className='activity-inline__heading'>
           {t('conversation.workspace.agentWorking', {
             name: agentName || t('common.assistant', { defaultValue: 'Assistant' }),
           })}
