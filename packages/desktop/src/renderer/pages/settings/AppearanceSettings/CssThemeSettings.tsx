@@ -5,7 +5,7 @@
  */
 
 import { configService } from '@/common/config/configService';
-import type { Theme } from '@/common/theme/types';
+import type { Theme, ThemeTokens, TokenMap } from '@/common/theme/types';
 import { ipcBridge } from '@/common';
 import { uuid } from '@/common/utils';
 import { useThemeContext } from '@renderer/hooks/context/ThemeContext.tsx';
@@ -114,7 +114,24 @@ const readFromVarMap = (vars: Record<string, string>, keys: string[]) => {
   return '';
 };
 
-const extractThemePreviewPalette = (css: string, mode: 'light' | 'dark'): ThemePreviewPalette => {
+/** Strip the leading `--` from a token map so `--bg-1` becomes the `bg-1` preview key. */
+const stripTokenPrefix = (map?: TokenMap): Record<string, string> =>
+  Object.fromEntries(Object.entries(map ?? {}).map(([key, value]) => [key.replace(/^--/, ''), value]));
+
+/** Flatten structured token layers into the `name -> value` map the preview reader expects. */
+const tokenVars = (tokens: ThemeTokens | undefined, mode: 'light' | 'dark'): Record<string, string> => {
+  if (!tokens) return {};
+  const layered = 'root' in tokens || 'light' in tokens || 'dark' in tokens;
+  const layers = layered
+    ? (tokens as { root?: TokenMap; light?: TokenMap; dark?: TokenMap })
+    : { root: tokens as TokenMap };
+  return {
+    ...stripTokenPrefix(layers.root),
+    ...stripTokenPrefix(mode === 'dark' ? layers.dark : layers.light),
+  };
+};
+
+const extractThemePreviewPalette = (css: string, mode: 'light' | 'dark', tokens?: ThemeTokens): ThemePreviewPalette => {
   const modeFallback = fallbackThemePreviewPaletteByMode[mode];
   const rootVars = parseCssVarsFromBlocks(css, ':root');
   const darkVars = {
@@ -122,15 +139,24 @@ const extractThemePreviewPalette = (css: string, mode: 'light' | 'dark'): ThemeP
     ...parseCssVarsFromBlocks(css, '[data-theme="dark"]'),
     ...parseCssVarsFromBlocks(css, '[data-theme=dark]'),
   };
-  const activeVars = mode === 'dark' ? { ...rootVars, ...darkVars } : rootVars;
+  // Built-in and structured themes carry colors in `tokens`, which never reaches
+  // the stylesheet text parsed above. Without merging it, every token theme would
+  // preview as the generic fallback palette.
+  const activeVars = { ...tokenVars(tokens, mode), ...rootVars, ...(mode === 'dark' ? darkVars : {}) };
 
   const appBgRaw = readFromVarMap(activeVars, ['bg-1', 'color-bg-1']);
   const panelBgRaw = readFromVarMap(activeVars, ['bg-2', 'color-bg-2', 'fill-1', 'color-fill-1']);
   const borderRaw = readFromVarMap(activeVars, ['bg-3', 'color-border-2', 'border-base']);
-  const accentRaw = readFromVarMap(activeVars, ['color-primary', 'color-primary-base', 'primary-6']);
+  const accentRaw = readFromVarMap(activeVars, ['color-primary', 'color-primary-base', 'primary-6', 'primary']);
   const textMutedRaw = readFromVarMap(activeVars, ['color-text-3', 'text-secondary', 'color-text-2']);
   const aiBubbleRaw = readFromVarMap(activeVars, ['color-fill-2', 'fill-2', 'bg-2', 'color-bg-2']);
-  const userBubbleRaw = readFromVarMap(activeVars, ['color-primary-light-3', 'color-primary-light-2', 'color-primary']);
+  const userBubbleRaw = readFromVarMap(activeVars, [
+    'color-primary-light-3',
+    'color-primary-light-2',
+    'color-primary',
+    'message-user-bg',
+    'primary',
+  ]);
 
   return {
     appBg: normalizeColorLike(appBgRaw, modeFallback.appBg),
@@ -254,7 +280,11 @@ const CssThemeSettings: React.FC = () => {
     themes.forEach((cssTheme) => {
       map.set(
         cssTheme.id,
-        extractThemePreviewPalette(cssTheme.css || '', cssTheme.appearance === 'dark' ? 'dark' : 'light')
+        extractThemePreviewPalette(
+          cssTheme.css || '',
+          cssTheme.appearance === 'dark' ? 'dark' : 'light',
+          cssTheme.tokens
+        )
       );
     });
     return map;
