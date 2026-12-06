@@ -432,7 +432,7 @@ const PresentationStudio: React.FC = () => {
 
           {sourceFile ? (
             <div className='flex min-h-0 min-w-0 flex-1 flex-col'>
-              <div className={studioStyles.authoring}>
+              <div className={`${studioStyles.authoring} !h-auto min-h-0`}>
                 <ResizeBox.Split
                   className={studioStyles.split}
                   size={sourceRatio}
