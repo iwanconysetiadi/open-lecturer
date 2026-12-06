@@ -438,7 +438,7 @@ const PresentationStudio: React.FC = () => {
           ) : null}
 
           {sourceFile ? (
-            <div className={studioStyles.authoring}>
+            <div className={studioStyles.authoringFlex}>
               <ResizeBox.Split
                 className={studioStyles.split}
                 size={sourceRatio}
