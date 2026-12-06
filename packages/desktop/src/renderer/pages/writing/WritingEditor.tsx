@@ -55,9 +55,9 @@ const WritingEditor: React.FC<{ onBack: () => void }> = ({ onBack }) => {
           setReferences([]);
           return;
         }
-        const loaded = await getZoteroReferences({});
+        const loaded = await getZoteroReferences({ limit: 100 });
         setZoteroConnected(true);
-        setReferences(loaded);
+        setReferences(loaded.items);
       } catch {
         setZoteroConnected(false);
         setReferences([]);

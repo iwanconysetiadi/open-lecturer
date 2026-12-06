@@ -1,8 +1,9 @@
-import { Alert, Button, Empty, Input, Message, Select, Spin, Table, Tag } from '@arco-design/web-react';
-import { Copy, Refresh } from '@icon-park/react';
+import { Alert, Button, Drawer, Empty, Input, Message, Select, Spin, Table, Tag } from '@arco-design/web-react';
+import { Copy, Left, Refresh, Right } from '@icon-park/react';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { TableColumnProps } from '@arco-design/web-react';
+import { openExternalUrl } from '@renderer/utils/platform';
 import {
   getZoteroBibtex,
   getZoteroCollections,
@@ -12,6 +13,9 @@ import {
   type ZoteroReference,
 } from '@renderer/services/zotero';
 
+/** Zotero caps a single page at 100 items; larger pages return 400. */
+const PAGE_SIZE = 100;
+
 const ZoteroLibrary: React.FC = () => {
   const { t } = useTranslation();
   const [connected, setConnected] = useState(false);
@@ -20,7 +24,10 @@ const ZoteroLibrary: React.FC = () => {
   const [collections, setCollections] = useState<ZoteroCollection[]>([]);
   const [query, setQuery] = useState('');
   const [collectionKey, setCollectionKey] = useState('');
+  const [page, setPage] = useState(0);
+  const [total, setTotal] = useState<number | null>(null);
   const [loadError, setLoadError] = useState(false);
+  const [selected, setSelected] = useState<ZoteroReference | null>(null);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -31,14 +38,21 @@ const ZoteroLibrary: React.FC = () => {
       if (!status.connected) {
         setReferences([]);
         setCollections([]);
+        setTotal(null);
         return;
       }
-      const [nextCollections, nextReferences] = await Promise.all([
+      const [nextCollections, nextPage] = await Promise.all([
         getZoteroCollections(),
-        getZoteroReferences({ query, collectionKey: collectionKey || undefined }),
+        getZoteroReferences({
+          query,
+          collectionKey: collectionKey || undefined,
+          start: page * PAGE_SIZE,
+          limit: PAGE_SIZE,
+        }),
       ]);
       setCollections(nextCollections);
-      setReferences(nextReferences);
+      setReferences(nextPage.items);
+      setTotal(nextPage.total);
     } catch (error) {
       console.error('Could not load Zotero library:', error);
       setConnected(false);
@@ -46,7 +60,7 @@ const ZoteroLibrary: React.FC = () => {
     } finally {
       setLoading(false);
     }
-  }, [collectionKey, query]);
+  }, [collectionKey, page, query]);
 
   useEffect(() => {
     const timer = window.setTimeout((): void => {
@@ -67,6 +81,12 @@ const ZoteroLibrary: React.FC = () => {
     },
     [t]
   );
+
+  const openSource = useCallback((reference: ZoteroReference) => {
+    const target = reference.doi ? `https://doi.org/${reference.doi}` : reference.url;
+    if (!target) return;
+    void openExternalUrl(target).catch((error: unknown) => console.error('Could not open source:', error));
+  }, []);
 
   const columns = useMemo<TableColumnProps[]>(
     () => [
@@ -102,7 +122,15 @@ const ZoteroLibrary: React.FC = () => {
         title: '',
         width: 150,
         render: (_: unknown, item: ZoteroReference) => (
-          <Button type='secondary' size='small' icon={<Copy />} onClick={() => void copyBibtex(item.key)}>
+          <Button
+            type='secondary'
+            size='small'
+            icon={<Copy />}
+            onClick={(event) => {
+              event.stopPropagation();
+              void copyBibtex(item.key);
+            }}
+          >
             {t('zotero.copyBibtex')}
           </Button>
         ),
@@ -110,6 +138,10 @@ const ZoteroLibrary: React.FC = () => {
     ],
     [copyBibtex, t]
   );
+
+  const from = references.length > 0 ? page * PAGE_SIZE + 1 : 0;
+  const to = page * PAGE_SIZE + references.length;
+  const reachedEnd = total === null ? references.length < PAGE_SIZE : to >= total;
 
   return (
     <main className='size-full overflow-auto bg-canvas px-24px py-24px'>
@@ -140,12 +172,18 @@ const ZoteroLibrary: React.FC = () => {
                 allowClear
                 placeholder={t('zotero.search')}
                 value={query}
-                onChange={setQuery}
+                onChange={(value) => {
+                  setQuery(value);
+                  setPage(0);
+                }}
                 className='max-w-420px'
               />
               <Select
                 value={collectionKey}
-                onChange={setCollectionKey}
+                onChange={(value) => {
+                  setCollectionKey(value);
+                  setPage(0);
+                }}
                 className='min-w-220px'
                 placeholder={t('zotero.allCollections')}
               >
@@ -163,13 +201,87 @@ const ZoteroLibrary: React.FC = () => {
                 columns={columns}
                 data={references}
                 pagination={false}
+                onRow={(item) => ({
+                  onClick: () => setSelected(item),
+                  className: 'cursor-pointer',
+                })}
                 noDataElement={<Empty description={t('zotero.empty')} />}
                 border={{ wrapper: true, cell: false }}
               />
             </Spin>
+            {references.length > 0 && (
+              <div className='flex items-center justify-between gap-12px text-12px text-t-secondary'>
+                <span>
+                  {total === null
+                    ? t('zotero.paginationUnknown', { from, to })
+                    : t('zotero.paginationSummary', { from, to, total })}
+                </span>
+                <div className='flex items-center gap-8px'>
+                  <Button
+                    size='small'
+                    icon={<Left />}
+                    disabled={page === 0 || loading}
+                    onClick={() => setPage((current) => Math.max(0, current - 1))}
+                  >
+                    {t('zotero.previousPage')}
+                  </Button>
+                  <Button
+                    size='small'
+                    disabled={reachedEnd || loading}
+                    onClick={() => setPage((current) => current + 1)}
+                  >
+                    {t('zotero.nextPage')}
+                    <Right />
+                  </Button>
+                </div>
+              </div>
+            )}
           </>
         )}
       </div>
+
+      <Drawer
+        visible={selected !== null}
+        width={520}
+        title={t('zotero.details')}
+        footer={null}
+        onCancel={() => setSelected(null)}
+      >
+        {selected && (
+          <div className='flex flex-col gap-16px'>
+            <div className='flex flex-col gap-6px'>
+              <h2 className='m-0 text-18px font-600 text-t-primary'>{selected.title}</h2>
+              <span className='text-13px text-t-secondary'>{selected.creators.join(', ') || '—'}</span>
+              <span className='text-12px text-t-tertiary'>
+                {[selected.publicationTitle, selected.year?.match(/\d{4}/)?.[0], selected.itemType]
+                  .filter(Boolean)
+                  .join(' · ')}
+              </span>
+            </div>
+
+            {selected.abstractNote && (
+              <section className='flex flex-col gap-6px'>
+                <h3 className='m-0 text-12px font-600 text-t-tertiary uppercase'>{t('zotero.abstract')}</h3>
+                <p className='m-0 text-14px leading-22px text-t-secondary'>{selected.abstractNote}</p>
+              </section>
+            )}
+
+            <div className='flex flex-wrap gap-8px'>
+              <Button size='small' icon={<Copy />} onClick={() => void copyBibtex(selected.key)}>
+                {t('zotero.copyBibtex')}
+              </Button>
+              {(selected.doi || selected.url) && (
+                <Button size='small' onClick={() => openSource(selected)}>
+                  {t('zotero.openSource')}
+                </Button>
+              )}
+            </div>
+
+            {selected.doi && <span className='text-12px text-t-tertiary'>DOI: {selected.doi}</span>}
+            {selected.url && <span className='text-12px text-t-tertiary break-all'>{selected.url}</span>}
+          </div>
+        )}
+      </Drawer>
     </main>
   );
 };

@@ -18,5 +18,12 @@
   "copied": "BibTeX copied",
   "copyFailed": "Could not copy BibTeX",
   "empty": "No references found",
-  "loadFailed": "Could not load Zotero library"
+  "loadFailed": "Could not load Zotero library",
+  "paginationSummary": "{{from}}–{{to}} of {{total}}",
+  "paginationUnknown": "{{from}}–{{to}}",
+  "previousPage": "Previous",
+  "nextPage": "Next",
+  "details": "Reference details",
+  "abstract": "Abstract",
+  "openSource": "Open source"
 }

@@ -18,5 +18,12 @@
   "copied": "BibTeX disalin",
   "copyFailed": "BibTeX gagal disalin",
   "empty": "Referensi tidak ditemukan",
-  "loadFailed": "Pustaka Zotero gagal dimuat"
+  "loadFailed": "Pustaka Zotero gagal dimuat",
+  "paginationSummary": "{{from}}–{{to}} dari {{total}}",
+  "paginationUnknown": "{{from}}–{{to}}",
+  "previousPage": "Sebelumnya",
+  "nextPage": "Berikutnya",
+  "details": "Detail referensi",
+  "abstract": "Abstrak",
+  "openSource": "Buka sumber"
 }

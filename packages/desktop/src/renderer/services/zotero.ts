@@ -23,15 +23,30 @@ export interface ZoteroReference {
   abstractNote?: string | null;
 }
 
+export interface ZoteroReferencePage {
+  items: ZoteroReference[];
+  /** Total matching items reported by Zotero; null when the header is absent. */
+  total: number | null;
+  start: number;
+  limit: number;
+}
+
 export const getZoteroStatus = () => httpRequest<ZoteroStatus>('GET', '/api/zotero/status');
 
 export const getZoteroCollections = () => httpRequest<ZoteroCollection[]>('GET', '/api/zotero/collections');
 
-export function getZoteroReferences(options: { query?: string; collectionKey?: string }) {
+export function getZoteroReferences(options: {
+  query?: string;
+  collectionKey?: string;
+  start?: number;
+  limit?: number;
+}) {
   const params = new URLSearchParams();
   if (options.query?.trim()) params.set('q', options.query.trim());
   if (options.collectionKey) params.set('collectionKey', options.collectionKey);
-  return httpRequest<ZoteroReference[]>('GET', `/api/zotero/references?${params.toString()}`);
+  if (typeof options.start === 'number') params.set('start', String(options.start));
+  if (typeof options.limit === 'number') params.set('limit', String(options.limit));
+  return httpRequest<ZoteroReferencePage>('GET', `/api/zotero/references?${params.toString()}`);
 }
 
 export function getZoteroBibtex(key: string) {
