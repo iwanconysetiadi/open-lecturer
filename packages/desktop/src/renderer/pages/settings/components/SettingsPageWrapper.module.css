@@ -16,6 +16,20 @@
   line-height: 1.5;
 }
 
+/* Keep the description text aligned with the shared 1024px content column. */
+.descriptionInner {
+  display: block;
+  width: 100%;
+  max-width: 1024px;
+  margin-inline: auto;
+}
+
+@media (min-width: 768px) {
+  .description {
+    padding-inline: 40px;
+  }
+}
+
 .content {
   font-size: var(--settings-body-size);
   line-height: 1.5;
@@ -36,55 +50,84 @@
   font-size: calc(var(--app-font-size, 14px) - 2px);
 }
 
-/* Existing page components share a scale while retaining their text roles. */
-.content :global(.text-9px),
-.content :global(.text-10px),
-.content :global(.text-11px),
-.content :global(.text-12px) {
-  font-size: var(--settings-detail-size);
+/* Existing page components share one scale while retaining their text roles.
+   Every step is relative to --settings-body-size (14px by default), so the
+   hierarchy stays 1:1 at the default size and still scales with the app font
+   size instead of collapsing distinct roles into three buckets. */
+.content :global(.text-9px) {
+  font-size: calc(var(--settings-body-size) - 5px);
   line-height: 1.5;
 }
 
+.content :global(.text-10px) {
+  font-size: calc(var(--settings-body-size) - 4px);
+  line-height: 1.5;
+}
+
+.content :global(.text-11px) {
+  font-size: calc(var(--settings-body-size) - 3px);
+  line-height: 1.5;
+}
+
+.content :global(.text-12px),
 .content :global(.text-xs) {
-  font-size: var(--settings-detail-size);
+  font-size: calc(var(--settings-body-size) - 2px);
   line-height: 1.5;
 }
 
-.content :global(.text-sm),
+.content :global(.text-13px) {
+  font-size: calc(var(--settings-body-size) - 1px);
+  line-height: 1.5;
+}
+
+.content :global(.text-14px),
+.content :global(.text-sm) {
+  font-size: var(--settings-body-size);
+  line-height: 1.5;
+}
+
+.content :global(.text-15px) {
+  font-size: calc(var(--settings-body-size) + 1px);
+  line-height: 1.5;
+}
+
+.content :global(.text-16px),
 .content :global(.text-base) {
-  font-size: var(--settings-body-size);
+  font-size: calc(var(--settings-body-size) + 2px);
   line-height: 1.5;
 }
 
-.content :global(.text-lg),
+.content :global(.text-18px),
+.content :global(.text-lg) {
+  font-size: calc(var(--settings-body-size) + 4px);
+  line-height: 1.5;
+}
+
+.content :global(.text-20px),
 .content :global(.text-xl) {
-  font-size: var(--settings-heading-size);
+  font-size: calc(var(--settings-body-size) + 6px);
   line-height: 1.5;
 }
 
-.content :global(.text-13px),
-.content :global(.text-14px) {
-  font-size: var(--settings-body-size);
-  line-height: 1.5;
+/* Forced sizes must stay ahead of the utility's own !important declaration. */
+.content :global([class~='!text-10px']) {
+  font-size: calc(var(--settings-body-size) - 4px) !important;
 }
 
-.content :global([class~='!text-10px']),
-.content :global([class~='!text-11px']),
+.content :global([class~='!text-11px']) {
+  font-size: calc(var(--settings-body-size) - 3px) !important;
+}
+
 .content :global([class~='!text-12px']) {
-  font-size: var(--settings-detail-size) !important;
+  font-size: calc(var(--settings-body-size) - 2px) !important;
 }
 
-.content :global([class~='!text-13px']),
+.content :global([class~='!text-13px']) {
+  font-size: calc(var(--settings-body-size) - 1px) !important;
+}
+
 .content :global([class~='!text-14px']) {
   font-size: var(--settings-body-size) !important;
-}
-
-.content :global(.text-15px),
-.content :global(.text-16px),
-.content :global(.text-18px),
-.content :global(.text-20px) {
-  font-size: var(--settings-heading-size);
-  line-height: 1.5;
 }
 
 .content :global(.arco-btn),
@@ -156,20 +199,6 @@
     white-space: nowrap;
     font-weight: 500;
   }
-}
-
-.page :global([data-workspace-header]) {
-  font-size: var(--settings-body-size);
-}
-
-.page :global([data-workspace-header] h1) {
-  font-size: calc(var(--settings-body-size) + 1px);
-  line-height: 1.5;
-}
-
-.page :global([data-workspace-header] .arco-btn),
-.page :global([data-workspace-header] .arco-select-view) {
-  font-size: var(--settings-body-size);
 }
 
 .content :global(code),

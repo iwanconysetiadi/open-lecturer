@@ -20,8 +20,12 @@ export type SettingsPageTab = {
 
 type SettingsPageHeaderProps = {
   title: React.ReactNode;
+  /** Overrides the icon provided by the settings host (used by standalone pages). */
+  icon?: React.ReactNode;
   description?: React.ReactNode;
   actions?: React.ReactNode;
+  /** Extra header context rendered after the tabs (search fields, counts). */
+  context?: React.ReactNode;
   tabs?: SettingsPageTab[];
   activeTab?: string;
   onTabChange?: (key: string) => void;
@@ -31,8 +35,10 @@ type SettingsPageHeaderProps = {
 
 const SettingsPageHeader: React.FC<SettingsPageHeaderProps> = ({
   title,
+  icon,
   description,
   actions,
+  context,
   tabs,
   activeTab,
   onTabChange,
@@ -50,30 +56,39 @@ const SettingsPageHeader: React.FC<SettingsPageHeaderProps> = ({
     <div data-testid={dataTestId} className={classNames('bg-base', !host && sticky && 'sticky top-0 z-10')}>
       <WorkspaceHeader
         title={title}
-        icon={host?.icon}
+        icon={icon ?? host?.icon}
         actions={actions}
         context={
-          tabs?.length ? (
-            <div role='tablist' className='flex min-w-0 items-center gap-4px overflow-x-auto'>
-              {tabs.map((tab) => (
-                <Button
-                  key={tab.key}
-                  type='text'
-                  role='tab'
-                  aria-selected={tab.key === activeTab}
-                  aria-pressed={tab.key === activeTab}
-                  data-testid={`settings-tab-${tab.key}`}
-                  onClick={() => onTabChange?.(tab.key)}
-                >
-                  {tab.label}
-                  {typeof tab.count === 'number' && <span className={styles.tabCount}>{tab.count}</span>}
-                </Button>
-              ))}
+          tabs?.length || context ? (
+            <div className='flex min-w-0 items-center gap-12px'>
+              {tabs?.length ? (
+                <div role='tablist' className='flex min-w-0 items-center gap-4px overflow-x-auto'>
+                  {tabs.map((tab) => (
+                    <Button
+                      key={tab.key}
+                      type='text'
+                      role='tab'
+                      aria-selected={tab.key === activeTab}
+                      aria-pressed={tab.key === activeTab}
+                      data-testid={`settings-tab-${tab.key}`}
+                      onClick={() => onTabChange?.(tab.key)}
+                    >
+                      {tab.label}
+                      {typeof tab.count === 'number' && <span className={styles.tabCount}>{tab.count}</span>}
+                    </Button>
+                  ))}
+                </div>
+              ) : null}
+              {context}
             </div>
           ) : undefined
         }
       />
-      {description ? <p className={styles.description}>{description}</p> : null}
+      {description ? (
+        <p className={styles.description}>
+          <span className={styles.descriptionInner}>{description}</span>
+        </p>
+      ) : null}
     </div>
   );
   return host?.host ? createPortal(header, host.host) : header;
