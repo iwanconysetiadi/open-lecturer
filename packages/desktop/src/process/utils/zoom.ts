@@ -88,6 +88,14 @@ export const attachZoomShortcutsToWindow = (
 
 export const setupZoomForWindow = (win: BrowserWindow): void => {
   applyZoomToWindow(win);
+
+  // A renderer reload resets Chromium's zoom factor to 1. Re-apply the stored
+  // factor after every load so refreshing the page does not change the user's
+  // chosen scale.
+  win.webContents.on('did-finish-load', () => {
+    applyZoomToWindow(win);
+  });
+
   attachZoomShortcutsToWindow(win, (factor) => {
     // Track the write so a ⌘± immediately followed by ⌘Q still flushes.
     const op = (async () => {
