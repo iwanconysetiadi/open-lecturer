@@ -8,11 +8,14 @@ import { BrowserWindow } from 'electron';
 import type { Input } from 'electron';
 import { trackPersistedWrite } from './persistOnQuit';
 
-// Default to 95% for a more compact out-of-the-box layout. Must stay in sync
-// with the renderer fallback (useFontScale) and is what Cmd/Ctrl+0 resets to.
-// Users can still zoom with Cmd/Ctrl +/-/0 and their choice is persisted to
-// ui.zoomFactor.
-const UI_SCALE_DEFAULT = 0.95;
+// Default to 100% so the UI matches the native scale out of the box. Must stay
+// in sync with the renderer fallback (useFontScale) and is what Cmd/Ctrl+0
+// resets to. Users can still zoom with Cmd/Ctrl +/-/0 and their choice is
+// persisted to ui.zoomFactor.
+const UI_SCALE_DEFAULT = 1;
+// 0.95 was the previous out-of-the-box default. Treat it as "never chosen" so
+// upgrading users land on the new default instead of staying at 95%.
+const LEGACY_UI_SCALE_DEFAULT = 0.95;
 const UI_SCALE_MIN = 0.8;
 const UI_SCALE_MAX = 1.3;
 export const UI_SCALE_STEP = 0.05;
@@ -34,7 +37,8 @@ export const getZoomFactor = (): number => currentZoomFactor;
 
 // 用持久化值初始化缩放，供应用启动时恢复 / Restore zoom from persisted config during startup
 export const initializeZoomFactor = (factor: number | undefined): number => {
-  currentZoomFactor = clampZoomFactor(factor ?? UI_SCALE_DEFAULT);
+  const resolved = factor === undefined || factor === LEGACY_UI_SCALE_DEFAULT ? UI_SCALE_DEFAULT : factor;
+  currentZoomFactor = clampZoomFactor(resolved);
   return currentZoomFactor;
 };
 
@@ -63,10 +67,28 @@ export const adjustZoomFactor = (delta: number): number => {
   return setZoomFactor(currentZoomFactor + delta);
 };
 
-export const attachZoomShortcutsToWindow = (
-  win: BrowserWindow,
-  persistZoomFactor?: (factor: number) => void | Promise<void>
-): void => {
+const persistZoomFactor = async (factor: number): Promise<void> => {
+  try {
+    const { ProcessConfig } = await import('./initStorage');
+    await ProcessConfig.set('ui.zoomFactor', factor);
+  } catch (error) {
+    console.error('[Open Lecturer] Failed to persist zoom factor:', error);
+  }
+};
+
+// Apply a zoom action from the app menu and persist the new factor.
+export const applyZoomAction = (action: ZoomShortcutAction): number => {
+  const updatedFactor =
+    action === 'zoomIn'
+      ? adjustZoomFactor(UI_SCALE_STEP)
+      : action === 'zoomOut'
+        ? adjustZoomFactor(-UI_SCALE_STEP)
+        : setZoomFactor(UI_SCALE_DEFAULT);
+  trackPersistedWrite(persistZoomFactor(updatedFactor));
+  return updatedFactor;
+};
+
+export const attachZoomShortcutsToWindow = (win: BrowserWindow): void => {
   win.webContents.on('before-input-event', (event, input) => {
     const action = getZoomShortcutAction(input);
     if (!action) {
@@ -74,40 +96,25 @@ export const attachZoomShortcutsToWindow = (
     }
 
     event.preventDefault();
-
-    const updatedFactor =
-      action === 'zoomIn'
-        ? adjustZoomFactor(UI_SCALE_STEP)
-        : action === 'zoomOut'
-          ? adjustZoomFactor(-UI_SCALE_STEP)
-          : setZoomFactor(UI_SCALE_DEFAULT);
-
-    void persistZoomFactor?.(updatedFactor);
+    applyZoomAction(action);
   });
 };
 
 export const setupZoomForWindow = (win: BrowserWindow): void => {
   applyZoomToWindow(win);
 
-  // A renderer reload resets Chromium's zoom factor to 1. Re-apply the stored
-  // factor after every load so refreshing the page does not change the user's
-  // chosen scale.
-  win.webContents.on('did-finish-load', () => {
+  // Chromium remembers zoom per visited URL, so a reload or a hash navigation
+  // can silently restore an older level (for example 80% for one conversation).
+  // Re-apply the user's stored factor after every load and route change so the
+  // window keeps the scale they picked.
+  const reapplyZoom = (): void => {
     applyZoomToWindow(win);
-  });
+  };
+  win.webContents.on('did-finish-load', reapplyZoom);
+  win.webContents.on('did-navigate', reapplyZoom);
+  win.webContents.on('did-navigate-in-page', reapplyZoom);
 
-  attachZoomShortcutsToWindow(win, (factor) => {
-    // Track the write so a ⌘± immediately followed by ⌘Q still flushes.
-    const op = (async () => {
-      try {
-        const { ProcessConfig } = await import('./initStorage');
-        await ProcessConfig.set('ui.zoomFactor', factor);
-      } catch (error) {
-        console.error('[Open Lecturer] Failed to persist zoom factor from keyboard shortcut:', error);
-      }
-    })();
-    trackPersistedWrite(op);
-  });
+  attachZoomShortcutsToWindow(win);
 };
 
 /**

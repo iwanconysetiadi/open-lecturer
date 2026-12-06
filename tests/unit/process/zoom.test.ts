@@ -6,7 +6,7 @@ vi.mock('electron', () => ({
   BrowserWindow: { getAllWindows: () => [] },
 }));
 
-import { setZoomFactor, setupZoomForWindow } from '@process/utils/zoom';
+import { initializeZoomFactor, setZoomFactor, setupZoomForWindow } from '@process/utils/zoom';
 
 function createWindow() {
   const listeners = new Map<string, Array<(...args: unknown[]) => void>>();
@@ -30,12 +30,27 @@ describe('setupZoomForWindow', () => {
     const { win, setZoom, listeners } = createWindow();
 
     setupZoomForWindow(win);
-    expect(setZoom).toHaveBeenCalledWith(0.95);
+    expect(setZoom).toHaveBeenCalledWith(1);
 
     setZoomFactor(1.1);
     listeners.get('did-finish-load')?.[0]?.();
 
     expect(setZoom).toHaveBeenLastCalledWith(1.1);
     expect(setZoom).toHaveBeenCalledTimes(2);
+  });
+
+  it('reapplies the stored zoom after an in-page route change', () => {
+    const { win, setZoom, listeners } = createWindow();
+
+    setupZoomForWindow(win);
+    setZoomFactor(1.1);
+    listeners.get('did-navigate-in-page')?.[0]?.();
+
+    expect(setZoom).toHaveBeenLastCalledWith(1.1);
+  });
+
+  it('treats the legacy 95% value as unset and keeps explicit choices', () => {
+    expect(initializeZoomFactor(0.95)).toBe(1);
+    expect(initializeZoomFactor(1.15)).toBe(1.15);
   });
 });

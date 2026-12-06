@@ -7,6 +7,7 @@
 import { ipcBridge } from '@/common';
 import type { MenuItemConstructorOptions } from 'electron';
 import { Menu, app } from 'electron';
+import { applyZoomAction } from './zoom';
 
 export function setupApplicationMenu(): void {
   const isMac = process.platform === 'darwin';
@@ -52,9 +53,27 @@ export function setupApplicationMenu(): void {
       { role: 'forceReload' },
       { role: 'toggleDevTools' },
       { type: 'separator' },
-      { role: 'resetZoom' },
-      { role: 'zoomIn' },
-      { role: 'zoomOut' },
+      {
+        label: 'Actual Size',
+        accelerator: 'CmdOrCtrl+0',
+        click: () => {
+          applyZoomAction('resetZoom');
+        },
+      },
+      {
+        label: 'Zoom In',
+        accelerator: 'CmdOrCtrl+Plus',
+        click: () => {
+          applyZoomAction('zoomIn');
+        },
+      },
+      {
+        label: 'Zoom Out',
+        accelerator: 'CmdOrCtrl+-',
+        click: () => {
+          applyZoomAction('zoomOut');
+        },
+      },
       { type: 'separator' },
       { role: 'togglefullscreen' },
     ],
