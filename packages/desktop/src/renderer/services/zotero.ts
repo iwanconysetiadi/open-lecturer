@@ -29,6 +29,10 @@ export interface ZoteroReferencePage {
   total: number | null;
   start: number;
   limit: number;
+  /** 'zotero' for a live page, 'cache' when served from the last successful fetch. */
+  source?: 'zotero' | 'cache';
+  /** Epoch milliseconds when the served page was fetched. */
+  builtAt?: number;
 }
 
 export const getZoteroStatus = () => httpRequest<ZoteroStatus>('GET', '/api/zotero/status');

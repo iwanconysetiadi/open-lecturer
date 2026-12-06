@@ -4213,6 +4213,7 @@ export type I18nKey =
   | 'workspace.writing.description'
   | 'zotero.abstract'
   | 'zotero.allCollections'
+  | 'zotero.cachedBanner'
   | 'zotero.connect'
   | 'zotero.connected'
   | 'zotero.copied'

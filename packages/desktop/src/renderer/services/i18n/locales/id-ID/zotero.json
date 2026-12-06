@@ -21,6 +21,7 @@
   "loadFailed": "Pustaka Zotero gagal dimuat",
   "paginationSummary": "{{from}}–{{to}} dari {{total}}",
   "paginationUnknown": "{{from}}–{{to}}",
+  "cachedBanner": "Menampilkan data terakhir dari {{time}}. Sambungkan kembali Zotero untuk memperbarui.",
   "previousPage": "Sebelumnya",
   "nextPage": "Berikutnya",
   "details": "Detail referensi",

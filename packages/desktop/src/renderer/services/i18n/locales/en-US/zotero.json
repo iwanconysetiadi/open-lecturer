@@ -21,6 +21,7 @@
   "loadFailed": "Could not load Zotero library",
   "paginationSummary": "{{from}}–{{to}} of {{total}}",
   "paginationUnknown": "{{from}}–{{to}}",
+  "cachedBanner": "Showing the last successful fetch from {{time}}. Reconnect Zotero to refresh.",
   "previousPage": "Previous",
   "nextPage": "Next",
   "details": "Reference details",

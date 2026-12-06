@@ -27,22 +27,20 @@ const ZoteroLibrary: React.FC = () => {
   const [page, setPage] = useState(0);
   const [total, setTotal] = useState<number | null>(null);
   const [loadError, setLoadError] = useState(false);
+  const [cachedAt, setCachedAt] = useState<number | null>(null);
   const [selected, setSelected] = useState<ZoteroReference | null>(null);
 
   const load = useCallback(async () => {
     setLoading(true);
     setLoadError(false);
+    let wasConnected = false;
     try {
       const status = await getZoteroStatus();
+      wasConnected = status.connected;
       setConnected(status.connected);
-      if (!status.connected) {
-        setReferences([]);
-        setCollections([]);
-        setTotal(null);
-        return;
-      }
       const [nextCollections, nextPage] = await Promise.all([
-        getZoteroCollections(),
+        // A collections failure must not discard a cached reference page.
+        getZoteroCollections().catch(() => [] as ZoteroCollection[]),
         getZoteroReferences({
           query,
           collectionKey: collectionKey || undefined,
@@ -53,10 +51,16 @@ const ZoteroLibrary: React.FC = () => {
       setCollections(nextCollections);
       setReferences(nextPage.items);
       setTotal(nextPage.total);
+      setCachedAt(nextPage.source === 'cache' ? (nextPage.builtAt ?? null) : null);
     } catch (error) {
       console.error('Could not load Zotero library:', error);
       setConnected(false);
-      setLoadError(true);
+      setReferences([]);
+      setCollections([]);
+      setTotal(null);
+      setCachedAt(null);
+      // A disconnected Zotero is an expected state with its own guidance, not a load error.
+      setLoadError(wasConnected);
     } finally {
       setLoading(false);
     }
@@ -158,7 +162,7 @@ const ZoteroLibrary: React.FC = () => {
 
         {loadError ? (
           <Alert type='error' content={t('zotero.loadFailed')} />
-        ) : !connected && !loading ? (
+        ) : !connected && !loading && references.length === 0 ? (
           <Alert type='warning' title={t('zotero.disconnectedTitle')} content={t('zotero.disconnectedHelp')} />
         ) : (
           <>
@@ -166,6 +170,17 @@ const ZoteroLibrary: React.FC = () => {
               <div>
                 <Tag color='green'>{t('zotero.connected')}</Tag>
               </div>
+            )}
+            {cachedAt !== null && (
+              <Alert
+                type='warning'
+                content={t('zotero.cachedBanner', {
+                  time: new Date(cachedAt).toLocaleTimeString(undefined, {
+                    hour: '2-digit',
+                    minute: '2-digit',
+                  }),
+                })}
+              />
             )}
             <div className='flex flex-wrap gap-12px'>
               <Input.Search
