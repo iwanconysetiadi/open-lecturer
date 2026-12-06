@@ -330,12 +330,6 @@ const LibraryPanel: React.FC<LibraryPanelProps> = ({
         render: (_: unknown, item: ZoteroReference) => item.year?.match(/\d{4}/)?.[0] || '—',
       },
       {
-        title: t('zotero.typeColumn'),
-        dataIndex: 'itemType',
-        width: '13%',
-        render: (_: unknown, item: ZoteroReference) => <Tag size='small'>{item.itemType}</Tag>,
-      },
-      {
         title: t('zotero.sourceColumn'),
         width: '14%',
         render: (_: unknown, item: ZoteroReference) => {
