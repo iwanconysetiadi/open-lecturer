@@ -378,8 +378,12 @@
   min-height: 0;
   overflow: hidden;
 }
-.editorContent > :global(.cm-theme) {
+.editorContent > :global(.cm-theme),
+.editorContent > :global(.cm-theme-light),
+.editorContent > :global(.cm-theme-dark),
+.editorHost {
   height: 100%;
+  min-height: 0;
 }
 .problemGutter {
   width: 13px;

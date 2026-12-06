@@ -161,6 +161,7 @@ const SourceEditor = forwardRef<SourceEditorHandle, Props>(function SourceEditor
       </div>
       <div className={styles.editorContent}>
         <CodeMirror
+          className={styles.editorHost}
           value={source}
           onChange={onChange}
           extensions={extensions}
