@@ -4,7 +4,7 @@ import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { LatexCompileResponse, LatexDiagnosticDto } from '@/common/adapter/ipcBridge';
 import { usePdfBlobUrl } from '@renderer/hooks/ui/usePdfBlobUrl';
-import styles from './LatexStudio.module.css';
+import styles from './Studio.module.css';
 
 type Props = {
   result: LatexCompileResponse | null;

@@ -1,8 +1,6 @@
-import { Alert, Button, Empty, Input, Select, Spin } from '@arco-design/web-react';
-import { Check, Download, FileText, LoadingOne, PlayOne, Save, Search } from '@icon-park/react';
-import { langs } from '@uiw/codemirror-extensions-langs';
-import CodeMirror from '@uiw/react-codemirror';
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { Alert, Button, Empty, Input, ResizeBox, Select, Spin } from '@arco-design/web-react';
+import { Check, FileText, LoadingOne, PlayOne, Save, Search } from '@icon-park/react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import useSWR from 'swr';
 import { ipcBridge } from '@/common';
@@ -10,46 +8,27 @@ import type { LatexCompileResponse, LatexDiagnosticDto } from '@/common/adapter/
 import { projectFileRef } from '@/common/types/chatFile';
 import { WorkspaceShell } from '@renderer/components/workspace/WorkspaceShell';
 import StudioTopBar from '@renderer/components/studio/StudioTopBar';
+import BuildDrawer, { type BuildTab } from '@renderer/components/studio/BuildDrawer';
+import PreviewPane from '@renderer/components/studio/PreviewPane';
+import SourceEditor, { type SourceEditorHandle } from '@renderer/components/studio/SourceEditor';
+import studioStyles from '@renderer/components/studio/Studio.module.css';
 import type { ProjectSourceFile } from '@renderer/components/workspace/ProjectSourceBrowser';
-import { usePdfBlobUrl } from '@renderer/hooks/ui/usePdfBlobUrl';
-import { useThemeContext } from '@renderer/hooks/context/ThemeContext';
 import {
   getSelectedStudioProjectId,
   setSelectedStudioProjectId,
 } from '@renderer/pages/visualization/studioPersistence';
-import styles from './PresentationStudio.module.css';
-
-const BEAMER_DOCUMENT_CLASS_PATTERN = /\\documentclass(?:\s*\[[^\]]*\])?\s*\{[^}]*beamer[^}]*\}/i;
-const SLIDES_DIRECTORY_PATTERN = /(?:^|\/)slides(?:\/|$)/i;
-const MAX_SOURCE_BYTES = 2 * 1024 * 1024;
-
-function isSlidesFile(file: ProjectSourceFile): boolean {
-  return SLIDES_DIRECTORY_PATTERN.test(normalizedPath(file.relativePath));
-}
-
-function normalizedPath(path: string): string {
-  return path.replaceAll('\\', '/').replace(/^\.\//, '');
-}
-
-function fileIdentity(file: ProjectSourceFile): string {
-  return `${file.peId}:${normalizedPath(file.relativePath)}`;
-}
-
-function isTexFile(file: ProjectSourceFile): boolean {
-  return file.name.toLowerCase().endsWith('.tex');
-}
-
-function beamerRootPriority(file: ProjectSourceFile): number {
-  const name = normalizedPath(file.relativePath).split('/').pop()?.toLowerCase();
-  if (name === 'main.tex') return 0;
-  if (name === 'slides.tex') return 1;
-  if (name === 'presentation.tex') return 2;
-  return 3;
-}
+import {
+  BEAMER_DOCUMENT_CLASS_PATTERN,
+  MAX_SOURCE_BYTES,
+  beamerRootPriority,
+  fileIdentity,
+  isSlidesFile,
+  isTexFile,
+  normalizedPath,
+} from './presentationModel';
 
 const PresentationStudio: React.FC = () => {
   const { t } = useTranslation();
-  const { theme } = useThemeContext();
   const [projectId, setProjectId] = useState<string | null>(() => getSelectedStudioProjectId());
   const [sourceFile, setSourceFile] = useState<ProjectSourceFile | null>(null);
   const [source, setSource] = useState('');
@@ -63,7 +42,10 @@ const PresentationStudio: React.FC = () => {
   const [saving, setSaving] = useState(false);
   const [duration, setDuration] = useState<number | null>(null);
   const [buildExpanded, setBuildExpanded] = useState(false);
+  const [buildTab, setBuildTab] = useState<BuildTab>('problems');
+  const [sourceRatio, setSourceRatio] = useState(0.5);
   const [fileSearch, setFileSearch] = useState('');
+  const editorRef = useRef<SourceEditorHandle>(null);
 
   const { data: engineData } = useSWR('authoring/engines', () => ipcBridge.authoring.listEngines.invoke());
   const engineOptions = useMemo(
@@ -78,7 +60,6 @@ const PresentationStudio: React.FC = () => {
   );
   const hasEngine = engineOptions.length > 0;
   const isDirty = source !== savedSource;
-  const pdfUrl = usePdfBlobUrl(result?.pdf_base64 ?? null);
 
   const { data: projectDetail, error: projectDetailError } = useSWR(
     projectId ? ['presentation-project', projectId] : null,
@@ -264,12 +245,8 @@ const PresentationStudio: React.FC = () => {
   };
   const canJump = (diagnostic: LatexDiagnosticDto) => diagnosticMatchesSource(diagnostic);
   const onJump = (diagnostic: LatexDiagnosticDto) => {
-    if (!diagnostic.line) return;
-    const editor = document.querySelector<HTMLElement>(`.${styles.sourceEditor} .cm-scroller`);
-    const lineElement = document.querySelector<HTMLElement>(
-      `.${styles.sourceEditor} .cm-line:nth-child(${diagnostic.line})`
-    );
-    if (editor && lineElement) editor.scrollTop = lineElement.offsetTop;
+    if (!diagnostic.line || !canJump(diagnostic)) return;
+    editorRef.current?.jumpToLine(diagnostic.line);
   };
   const handleFileOpen = (file: ProjectSourceFile) => {
     if (!isTexFile(file) || fileIdentity(file) === (sourceFile ? sourceIdentity(sourceFile) : '')) return;
@@ -453,100 +430,63 @@ const PresentationStudio: React.FC = () => {
           </div>
 
           {sourceFile ? (
-            <div className='flex min-w-0 flex-1'>
-              <div className='flex min-w-0 flex-1 flex-col border-r border-[var(--bg-3)]'>
-                <div className='flex h-36px shrink-0 items-center gap-8px border-b border-[var(--bg-3)] px-12px text-12px'>
-                  <FileText size={15} className='text-primary' />
-                  <span className='truncate font-500' title={normalizedPath(sourceFile.relativePath)}>
-                    {normalizedPath(sourceFile.relativePath)}
-                  </span>
-                  <span className='ml-auto text-11px text-t-secondary'>{t('studio.latex.source')}</span>
-                </div>
-                <div className={`${styles.sourceEditor} min-h-0 flex-1 overflow-hidden`}>
-                  <CodeMirror
-                    value={source}
-                    onChange={(nextSource) => {
-                      setSource(nextSource);
-                      setResult(null);
-                      setError(null);
-                    }}
-                    extensions={[langs.tex()]}
-                    theme={theme === 'dark' ? 'dark' : 'light'}
-                    height='100%'
-                    basicSetup={{ lineNumbers: true, foldGutter: true }}
-                    editable={!compiling && !saving}
-                  />
-                </div>
+            <div className='flex min-h-0 min-w-0 flex-1 flex-col'>
+              <div className={studioStyles.authoring}>
+                <ResizeBox.Split
+                  className={studioStyles.split}
+                  size={sourceRatio}
+                  min={0.25}
+                  max={0.75}
+                  onMoving={(_event, ratio) => setSourceRatio(Number(ratio))}
+                  panes={[
+                    <SourceEditor
+                      key='source'
+                      ref={editorRef}
+                      source={source}
+                      name={sourceFile.name}
+                      path={normalizedPath(sourceFile.relativePath)}
+                      onChange={(nextSource) => {
+                        setSource(nextSource);
+                        setResult(null);
+                        setError(null);
+                      }}
+                      editable={!compiling && !saving}
+                      diagnostics={diagnostics}
+                    />,
+                    <PreviewPane
+                      key='preview'
+                      result={result}
+                      error={error}
+                      compiling={compiling}
+                      outputName={compileEntryFile ? compileEntryFile.name.replace(/\.tex$/i, '.pdf') : undefined}
+                      canJump={canJump}
+                      onJump={onJump}
+                      onProblems={() => {
+                        setBuildTab('problems');
+                        setBuildExpanded(true);
+                      }}
+                    />,
+                  ]}
+                />
               </div>
-              <div className='flex min-w-320px w-[46%] flex-col'>
-                <div className='flex h-36px shrink-0 items-center gap-8px border-b border-[var(--bg-3)] px-12px text-12px font-600 text-t-secondary'>
-                  {t('studio.latex.preview')}
-                  <Button
-                    type='text'
-                    size='mini'
-                    disabled={!pdfUrl}
-                    href={pdfUrl ?? undefined}
-                    anchorProps={{ download: `${compileEntryFile?.name.replace(/\.tex$/i, '') ?? 'slides'}.pdf` }}
-                    icon={<Download size={14} />}
-                    aria-label={t('studio.latex.ui.exportPdf')}
-                  />
-                </div>
-                <div className='min-h-0 flex-1 bg-1'>
-                  {pdfUrl ? (
-                    <iframe title={t('studio.latex.preview')} src={pdfUrl} className='size-full border-0' />
-                  ) : (
-                    <div className='flex size-full flex-col items-center justify-center gap-8px p-20px text-center'>
-                      {compiling ? <Spin size={28} /> : <FileText size={30} className='text-primary' />}
-                      <span className='text-14px font-600 text-t-primary'>
-                        {t(compiling ? 'studio.latex.compiling' : 'studio.latex.preview')}
-                      </span>
-                      <span className='text-12px text-t-secondary'>
-                        {error ?? (result ? t('studio.latex.compileFailed') : t('studio.latex.ui.compileHint'))}
-                      </span>
-                    </div>
-                  )}
-                </div>
-                <div className='shrink-0 overflow-auto border-t border-[var(--bg-3)]' style={{ maxHeight: '40%' }}>
-                  <div className='flex h-36px items-center justify-between px-12px'>
-                    <span className='text-12px font-600 text-t-secondary'>{t('studio.latex.diagnostics')}</span>
-                    {duration !== null && !compiling ? (
-                      <span className='mr-auto ml-10px text-11px text-t-secondary'>
-                        {(duration / 1000).toFixed(1)} s
-                      </span>
-                    ) : null}
-                    <Button type='text' size='mini' onClick={() => setBuildExpanded((expanded) => !expanded)}>
-                      {t(buildExpanded ? 'studio.latex.ui.collapseBuild' : 'studio.latex.ui.expandBuild')}
-                    </Button>
-                  </div>
-                  {buildExpanded ? (
-                    <div className='flex flex-col gap-6px border-t border-[var(--bg-3)] p-10px text-12px'>
-                      {error ? <div className='text-t-error'>{error}</div> : null}
-                      {diagnostics.map((diagnostic, index) => (
-                        <Button
-                          key={`${diagnostic.message}-${index}`}
-                          type='text'
-                          long
-                          className='justify-start whitespace-normal text-left'
-                          disabled={!canJump(diagnostic)}
-                          onClick={() => onJump(diagnostic)}
-                        >
-                          <span className={diagnostic.severity === 'error' ? 'text-t-error' : 'text-warning'}>
-                            {t(diagnostic.severity === 'error' ? 'studio.latex.error' : 'studio.latex.warning')}
-                          </span>
-                          <span>{diagnostic.message}</span>
-                          {diagnostic.line ? <span className='text-t-secondary'>:{diagnostic.line}</span> : null}
-                        </Button>
-                      ))}
-                      {result?.log ? (
-                        <pre className='m-0 max-h-180px overflow-auto rounded-6px bg-1 p-8px'>{result.log}</pre>
-                      ) : null}
-                      {!diagnostics.length && !error && !result?.log ? (
-                        <span className='text-t-secondary'>{t('studio.latex.noDiagnostics')}</span>
-                      ) : null}
-                    </div>
-                  ) : null}
-                </div>
-              </div>
+              <BuildDrawer
+                result={result}
+                error={error}
+                compiling={compiling}
+                duration={duration}
+                expanded={buildExpanded}
+                tab={buildTab}
+                onTab={(tab) => {
+                  setBuildTab(tab);
+                  setBuildExpanded(true);
+                }}
+                onToggle={() => setBuildExpanded((open) => !open)}
+                canJump={canJump}
+                onJump={onJump}
+                sourceLine={(diagnostic) =>
+                  diagnostic.line && canJump(diagnostic) ? (source.split('\n')[diagnostic.line - 1] ?? null) : null
+                }
+              />
             </div>
           ) : (
             <div className='flex min-w-0 flex-1 items-center justify-center bg-1'>

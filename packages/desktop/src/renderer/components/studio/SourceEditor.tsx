@@ -10,7 +10,7 @@ import React, { forwardRef, useImperativeHandle, useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { LatexDiagnosticDto } from '@/common/adapter/ipcBridge';
 import { useThemeContext } from '@renderer/hooks/context/ThemeContext';
-import styles from './LatexStudio.module.css';
+import styles from './Studio.module.css';
 
 export type SourceEditorHandle = { jumpToLine: (line: number) => void; insert: (text: string) => void };
 type Props = {
@@ -20,8 +20,8 @@ type Props = {
   editable: boolean;
   diagnostics: LatexDiagnosticDto[];
   onChange: (value: string) => void;
-  onCitations: () => void;
-  onAssets: () => void;
+  onCitations?: () => void;
+  onAssets?: () => void;
 };
 
 class ProblemMarker extends GutterMarker {
@@ -133,8 +133,8 @@ const SourceEditor = forwardRef<SourceEditorHandle, Props>(function SourceEditor
     { key: 'find', Icon: Search, run: () => editor.current && openSearchPanel(editor.current) },
     { key: 'indent', Icon: Code, run: () => editor.current && indentSelection(editor.current) },
     { key: 'equation', Icon: Formula, run: () => insert('\\begin{equation}\n  \n  \\label{eq:}\n\\end{equation}\n') },
-    { key: 'citation', Icon: Quote, run: onCitations },
-    { key: 'figure', Icon: Pic, run: onAssets },
+    ...(onCitations ? [{ key: 'citation', Icon: Quote, run: onCitations }] : []),
+    ...(onAssets ? [{ key: 'figure', Icon: Pic, run: onAssets }] : []),
   ] as const;
   return (
     <section className={styles.editorPane}>

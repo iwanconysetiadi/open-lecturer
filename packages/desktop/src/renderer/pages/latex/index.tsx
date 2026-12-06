@@ -18,12 +18,12 @@ import {
 } from '@renderer/pages/visualization/studioPersistence';
 
 import AssetNavigator from './AssetNavigator';
-import BuildDrawer, { type BuildTab } from './BuildDrawer';
+import BuildDrawer, { type BuildTab } from '@renderer/components/studio/BuildDrawer';
 import DocumentInspector, { type InspectorTab } from './DocumentInspector';
-import PreviewPane from './PreviewPane';
-import SourceEditor, { type SourceEditorHandle } from './SourceEditor';
+import PreviewPane from '@renderer/components/studio/PreviewPane';
+import SourceEditor, { type SourceEditorHandle } from '@renderer/components/studio/SourceEditor';
 import { assetKind, diagnosticFile, fileIdentity, fileName, normalizedPath } from './documentModel';
-import styles from './LatexStudio.module.css';
+import styles from '@renderer/components/studio/Studio.module.css';
 
 const LATEX_DOCUMENT_CLASS_PATTERN = /(^|\n)\s*\\documentclass(?:\s*\[[^\]]*\])?\s*\{/m;
 

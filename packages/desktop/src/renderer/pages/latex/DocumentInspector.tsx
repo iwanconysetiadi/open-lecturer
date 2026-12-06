@@ -14,7 +14,7 @@ import {
   fileName,
   normalizedPath,
 } from './documentModel';
-import styles from './LatexStudio.module.css';
+import styles from '../../components/studio/Studio.module.css';
 
 export type InspectorTab = 'document' | 'citations' | 'assets';
 type Props = {

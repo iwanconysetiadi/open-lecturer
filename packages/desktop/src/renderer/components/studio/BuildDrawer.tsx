@@ -3,7 +3,7 @@ import { CheckOne, CloseOne, Down, Info, LoadingOne, Up } from '@icon-park/react
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import type { LatexCompileResponse, LatexDiagnosticDto } from '@/common/adapter/ipcBridge';
-import styles from './LatexStudio.module.css';
+import styles from './Studio.module.css';
 
 export type BuildTab = 'problems' | 'warnings' | 'buildLog' | 'output';
 type Props = {
