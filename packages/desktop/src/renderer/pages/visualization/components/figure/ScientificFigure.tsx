@@ -116,7 +116,6 @@ const ScientificFigure: React.FC<Props> = ({ dataset, spec, onChange, onAssistan
     <div className={styles.figureWorkspace}>
       <section data-studio='figure' className='flex min-h-0 min-w-0 flex-1 flex-col bg-base'>
         <header className={styles.figureToolbar}>
-          <h2>{t('common.visualization.figureStudio')}</h2>
           <div className={styles.figureSelectors}>
             <Select
               size='small'
