@@ -33,6 +33,7 @@
   "usageEmpty": "Tidak ada sitasi ditemukan di proyek ini.",
   "usageScanFailed": "Proyek gagal dipindai untuk sitasi.",
   "usageCopied": "Lokasi disalin",
+  "usageSnippetFailed": "Bagian berkas itu tidak bisa dibaca.",
   "usageCopyLocation": "Salin lokasi",
   "previousPage": "Sebelumnya",
   "nextPage": "Berikutnya",

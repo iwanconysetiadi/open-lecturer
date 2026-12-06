@@ -1,10 +1,15 @@
-import { Alert, Button, Empty, Message, Select, Spin, Tag } from '@arco-design/web-react';
+import { Alert, Button, Empty, Message, Modal, Select, Spin, Tag } from '@arco-design/web-react';
 import { Copy, Refresh } from '@icon-park/react';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSidebarProjects } from '@renderer/hooks/workspace/useSidebarProjects';
 import { useCurrentProject } from '@renderer/pages/conversation/explorer/currentProjectStore';
-import { getProjectCitations, type ProjectCitations } from '@renderer/services/citations';
+import {
+  getProjectCitations,
+  getProjectSnippet,
+  type ProjectCitations,
+  type ProjectFileSnippet,
+} from '@renderer/services/citations';
 
 const STORAGE_KEY = 'references.usage.projectId';
 const MAX_ROWS = 200;
@@ -25,6 +30,7 @@ const UsagePanel: React.FC = () => {
   const [report, setReport] = useState<ProjectCitations | null>(null);
   const [loading, setLoading] = useState(false);
   const [loadError, setLoadError] = useState(false);
+  const [snippet, setSnippet] = useState<ProjectFileSnippet | null>(null);
 
   // A conversation's project wins over the remembered selection.
   useEffect(() => {
@@ -84,6 +90,19 @@ const UsagePanel: React.FC = () => {
       }
     },
     [t]
+  );
+
+  const openLocation = useCallback(
+    async (file: string, line: number) => {
+      if (!projectId) return;
+      try {
+        setSnippet(await getProjectSnippet(projectId, file, line));
+      } catch (error) {
+        console.error('Could not load citation snippet:', error);
+        Message.error(t('zotero.usageSnippetFailed'));
+      }
+    },
+    [projectId, t]
   );
 
   const projectSelector = (
@@ -159,8 +178,17 @@ const UsagePanel: React.FC = () => {
                             className='flex flex-wrap items-center gap-8px rounded-6px border border-solid border-base px-12px py-8px'
                           >
                             <span className='font-500 text-t-primary'>{key}</span>
-                            <span className='text-12px text-t-tertiary'>
-                              {locations.map((location) => `${location.file}:${location.line}`).join(' · ')}
+                            <span className='flex flex-wrap gap-4px'>
+                              {locations.map((location) => (
+                                <Button
+                                  key={`${location.file}:${location.line}`}
+                                  type='text'
+                                  size='mini'
+                                  onClick={() => void openLocation(location.file, location.line)}
+                                >
+                                  {location.file}:{location.line}
+                                </Button>
+                              ))}
                             </span>
                             <Button
                               className='ms-auto'
@@ -199,6 +227,28 @@ const UsagePanel: React.FC = () => {
           )}
         </Spin>
       )}
+
+      <Modal
+        visible={snippet !== null}
+        footer={null}
+        onCancel={() => setSnippet(null)}
+        title={snippet ? `${snippet.file}:${snippet.targetLine}` : ''}
+        style={{ width: 720 }}
+      >
+        {snippet && (
+          <pre className='m-0 max-h-60vh overflow-auto text-12px leading-20px'>
+            {snippet.lines.map((line) => (
+              <div
+                key={line.number}
+                className={line.number === snippet.targetLine ? 'bg-fill-1 rounded-4px px-6px' : 'px-6px'}
+              >
+                <span className='me-10px inline-block w-40px text-right text-t-tertiary'>{line.number}</span>
+                <span className='text-t-primary'>{line.text || ' '}</span>
+              </div>
+            ))}
+          </pre>
+        )}
+      </Modal>
     </div>
   );
 };

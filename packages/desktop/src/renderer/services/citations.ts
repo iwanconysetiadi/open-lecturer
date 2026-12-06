@@ -20,3 +20,24 @@ export type ProjectCitations = {
 
 export const getProjectCitations = (projectId: string) =>
   httpRequest<ProjectCitations>('GET', `/api/projects/${encodeURIComponent(projectId)}/citations`);
+
+export type SnippetLine = {
+  number: number;
+  text: string;
+};
+
+export type ProjectFileSnippet = {
+  file: string;
+  targetLine: number;
+  startLine: number;
+  endLine: number;
+  lines: SnippetLine[];
+};
+
+export const getProjectSnippet = (projectId: string, file: string, line: number, radius = 5) => {
+  const params = new URLSearchParams({ file, line: String(line), radius: String(radius) });
+  return httpRequest<ProjectFileSnippet>(
+    'GET',
+    `/api/projects/${encodeURIComponent(projectId)}/snippet?${params.toString()}`
+  );
+};

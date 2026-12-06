@@ -4248,6 +4248,7 @@ export type I18nKey =
   | 'zotero.usageNoProject'
   | 'zotero.usageProject'
   | 'zotero.usageScanFailed'
+  | 'zotero.usageSnippetFailed'
   | 'zotero.usageSummary'
   | 'zotero.usageUnusedTitle'
   | 'zotero.yearColumn';

@@ -33,6 +33,7 @@
   "usageEmpty": "No citations found in this project.",
   "usageScanFailed": "Could not scan this project for citations.",
   "usageCopied": "Location copied",
+  "usageSnippetFailed": "Could not read that part of the file.",
   "usageCopyLocation": "Copy location",
   "previousPage": "Previous",
   "nextPage": "Next",
