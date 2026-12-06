@@ -5,13 +5,21 @@ import { useTranslation } from 'react-i18next';
 import type { TableColumnProps } from '@arco-design/web-react';
 import { openExternalUrl } from '@renderer/utils/platform';
 import {
+  getZoteroAttachments,
   getZoteroBibtex,
   getZoteroCollections,
+  getZoteroFulltext,
   getZoteroReferences,
   getZoteroStatus,
   type ZoteroCollection,
   type ZoteroReference,
 } from '@renderer/services/zotero';
+
+type TextStatus =
+  | { kind: 'idle' }
+  | { kind: 'loading' }
+  | { kind: 'none' }
+  | { kind: 'ready'; indexed: number | null; total: number | null; chars: number | null };
 
 /** Zotero caps a single page at 100 items; larger pages return 400. */
 const PAGE_SIZE = 100;
@@ -29,6 +37,7 @@ const LibraryPanel: React.FC = () => {
   const [loadError, setLoadError] = useState(false);
   const [cachedAt, setCachedAt] = useState<number | null>(null);
   const [selected, setSelected] = useState<ZoteroReference | null>(null);
+  const [textStatus, setTextStatus] = useState<TextStatus>({ kind: 'idle' });
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -91,6 +100,46 @@ const LibraryPanel: React.FC = () => {
     if (!target) return;
     void openExternalUrl(target).catch((error: unknown) => console.error('Could not open source:', error));
   }, []);
+
+  // Whether Zotero has indexed text for this reference decides if it can feed
+  // Compare or Ask, so surface it before the user plans work around it.
+  useEffect(() => {
+    let cancelled = false;
+    if (!selected) {
+      setTextStatus({ kind: 'idle' });
+      return;
+    }
+    setTextStatus({ kind: 'loading' });
+    void (async () => {
+      try {
+        const attachments = await getZoteroAttachments(selected.key);
+        const attachment =
+          attachments.find((item) => (item.contentType ?? '').toLowerCase().includes('pdf')) ?? attachments[0];
+        if (!attachment) {
+          if (!cancelled) setTextStatus({ kind: 'none' });
+          return;
+        }
+        const fulltext = await getZoteroFulltext(attachment.key);
+        if (cancelled) return;
+        setTextStatus(
+          fulltext
+            ? {
+                kind: 'ready',
+                indexed: fulltext.indexedPages ?? fulltext.indexedChars ?? null,
+                total: fulltext.totalPages ?? fulltext.totalChars ?? null,
+                chars: fulltext.indexedChars ?? null,
+              }
+            : { kind: 'none' }
+        );
+      } catch (error) {
+        console.error('Could not read attachment text status:', error);
+        if (!cancelled) setTextStatus({ kind: 'none' });
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [selected]);
 
   const columns = useMemo<TableColumnProps[]>(
     () => [
@@ -260,6 +309,21 @@ const LibraryPanel: React.FC = () => {
                   .join(' · ')}
               </span>
             </div>
+
+            <section className='flex flex-col gap-6px'>
+              <h3 className='m-0 text-12px font-600 text-t-tertiary uppercase'>{t('zotero.attachmentText')}</h3>
+              {textStatus.kind === 'loading' ? (
+                <span className='text-12px text-t-tertiary'>{t('zotero.attachmentChecking')}</span>
+              ) : textStatus.kind === 'ready' ? (
+                <span className='text-12px text-t-secondary'>
+                  {textStatus.total
+                    ? t('zotero.attachmentPages', { indexed: textStatus.indexed ?? 0, total: textStatus.total })
+                    : t('zotero.attachmentChars', { chars: textStatus.chars ?? 0 })}
+                </span>
+              ) : (
+                <span className='text-12px text-t-tertiary'>{t('zotero.attachmentNoText')}</span>
+              )}
+            </section>
 
             {selected.abstractNote && (
               <section className='flex flex-col gap-6px'>

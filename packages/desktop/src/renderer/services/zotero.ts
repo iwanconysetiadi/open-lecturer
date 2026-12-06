@@ -56,3 +56,27 @@ export function getZoteroReferences(options: {
 export function getZoteroBibtex(key: string) {
   return httpRequest<string>('GET', `/api/zotero/references/${encodeURIComponent(key)}/bibtex`);
 }
+
+export type ZoteroAttachment = {
+  key: string;
+  title: string;
+  contentType?: string | null;
+  filename?: string | null;
+  /** Local object version; changes when the attachment is replaced. */
+  version?: number | null;
+};
+
+export type ZoteroFulltext = {
+  content: string;
+  indexedPages?: number | null;
+  totalPages?: number | null;
+  indexedChars?: number | null;
+  totalChars?: number | null;
+};
+
+export const getZoteroAttachments = (itemKey: string) =>
+  httpRequest<ZoteroAttachment[]>('GET', `/api/zotero/items/${encodeURIComponent(itemKey)}/attachments`);
+
+/** `null` means Zotero indexed no text for this attachment (for example a scanned PDF). */
+export const getZoteroFulltext = (attachmentKey: string) =>
+  httpRequest<ZoteroFulltext | null>('GET', `/api/zotero/items/${encodeURIComponent(attachmentKey)}/fulltext`);
