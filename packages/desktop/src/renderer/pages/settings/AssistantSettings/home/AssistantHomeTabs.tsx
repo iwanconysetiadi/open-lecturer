@@ -11,7 +11,9 @@ import OfficialAssistantsGrid from './OfficialAssistantsGrid';
 import { useLayoutContext } from '@/renderer/hooks/context/LayoutContext';
 import TalkToButlerButton from '@/renderer/components/base/TalkToButlerButton';
 import { AionSearchInput } from '@/renderer/components/base';
+import { Robot } from '@icon-park/react';
 import SettingsPageHeader from '../../components/SettingsPageHeader';
+import { useSkillImport } from '@renderer/pages/settings/SkillsSettings/useSkillImport';
 import React, { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -53,6 +55,7 @@ const AssistantHomeTabs: React.FC<AssistantHomeTabsProps> = ({
   const { t, i18n } = useTranslation();
   const layout = useLayoutContext();
   const isMobile = layout?.isMobile ?? false;
+  const { pickAndImport: handleManualSkillImport } = useSkillImport();
   const [tab, setTab] = useState<HomeTab>(initialTab);
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -94,65 +97,68 @@ const AssistantHomeTabs: React.FC<AssistantHomeTabsProps> = ({
 
   return (
     <div data-testid='assistant-home-shell' className='flex h-full min-h-0 flex-col overflow-hidden bg-transparent'>
-      <div
-        className={`border-b border-border-2 bg-bg-0 ${isMobile ? 'px-16px pt-14px' : 'px-12px pt-24px md:px-40px md:pt-32px'}`}
-      >
-        <div className='w-full'>
-          <SettingsPageHeader
-            data-testid='assistants-header'
-            title={t('settings.assistants', { defaultValue: 'Assistants' })}
-            description={t('settings.assistantHomeLeadShort', {
-              defaultValue:
-                'Ready-to-work AI experts, preloaded with skills. Enable one and it shows up wherever you pick an assistant.',
-            })}
-            actions={
-              <>
-                {!isMobile && (
-                  <AionSearchInput
-                    className='shrink-0 w-[200px] hidden md:flex'
-                    data-testid='input-search-assistants'
-                    placeholder={t('settings.searchAssistants', {
-                      defaultValue: 'Search assistants by name or description',
-                    })}
-                    value={searchQuery}
-                    onChange={setSearchQuery}
-                  />
-                )}
-                <TalkToButlerButton
-                  className='shrink-0'
-                  label={t('settings.createAssistant', { defaultValue: 'Create Assistant' })}
-                  chatLabel={t('settings.talkToButler.createViaChat', { defaultValue: 'Create via chat' })}
-                  onManual={onCreate}
-                  manualLabel={t('settings.talkToButler.createManually', { defaultValue: 'Create manually' })}
-                  prompt={t('settings.talkToButler.prompt.createAssistant', {
-                    defaultValue: 'Help me create a new assistant and walk me through setting it up.',
-                  })}
-                  data-testid='btn-create-assistant'
-                />
-              </>
-            }
-            tabs={[
-              {
-                key: 'enabled',
-                label: t('settings.assistantSectionEnabled', { defaultValue: 'Enabled' }),
-                count: counts.enabled,
-              },
-              {
-                key: 'mine',
-                label: t('settings.assistantTabMine', { defaultValue: 'My Assistants' }),
-                count: counts.mine,
-              },
-              {
-                key: 'official',
-                label: t('settings.assistantTabOfficial', { defaultValue: 'Official' }),
-                count: counts.official,
-              },
-            ]}
-            activeTab={tab}
-            onTabChange={(key) => selectTab(key as HomeTab)}
-          />
-        </div>
-      </div>
+      <SettingsPageHeader
+        data-testid='assistants-header'
+        icon={<Robot theme='outline' size={18} />}
+        title={t('settings.assistants', { defaultValue: 'Assistants' })}
+        actions={
+          <>
+            {!isMobile && (
+              <AionSearchInput
+                className='shrink-0 w-[200px] hidden md:flex'
+                data-testid='input-search-assistants'
+                placeholder={t('settings.searchAssistants', {
+                  defaultValue: 'Search assistants by name or description',
+                })}
+                value={searchQuery}
+                onChange={setSearchQuery}
+              />
+            )}
+            <TalkToButlerButton
+              type='secondary'
+              className='shrink-0'
+              label={t('settings.skillsHub.addSkill', { defaultValue: 'Add Skill' })}
+              chatLabel={t('settings.talkToButler.addViaChat', { defaultValue: 'Add via chat' })}
+              onManual={handleManualSkillImport}
+              manualLabel={t('settings.skillsHub.manualImport', { defaultValue: 'Import Skills' })}
+              prompt={t('settings.talkToButler.prompt.addSkill', {
+                defaultValue: 'Help me import a skill and attach it to an assistant.',
+              })}
+              data-testid='btn-add-skill'
+            />
+            <TalkToButlerButton
+              className='shrink-0'
+              label={t('settings.createAssistant', { defaultValue: 'Create Assistant' })}
+              chatLabel={t('settings.talkToButler.createViaChat', { defaultValue: 'Create via chat' })}
+              onManual={onCreate}
+              manualLabel={t('settings.talkToButler.createManually', { defaultValue: 'Create manually' })}
+              prompt={t('settings.talkToButler.prompt.createAssistant', {
+                defaultValue: 'Help me create a new assistant and walk me through setting it up.',
+              })}
+              data-testid='btn-create-assistant'
+            />
+          </>
+        }
+        tabs={[
+          {
+            key: 'enabled',
+            label: t('settings.assistantSectionEnabled', { defaultValue: 'Enabled' }),
+            count: counts.enabled,
+          },
+          {
+            key: 'mine',
+            label: t('settings.assistantTabMine', { defaultValue: 'My Assistants' }),
+            count: counts.mine,
+          },
+          {
+            key: 'official',
+            label: t('settings.assistantTabOfficial', { defaultValue: 'Official' }),
+            count: counts.official,
+          },
+        ]}
+        activeTab={tab}
+        onTabChange={(key) => selectTab(key as HomeTab)}
+      />
 
       <div
         data-testid='assistant-home-body'

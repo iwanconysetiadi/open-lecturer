@@ -20,8 +20,8 @@ import {
 } from '@dnd-kit/core';
 import { SortableContext, sortableKeyboardCoordinates, useSortable, rectSortingStrategy } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import { Button, Empty, Switch, Tag } from '@arco-design/web-react';
-import { Drag } from '@icon-park/react';
+import { Button, Empty, Switch, Tag, Tooltip } from '@arco-design/web-react';
+import { Drag, Lightning } from '@icon-park/react';
 import React, { useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { selectableAssistants } from '@/renderer/utils/model/assistantSelection';
@@ -69,6 +69,7 @@ const EnabledAssistantRow: React.FC<EnabledAssistantRowProps> = ({
       : sourceTag === 'cli'
         ? t('settings.assistantSourceCli', { defaultValue: 'CLI' })
         : t('settings.assistantSourceCustom', { defaultValue: 'Custom' });
+  const skillCount = new Set([...(assistant.enabled_skills ?? []), ...(assistant.custom_skill_names ?? [])]).size;
   const style: React.CSSProperties = {
     transform: CSS.Transform.toString(transform),
     transition,
@@ -103,7 +104,7 @@ const EnabledAssistantRow: React.FC<EnabledAssistantRowProps> = ({
           <Drag size={16} fill='currentColor' />
         </Button>
         <span className={styles.avatar}>
-          <AssistantAvatar assistant={assistant} shape='circle' size={64} />
+          <AssistantAvatar assistant={assistant} shape='circle' size={52} />
         </span>
         <div className={styles.identity}>
           <div className={styles.name}>
@@ -111,10 +112,25 @@ const EnabledAssistantRow: React.FC<EnabledAssistantRowProps> = ({
             <Tag
               size='small'
               bordered={false}
-              className='!shrink-0 !rounded-10px !bg-fill-2 !px-8px !py-1px !text-10px !font-600 !leading-16px !text-t-secondary'
+              className={`!shrink-0 !rounded-10px !px-8px !py-1px !text-10px !font-600 !leading-16px ${
+                sourceTag === 'builtin' ? styles.sourceOfficial : '!bg-fill-2 !text-t-secondary'
+              }`}
             >
               {sourceLabel}
             </Tag>
+            {skillCount > 0 ? (
+              <Tooltip
+                content={t('settings.skillsHub.assistantSkills.skillCount', {
+                  count: skillCount,
+                  defaultValue: 'Assigned skills: {{count}}',
+                })}
+              >
+                <span data-testid={`assistant-skill-count-${assistant.id}`} className={styles.skillCount}>
+                  <Lightning theme='filled' size={10} fill='currentColor' style={{ lineHeight: 0 }} />
+                  {skillCount}
+                </span>
+              </Tooltip>
+            ) : null}
           </div>
           {role && (
             <span className={styles.role} title={role}>
@@ -182,16 +198,11 @@ const EnabledAssistantsList: React.FC<EnabledAssistantsListProps> = ({
 
   return (
     <div data-testid='enabled-assistants-list'>
-      <p
-        data-testid={searchActive ? 'enabled-reorder-search-hint' : 'enabled-reorder-hint'}
-        className={`mb-12px mt-0 text-12px leading-relaxed ${searchActive ? 'text-warning-6' : 'text-t-tertiary'}`}
-      >
-        {searchActive
-          ? t('settings.assistantReorderSearchDisabled', { defaultValue: 'Clear search to reorder.' })
-          : t('settings.assistantReorderHint', {
-              defaultValue: 'Drag to reorder. This decides the display order wherever you pick an assistant.',
-            })}
-      </p>
+      {searchActive ? (
+        <p data-testid='enabled-reorder-search-hint' className='mb-12px mt-0 text-12px leading-relaxed text-warning-6'>
+          {t('settings.assistantReorderSearchDisabled', { defaultValue: 'Clear search to reorder.' })}
+        </p>
+      ) : null}
 
       {enabledAssistants.length === 0 ? (
         <div className='rounded-12px border border-dashed border-border-2 bg-base py-28px'>

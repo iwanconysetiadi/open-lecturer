@@ -70,7 +70,7 @@ const MyAssistantCard: React.FC<MyAssistantCardProps> = ({
       <div className='flex items-start justify-between'>
         <span className={enabled ? '' : 'opacity-55'}>
           <span className={styles.avatar}>
-            <AssistantAvatar assistant={assistant} shape='circle' size={64} />
+            <AssistantAvatar assistant={assistant} shape='circle' size={52} />
           </span>
         </span>
         <span onClick={(e) => e.stopPropagation()}>

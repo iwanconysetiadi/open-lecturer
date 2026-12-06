@@ -29,7 +29,11 @@ const AssistantAvatar: React.FC<AssistantAvatarProps> = ({
 
   return (
     <Avatar.Group size={size}>
-      <Avatar className='border-none' shape={shape} style={{ backgroundColor: 'var(--color-fill-2)', border: 'none' }}>
+      <Avatar
+        className='border-none overflow-hidden'
+        shape={shape}
+        style={{ backgroundColor: 'var(--color-fill-2)', border: 'none' }}
+      >
         {avatarImage ? (
           <ThemedLogo
             src={avatarImage}
@@ -37,7 +41,13 @@ const AssistantAvatar: React.FC<AssistantAvatarProps> = ({
             className={`rounded-inherit ${imageFit === 'contain' ? 'object-contain' : 'object-cover'}`}
             // Arco Avatar forces color:var(--color-white); pin to theme text so
             // the currentColor mask stays visible in light mode too.
-            style={{ display: 'block', width: size, height: size, color: 'var(--text-primary)' }}
+            style={{
+              display: 'block',
+              width: size,
+              height: size,
+              color: 'var(--text-primary)',
+              borderRadius: shape === 'circle' ? '50%' : undefined,
+            }}
           />
         ) : hasEmojiAvatar ? (
           <span style={{ fontSize: emojiSize }}>{resolvedAvatar}</span>

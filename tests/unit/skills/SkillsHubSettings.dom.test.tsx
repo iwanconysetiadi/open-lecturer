@@ -33,6 +33,11 @@ const searchParamsMock = vi.hoisted(() => ({
   navigate: vi.fn(),
 }));
 
+/** Official is the default Skills tab; tests that assert the Custom surface open it explicitly. */
+const openCustomTab = () => {
+  fireEvent.click(screen.getByTestId('settings-tab-custom'));
+};
+
 vi.mock('@/common', () => ({
   ipcBridge: {
     fs: {
@@ -318,6 +323,7 @@ describe('SkillsHubSettings', () => {
     ]);
 
     render(<SkillsHubSettings withWrapper={false} />);
+    openCustomTab();
 
     const card = await screen.findByTestId('my-skill-card-sample-single');
     // Per-card source badges were removed (the tab/section already conveys origin);
@@ -362,20 +368,20 @@ describe('SkillsHubSettings', () => {
 
     render(<SkillsHubSettings withWrapper={false} />);
 
-    // Custom tab is active by default: shows the imported skill, not the builtin/auto ones.
-    await waitFor(() => expect(screen.getByTestId('my-skill-card-sample-single')).toBeInTheDocument());
-    expect(screen.queryByTestId('auto-skills-section')).not.toBeInTheDocument();
-    expect(screen.queryByTestId('official-skill-card-officecli')).not.toBeInTheDocument();
-
-    // Switch to the Official tab: official builtin list + auto-injected section appear.
-    fireEvent.click(screen.getByTestId('settings-tab-official'));
-    expect(screen.getByTestId('official-skill-card-officecli')).toBeInTheDocument();
+    // Official tab is active by default: builtin + auto-injected sections appear.
+    await waitFor(() => expect(screen.getByTestId('official-skill-card-officecli')).toBeInTheDocument());
     expect(screen.getByTestId('auto-skills-section')).toBeInTheDocument();
     expect(screen.getByText('cron')).toBeInTheDocument();
     // cron-source skills are never listed.
     expect(screen.queryByText('job-generated')).not.toBeInTheDocument();
     // The custom skill is not in the Official tab.
     expect(screen.queryByTestId('my-skill-card-sample-single')).not.toBeInTheDocument();
+
+    // Switch to the Custom tab: the imported skill appears, builtin/auto ones do not.
+    openCustomTab();
+    await waitFor(() => expect(screen.getByTestId('my-skill-card-sample-single')).toBeInTheDocument());
+    expect(screen.queryByTestId('auto-skills-section')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('official-skill-card-officecli')).not.toBeInTheDocument();
   });
 
   it('restores the originating tab and preserves it when opening another skill', async () => {
@@ -436,6 +442,7 @@ describe('SkillsHubSettings', () => {
 
   it('surfaces server-provided size limits in the page description', async () => {
     render(<SkillsHubSettings withWrapper={false} />);
+    openCustomTab();
 
     await waitFor(() => expect(mocks.getSkillImportLimits).toHaveBeenCalled());
     expect(screen.getByText(/12 MB per file and 64 MB per skill/)).toBeInTheDocument();
@@ -491,6 +498,7 @@ describe('SkillsHubSettings', () => {
 
     it('enters batch mode: shows checkboxes, hides per-card delete buttons', async () => {
       render(<SkillsHubSettings withWrapper={false} />);
+      openCustomTab();
 
       await screen.findByTestId('my-skill-card-skill-alpha');
       expect(screen.getByTestId('btn-delete-skill-alpha')).toBeInTheDocument();
@@ -505,6 +513,7 @@ describe('SkillsHubSettings', () => {
 
     it('selects skills and deletes them after confirmation', async () => {
       render(<SkillsHubSettings withWrapper={false} />);
+      openCustomTab();
 
       await screen.findByTestId('my-skill-card-skill-alpha');
       fireEvent.click(screen.getByTestId('btn-batch-manage'));
@@ -526,6 +535,7 @@ describe('SkillsHubSettings', () => {
 
     it('select all toggles every visible skill', async () => {
       render(<SkillsHubSettings withWrapper={false} />);
+      openCustomTab();
 
       await screen.findByTestId('my-skill-card-skill-alpha');
       fireEvent.click(screen.getByTestId('btn-batch-manage'));
@@ -544,6 +554,7 @@ describe('SkillsHubSettings', () => {
       );
 
       render(<SkillsHubSettings withWrapper={false} />);
+      openCustomTab();
 
       await screen.findByTestId('my-skill-card-skill-alpha');
       fireEvent.click(screen.getByTestId('btn-batch-manage'));
@@ -557,6 +568,7 @@ describe('SkillsHubSettings', () => {
 
     it('cancel exits batch mode and clears selection', async () => {
       render(<SkillsHubSettings withWrapper={false} />);
+      openCustomTab();
 
       await screen.findByTestId('my-skill-card-skill-alpha');
       fireEvent.click(screen.getByTestId('btn-batch-manage'));

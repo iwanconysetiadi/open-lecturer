@@ -13,7 +13,7 @@ import SettingsPageHeader from '../components/SettingsPageHeader';
 import TalkToButlerButton from '@/renderer/components/base/TalkToButlerButton';
 import { AionSearchInput } from '@/renderer/components/base';
 import { formatDateTime } from '@/renderer/services/i18n/format';
-import { buildSkillImportNotice, getSkillImportErrorMessage } from './skillImportMessages';
+import { useSkillImport } from './useSkillImport';
 import AssistantSkillsPane from './AssistantSkillsPane';
 import ActivityMapPane from './ActivityMapPane';
 
@@ -135,10 +135,10 @@ type SkillsTab = 'custom' | 'official' | 'assistants' | 'activities';
 
 const getSkillsTabFromState = (state: unknown): SkillsTab => {
   if (typeof state === 'object' && state !== null && 'skillsTab' in state) {
-    if (state.skillsTab === 'official' || state.skillsTab === 'assistants' || state.skillsTab === 'activities')
+    if (state.skillsTab === 'custom' || state.skillsTab === 'assistants' || state.skillsTab === 'activities')
       return state.skillsTab;
   }
-  return 'custom';
+  return 'official';
 };
 
 const SkillsHubSettings: React.FC<SkillsHubSettingsProps> = ({ withWrapper = true }) => {
@@ -269,28 +269,19 @@ const SkillsHubSettings: React.FC<SkillsHubSettingsProps> = ({ withWrapper = tru
     void navigate('/settings/skills');
   }, [navigate]);
 
-  const handleImport = async (skillPath: string) => {
-    try {
-      const result = await ipcBridge.fs.importSkills.invoke({ skill_path: skillPath });
-      const notice = buildSkillImportNotice(result, t);
-      if (notice.type === 'error') {
-        Message.error(notice.message);
-      } else if (notice.type === 'warning') {
-        Message.warning(notice.message);
-      } else {
-        Message.success(notice.message);
-      }
-      if (notice.importedNames.length > 0) {
-        setSearchQuery('');
-        void fetchData();
-      } else if (notice.type !== 'success') {
-        void fetchData();
-      }
-    } catch (error) {
-      console.error('Failed to import skill:', error);
-      Message.error(getSkillImportErrorMessage(error, t));
-    }
-  };
+  const handleImportedSkill = useCallback(() => {
+    setSearchQuery('');
+    void fetchData();
+  }, [fetchData]);
+
+  const handleFailedSkillImport = useCallback(() => {
+    void fetchData();
+  }, [fetchData]);
+
+  const { pickAndImport: handleManualImport } = useSkillImport({
+    onImported: handleImportedSkill,
+    onFailed: handleFailedSkillImport,
+  });
 
   const handleDelete = async (skillName: string) => {
     try {
@@ -373,20 +364,6 @@ const SkillsHubSettings: React.FC<SkillsHubSettingsProps> = ({ withWrapper = tru
       },
     });
   }, [selectedSkillNames, exitBatchMode, fetchData, t]);
-
-  const handleManualImport = async () => {
-    try {
-      const result = await ipcBridge.dialog.showOpen.invoke({
-        properties: ['openFile', 'openDirectory'],
-        filters: [{ name: 'Skill folders or zip archives', extensions: ['zip'] }],
-      });
-      if (result && result.length > 0) {
-        await handleImport(result[0]);
-      }
-    } catch (error) {
-      console.error('Failed to open directory dialog:', error);
-    }
-  };
 
   const getImportHistoryStatusLabel = (group: SkillImportHistoryGroup) => {
     if (group.failedCount > 0 && hasImportedRecords(group)) {
@@ -997,9 +974,6 @@ const SkillsHubSettings: React.FC<SkillsHubSettingsProps> = ({ withWrapper = tru
       <SettingsPageHeader
         data-testid='skills-header'
         title={t('settings.skills', { defaultValue: 'Skills' })}
-        description={t('settings.skillsHub.description', {
-          defaultValue: 'Centrally manage AI skill packs — install once, use across all assistants.',
-        })}
         actions={
           <>
             {/* Mobile: the actions row is too crowded — drop the search box entirely. */}
@@ -1027,14 +1001,14 @@ const SkillsHubSettings: React.FC<SkillsHubSettingsProps> = ({ withWrapper = tru
         }
         tabs={[
           {
-            key: 'custom',
-            label: t('settings.skillsHub.tabCustom', { defaultValue: 'Custom' }),
-            count: mySkills.length,
-          },
-          {
             key: 'official',
             label: t('settings.skillsHub.tabOfficial', { defaultValue: 'Official' }),
             count: officialSkills.length + extensionSkills.length + builtinAutoSkills.length,
+          },
+          {
+            key: 'custom',
+            label: t('settings.skillsHub.tabCustom', { defaultValue: 'Custom' }),
+            count: mySkills.length,
           },
           {
             key: 'assistants',

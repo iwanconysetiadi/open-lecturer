@@ -79,7 +79,8 @@ const AssistantEditorSections: React.FC<AssistantEditorSectionsProps> = ({ edito
     return (
       <Avatar
         size={20}
-        shape='square'
+        shape='circle'
+        className='overflow-hidden'
         style={{ backgroundColor: avatar.kind === 'image' ? 'transparent' : 'var(--color-fill-2)' }}
       >
         {avatar.kind === 'image' ? (
