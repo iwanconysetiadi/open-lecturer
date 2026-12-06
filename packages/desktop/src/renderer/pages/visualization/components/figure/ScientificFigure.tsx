@@ -1,11 +1,13 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Alert, Button, Collapse, Empty, Message, Select, Spin } from '@arco-design/web-react';
+import { Alert, Button, Collapse, Dropdown, Menu, Message, Select, Spin, Tooltip } from '@arco-design/web-react';
+import { Copy, Down, Download, Pic, PlayOne, Robot } from '@icon-park/react';
 import { useTranslation } from 'react-i18next';
 import { ipcBridge } from '@/common';
 import type { ScientificFigureResult, ScientificFigureSpec } from '@/common/adapter/ipcBridge';
 import type { ScientificDataset } from '../../dataUtils';
 import FigureControls from './FigureControls';
 import { FIGURE_GROUPS } from './figureCatalog';
+import styles from '../../ScientificDataStudio.module.css';
 
 type Props = {
   dataset: ScientificDataset;
@@ -111,26 +113,16 @@ const ScientificFigure: React.FC<Props> = ({ dataset, spec, onChange, onAssistan
     });
 
   return (
-    <div className='flex min-h-0 min-w-0 flex-1'>
+    <div className={styles.figureWorkspace}>
       <section data-studio='figure' className='flex min-h-0 min-w-0 flex-1 flex-col bg-base'>
-        <header className='border-b border-border-2 px-16px py-10px'>
-          <div className='flex flex-wrap items-center justify-between gap-8px'>
-            <div>
-              <h2 className='m-0 text-15px font-600'>{t('common.visualization.figureStudio')}</h2>
-              <p className='mb-0 mt-3px text-11px text-t-secondary'>
-                {dataset.name} · {dataset.source}
-              </p>
-            </div>
-            <Button size='small' onClick={onAssistant}>
-              {t('common.visualization.askGita')}
-            </Button>
-          </div>
-          <div className='mt-10px flex flex-wrap items-center gap-7px'>
+        <header className={styles.figureToolbar}>
+          <h2>{t('common.visualization.figureStudio')}</h2>
+          <div className={styles.figureSelectors}>
             <Select
               size='small'
               aria-label={text('intent')}
               value={intent}
-              className='w-180px'
+              className={styles.intentSelect}
               onChange={(value: keyof typeof FIGURE_GROUPS) => setIntent(value)}
               options={Object.keys(FIGURE_GROUPS).map((value) => ({ value, label: text(`intents.${value}`) }))}
             />
@@ -138,21 +130,58 @@ const ScientificFigure: React.FC<Props> = ({ dataset, spec, onChange, onAssistan
               size='small'
               aria-label={text('plot')}
               value={panel.kind}
-              className='w-200px'
+              className={styles.plotSelect}
               onChange={changeKind}
               options={FIGURE_GROUPS[intent].map((value) => ({ value, label: text(`plots.${value}`) }))}
             />
-            <Button size='small' type='primary' loading={busy} onClick={() => void render('svg')}>
+          </div>
+          <div className={styles.figureActions}>
+            <Button
+              size='small'
+              type='primary'
+              icon={<PlayOne size={14} fill='currentColor' />}
+              loading={busy}
+              onClick={() => void render('svg')}
+            >
               {text('render')}
             </Button>
-            {(['svg', 'png', 'pdf', 'ipynb'] as const).map((format) => (
-              <Button key={format} size='mini' disabled={busy} onClick={() => void render(format, true)}>
-                {text(`export.${format}`)}
+            <Dropdown
+              trigger='click'
+              position='br'
+              droplist={
+                <Menu>
+                  {(['svg', 'png', 'pdf', 'ipynb'] as const).map((format) => (
+                    <Menu.Item key={format} disabled={busy} onClick={() => void render(format, true)}>
+                      {text(`export.${format}`)}
+                    </Menu.Item>
+                  ))}
+                </Menu>
+              }
+            >
+              <Button size='small' disabled={busy} icon={<Download size={14} />}>
+                {t('common.visualization.toolbar.export')}
+                <Down size={12} />
               </Button>
-            ))}
-            <Button size='mini' disabled={busy} onClick={() => void copy()}>
-              {t('common.visualization.toolbar.exportCopy')}
-            </Button>
+            </Dropdown>
+            <Tooltip content={t('common.visualization.toolbar.exportCopy')}>
+              <Button
+                size='small'
+                type='text'
+                icon={<Copy size={16} />}
+                disabled={busy}
+                onClick={() => void copy()}
+                aria-label={t('common.visualization.toolbar.exportCopy')}
+              />
+            </Tooltip>
+            <Tooltip content={t('common.visualization.askGita')}>
+              <Button
+                size='small'
+                type='text'
+                icon={<Robot size={16} />}
+                onClick={onAssistant}
+                aria-label={t('common.visualization.askGita')}
+              />
+            </Tooltip>
           </div>
         </header>
         {error ? (
@@ -160,10 +189,10 @@ const ScientificFigure: React.FC<Props> = ({ dataset, spec, onChange, onAssistan
             <Alert type='error' content={error} closable onClose={() => setError('')} />
           </div>
         ) : null}
-        <div className='min-h-0 flex-1 overflow-auto bg-1 p-16px'>
-          <Spin loading={busy} className='w-full min-h-240px'>
+        <div className={styles.figureCanvas}>
+          <Spin loading={busy} className={styles.figureStage}>
             {result ? (
-              <figure className='m-0 border border-border-2 bg-base p-10px'>
+              <figure className={styles.figurePaper}>
                 <img
                   alt={text('preview')}
                   src={`data:image/svg+xml;base64,${result.data}`}
@@ -175,9 +204,12 @@ const ScientificFigure: React.FC<Props> = ({ dataset, spec, onChange, onAssistan
                 </figcaption>
               </figure>
             ) : (
-              <div className='flex min-h-300px flex-col items-center justify-center gap-12px'>
-                <Empty description={text('empty')} />
-                <p className='max-w-420px text-center text-12px text-t-secondary'>{text('emptyHint')}</p>
+              <div className={styles.figureEmpty}>
+                <span className={styles.figureEmptyIcon} aria-hidden='true'>
+                  <Pic size={28} fill='currentColor' strokeWidth={1.5} />
+                </span>
+                <h3>{text('empty')}</h3>
+                <p>{text('emptyHint')}</p>
               </div>
             )}
           </Spin>

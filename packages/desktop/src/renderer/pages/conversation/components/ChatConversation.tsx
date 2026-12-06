@@ -146,10 +146,11 @@ const _AddNewConversation: React.FC<{ conversation: TChatConversation }> = ({ co
 
 type LecturerConversation = Extract<TChatConversation, { type: 'open-lecturer' }>;
 
-const LecturerConversationPanel: React.FC<{ conversation: LecturerConversation; sliderTitle: React.ReactNode }> = ({
-  conversation,
-  sliderTitle,
-}) => {
+const LecturerConversationPanel: React.FC<{
+  conversation: LecturerConversation;
+  sliderTitle: React.ReactNode;
+  embedded?: boolean;
+}> = ({ conversation, sliderTitle, embedded }) => {
   const runtimeView = useConversationRuntimeView(conversation.id);
   const onSelectModel = useCallback(
     async (_provider: IProvider, modelName: string) => {
@@ -243,24 +244,35 @@ const LecturerConversationPanel: React.FC<{ conversation: LecturerConversation; 
     />
   );
 
+  const chat = (
+    <LecturerChat
+      conversation_id={conversation.id}
+      workspace={conversation.extra.workspace}
+      emptySlot={emptySlot}
+      modelSelection={modelSelection}
+      session_mode={conversation.extra?.session_mode}
+      cron_job_id={cronJobId}
+      loadedSkills={(conversation.extra as { skills?: string[] } | undefined)?.skills}
+      loadedMcpServers={(conversation.extra as { mcp_servers?: string[] } | undefined)?.mcp_servers}
+      loadedMcpStatuses={(conversation.extra as { mcp_statuses?: IConversationMcpStatus[] } | undefined)?.mcp_statuses}
+      agent_name={presetAssistantInfo?.name}
+      assistantId={lecturerAssistantId}
+      forkCapability={conversation.fork_capability}
+    />
+  );
+  if (embedded) {
+    return (
+      <div className='flex h-full min-h-0 min-w-0 flex-col overflow-hidden'>
+        <div className='flex shrink-0 min-w-0 items-center border-b border-base px-8px py-4px'>
+          <LecturerModelSelector selection={modelSelection} />
+        </div>
+        {chat}
+      </div>
+    );
+  }
   return (
     <ChatLayout {...chatLayoutProps} conversation_id={conversation.id}>
-      <LecturerChat
-        conversation_id={conversation.id}
-        workspace={conversation.extra.workspace}
-        emptySlot={emptySlot}
-        modelSelection={modelSelection}
-        session_mode={conversation.extra?.session_mode}
-        cron_job_id={cronJobId}
-        loadedSkills={(conversation.extra as { skills?: string[] } | undefined)?.skills}
-        loadedMcpServers={(conversation.extra as { mcp_servers?: string[] } | undefined)?.mcp_servers}
-        loadedMcpStatuses={
-          (conversation.extra as { mcp_statuses?: IConversationMcpStatus[] } | undefined)?.mcp_statuses
-        }
-        agent_name={presetAssistantInfo?.name}
-        assistantId={lecturerAssistantId}
-        forkCapability={conversation.fork_capability}
-      />
+      {chat}
     </ChatLayout>
   );
 };
@@ -268,7 +280,8 @@ const LecturerConversationPanel: React.FC<{ conversation: LecturerConversation; 
 const ChatConversation: React.FC<{
   conversation?: TChatConversation;
   hideSendBox?: boolean;
-}> = ({ conversation, hideSendBox }) => {
+  embedded?: boolean;
+}> = ({ conversation, hideSendBox, embedded }) => {
   const [runtimeReadyConversationId, setRuntimeReadyConversationId] = useState<string | null>(null);
   const { t } = useTranslation();
   // Stable identity: the selector reports readiness from an effect keyed on this
@@ -391,7 +404,14 @@ const ChatConversation: React.FC<{
   }, [conversation, isLecturerConversation, isMobile, isLegacyReadOnlyConversation, resolvedConversationBackend]);
 
   if (conversation && conversation.type === 'open-lecturer') {
-    return <LecturerConversationPanel key={conversation.id} conversation={conversation} sliderTitle={sliderTitle} />;
+    return (
+      <LecturerConversationPanel
+        key={conversation.id}
+        conversation={conversation}
+        sliderTitle={sliderTitle}
+        embedded={embedded}
+      />
+    );
   }
 
   // 如果有预设助手信息，使用预设助手的 logo 和名称；加载中时不进入 fallback；否则使用 backend 的 logo
@@ -426,6 +446,14 @@ const ChatConversation: React.FC<{
     </div>
   );
 
+  if (embedded) {
+    return (
+      <div className='flex h-full min-h-0 min-w-0 flex-col overflow-hidden'>
+        <div className='flex shrink-0 min-w-0 items-center border-b border-base px-8px py-4px'>{modelSelector}</div>
+        {conversationNode}
+      </div>
+    );
+  }
   return (
     <ChatLayout
       title={conversation?.name}

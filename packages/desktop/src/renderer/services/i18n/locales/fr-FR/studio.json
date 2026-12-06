@@ -86,6 +86,7 @@
   },
   "presentation": {
     "description": "Créez une présentation à partir d'un plan, modifiez les diapositives et les notes, présentez-la et exportez en PDF.",
+    "noBeamerSlides": "Aucun fichier Beamer .tex trouv? dans le dossier slides de ce projet.",
     "deckTitle": "Titre de la présentation",
     "audience": "Public",
     "slides": "Diapositives",

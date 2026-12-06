@@ -1602,7 +1602,8 @@
       "book": "Books",
       "paper": "Papers",
       "slides": "Slides",
-      "report": "Reports"
+      "report": "Reports",
+      "others": "Others"
     },
     "priorityHint": "Teams use your explicit requirements or the existing project template first, then the configured default for that output type. Template files remain in their original location.",
     "saved": "Template settings saved.",
@@ -1623,5 +1624,53 @@
     "browse": "Choose template folder",
     "entrypoint": "Main file or style file",
     "existingHint": "Register existing templates rather than uploading them again. Includes, styles, assets and licenses are preserved. Teams check file access and dependencies before using a template; removing a registration does not delete its files."
+  },
+  "help": {
+    "title": "راهنما",
+    "description": "راهنما برای همه صفحه‌ها و قابلیت‌های Open Lecturer. جستجو کنید، بر اساس بخش مرور کنید یا صفحه‌ای را که می‌خوانید باز کنید.",
+    "searchPlaceholder": "جستجوی راهنما",
+    "all": "All",
+    "articleCount": "{{total}} articles",
+    "noResults": "No help article matches your search.",
+    "backToList": "All articles",
+    "openPage": "Open this page",
+    "stillStuck": "Still stuck? Note the page name and any error code before you report the issue.",
+    "limitationsNote": "Some capabilities are still partial. The Current limitations article lists the ones that affect daily work.",
+    "categories": {
+      "start": "شروع کار",
+      "workspaces": "فضاهای کاری و پروژه‌ها",
+      "studios": "استودیوها",
+      "references": "منابع و ارجاع‌دهی",
+      "collaboration": "تیم‌ها و خودکارسازی",
+      "settings": "تنظیمات",
+      "support": "عیب‌یابی",
+      "tutorials": "آموزش‌ها"
+    },
+    "homeTitle": "راهنمای Open Lecturer",
+    "overview": "نمای کلی",
+    "onThisPage": "در این صفحه",
+    "pageInfo": "اطلاعات صفحه",
+    "categoryLabel": "دسته‌بندی",
+    "documentedPage": "صفحه مستندشده",
+    "copyLink": "کپی پیوند",
+    "linkCopied": "پیوند کپی شد",
+    "askNora": "پرسیدن از Nora",
+    "askNoraPrompt": "برای استفاده از Open Lecturer به کمک نیاز دارم. این صفحه را گام به گام توضیح بده:",
+    "searchResults": "نتایج برای «{{query}}»",
+    "browseByArea": "مرور بر اساس بخش",
+    "quickLinks": "پیوندهای سریع",
+    "readArticle": "خواندن مقاله",
+    "jumpToArticle": "رفتن به مقاله",
+    "previous": "قبلی",
+    "next": "بعدی",
+    "matchCount": "{{total}} نتیجه",
+    "hideNavigation": "پنهان کردن ناوبری",
+    "showNavigation": "نمایش ناوبری",
+    "callouts": {
+      "note": "یادداشت",
+      "tip": "نکته",
+      "important": "مهم",
+      "warning": "هشدار"
+    }
   }
 }

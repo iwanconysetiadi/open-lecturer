@@ -1,5 +1,7 @@
 /* Shared chrome only. Document, code, math, and plot typography remain local. */
 :root {
+  --sidebar-menu-font-size: calc(var(--app-font-size, 14px) + 1px);
+  --sidebar-group-font-size: var(--app-font-size, 14px);
   --workspace-surface: var(--bg-base);
   --workspace-canvas: color-mix(in srgb, var(--bg-base) 68%, var(--bg-1));
   --workspace-line: color-mix(in srgb, var(--text-primary) 10%, var(--bg-base));
@@ -41,7 +43,7 @@
 
 .app-shell .sider-section-title,
 .app-shell .sider-section-label {
-  font-size: 11px;
+  font-size: var(--sidebar-group-font-size);
   font-weight: 600;
   letter-spacing: 0.035em;
   color: var(--workspace-muted);
@@ -53,29 +55,6 @@
 
 .app-shell .preview-panel {
   border-inline-start: 1px solid var(--workspace-line);
-  background: var(--workspace-surface);
-}
-
-.app-shell .chat-layout-header--glass {
-  background: var(--workspace-surface) !important;
-  border-bottom-color: var(--workspace-line);
-}
-
-.app-shell .chat-layout-header {
-  padding-block: 10px;
-}
-
-.app-shell .chat-workspace-header__identity {
-  background: var(--bg-1);
-  padding: 3px 9px 3px 3px;
-}
-
-.app-shell .chat-workspace-header__title-button.arco-btn {
-  letter-spacing: -0.015em;
-}
-
-.app-shell .chat-layout-header .header-model-btn {
-  border-color: var(--workspace-line);
   background: var(--workspace-surface);
 }
 
@@ -107,14 +86,18 @@
   .app-shell .layout-sider-header {
     padding-block: 12px;
   }
-
-  .app-shell .chat-layout-header {
-    padding-block: 6px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .app-shell .sendbox-panel {
     transition: none;
   }
+}
+
+/* Cita identity: warm gold accents, independent of application primary actions. */
+:root {
+  --assistant-cita-accent: rgb(var(--orange-8));
+}
+body[arco-theme='dark'] {
+  --assistant-cita-accent: rgb(var(--orange-5));
 }

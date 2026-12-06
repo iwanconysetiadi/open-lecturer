@@ -7,21 +7,35 @@ export type WorkspaceHeaderProps = {
   icon?: React.ReactNode;
   context?: React.ReactNode;
   actions?: React.ReactNode;
+  /** Custom header content for conversation and file panel controls. */
+  children?: React.ReactNode;
+  className?: string;
 };
 
 /** Shared page chrome with consistent identity, context controls, and trailing actions. */
-export const WorkspaceHeader: React.FC<WorkspaceHeaderProps> = ({ title, icon, context, actions }) => (
-  <header className={styles.header} data-workspace-header>
-    <div className={styles.identity}>
-      {icon ? (
-        <span className={styles.headerIcon} aria-hidden='true'>
-          {icon}
-        </span>
-      ) : null}
-      <h1 className={styles.title}>{title}</h1>
-    </div>
-    {context ? <div className={styles.headerContext}>{context}</div> : null}
-    {actions ? <div className={styles.headerActions}>{actions}</div> : null}
+export const WorkspaceHeader: React.FC<WorkspaceHeaderProps> = ({
+  title,
+  icon,
+  context,
+  actions,
+  children,
+  className,
+}) => (
+  <header className={classNames(styles.header, className)} data-workspace-header>
+    {children ?? (
+      <>
+        <div className={styles.identity}>
+          {icon ? (
+            <span className={styles.headerIcon} aria-hidden='true'>
+              {icon}
+            </span>
+          ) : null}
+          <h1 className={styles.title}>{title}</h1>
+        </div>
+        {context ? <div className={styles.headerContext}>{context}</div> : null}
+        {actions ? <div className={styles.headerActions}>{actions}</div> : null}
+      </>
+    )}
   </header>
 );
 

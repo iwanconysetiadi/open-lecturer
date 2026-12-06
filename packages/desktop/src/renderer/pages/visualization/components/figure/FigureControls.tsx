@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { ipcBridge } from '@/common';
 import type { ScientificFigurePanel, ScientificFigureSpec } from '@/common/adapter/ipcBridge';
 import { ANNOTATIONS, arrangePanels, FIGURE_MODELS, THREE_DIMENSIONAL } from './figureCatalog';
+import styles from '../../ScientificDataStudio.module.css';
 
 type Props = {
   spec: ScientificFigureSpec;
@@ -71,8 +72,8 @@ const FigureControls: React.FC<Props> = ({ spec, active, columns, onChange, onAc
       spec.panels.map((p, i) => (i === active ? { ...p, ...value } : p))
     );
   const field = (label: string, control: React.ReactNode) => (
-    <div className='mb-9px'>
-      <div className='mb-3px text-11px text-t-secondary'>{text(label)}</div>
+    <div className={styles.figureField}>
+      <div className={styles.figureLabel}>{text(label)}</div>
       {control}
     </div>
   );
@@ -128,10 +129,7 @@ const FigureControls: React.FC<Props> = ({ spec, active, columns, onChange, onAc
   };
 
   return (
-    <aside
-      className='w-280px shrink-0 overflow-auto border-l border-border-2 bg-base p-12px'
-      aria-label={text('inspector')}
-    >
+    <aside className={styles.figureInspector} aria-label={text('inspector')}>
       <h3 className='mb-10px mt-0 text-13px font-600'>{text('inspector')}</h3>
       {field(
         'panel',
@@ -200,8 +198,12 @@ const FigureControls: React.FC<Props> = ({ spec, active, columns, onChange, onAc
               onChange={(title) => patch({ title })}
             />
           )}
-          {scalesAllowed ? choices('xScale', ['linear', 'log', 'symlog']) : null}
-          {scalesAllowed ? choices('yScale', ['linear', 'log', 'symlog']) : null}
+          {scalesAllowed ? (
+            <div className={styles.figureFieldPair}>
+              {choices('xScale', ['linear', 'log', 'symlog'])}
+              {choices('yScale', ['linear', 'log', 'symlog'])}
+            </div>
+          ) : null}
         </Collapse.Item>
         <Collapse.Item name='layout' header={text('layout')}>
           {field(
@@ -223,8 +225,10 @@ const FigureControls: React.FC<Props> = ({ spec, active, columns, onChange, onAc
               }}
             />
           )}
-          {numeric('rows', 1, 6)}
-          {numeric('columns', 1, 6)}
+          <div className={styles.figureFieldPair}>
+            {numeric('rows', 1, 6)}
+            {numeric('columns', 1, 6)}
+          </div>
           <div className='grid grid-cols-2 gap-7px'>
             {(['row', 'column', 'rowSpan', 'columnSpan'] as const).map((key) => (
               <React.Fragment key={key}>

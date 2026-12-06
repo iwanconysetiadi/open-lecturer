@@ -1,5 +1,8 @@
 import classNames from 'classnames';
 import React from 'react';
+import { Button } from '@arco-design/web-react';
+import { WorkspaceHeader } from '@renderer/components/workspace/WorkspaceShell';
+import { SettingsHeaderHostContext } from './SettingsPageHeader';
 import { useLayoutContext } from '@/renderer/hooks/context/LayoutContext';
 import {
   SettingsTabNavigateProvider,
@@ -15,6 +18,7 @@ import {
   Earth,
   Inbox,
   Info,
+  Help,
   Lightning,
   LinkCloud,
   Puzzle,
@@ -27,13 +31,13 @@ import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useExtI18n } from '@/renderer/hooks/system/useExtI18n';
 import { BUILTIN_TAB_IDS, LEGACY_ANCHOR_REMAP } from './SettingsSider';
-import './settings.css';
+import styles from './SettingsPageWrapper.module.css';
 
-interface SettingsPageWrapperProps {
+type SettingsPageWrapperProps = {
   children: React.ReactNode;
   className?: string;
   contentClassName?: string;
-}
+};
 
 type NavItem = { label: string; icon: React.ReactElement; path: string; id: string };
 
@@ -93,6 +97,12 @@ export function getBuiltinSettingsNavItems(isDesktop: boolean, t: TranslateFn): 
       path: 'archived',
     },
     about: { id: 'about', label: t('settings.about'), icon: <Info theme='outline' size='16' />, path: 'about' },
+    help: {
+      id: 'help',
+      label: t('settings.help.title'),
+      icon: <Help theme='outline' size='16' />,
+      path: 'help',
+    },
   };
 
   return BUILTIN_TAB_IDS.map((id) => builtinMap[id]);
@@ -104,6 +114,8 @@ const SettingsPageWrapper: React.FC<SettingsPageWrapperProps> = ({ children, cla
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const { t } = useTranslation();
+  const [headerHost, setHeaderHost] = React.useState<HTMLDivElement | null>(null);
+  const [hasCustomHeader, setHasCustomHeader] = React.useState(false);
   const isDesktop = isElectronDesktop();
 
   const extensionTabs = useExtensionSettingsTabs();
@@ -170,17 +182,15 @@ const SettingsPageWrapper: React.FC<SettingsPageWrapperProps> = ({ children, cla
     return result;
   }, [isDesktop, t, extensionTabs, resolveExtTabName]);
 
-  // Keep only horizontal padding on the scroll container — vertical padding is
-  // moved to the content layer below. A sticky header inside a scroll container
-  // with top padding would otherwise stick 32px down, letting content peek
-  // through the gap above it.
+  // The shared header sits outside the scrolling settings content.
   const containerClass = classNames(
-    'settings-page-wrapper w-full min-h-full box-border overflow-y-auto',
+    'settings-page-wrapper w-full min-h-0 flex-1 box-border overflow-y-auto',
     isMobile ? 'px-16px' : 'px-12px md:px-40px',
     className
   );
 
   const contentClass = classNames(
+    styles.content,
     'settings-page-content mx-auto w-full md:max-w-1024px py-14px md:py-32px',
     contentClassName
   );
@@ -192,34 +202,49 @@ const SettingsPageWrapper: React.FC<SettingsPageWrapperProps> = ({ children, cla
     [navigate]
   );
 
+  const activeItem = menuItems.find((item) => pathname.includes(`/settings/${item.path}`));
+  const headerContext = React.useMemo(
+    () => ({ host: headerHost, icon: activeItem?.icon, setHasCustomHeader }),
+    [headerHost, activeItem?.icon]
+  );
+
   return (
     <SettingsViewModeProvider value='page'>
       <SettingsTabNavigateProvider value={navigateToTab}>
-        <div className={containerClass}>
-          {isMobile && (
-            <div className='settings-mobile-top-nav'>
-              {menuItems.map((item) => {
-                const active = pathname.includes(`/settings/${item.path}`);
-                return (
-                  <button
-                    key={item.path}
-                    type='button'
-                    className={classNames('settings-mobile-top-nav__item', {
-                      'settings-mobile-top-nav__item--active': active,
-                    })}
-                    onClick={() => {
-                      void navigate(`/settings/${item.path}`, { replace: true });
-                    }}
-                  >
-                    <span className='settings-mobile-top-nav__icon'>{item.icon}</span>
-                    <span className='settings-mobile-top-nav__label'>{item.label}</span>
-                  </button>
-                );
-              })}
+        <SettingsHeaderHostContext.Provider value={headerContext}>
+          <div className={classNames(styles.page, 'flex h-full min-h-0 flex-col bg-1')}>
+            <div ref={setHeaderHost} className='shrink-0'>
+              {!hasCustomHeader && (
+                <WorkspaceHeader title={activeItem?.label ?? t('common.settings')} icon={activeItem?.icon} />
+              )}
             </div>
-          )}
-          <div className={contentClass}>{children}</div>
-        </div>
+            <div className={containerClass}>
+              {isMobile && (
+                <div className={styles.mobileNav}>
+                  {menuItems.map((item) => {
+                    const active = pathname.includes(`/settings/${item.path}`);
+                    return (
+                      <Button
+                        key={item.path}
+                        type='text'
+                        className={classNames(styles.mobileNavItem, {
+                          [styles.mobileNavItemActive]: active,
+                        })}
+                        onClick={() => {
+                          void navigate(`/settings/${item.path}`, { replace: true });
+                        }}
+                      >
+                        <span className={styles.mobileNavIcon}>{item.icon}</span>
+                        <span className={styles.mobileNavLabel}>{item.label}</span>
+                      </Button>
+                    );
+                  })}
+                </div>
+              )}
+              <div className={contentClass}>{children}</div>
+            </div>
+          </div>
+        </SettingsHeaderHostContext.Provider>
       </SettingsTabNavigateProvider>
     </SettingsViewModeProvider>
   );

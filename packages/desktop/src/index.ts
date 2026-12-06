@@ -881,6 +881,19 @@ const handleAppReady = async (): Promise<void> => {
     return;
   }
 
+  if (app.isPackaged) {
+    const bundledOfficeCliName = process.platform === 'win32' ? 'officecli.exe' : 'officecli';
+    const bundledOfficeCliPath = path.join(
+      process.resourcesPath,
+      'bundled-officecli',
+      `${process.platform}-${process.arch}`,
+      bundledOfficeCliName
+    );
+    if (!process.env.OPEN_LECTURER_OFFICECLI_BIN && fs.existsSync(bundledOfficeCliPath)) {
+      process.env.OPEN_LECTURER_OFFICECLI_BIN = bundledOfficeCliPath;
+    }
+  }
+
   /**
    * 启动单目标 CDP 通道，并把端口/口令写进自己的 env。
    *

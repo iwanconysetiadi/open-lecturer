@@ -9,6 +9,7 @@ import { WorkspaceHeader, WorkspaceShell } from '@renderer/components/workspace/
 import { useResizableSplit } from '@renderer/hooks/ui/useResizableSplit';
 import ProjectSourceBrowser from '@renderer/components/workspace/ProjectSourceBrowser';
 import type { ProjectSourceFile } from '@renderer/components/workspace/ProjectSourceBrowser';
+import WorkspaceOpenButton from '@renderer/pages/conversation/components/ChatLayout/WorkspaceOpenButton';
 import { projectFileRef } from '@/common/types/chatFile';
 import { useSidebarProjects } from '@renderer/hooks/workspace/useSidebarProjects';
 import {
@@ -62,12 +63,20 @@ const LatexStudio: React.FC = () => {
     storageKey: 'latex-assets-width',
   });
   const projectName = projects.find((project) => project.projectId === projectId)?.name;
-  const { data: projectDetail } = useSWR(projectId ? ['latex-project', projectId] : null, () =>
+  const {
+    data: projectDetail,
+    error: projectDetailError,
+  } = useSWR(projectId ? ['latex-project', projectId] : null, () =>
     ipcBridge.project.get.invoke({ project_id: projectId! })
   );
   const roots = projectDetail?.explorer?.entries.filter((entry) => entry.runtime_status === 'available') ?? [];
+  const projectWorkspaceRoot =
+    roots.find((root) => root.pe_id === projectDetail?.explorer.workspace_pe_id) ?? roots[0];
   const rootsKey = roots.map((root) => `${root.pe_id}:${root.display_path}`).join('|');
-  const { data: projectFiles = [] } = useSWR<ProjectSourceFile[]>(
+  const {
+    data: projectFiles = [],
+    error: projectFilesError,
+  } = useSWR<ProjectSourceFile[]>(
     projectId && roots.length > 0 ? ['latex-project-tex-files', projectId, rootsKey] : null,
     async () =>
       (
@@ -326,6 +335,9 @@ const LatexStudio: React.FC = () => {
                   setError(null);
                 }}
               />
+              {projectWorkspaceRoot ? (
+                <WorkspaceOpenButton workspacePath={projectWorkspaceRoot.display_path} isTemporary={false} />
+              ) : null}
               <Tooltip content={t('studio.latex.assets.title')}>
                 <Button
                   type='text'
@@ -352,6 +364,12 @@ const LatexStudio: React.FC = () => {
       }
     >
       <div className='flex h-full min-h-0 flex-col'>
+        {projectId && (projectDetailError || projectFilesError) ? (
+          <Alert className='mx-12px mt-8px' type='error' content={t('studio.sources.loadFailed')} />
+        ) : null}
+        {projectId && projectDetail && roots.length === 0 ? (
+          <Alert className='mx-12px mt-8px' type='warning' content={t('studio.sources.unavailableRoots')} />
+        ) : null}
         <div className={styles.toolbar}>
           <div className={styles.contextControls}>
             <label className={`${styles.field} ${styles.projectField}`}>

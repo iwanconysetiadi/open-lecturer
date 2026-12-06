@@ -1605,7 +1605,8 @@
       "book": "Books",
       "paper": "Papers",
       "slides": "Slides",
-      "report": "Reports"
+      "report": "Reports",
+      "others": "Others"
     },
     "priorityHint": "Teams use your explicit requirements or the existing project template first, then the configured default for that output type. Template files remain in their original location.",
     "saved": "Template settings saved.",
@@ -1626,5 +1627,53 @@
     "browse": "Choose template folder",
     "entrypoint": "Main file or style file",
     "existingHint": "Register existing templates rather than uploading them again. Includes, styles, assets and licenses are preserved. Teams check file access and dependencies before using a template; removing a registration does not delete its files."
+  },
+  "help": {
+    "title": "Ajuda",
+    "description": "Guias para cada página e recurso do Open Lecturer. Pesquise, navegue por área ou abra a página que você está lendo.",
+    "searchPlaceholder": "Pesquisar ajuda",
+    "all": "All",
+    "articleCount": "{{total}} articles",
+    "noResults": "No help article matches your search.",
+    "backToList": "All articles",
+    "openPage": "Open this page",
+    "stillStuck": "Still stuck? Note the page name and any error code before you report the issue.",
+    "limitationsNote": "Some capabilities are still partial. The Current limitations article lists the ones that affect daily work.",
+    "categories": {
+      "start": "Primeiros passos",
+      "workspaces": "Áreas de trabalho e projetos",
+      "studios": "Estúdios",
+      "references": "Referências e citações",
+      "collaboration": "Equipes e automação",
+      "settings": "Configurações",
+      "support": "Solução de problemas",
+      "tutorials": "Tutoriais"
+    },
+    "homeTitle": "Ajuda do Open Lecturer",
+    "overview": "Visão geral",
+    "onThisPage": "Nesta página",
+    "pageInfo": "Informações da página",
+    "categoryLabel": "Categoria",
+    "documentedPage": "Página documentada",
+    "copyLink": "Copiar link",
+    "linkCopied": "Link copiado",
+    "askNora": "Perguntar à Nora",
+    "askNoraPrompt": "Preciso de ajuda para usar o Open Lecturer. Explique esta página passo a passo:",
+    "searchResults": "Resultados para \"{{query}}\"",
+    "browseByArea": "Navegar por área",
+    "quickLinks": "Links rápidos",
+    "readArticle": "Ler artigo",
+    "jumpToArticle": "Ir para um artigo",
+    "previous": "Anterior",
+    "next": "Próximo",
+    "matchCount": "{{total}} resultados",
+    "hideNavigation": "Ocultar navegação",
+    "showNavigation": "Mostrar navegação",
+    "callouts": {
+      "note": "Nota",
+      "tip": "Dica",
+      "important": "Importante",
+      "warning": "Aviso"
+    }
   }
 }

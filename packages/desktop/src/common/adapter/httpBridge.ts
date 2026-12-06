@@ -285,6 +285,26 @@ export async function httpRequest<T>(
   return json as T;
 }
 
+/** Fetches a binary API response through the same backend/session path as JSON requests. */
+export async function httpBlobRequest(path: string): Promise<Blob> {
+  let response = await sendHttpRequest('GET', path, {});
+  if (response.status === 401 && !isAuthEndpoint(path)) {
+    const refreshed = await refreshSession();
+    if (refreshed) response = await sendHttpRequest('GET', path, {});
+  }
+  if (!response.ok) {
+    const rawText = await response.text().catch(() => '');
+    let errorBody: unknown;
+    try {
+      errorBody = JSON.parse(rawText);
+    } catch {
+      errorBody = rawText;
+    }
+    throw new BackendHttpError({ method: 'GET', path, status: response.status, body: errorBody });
+  }
+  return response.blob();
+}
+
 // ---------------------------------------------------------------------------
 // Provider factories (same shape as bridge.buildProvider)
 // ---------------------------------------------------------------------------

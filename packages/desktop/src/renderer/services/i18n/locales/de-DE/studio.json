@@ -86,6 +86,7 @@
   },
   "presentation": {
     "description": "Erstellen Sie ein Deck aus einer Gliederung, bearbeiten Sie Folien und Notizen, präsentieren Sie es und exportieren Sie als PDF.",
+    "noBeamerSlides": "Im slides-Ordner dieses Projekts wurden keine Beamer-.tex-Dateien gefunden.",
     "deckTitle": "Deck-Titel",
     "audience": "Zielgruppe",
     "slides": "Folien",

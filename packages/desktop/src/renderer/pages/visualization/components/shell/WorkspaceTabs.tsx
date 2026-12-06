@@ -27,23 +27,14 @@ const WorkspaceTabs: React.FC<WorkspaceTabsProps> = ({ activeTab, onChange }) =>
   return (
     <nav
       data-studio='tabs'
-      className='flex h-36px shrink-0 items-stretch gap-1px overflow-x-auto border-b border-border-2 bg-base px-8px'
+      className='flex shrink-0 items-stretch overflow-x-auto'
       role='tablist'
       aria-label={t('common.visualization.analysis.workspaceTabs')}
     >
       {STUDIO_TABS.map((tab) => {
         const active = tab === activeTab;
         return (
-          <Button
-            key={tab}
-            role='tab'
-            aria-selected={active}
-            type='text'
-            onClick={() => onChange(tab)}
-            className={`!h-36px !shrink-0 !rounded-0 !px-11px !text-13px !font-500 ${
-              active ? '!text-t-primary' : '!text-t-secondary hover:!text-t-primary'
-            }`}
-          >
+          <Button key={tab} role='tab' aria-selected={active} type='text' onClick={() => onChange(tab)}>
             {t(`common.visualization.analysis.tabs.${tab}`)}
           </Button>
         );

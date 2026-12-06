@@ -7,6 +7,7 @@
 .navItem {
   font-family: inherit;
   height: 32px;
+  min-height: calc(var(--sidebar-menu-font-size) * 1.5 + 10px);
   border-radius: 6px;
   color: var(--text-secondary);
   transition:
@@ -20,15 +21,15 @@
 }
 
 .navItem > span:last-child {
-  font-size: 13px;
+  font-size: var(--sidebar-menu-font-size);
   font-weight: 500;
 }
 
 .navLabel {
   font-family: inherit;
-  font-size: 13px;
+  font-size: var(--sidebar-menu-font-size);
   font-weight: 500;
-  line-height: 24px;
+  line-height: 1.5;
   color: inherit;
 }
 
@@ -48,7 +49,7 @@
   box-sizing: border-box;
   min-height: 30px;
   padding-block: 10px 4px;
-  font-size: 11px;
+  font-size: var(--sidebar-group-font-size);
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;

@@ -118,6 +118,7 @@ describe('template settings', () => {
   it('changes a category default through persisted backend preferences', async () => {
     mocks.preferences = {
       version: 1,
+      examplesSeeded: true,
       templates: [
         {
           id: 'a',
@@ -152,6 +153,7 @@ describe('template settings', () => {
   it('removing a registration updates metadata without deleting any files', async () => {
     mocks.preferences = {
       version: 1,
+      examplesSeeded: true,
       templates: [
         {
           id: 'a',
@@ -166,6 +168,6 @@ describe('template settings', () => {
     };
     render(<TemplateSettings />);
     fireEvent.click(screen.getByRole('button', { name: 'settings.templates.remove' }));
-    await waitFor(() => expect(mocks.save).toHaveBeenCalledWith({ version: 1, templates: [] }));
+    await waitFor(() => expect(mocks.save).toHaveBeenCalledWith({ version: 1, examplesSeeded: true, templates: [] }));
   });
 });

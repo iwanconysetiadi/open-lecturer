@@ -95,6 +95,18 @@
   "askOther": "기타",
   "askOtherPlaceholder": "답변을 입력하세요",
   "requestDetails": "요청 내용:",
+  "memory": {
+    "defaultAssistant": "Assistant",
+    "savedByAssistant": "Remembered by {{assistant}} - {{scope}}",
+    "savedTooltip": "{{assistant}} saved {{file}} in {{scope}} memory.",
+    "projectNamed": "Project: {{name}}",
+    "scope": {
+      "assistant": "This assistant",
+      "project": "Project",
+      "team": "Team",
+      "user": "All assistants"
+    }
+  },
   "delivery": {
     "pending": "읽지 않음"
   }

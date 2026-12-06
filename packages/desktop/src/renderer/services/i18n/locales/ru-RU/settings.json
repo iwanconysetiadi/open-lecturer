@@ -1616,7 +1616,8 @@
       "book": "Books",
       "paper": "Papers",
       "slides": "Slides",
-      "report": "Reports"
+      "report": "Reports",
+      "others": "Others"
     },
     "priorityHint": "Teams use your explicit requirements or the existing project template first, then the configured default for that output type. Template files remain in their original location.",
     "saved": "Template settings saved.",
@@ -1637,5 +1638,53 @@
     "browse": "Choose template folder",
     "entrypoint": "Main file or style file",
     "existingHint": "Register existing templates rather than uploading them again. Includes, styles, assets and licenses are preserved. Teams check file access and dependencies before using a template; removing a registration does not delete its files."
+  },
+  "help": {
+    "title": "Справка",
+    "description": "Руководства по каждой странице и функции Open Lecturer. Ищите, просматривайте по разделам или открывайте страницу, о которой читаете.",
+    "searchPlaceholder": "Поиск по справке",
+    "all": "All",
+    "articleCount": "{{total}} articles",
+    "noResults": "No help article matches your search.",
+    "backToList": "All articles",
+    "openPage": "Open this page",
+    "stillStuck": "Still stuck? Note the page name and any error code before you report the issue.",
+    "limitationsNote": "Some capabilities are still partial. The Current limitations article lists the ones that affect daily work.",
+    "categories": {
+      "start": "Начало работы",
+      "workspaces": "Рабочие пространства и проекты",
+      "studios": "Студии",
+      "references": "Ссылки и цитирование",
+      "collaboration": "Команды и автоматизация",
+      "settings": "Настройки",
+      "support": "Устранение неполадок",
+      "tutorials": "Руководства"
+    },
+    "homeTitle": "Справка Open Lecturer",
+    "overview": "Обзор",
+    "onThisPage": "На этой странице",
+    "pageInfo": "Информация о странице",
+    "categoryLabel": "Категория",
+    "documentedPage": "Документируемая страница",
+    "copyLink": "Копировать ссылку",
+    "linkCopied": "Ссылка скопирована",
+    "askNora": "Спросить Нору",
+    "askNoraPrompt": "Мне нужна помощь в использовании Open Lecturer. Объясни эту страницу шаг за шагом:",
+    "searchResults": "Результаты по запросу «{{query}}»",
+    "browseByArea": "Просмотр по разделам",
+    "quickLinks": "Быстрые ссылки",
+    "readArticle": "Читать статью",
+    "jumpToArticle": "Перейти к статье",
+    "previous": "Назад",
+    "next": "Далее",
+    "matchCount": "{{total}} совпадений",
+    "hideNavigation": "Скрыть навигацию",
+    "showNavigation": "Показать навигацию",
+    "callouts": {
+      "note": "Примечание",
+      "tip": "Совет",
+      "important": "Важно",
+      "warning": "Предупреждение"
+    }
   }
 }

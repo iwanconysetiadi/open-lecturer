@@ -38,6 +38,7 @@ const BUILTIN_CHROME_DEVTOOLS_NAME = 'chrome-devtools';
  * happens in the side preview panel where the user can watch it.
  */
 const BUILTIN_BROWSER_SCRIPT = 'builtin-mcp-browser';
+const BUILTIN_ZOTERO_MCP_NAME = 'open-lecturer-zotero';
 
 const LEGACY_BACKEND_CLIENT_PREFERENCE_KEYS = [
   'assistants',
@@ -200,6 +201,25 @@ function buildBuiltinBrowserServer(): McpImportServer {
   };
 }
 
+function buildBuiltinZoteroServer(): McpImportServer {
+  const scriptPath = getBuiltinMcpScriptPath('builtin-mcp-zotero');
+  const serverConfig = { command: 'node', args: [scriptPath] };
+
+  return {
+    name: BUILTIN_ZOTERO_MCP_NAME,
+    description:
+      'Read-only access to the local Zotero desktop library: search references, inspect metadata and collections, export BibTeX, and list attachment metadata.',
+    enabled: true,
+    builtin: true,
+    transport: {
+      type: 'stdio',
+      command: serverConfig.command,
+      args: serverConfig.args,
+    },
+    original_json: JSON.stringify({ mcpServers: { [BUILTIN_ZOTERO_MCP_NAME]: serverConfig } }, null, 2),
+  };
+}
+
 function buildDefaultMcpServers(): McpImportServer[] {
   const chromeConfig = {
     command: 'npx',
@@ -220,6 +240,7 @@ function buildDefaultMcpServers(): McpImportServer[] {
       original_json: JSON.stringify({ mcpServers: { [BUILTIN_CHROME_DEVTOOLS_NAME]: chromeConfig } }, null, 2),
     },
     buildBuiltinBrowserServer(),
+    buildBuiltinZoteroServer(),
   ];
 }
 

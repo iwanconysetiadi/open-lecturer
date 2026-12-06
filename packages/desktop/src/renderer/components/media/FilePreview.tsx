@@ -10,7 +10,7 @@ import { useTranslation } from 'react-i18next';
 import { formatByteSize } from '@/renderer/services/i18n/format';
 import { getFileExtension } from '@/renderer/services/FileService';
 import { ipcBridge } from '@/common';
-import { Image, Tooltip } from '@arco-design/web-react';
+import { Button, Image, Tooltip } from '@arco-design/web-react';
 import fileIcon from '@/renderer/assets/icons/file-icon.svg';
 
 const IMAGE_EXTS = new Set(['.jpg', '.jpeg', '.png', '.gif', '.bmp', '.webp', '.svg']);
@@ -46,7 +46,7 @@ const FilePreview: React.FC<FilePreviewProps> = ({ path, onRemove, readonly = fa
   // Extract filename directly from path without cleaning timestamp suffix
   const file_name = path.split(/[\\/]/).pop() || '';
   const fileExt = getFileExtension(path).toUpperCase().replace('.', '');
-  const { i18n } = useTranslation();
+  const { i18n, t } = useTranslation();
   const [imageUrl, setImageUrl] = useState<string>('');
   const [fileSize, setFileSize] = useState<string>('');
 
@@ -102,64 +102,63 @@ const FilePreview: React.FC<FilePreviewProps> = ({ path, onRemove, readonly = fa
     return undefined;
   }, [isImage, path]);
 
-  const handleRemove = (e: React.MouseEvent) => {
+  const handleRemove = (e: Event) => {
     e.stopPropagation();
     onRemove();
   };
+
+  const removeButton = !readonly && (
+    <Button
+      htmlType='button'
+      size='mini'
+      shape='circle'
+      icon={<Close theme='outline' size='12' />}
+      aria-label={t('common.remove')}
+      title={t('common.remove')}
+      className='absolute -top-6px -end-6px z-10 !flex !h-24px !w-24px !items-center !justify-center !border !border-solid !b-color-border-2 !bg-bg-1 !text-t-secondary !shadow-md hover:!text-t-primary'
+      onClick={handleRemove}
+    />
+  );
 
   const withHint = (chip: React.ReactElement) => (hint ? <Tooltip content={hint}>{chip}</Tooltip> : chip);
 
   if (isImage) {
     return withHint(
-      <div className='relative inline-block'>
-        <div className='rd-8px overflow-hidden border-1 border-solid b-color-border-2'>
+      <div className='group relative inline-flex w-96px shrink-0 flex-col gap-5px'>
+        <div className='flex h-72px items-center justify-center overflow-hidden rd-10px border-1 border-solid b-color-border-2 bg-bg-2 transition-shadow group-hover:shadow-sm'>
           <Image
             src={imageUrl}
             alt={file_name}
-            width={60}
-            height={60}
-            className='object-cover cursor-pointer'
-            style={{ display: imageUrl ? 'block' : 'none' }}
+            width={94}
+            height={70}
+            className='h-full w-full cursor-pointer object-cover'
+            style={{ display: imageUrl ? 'block' : 'none', objectFit: 'cover' }}
             preview={Boolean(imageUrl)}
           />
-          {!imageUrl && <div className='w-60px h-60px bg-bg-3'></div>}
+          {!imageUrl && <div className='h-full w-full animate-pulse bg-bg-3' aria-hidden='true' />}
         </div>
-        {!readonly && (
-          <div
-            className='absolute -top-4px -end-4px w-16px h-16px rd-50% bg-white dark:bg-gray-700 cursor-pointer flex items-center justify-center shadow-md hover:shadow-lg transition-all z-10 border-1 border-solid border-gray-200 dark:border-gray-600'
-            onClick={handleRemove}
-          >
-            <Close theme='filled' size='10' fill='var(--text-secondary)' />
-          </div>
-        )}
+        <span className='truncate px-1px text-11px leading-14px text-t-secondary' title={file_name}>
+          {file_name}
+        </span>
+        {removeButton}
       </div>
     );
   }
 
   return withHint(
-    <div className='relative inline-block mb-10px'>
-      <div
-        className='h-60px flex items-center gap-12px px-12px rd-8px bg-bg-2 border border-solid'
-        style={{ borderColor: 'var(--border-base)', boxShadow: '0 0 0 1px rgba(0,0,0,0.02)' }}
-      >
-        <div className='w-40px h-40px rd-8px flex items-center justify-center flex-shrink-0'>
-          <img className='w-full h-full object-contain' src={fileIcon} alt='File Icon' />
-        </div>
-        <div className='flex flex-col gap-2px min-w-0'>
-          <span className='text-14px text-t-primary max-w-150px truncate'>{file_name}</span>
-          <span className='text-12px text-t-secondary'>
-            {fileExt}: {fileSize || '...'}
-          </span>
-        </div>
+    <div className='group relative inline-flex h-72px w-240px shrink-0 items-center gap-10px rd-10px border-1 border-solid b-color-border-2 bg-bg-1 px-10px transition-shadow hover:shadow-sm'>
+      <div className='flex h-44px w-44px shrink-0 items-center justify-center rd-8px bg-bg-2 p-8px'>
+        <img className='h-full w-full object-contain' src={fileIcon} alt='' />
       </div>
-      {!readonly && (
-        <div
-          className='absolute -top-4px -end-4px w-16px h-16px rd-50% bg-white dark:bg-gray-700 cursor-pointer flex items-center justify-center shadow-md hover:shadow-lg transition-all z-10 border-1 border-solid border-gray-200 dark:border-gray-600'
-          onClick={handleRemove}
-        >
-          <Close theme='filled' size='10' fill='var(--text-secondary)' />
-        </div>
-      )}
+      <div className='flex min-w-0 flex-1 flex-col gap-3px'>
+        <span className='truncate text-13px font-500 text-t-primary' title={file_name}>
+          {file_name}
+        </span>
+        <span className='text-11px leading-15px text-t-secondary'>
+          {fileExt || t('common.file')} <span aria-hidden='true'>·</span> {fileSize || '…'}
+        </span>
+      </div>
+      {removeButton}
     </div>
   );
 };

@@ -13,7 +13,7 @@ import { useLayoutContext } from '@/renderer/hooks/context/LayoutContext';
 import { useLocalFilePreview } from '@/renderer/pages/conversation/Preview/hooks/useLocalFilePreview';
 import { iconColors } from '@/renderer/styles/colors';
 import { Alert, Message, Tooltip } from '@arco-design/web-react';
-import { Copy } from '@icon-park/react';
+import { CheckOne, Copy } from '@icon-park/react';
 import classNames from 'classnames';
 import React, { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -97,13 +97,14 @@ const useFormatContent = (content: string) => {
 
 const MessageText: React.FC<{
   message: IMessageText;
+  savedMemory?: { path: string; scope: 'assistant' | 'project' | 'team' | 'user' };
   showCopyRow?: boolean;
   isLastMessage?: boolean;
   hasForkAnchor?: boolean;
   /** All text segments of this message's turn, in order — the copy button
    * copies the whole reply, not just the segment it happens to sit on. */
   turnTexts?: string[];
-}> = ({ message, showCopyRow = true, isLastMessage = false, hasForkAnchor = false, turnTexts }) => {
+}> = ({ message, savedMemory, showCopyRow = true, isLastMessage = false, hasForkAnchor = false, turnTexts }) => {
   const logos = useAgentLogos();
   // Filter think tags from content before rendering
   // 在渲染前过滤 think 标签
@@ -123,6 +124,7 @@ const MessageText: React.FC<{
   }, [message.content.content]);
 
   const { t } = useTranslation();
+  const conversationContext = useConversationContextSafe();
   const [showCopyAlert, setShowCopyAlert] = useState(false);
   const isUserMessage = message.position === 'right';
   // Delivered-but-not-yet-consumed marker for messages sent mid-turn to a
@@ -130,6 +132,34 @@ const MessageText: React.FC<{
   // server (it's rendered); this only answers "has the agent picked it up
   // yet" — an IM delivered/read style badge, never a ghost/dashed bubble.
   const isPendingDelivery = isUserMessage && message.status === 'pending';
+  const assistantName =
+    message.content.senderName ||
+    conversationContext?.agentName ||
+    t('messages.memory.defaultAssistant');
+  const memoryScopeKey =
+    savedMemory?.scope === 'assistant'
+      ? 'messages.memory.scope.assistant'
+      : savedMemory?.scope === 'project'
+        ? 'messages.memory.scope.project'
+        : savedMemory?.scope === 'team'
+          ? 'messages.memory.scope.team'
+          : savedMemory
+            ? 'messages.memory.scope.user'
+            : undefined;
+  const workspaceName = conversationContext?.workspace
+    ?.replace(/[\\/]+$/, '')
+    .split(/[\\/]/)
+    .pop();
+  const memoryScope = memoryScopeKey
+    ? savedMemory?.scope === 'project'
+      ? workspaceName || t('messages.memory.scope.project')
+      : t(memoryScopeKey)
+    : '';
+  const memoryTooltipScope =
+    savedMemory?.scope === 'project'
+      ? t('messages.memory.projectNamed', { name: memoryScope })
+      : memoryScope;
+  const memoryFileName = savedMemory?.path.split('/').pop() ?? '';
   const isTeammateMessage = message.position === 'left' && message.content.teammateMessage === true;
   const senderName = message.content.senderName;
   const senderAgentType = message.content.senderAgentType;
@@ -164,7 +194,6 @@ const MessageText: React.FC<{
     : visibleText;
   const { data, json } = useFormatContent(renderedText);
   const shouldRenderPlainText = isUserMessage || Boolean(contextResetNotice);
-  const conversationContext = useConversationContextSafe();
   const forkConversation = useForkConversation(conversationContext?.conversation_id);
   const layout = useLayoutContext();
   const isMobile = layout?.isMobile ?? false;
@@ -345,6 +374,24 @@ const MessageText: React.FC<{
             </div>
           )}
         </div>
+        {savedMemory && !isUserMessage && (
+          <Tooltip
+            content={t('messages.memory.savedTooltip', {
+              assistant: assistantName,
+              file: memoryFileName,
+              scope: memoryTooltipScope,
+            })}
+          >
+            <span
+              className='mt-5px inline-flex w-fit items-center gap-4px rounded-999px border px-7px py-2px text-11px text-t-secondary'
+              style={{ borderColor: 'var(--color-success-light-3)', background: 'var(--color-success-light-1)' }}
+              data-testid='memory-saved-badge'
+            >
+              <CheckOne size='12' fill='var(--color-success-6)' />
+              {t('messages.memory.savedByAssistant', { assistant: assistantName, scope: memoryScope })}
+            </span>
+          </Tooltip>
+        )}
         {isPendingDelivery && (
           <div className='text-12px text-t-secondary mt-4px select-none' data-testid='message-status-badge'>
             {t('messages.delivery.pending', { defaultValue: 'Unread' })}

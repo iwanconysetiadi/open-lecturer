@@ -184,14 +184,15 @@
   },
   "templates": {
     "title": "Templates",
-    "description": "Kelola template yang sudah ada dan default untuk buku, paper, slide, serta laporan.",
+    "description": "Kelola template yang sudah ada dan default untuk buku, paper, slide, laporan, serta dokumen lain.",
     "add": "Tambah template",
     "all": "Semua template",
     "categories": {
       "book": "Buku",
       "paper": "Paper",
       "slides": "Slide",
-      "report": "Laporan"
+      "report": "Laporan",
+      "others": "Lainnya"
     },
     "priorityHint": "Teams mengutamakan instruksi Anda atau template project yang sudah ada, lalu default untuk jenis output tersebut. File template tetap berada di lokasi asal.",
     "saved": "Pengaturan template disimpan.",
@@ -212,5 +213,53 @@
     "browse": "Pilih folder template",
     "entrypoint": "File utama atau file style",
     "existingHint": "Daftarkan template yang sudah ada tanpa mengunggah ulang. Include, style, aset, dan lisensi dipertahankan. Teams memeriksa akses file dan dependensi sebelum memakai template; menghapus pendaftaran tidak menghapus file aslinya."
+  },
+  "help": {
+    "title": "Bantuan",
+    "description": "Panduan untuk setiap halaman dan fitur di Open Lecturer. Cari, jelajahi per area, atau buka halaman yang sedang Anda baca.",
+    "searchPlaceholder": "Cari artikel, pengaturan, fitur...",
+    "all": "Semua",
+    "articleCount": "{{total}} artikel",
+    "noResults": "Tidak ada artikel bantuan yang cocok dengan pencarian Anda.",
+    "backToList": "Semua artikel",
+    "openPage": "Buka halaman ini",
+    "stillStuck": "Masih bingung? Catat nama halaman dan kode error sebelum melaporkan masalah.",
+    "limitationsNote": "Beberapa kemampuan masih parsial. Artikel Keterbatasan saat ini mencantumkan yang memengaruhi pekerjaan harian.",
+    "categories": {
+      "start": "Memulai",
+      "workspaces": "Ruang kerja dan proyek",
+      "studios": "Studio",
+      "references": "Referensi dan sitasi",
+      "collaboration": "Tim dan otomasi",
+      "settings": "Pengaturan",
+      "support": "Pemecahan masalah",
+      "tutorials": "Tutorial"
+    },
+    "homeTitle": "Bantuan Open Lecturer",
+    "overview": "Ringkasan",
+    "onThisPage": "Di halaman ini",
+    "pageInfo": "Info halaman",
+    "categoryLabel": "Kategori",
+    "documentedPage": "Halaman terkait",
+    "copyLink": "Salin tautan",
+    "linkCopied": "Tautan disalin",
+    "askNora": "Tanya Nora",
+    "askNoraPrompt": "Saya butuh bantuan memakai Open Lecturer. Jelaskan halaman ini langkah demi langkah:",
+    "searchResults": "Hasil untuk \"{{query}}\"",
+    "browseByArea": "Jelajahi per area",
+    "quickLinks": "Tautan cepat",
+    "readArticle": "Baca artikel",
+    "jumpToArticle": "Pilih artikel",
+    "previous": "Sebelumnya",
+    "next": "Berikutnya",
+    "matchCount": "{{total}} hasil",
+    "hideNavigation": "Sembunyikan navigasi",
+    "showNavigation": "Tampilkan navigasi",
+    "callouts": {
+      "note": "Catatan",
+      "tip": "Tips",
+      "important": "Penting",
+      "warning": "Peringatan"
+    }
   }
 }

@@ -86,6 +86,7 @@
   },
   "presentation": {
     "description": "Crea una presentación a partir de un esquema, edita diapositivas y notas, preséntala y exporta a PDF.",
+    "noBeamerSlides": "No se encontraron archivos Beamer .tex en la carpeta slides de este proyecto.",
     "deckTitle": "Título de la presentación",
     "audience": "Audiencia",
     "slides": "Diapositivas",

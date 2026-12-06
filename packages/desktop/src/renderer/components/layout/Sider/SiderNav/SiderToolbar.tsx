@@ -77,7 +77,7 @@ const SiderToolbar: React.FC<SiderToolbarProps> = ({
               style={{ lineHeight: 0 }}
             />
           </span>
-          <span className='collapsed-hidden text-t-primary text-14px font-600 leading-24px'>
+          <span className={classNames(styles.navLabel, 'collapsed-hidden text-t-primary')}>
             {t('conversation.welcome.newConversation')}
           </span>
         </div>

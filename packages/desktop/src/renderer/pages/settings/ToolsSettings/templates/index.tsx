@@ -13,7 +13,7 @@ import {
   Tag,
 } from '@arco-design/web-react';
 import { Delete, Edit, FolderOpen, Plus } from '@icon-park/react';
-import React, { useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import useSWR from 'swr';
 import { ipcBridge } from '@/common';
@@ -21,9 +21,14 @@ import type { AuthoringTemplate, AuthoringTemplatePreferences } from '@/common/a
 import SettingsPageWrapper from '../../components/SettingsPageWrapper';
 import SettingsPageHeader from '../../components/SettingsPageHeader';
 import { useAuth } from '@renderer/hooks/context/AuthContext';
-import { DEFAULT_TEMPLATE_PREFERENCES, saveTemplate, setDefaultTemplate } from './templatePreferences';
+import {
+  DEFAULT_TEMPLATE_PREFERENCES,
+  mergeExampleTemplates,
+  saveTemplate,
+  setDefaultTemplate,
+} from './templatePreferences';
 
-const CATEGORIES = ['book', 'paper', 'slides', 'report'] as const;
+const CATEGORIES = ['book', 'paper', 'slides', 'report', 'others'] as const;
 
 /** Manage references to existing templates in user-scoped backend preferences. */
 export default function TemplateSettings() {
@@ -32,7 +37,19 @@ export default function TemplateSettings() {
   const { data, error, isLoading, mutate } = useSWR(user?.id ? ['authoring/templates', user.id] : null, () =>
     ipcBridge.authoring.getTemplates.invoke()
   );
-  const preferences = data ?? DEFAULT_TEMPLATE_PREFERENCES;
+  const preferences = useMemo(() => (data ? mergeExampleTemplates(data) : DEFAULT_TEMPLATE_PREFERENCES), [data]);
+  const seedingExamples = useRef(false);
+  useEffect(() => {
+    if (!data || data.examplesSeeded || seedingExamples.current) return;
+    seedingExamples.current = true;
+    const merged = mergeExampleTemplates(data);
+    ipcBridge.authoring.setTemplates
+      .invoke(merged)
+      .then(() => mutate(merged, false))
+      .catch(() => {
+        seedingExamples.current = false;
+      });
+  }, [data, mutate]);
   const [editing, setEditing] = useState<AuthoringTemplate | null>(null);
   const [saving, setSaving] = useState(false);
   const [category, setCategory] = useState<string>('all');
@@ -180,7 +197,7 @@ export default function TemplateSettings() {
                         aria-label={t('settings.templates.remove')}
                         onClick={() => {
                           void persist({
-                            version: 1,
+                            ...preferences,
                             templates: preferences.templates.filter((item) => item.id !== template.id),
                           });
                         }}

@@ -86,6 +86,7 @@
   },
   "presentation": {
     "description": "從大綱建立簡報，編輯投影片和備註，進行簡報並匯出 PDF。",
+    "noBeamerSlides": "???? slides ??????? Beamer .tex ???",
     "deckTitle": "簡報標題",
     "audience": "受眾",
     "slides": "投影片",

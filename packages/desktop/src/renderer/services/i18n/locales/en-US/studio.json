@@ -86,6 +86,7 @@
   },
   "presentation": {
     "description": "Build a deck from an outline, edit slides and notes, present it, and export a PDF.",
+    "noBeamerSlides": "No Beamer .tex files found inside this project slides folder.",
     "deckTitle": "Deck title",
     "audience": "Audience",
     "slides": "Slides",

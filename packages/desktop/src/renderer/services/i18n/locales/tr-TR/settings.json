@@ -1602,7 +1602,8 @@
       "book": "Books",
       "paper": "Papers",
       "slides": "Slides",
-      "report": "Reports"
+      "report": "Reports",
+      "others": "Others"
     },
     "priorityHint": "Teams use your explicit requirements or the existing project template first, then the configured default for that output type. Template files remain in their original location.",
     "saved": "Template settings saved.",
@@ -1623,5 +1624,53 @@
     "browse": "Choose template folder",
     "entrypoint": "Main file or style file",
     "existingHint": "Register existing templates rather than uploading them again. Includes, styles, assets and licenses are preserved. Teams check file access and dependencies before using a template; removing a registration does not delete its files."
+  },
+  "help": {
+    "title": "Yardım",
+    "description": "Open Lecturer içindeki her sayfa ve özellik için kılavuzlar. Arayın, alana göre göz atın veya okuduğunuz sayfayı açın.",
+    "searchPlaceholder": "Yardımda ara",
+    "all": "All",
+    "articleCount": "{{total}} articles",
+    "noResults": "No help article matches your search.",
+    "backToList": "All articles",
+    "openPage": "Open this page",
+    "stillStuck": "Still stuck? Note the page name and any error code before you report the issue.",
+    "limitationsNote": "Some capabilities are still partial. The Current limitations article lists the ones that affect daily work.",
+    "categories": {
+      "start": "Başlangıç",
+      "workspaces": "Çalışma alanları ve projeler",
+      "studios": "Stüdyolar",
+      "references": "Kaynaklar ve atıflar",
+      "collaboration": "Ekipler ve otomasyon",
+      "settings": "Ayarlar",
+      "support": "Sorun giderme",
+      "tutorials": "Eğitimler"
+    },
+    "homeTitle": "Open Lecturer Yardım",
+    "overview": "Genel bakış",
+    "onThisPage": "Bu sayfada",
+    "pageInfo": "Sayfa bilgileri",
+    "categoryLabel": "Kategori",
+    "documentedPage": "Belgelenen sayfa",
+    "copyLink": "Bağlantıyı kopyala",
+    "linkCopied": "Bağlantı kopyalandı",
+    "askNora": "Nora'ya sor",
+    "askNoraPrompt": "Open Lecturer kullanımı için yardıma ihtiyacım var. Bu sayfayı adım adım açıkla:",
+    "searchResults": "\"{{query}}\" için sonuçlar",
+    "browseByArea": "Alana göre göz at",
+    "quickLinks": "Hızlı bağlantılar",
+    "readArticle": "Makaleyi oku",
+    "jumpToArticle": "Bir makaleye git",
+    "previous": "Önceki",
+    "next": "Sonraki",
+    "matchCount": "{{total}} eşleşme",
+    "hideNavigation": "Gezinmeyi gizle",
+    "showNavigation": "Gezinmeyi göster",
+    "callouts": {
+      "note": "Not",
+      "tip": "İpucu",
+      "important": "Önemli",
+      "warning": "Uyarı"
+    }
   }
 }

@@ -1597,14 +1597,15 @@
   },
   "templates": {
     "title": "Templates",
-    "description": "Manage existing document templates and defaults for books, papers, slides and reports.",
+    "description": "Manage existing document templates and defaults for books, papers, slides, reports and other documents.",
     "add": "Add template",
     "all": "All templates",
     "categories": {
       "book": "Books",
       "paper": "Papers",
       "slides": "Slides",
-      "report": "Reports"
+      "report": "Reports",
+      "others": "Others"
     },
     "priorityHint": "Teams use your explicit requirements or the existing project template first, then the configured default for that output type. Template files remain in their original location.",
     "saved": "Template settings saved.",
@@ -1625,5 +1626,53 @@
     "browse": "Choose template folder",
     "entrypoint": "Main file or style file",
     "existingHint": "Register existing templates rather than uploading them again. Includes, styles, assets and licenses are preserved. Teams check file access and dependencies before using a template; removing a registration does not delete its files."
+  },
+  "help": {
+    "title": "Help",
+    "description": "Guides for every page and feature in Open Lecturer. Search, browse by area, or open the page you are reading about.",
+    "searchPlaceholder": "Search articles, settings, features...",
+    "all": "All",
+    "articleCount": "{{total}} articles",
+    "noResults": "No help article matches your search.",
+    "backToList": "All articles",
+    "openPage": "Open this page",
+    "stillStuck": "Still stuck? Note the page name and any error code before you report the issue.",
+    "limitationsNote": "Some capabilities are still partial. The Current limitations article lists the ones that affect daily work.",
+    "categories": {
+      "start": "Getting started",
+      "workspaces": "Workspaces and projects",
+      "studios": "Studios",
+      "references": "References and citations",
+      "collaboration": "Teams and automation",
+      "settings": "Settings",
+      "support": "Troubleshooting",
+      "tutorials": "Tutorials"
+    },
+    "homeTitle": "Open Lecturer Help",
+    "overview": "Overview",
+    "onThisPage": "On this page",
+    "pageInfo": "Page info",
+    "categoryLabel": "Category",
+    "documentedPage": "Documented page",
+    "copyLink": "Copy link",
+    "linkCopied": "Link copied",
+    "askNora": "Ask Nora",
+    "askNoraPrompt": "I need help using Open Lecturer. Walk me through this page step by step:",
+    "searchResults": "Results for \"{{query}}\"",
+    "browseByArea": "Browse by area",
+    "quickLinks": "Quick links",
+    "readArticle": "Read article",
+    "jumpToArticle": "Jump to an article",
+    "previous": "Previous",
+    "next": "Next",
+    "matchCount": "{{total}} matches",
+    "hideNavigation": "Hide navigation",
+    "showNavigation": "Show navigation",
+    "callouts": {
+      "note": "Note",
+      "tip": "Tip",
+      "important": "Important",
+      "warning": "Warning"
+    }
   }
 }

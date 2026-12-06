@@ -1,4 +1,4 @@
-import { httpRequest } from '@/common/adapter/httpBridge';
+import { httpBlobRequest, httpRequest } from '@/common/adapter/httpBridge';
 
 export interface ZoteroStatus {
   connected: boolean;
@@ -50,7 +50,23 @@ export function getZoteroReferences(options: {
   if (options.collectionKey) params.set('collectionKey', options.collectionKey);
   if (typeof options.start === 'number') params.set('start', String(options.start));
   if (typeof options.limit === 'number') params.set('limit', String(options.limit));
-  return httpRequest<ZoteroReferencePage>('GET', `/api/zotero/references?${params.toString()}`);
+  return httpRequest<ZoteroReferencePage | ZoteroReference[]>('GET', `/api/zotero/references?${params.toString()}`).then(
+    (response): ZoteroReferencePage => {
+      // Older local core builds returned the page as a bare array. Accept that
+      // shape during renderer/core upgrades so References remains usable.
+      if (Array.isArray(response)) {
+        return {
+          items: response,
+          total: null,
+          start: options.start ?? 0,
+          limit: options.limit ?? response.length,
+        };
+      }
+
+      if (response && Array.isArray(response.items)) return response;
+      throw new Error('Invalid Zotero references response');
+    }
+  );
 }
 
 export function getZoteroBibtex(key: string) {
@@ -80,3 +96,6 @@ export const getZoteroAttachments = (itemKey: string) =>
 /** `null` means Zotero indexed no text for this attachment (for example a scanned PDF). */
 export const getZoteroFulltext = (attachmentKey: string) =>
   httpRequest<ZoteroFulltext | null>('GET', `/api/zotero/items/${encodeURIComponent(attachmentKey)}/fulltext`);
+
+export const getZoteroPdf = (attachmentKey: string) =>
+  httpBlobRequest(`/api/zotero/items/${encodeURIComponent(attachmentKey)}/file`);

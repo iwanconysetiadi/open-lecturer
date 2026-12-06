@@ -16,12 +16,14 @@ const runtimeDir = path.join(
 const localBuilds = [
   path.join(projectRoot, 'core', 'target', 'debug', binaryName),
   path.join(projectRoot, 'core', 'target', 'debug', binaryName.replace(/(\.exe)?$/, '-next$1')),
+  path.join(projectRoot, 'core', 'target', 'release', binaryName),
+  path.join(runtimeDir, binaryName),
 ]
   .filter(fs.existsSync)
   .toSorted((a, b) => fs.statSync(b).mtimeMs - fs.statSync(a).mtimeMs);
 const binary = process.env.OPEN_LECTURER_CORE_BIN
   ? path.resolve(projectRoot, process.env.OPEN_LECTURER_CORE_BIN)
-  : [...localBuilds, path.join(runtimeDir, binaryName)].find(fs.existsSync);
+  : localBuilds[0];
 
 for (const entry of ['out/main/index.js', 'out/preload/index.js', 'out/renderer/index.html']) {
   if (!fs.existsSync(path.join(projectRoot, entry))) {
@@ -43,6 +45,7 @@ if (!env.OPEN_LECTURER_BUNDLED_MANAGED_RESOURCES && fs.existsSync(managedResourc
 }
 
 console.log('Opening Open Lecturer local preview...');
+console.log(`Local backend: ${binary}`);
 const child = spawn(electronPath, [projectRoot, ...process.argv.slice(2)], {
   cwd: projectRoot,
   env,

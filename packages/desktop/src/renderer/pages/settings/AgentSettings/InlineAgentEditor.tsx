@@ -569,7 +569,7 @@ const InlineAgentEditor: React.FC<InlineAgentEditorProps> = ({ agent, onSave, on
                 onChange={handleJsonChange}
                 basicSetup={{ lineNumbers: true, foldGutter: true, dropCursor: false, allowMultipleSelections: false }}
                 style={{
-                  fontSize: '12px',
+                  fontSize: 'var(--code-font-size, 13px)',
                   border: jsonError ? '1px solid var(--danger)' : '1px solid var(--color-border-2)',
                   borderRadius: '10px',
                   overflow: 'hidden',

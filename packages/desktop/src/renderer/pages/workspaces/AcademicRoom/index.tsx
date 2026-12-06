@@ -37,6 +37,14 @@ type AcademicRoomProps = {
   actions?: (projectId: string | undefined) => React.ReactNode;
 };
 
+const statusColor = (status: string) => {
+  if (status === 'completed') return 'green';
+  if (status === 'failed' || status === 'blocked') return 'red';
+  if (status === 'running' || status === 'starting' || status === 'active') return 'arcoblue';
+  if (status === 'queued' || status === 'paused') return 'orange';
+  return 'gray';
+};
+
 /** A shared planning room backed by the existing activity maps and team creation flow. */
 const AcademicRoom: React.FC<AcademicRoomProps> = ({ kind, actions }) => {
   const { t, i18n } = useTranslation();
@@ -116,13 +124,17 @@ const AcademicRoom: React.FC<AcademicRoomProps> = ({ kind, actions }) => {
     const member = liveTeam?.assistants.find((candidate) => candidate.assistant_id === assistantId);
     const work = monitor.run?.slot_work?.find((candidate) => candidate.slot_id === member?.slot_id);
     const message = member ? monitor.lastMessages[member.slot_id] : undefined;
-    const task = member
-      ? tasks.find(
-          (item) =>
-            (item.owner === member.slot_id || item.owner === member.conversation_id) && item.status === 'in_progress'
-        )
-      : undefined;
-    const state = work?.state ?? member?.status;
+    const ownedTasks = member
+      ? tasks.filter((item) => item.owner === member.slot_id || item.owner === member.conversation_id)
+      : [];
+    const task = ownedTasks.find((item) => item.status === 'in_progress') ?? ownedTasks[0];
+    const taskState =
+      task?.status === 'in_progress'
+        ? 'running'
+        : task?.status === 'completed' || task?.status === 'blocked'
+          ? task.status
+          : undefined;
+    const state = work?.state && work.state !== 'idle' ? work.state : (taskState ?? member?.status);
     return {
       member,
       state,
@@ -157,10 +169,6 @@ const AcademicRoom: React.FC<AcademicRoomProps> = ({ kind, actions }) => {
     const assistant = assistants.find((candidate) => candidate.id === id);
     return (assistant?.description_i18n?.[locale] || assistant?.description || '').split(/[:\uFF1A]/, 1)[0];
   };
-  const skillsFor = (id: string) => [
-    ...new Set(activity.steps.filter((step) => step.assistantId === id).flatMap((step) => step.skills)),
-  ];
-  const selectedSkills = selected ? skillsFor(selected.id) : [];
   const unavailable = memberIds.some((id) => !assistants.some((assistant) => assistant.id === id));
   const activityTitle = t(`settings.skillsHub.activityMap.activities.${activity.id}`);
   const project = projects.find((candidate) => candidate.projectId === projectId);
@@ -417,23 +425,35 @@ const AcademicRoom: React.FC<AcademicRoomProps> = ({ kind, actions }) => {
                   </section>
                   {view === 'map' && (
                     <ol className={styles.stages}>
-                      {activity.steps.map((step, index) => (
-                        <li key={`${step.assistantId}:${index}`}>
-                          <Button type='text' onClick={() => setSelectedId(step.assistantId)} className={styles.stage}>
-                            <span className={styles.stageNumber}>{String(index + 1).padStart(2, '0')}</span>
-                            <span>
-                              <strong>{nameFor(step.assistantId)}</strong>
+                      {activity.steps.map((step, index) => {
+                        const status = teamId ? (workFor(step.assistantId).state ?? 'pending') : undefined;
+                        return (
+                          <li key={`${step.assistantId}:${index}`} data-status={status}>
+                            <Button
+                              type='text'
+                              onClick={() => setSelectedId(step.assistantId)}
+                              className={styles.stage}
+                            >
+                              <span className={styles.stageNumber}>{String(index + 1).padStart(2, '0')}</span>
                               <span>
-                                {step.skills.map((skill) => skill.replaceAll('-', ' ')).join(' \u00b7 ') ||
-                                  t('workspace.home.noraRole')}
+                                <strong>{nameFor(step.assistantId)}</strong>
+                                <span>
+                                  {step.skills.map((skill) => skill.replaceAll('-', ' ')).join(' \u00b7 ') ||
+                                    t('workspace.home.noraRole')}
+                                </span>
                               </span>
-                            </span>
-                            {step.approvalBefore && (
-                              <Tag size='small'>{t('settings.skillsHub.activityMap.approval')}</Tag>
-                            )}
-                          </Button>
-                        </li>
-                      ))}
+                              {step.approvalBefore && (
+                                <Tag size='small'>{t('settings.skillsHub.activityMap.approval')}</Tag>
+                              )}
+                              {status && (
+                                <Tag size='small' color={statusColor(status)}>
+                                  {t(`workspace.room.status.${status}`)}
+                                </Tag>
+                              )}
+                            </Button>
+                          </li>
+                        );
+                      })}
                     </ol>
                   )}
                 </div>
@@ -442,11 +462,7 @@ const AcademicRoom: React.FC<AcademicRoomProps> = ({ kind, actions }) => {
                     <span className={styles.eyebrow}>{t('workspace.room.responsibility')}</span>
                     <h2>{selected ? nameFor(selected.id) : t('workspace.room.crew')}</h2>
                   </div>
-                  <p>
-                    {selectedSkills.length
-                      ? selectedSkills.map((skill) => skill.replaceAll('-', ' ')).join(' \u00b7 ')
-                      : selected?.description_i18n?.[locale] || selected?.description}
-                  </p>
+                  <p>{selected ? selected.description_i18n?.[locale] || selected.description : ''}</p>
                 </section>
                 <section className={styles.outputs}>
                   <div>
@@ -506,6 +522,7 @@ const AcademicRoom: React.FC<AcademicRoomProps> = ({ kind, actions }) => {
             {teamId && (
               <RoomLivePanel
                 monitor={monitor}
+                activityTitle={activityTitle}
                 submittedBrief={submittedBrief}
                 submittedAt={submittedAt}
                 onOpen={() => navigate(`/team/${teamId}`)}

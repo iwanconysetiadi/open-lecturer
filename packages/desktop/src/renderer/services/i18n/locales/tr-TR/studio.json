@@ -86,6 +86,7 @@
   },
   "presentation": {
     "description": "Bir taslaktan sunum oluşturun, slaytları ve notları düzenleyin, sunun ve PDF olarak dışa aktarın.",
+    "noBeamerSlides": "Bu projenin slides klas?r?nde Beamer .tex dosyas? bulunamad?.",
     "deckTitle": "Sunum başlığı",
     "audience": "Hedef kitle",
     "slides": "Slaytlar",

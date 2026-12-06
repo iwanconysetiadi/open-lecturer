@@ -67,6 +67,7 @@ type IMessageVO =
     };
 type IArtifactVO = { type: 'artifact'; id: string; artifact: IConversationArtifact; created_at: number };
 type IProcessedItem = IMessageVO | IArtifactVO;
+type SavedMemory = { path: string; scope: 'assistant' | 'project' | 'team' | 'user' };
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -78,6 +79,49 @@ const isWriteFileResult = (value: unknown): value is WriteFileResult =>
   value.file_diff.length > 0 &&
   'file_name' in value &&
   typeof value.file_name === 'string';
+
+const memoryPathFromInput = (value: unknown): string | undefined => {
+  if (!isRecord(value)) return undefined;
+  const path = [value.file_path, value.path, value.file_name, value.filename].find(
+    (item): item is string => typeof item === 'string' && item.trim().length > 0
+  );
+  if (!path) return undefined;
+  const normalized = path.replace(/\\/g, '/');
+  if (!/(^|\/)memory\/[^/]+\.md$/i.test(normalized)) return undefined;
+  return normalized;
+};
+
+const memoryScopeForPath = (path: string): SavedMemory['scope'] =>
+  /(^|\/)teams?\//i.test(path)
+    ? 'team'
+    : /(^|\/)projects?\//i.test(path)
+      ? 'project'
+      : /(^|\/)users?\//i.test(path)
+        ? 'user'
+        : 'assistant';
+
+const savedMemoryFromMessage = (message: TMessage): SavedMemory | undefined => {
+  if (message.type === 'tool_call') {
+    const { name, args, status } = message.content;
+    if (status !== 'completed' || !/write|edit|save|replace/i.test(name)) return undefined;
+    const path = memoryPathFromInput(args);
+    if (path) return { path, scope: memoryScopeForPath(path) };
+  }
+  if (message.type === 'tool_group') {
+    for (const item of message.content) {
+      if (item.status !== 'Success' || !/write|edit|save|replace/i.test(item.name)) continue;
+      const path = memoryPathFromInput(item.confirmationDetails) ?? memoryPathFromInput({ path: item.description });
+      if (path) return { path, scope: memoryScopeForPath(path) };
+    }
+  }
+  if (message.type === 'acp_tool_call') {
+    const update = message.content.update;
+    if (update?.status !== 'completed' || !/write|edit|save/i.test(update.kind + ' ' + update.title)) return undefined;
+    const path = memoryPathFromInput(update.rawInput ?? (update as { raw_input?: unknown }).raw_input);
+    if (path) return { path, scope: memoryScopeForPath(path) };
+  }
+  return undefined;
+};
 
 type ConversationLocationState = {
   targetMessageId?: string;
@@ -202,6 +246,7 @@ const MessageItem: React.FC<{
   isLastMessage?: boolean;
   hasForkAnchor?: boolean;
   turnTexts?: string[];
+  savedMemory?: SavedMemory;
 }> = React.memo(
   HOC((props) => {
     const { message, highlighted, rowWidthClass } = props as {
@@ -236,6 +281,7 @@ const MessageItem: React.FC<{
       isLastMessage,
       hasForkAnchor,
       turnTexts,
+      savedMemory,
     }: {
       message: TMessage;
       highlighted?: boolean;
@@ -244,6 +290,7 @@ const MessageItem: React.FC<{
       isLastMessage?: boolean;
       hasForkAnchor?: boolean;
       turnTexts?: string[];
+      savedMemory?: SavedMemory;
     }) => {
       const { t } = useTranslation();
       switch (message.type) {
@@ -255,6 +302,7 @@ const MessageItem: React.FC<{
               isLastMessage={isLastMessage}
               hasForkAnchor={hasForkAnchor}
               turnTexts={turnTexts}
+              savedMemory={savedMemory}
             ></MessageText>
           );
         case 'tips':
@@ -299,6 +347,7 @@ const MessageItem: React.FC<{
     prev.showCopyRow === next.showCopyRow &&
     prev.isLastMessage === next.isLastMessage &&
     prev.hasForkAnchor === next.hasForkAnchor &&
+    prev.savedMemory?.path === next.savedMemory?.path &&
     // Compare by content: the map is rebuilt per render, so reference equality
     // would defeat the memo for the one row that carries the copy button.
     (prev.turnTexts === next.turnTexts ||
@@ -478,6 +527,27 @@ const MessageList: React.FC<{ className?: string; emptySlot?: React.ReactNode }>
     () => collectAiCopyRows(processedList as TurnCopyItem[], isProcessing),
     [processedList, isProcessing]
   );
+
+  const savedMemoryByMessageId = useMemo(() => {
+    const entries = new Map<string, SavedMemory>();
+    let pendingMemory: SavedMemory | undefined;
+    for (const message of list) {
+      if (message.position === 'right') {
+        pendingMemory = undefined;
+        continue;
+      }
+      const savedMemory = savedMemoryFromMessage(message);
+      if (savedMemory) {
+        pendingMemory = savedMemory;
+        continue;
+      }
+      if (pendingMemory && message.type === 'text' && message.position === 'left' && !message.hidden) {
+        entries.set(message.id, pendingMemory);
+        pendingMemory = undefined;
+      }
+    }
+    return entries;
+  }, [list]);
 
   // The last REAL message in the visible timeline (pseudo entries like
   // file/tool summaries don't count). HEAD-fork backends (claude/ACP) only
@@ -743,6 +813,7 @@ const MessageList: React.FC<{ className?: string; emptySlot?: React.ReactNode }>
         isLastMessage={message.id === lastMessageId}
         hasForkAnchor={forkAnchoredIds.has(message.id)}
         turnTexts={aiTurnTextsById.get(message.id)}
+        savedMemory={message.type === 'text' ? savedMemoryByMessageId.get(message.id) : undefined}
       ></MessageItem>
     );
   };

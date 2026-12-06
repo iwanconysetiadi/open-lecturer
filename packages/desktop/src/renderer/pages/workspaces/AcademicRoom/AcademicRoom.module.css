@@ -365,6 +365,20 @@
   font-size: 12px;
   color: var(--text-primary);
 }
+.stages li[data-status='running'] .stageNumber,
+.stages li[data-status='starting'] .stageNumber,
+.stages li[data-status='active'] .stageNumber {
+  font-weight: 700;
+  color: rgb(var(--primary-6));
+}
+.stages li[data-status='completed'] .stageNumber {
+  font-weight: 700;
+  color: var(--success);
+}
+.stages li[data-status='failed'] .stageNumber,
+.stages li[data-status='blocked'] .stageNumber {
+  color: var(--danger);
+}
 .map .seats {
   display: none;
 }

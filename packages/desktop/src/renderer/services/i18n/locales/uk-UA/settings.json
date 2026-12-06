@@ -1617,7 +1617,8 @@
       "book": "Books",
       "paper": "Papers",
       "slides": "Slides",
-      "report": "Reports"
+      "report": "Reports",
+      "others": "Others"
     },
     "priorityHint": "Teams use your explicit requirements or the existing project template first, then the configured default for that output type. Template files remain in their original location.",
     "saved": "Template settings saved.",
@@ -1638,5 +1639,53 @@
     "browse": "Choose template folder",
     "entrypoint": "Main file or style file",
     "existingHint": "Register existing templates rather than uploading them again. Includes, styles, assets and licenses are preserved. Teams check file access and dependencies before using a template; removing a registration does not delete its files."
+  },
+  "help": {
+    "title": "Довідка",
+    "description": "Посібники для кожної сторінки й функції Open Lecturer. Шукайте, переглядайте за розділами або відкривайте сторінку, про яку читаєте.",
+    "searchPlaceholder": "Пошук у довідці",
+    "all": "All",
+    "articleCount": "{{total}} articles",
+    "noResults": "No help article matches your search.",
+    "backToList": "All articles",
+    "openPage": "Open this page",
+    "stillStuck": "Still stuck? Note the page name and any error code before you report the issue.",
+    "limitationsNote": "Some capabilities are still partial. The Current limitations article lists the ones that affect daily work.",
+    "categories": {
+      "start": "Початок роботи",
+      "workspaces": "Робочі простори та проєкти",
+      "studios": "Студії",
+      "references": "Посилання та цитування",
+      "collaboration": "Команди й автоматизація",
+      "settings": "Налаштування",
+      "support": "Усунення несправностей",
+      "tutorials": "Керівництва"
+    },
+    "homeTitle": "Довідка Open Lecturer",
+    "overview": "Огляд",
+    "onThisPage": "На цій сторінці",
+    "pageInfo": "Інформація про сторінку",
+    "categoryLabel": "Категорія",
+    "documentedPage": "Документована сторінка",
+    "copyLink": "Копіювати посилання",
+    "linkCopied": "Посилання скопійовано",
+    "askNora": "Запитати Нору",
+    "askNoraPrompt": "Мені потрібна допомога з Open Lecturer. Поясни цю сторінку крок за кроком:",
+    "searchResults": "Результати за запитом «{{query}}»",
+    "browseByArea": "Перегляд за розділами",
+    "quickLinks": "Швидкі посилання",
+    "readArticle": "Читати статтю",
+    "jumpToArticle": "Перейти до статті",
+    "previous": "Назад",
+    "next": "Далі",
+    "matchCount": "{{total}} збігів",
+    "hideNavigation": "Приховати навігацію",
+    "showNavigation": "Показати навігацію",
+    "callouts": {
+      "note": "Примітка",
+      "tip": "Порада",
+      "important": "Важливо",
+      "warning": "Попередження"
+    }
   }
 }

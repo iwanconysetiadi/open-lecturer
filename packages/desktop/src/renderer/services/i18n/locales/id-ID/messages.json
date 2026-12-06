@@ -95,5 +95,17 @@
   "askOther": "Lainnya",
   "askOtherPlaceholder": "Ketik jawaban Anda",
   "requestDetails": "Detail permintaan:",
+  "memory": {
+    "defaultAssistant": "Asisten",
+    "savedByAssistant": "Diingat oleh {{assistant}} - {{scope}}",
+    "savedTooltip": "{{assistant}} menyimpan {{file}} di memory {{scope}}.",
+    "projectNamed": "Project {{name}}",
+    "scope": {
+      "assistant": "Asisten ini",
+      "project": "Project",
+      "team": "Tim",
+      "user": "Semua asisten"
+    }
+  },
   "delivery": { "pending": "Belum Dibaca" }
 }

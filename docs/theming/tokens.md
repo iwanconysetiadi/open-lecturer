@@ -23,6 +23,18 @@ below (driven by `appearance` → `data-theme`); decorative & user themes use `c
 
 A token written without an explicit dark value inherits whatever the base dark block defines; override both `:root` and `[data-theme='dark']` in `css` if a decorative theme needs distinct dark values.
 
+## Typography and scale
+
+Appearance → Fonts is the source of truth for typography. Settings and References
+use `--app-font-size` for primary text and controls; headings and supporting
+details derive their sizes from that value rather than fixed page-specific sizes.
+References Library, Ask, and Compare share this scale, including question pickers.
+Home and Settings sidebar menus share `--sidebar-menu-font-size` (Global + 1px);
+their group headings use `--sidebar-group-font-size` (Global).
+Chat content retains its Chat font settings, Markdown uses `--md-font-size`, and
+code uses `--code-font-size`. Keep their font family and weight settings intact.
+The Appearance scale control remains responsible for overall application zoom.
+
 ## Token catalogue / Token 清单
 
 ### Brand palette / 品牌色阶 (`--aou-*`)

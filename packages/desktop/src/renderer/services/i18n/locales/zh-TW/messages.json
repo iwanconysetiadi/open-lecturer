@@ -95,6 +95,18 @@
   "askOther": "其它",
   "askOtherPlaceholder": "輸入你的回答",
   "requestDetails": "請求內容：",
+  "memory": {
+    "defaultAssistant": "Assistant",
+    "savedByAssistant": "Remembered by {{assistant}} - {{scope}}",
+    "savedTooltip": "{{assistant}} saved {{file}} in {{scope}} memory.",
+    "projectNamed": "Project: {{name}}",
+    "scope": {
+      "assistant": "This assistant",
+      "project": "Project",
+      "team": "Team",
+      "user": "All assistants"
+    }
+  },
   "delivery": {
     "pending": "未讀"
   }

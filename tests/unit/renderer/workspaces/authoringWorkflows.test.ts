@@ -9,6 +9,8 @@ import {
 } from '@/renderer/pages/latex/documentModel';
 import { buildPaperOrchestraBrief } from '@/renderer/pages/team/workflows/paperOrchestra';
 import {
+  DEFAULT_TEMPLATE_PREFERENCES,
+  mergeExampleTemplates,
   saveTemplate,
   setDefaultTemplate,
 } from '@/renderer/pages/settings/ToolsSettings/templates/templatePreferences';
@@ -161,5 +163,52 @@ describe('template preferences', () => {
         .map((template) => template.id)
     ).toEqual(['paperB']);
     expect(next.templates.find((template) => template.id === 'paperA')?.isDefault).toBe(true);
+  });
+});
+
+describe('Example template registry', () => {
+  it('covers every category with at most one default per category', () => {
+    const categories = new Set(DEFAULT_TEMPLATE_PREFERENCES.templates.map((template) => template.category));
+    expect(categories).toEqual(new Set(['book', 'paper', 'slides', 'report', 'others']));
+    for (const category of ['book', 'paper', 'slides', 'report'] as const) {
+      expect(
+        DEFAULT_TEMPLATE_PREFERENCES.templates.filter(
+          (template) => template.category === category && template.isDefault
+        )
+      ).toHaveLength(1);
+    }
+  });
+
+  it('registers the local example collection by file entrypoint', () => {
+    const examples = DEFAULT_TEMPLATE_PREFERENCES.templates.filter((template) =>
+      template.id.startsWith('latex-example-')
+    );
+    expect(examples).toHaveLength(27);
+    expect(new Set(examples.map((template) => template.id)).size).toBe(27);
+    expect(new Set(examples.map((template) => template.entrypoint)).size).toBe(27);
+    expect(examples.every((template) => template.location === 'C:/Users/User/Downloads/templates')).toBe(true);
+  });
+
+  it('merges examples into saved preferences once without duplicating defaults', () => {
+    const saved: AuthoringTemplatePreferences = {
+      version: 1,
+      templates: [
+        {
+          id: 'my-paper',
+          name: 'My paper',
+          category: 'paper',
+          source: 'folder',
+          location: 'D:/Templates/Paper',
+          entrypoint: 'main.tex',
+          isDefault: true,
+        },
+      ],
+    };
+    const merged = mergeExampleTemplates(saved);
+    expect(merged.examplesSeeded).toBe(true);
+    expect(merged.templates.find((template) => template.id === 'my-paper')?.isDefault).toBe(true);
+    expect(merged.templates.find((template) => template.id === 'latex-example-academic-paper')?.isDefault).toBe(false);
+    expect(merged.templates.find((template) => template.id === 'latex-example-book')?.isDefault).toBe(true);
+    expect(mergeExampleTemplates(merged)).toBe(merged);
   });
 });

@@ -1,6 +1,8 @@
 import { Button, Input } from '@arco-design/web-react';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
+import classNames from 'classnames';
+import styles from './ChatLayout/ChatLayout.module.css';
 
 type ChatTitleEditorProps = {
   editingTitle: boolean;
@@ -40,22 +42,24 @@ const ChatTitleEditor: React.FC<ChatTitleEditorProps> = ({
   const hasIdentity = Boolean(identity?.trim());
 
   return (
-    <div className='chat-workspace-header'>
-      <div className='chat-workspace-header__identity' data-testid='chat-header-identity'>
+    <div className={classNames('chat-workspace-header', styles.content)}>
+      <div
+        className={classNames('chat-workspace-header__identity', styles.identity)}
+        data-testid='chat-header-identity'
+      >
         {leading}
         {hasIdentity && (
-          <span className='chat-workspace-header__identity-copy' data-testid='chat-title-primary'>
-            <span>{identity}</span>
+          <span className={styles.identityCopy} data-testid='chat-title-primary'>
+            <span className={styles.name}>{identity}</span>
             {subtitle && (
-              <>
-                <span aria-hidden='true'>·</span>
-                <span className='chat-workspace-header__role'>{subtitle}</span>
-              </>
+              <span className={styles.role} title={subtitle}>
+                {subtitle}
+              </span>
             )}
           </span>
         )}
       </div>
-      <div className='chat-workspace-header__title' data-testid='chat-header-title'>
+      <div className={styles.title} data-testid='chat-header-title'>
         {editingTitle && canRenameTitle ? (
           <Input
             autoFocus
@@ -77,18 +81,19 @@ const ChatTitleEditor: React.FC<ChatTitleEditorProps> = ({
         ) : (
           <Button
             type='text'
-            className='chat-workspace-header__title-button'
+            className={styles.titleButton}
+            title={typeof displayTitle === 'string' ? displayTitle : undefined}
             data-testid={hasIdentity ? 'chat-title-conversation' : 'chat-title-editor-trigger'}
             onClick={() => {
               if (canRenameTitle) setEditingTitle(true);
             }}
             style={{ cursor: canRenameTitle ? 'text' : 'default' }}
           >
-            {displayTitle}
+            <span className={styles.titleText}>{displayTitle}</span>
           </Button>
         )}
       </div>
-      <div className='chat-layout-header__actions chat-workspace-header__actions' data-testid='chat-header-actions'>
+      <div className={styles.actions} data-testid='chat-header-actions'>
         {actions}
       </div>
     </div>

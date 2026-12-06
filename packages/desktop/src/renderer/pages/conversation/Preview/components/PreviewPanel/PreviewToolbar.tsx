@@ -4,8 +4,9 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { iconColors } from '@/renderer/styles/colors';
-import { Close } from '@icon-park/react';
+import { Button, Tooltip } from '@arco-design/web-react';
+import { Download, Export, Inspection, Refresh, Save, Split } from '@icon-park/react';
+import chrome from '@renderer/components/workspace/WorkspaceShell.module.css';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { shouldShowDownload } from './previewToolbarUtils';
@@ -14,7 +15,7 @@ import { shouldShowDownload } from './previewToolbarUtils';
  * PreviewToolbar 组件属性
  * PreviewToolbar component props
  */
-interface PreviewToolbarProps {
+type PreviewToolbarProps = {
   /**
    * 内容类型
    * Content type
@@ -159,7 +160,7 @@ interface PreviewToolbarProps {
    * Extra content rendered on the right section
    */
   rightExtra?: React.ReactNode;
-}
+};
 
 /**
  * 预览面板工具栏组件
@@ -175,7 +176,6 @@ const PreviewToolbar: React.FC<PreviewToolbarProps> = ({
   isHTML,
   viewMode,
   isSplitScreenEnabled,
-  file_name,
   showOpenInSystemButton,
   hasNoRenderableContent = false,
   hasFilePath,
@@ -189,7 +189,6 @@ const PreviewToolbar: React.FC<PreviewToolbarProps> = ({
   onSplitScreenToggle,
   onOpenInSystem,
   onDownload,
-  onClose,
   inspectMode,
   onInspectModeToggle,
   leftExtra,
@@ -204,244 +203,135 @@ const PreviewToolbar: React.FC<PreviewToolbarProps> = ({
   // than showOpenInSystemButton (which now also covers bare-fileRef tabs).
   const showDownload = shouldShowDownload(content_type, hasFilePath);
 
-  const toolbarBtn =
-    'flex items-center gap-2px px-8px py-3px rd-4px cursor-pointer transition-colors duration-150 text-12px font-medium text-t-secondary hover:text-t-primary hover:bg-bg-3';
-  const toolbarBtnActive = '!text-white bg-brand hover:!text-white hover:bg-brand-hover';
-  const toolbarIconSize = 12;
+  const openButton = showOpenInSystemButton ? (
+    <Tooltip content={t('preview.openInSystemApp')}>
+      <Button
+        type='text'
+        icon={<Export size={16} />}
+        onClick={onOpenInSystem}
+        aria-label={t('preview.openInSystemApp')}
+      />
+    </Tooltip>
+  ) : null;
+  const downloadButton = showDownload ? (
+    <Tooltip content={t('preview.downloadFile')}>
+      <Button
+        type='text'
+        icon={<Download size={16} />}
+        onClick={() => void onDownload()}
+        aria-label={t('preview.downloadFile')}
+      />
+    </Tooltip>
+  ) : null;
+  const refreshLabel =
+    refreshState === 'updated'
+      ? t('preview.refresh.hasUpdate')
+      : refreshState === 'idle-no-signal'
+        ? t('preview.refresh.noSignalSource')
+        : refreshState === 'disabled'
+          ? t('preview.refresh.unavailable')
+          : t('preview.refresh.tooltip');
 
   return (
-    <div className='flex items-center justify-between h-32px px-10px bg-bg-2 flex-shrink-0 border-b border-border-1 overflow-x-auto'>
-      <div className='flex items-center justify-between gap-8px w-full' style={{ minWidth: 'max-content' }}>
-        {/* 左侧：Tabs（Markdown/HTML）+ 文件名 / Left: Tabs (Markdown/HTML) + Filename */}
-        <div className='flex items-center h-full gap-8px'>
-          {(isMarkdown || isHTML || isDiff) && !hasNoRenderableContent && (
-            <>
-              <div className='flex items-center h-full gap-0'>
-                <div
-                  className={`flex items-center h-full px-10px cursor-pointer transition-all duration-150 text-12px font-medium ${viewMode === 'source' ? 'text-brand bg-aou-2 border-b-4 border-brand' : 'text-t-secondary hover:text-t-primary hover:bg-bg-3'}`}
-                  onClick={() => {
-                    try {
-                      onViewModeChange('source');
-                    } catch {
-                      /* ignore */
-                    }
-                  }}
-                >
-                  {isHTML ? t('preview.code') : t('preview.source')}
-                </div>
-                <div
-                  className={`flex items-center h-full px-10px cursor-pointer transition-all duration-150 text-12px font-medium ${viewMode === 'preview' ? 'text-brand bg-aou-2 border-b-4 border-brand' : 'text-t-secondary hover:text-t-primary hover:bg-bg-3'}`}
-                  onClick={() => {
-                    try {
-                      onViewModeChange('preview');
-                    } catch {
-                      /* ignore */
-                    }
-                  }}
-                >
-                  {t('preview.preview')}
-                </div>
-              </div>
-              {!isDiff && (
-                <div
-                  className={`flex items-center px-8px py-3px rd-4px cursor-pointer transition-colors duration-150 ${isSplitScreenEnabled ? toolbarBtnActive : 'text-t-secondary hover:bg-bg-3'}`}
+    <div className={chrome.panelToolbar}>
+      <div className={chrome.panelTabs}>
+        {(isMarkdown || isHTML || isDiff) && !hasNoRenderableContent && (
+          <>
+            <Button
+              type='text'
+              aria-pressed={viewMode === 'source'}
+              onClick={() => {
+                try {
+                  onViewModeChange('source');
+                } catch {
+                  /* Keep the current view if unavailable. */
+                }
+              }}
+            >
+              {isHTML ? t('preview.code') : t('preview.source')}
+            </Button>
+            <Button
+              type='text'
+              aria-pressed={viewMode === 'preview'}
+              onClick={() => {
+                try {
+                  onViewModeChange('preview');
+                } catch {
+                  /* Keep the current view if unavailable. */
+                }
+              }}
+            >
+              {t('preview.preview')}
+            </Button>
+            {!isDiff && (
+              <Tooltip content={isSplitScreenEnabled ? t('preview.closeSplitScreen') : t('preview.openSplitScreen')}>
+                <Button
+                  type='text'
+                  icon={<Split size={16} />}
+                  aria-pressed={isSplitScreenEnabled}
+                  aria-label={isSplitScreenEnabled ? t('preview.closeSplitScreen') : t('preview.openSplitScreen')}
                   onClick={() => {
                     try {
                       onSplitScreenToggle();
                     } catch {
-                      /* ignore */
+                      /* Keep the current layout if unavailable. */
                     }
                   }}
-                  title={isSplitScreenEnabled ? t('preview.closeSplitScreen') : t('preview.openSplitScreen')}
-                >
-                  <svg
-                    width={toolbarIconSize}
-                    height={toolbarIconSize}
-                    viewBox='0 0 24 24'
-                    fill='none'
-                    stroke='currentColor'
-                    strokeWidth='2'
-                  >
-                    <rect x='3' y='3' width='18' height='18' rx='2' />
-                    <line x1='12' y1='3' x2='12' y2='21' />
-                  </svg>
-                </div>
-              )}
-            </>
-          )}
-
-          {preferActionButtonsInFront && showOpenInSystemButton && (
-            <div className={toolbarBtn} onClick={onOpenInSystem} title={t('preview.openInSystemApp')}>
-              <svg
-                width={toolbarIconSize}
-                height={toolbarIconSize}
-                viewBox='0 0 24 24'
-                fill='none'
-                stroke='currentColor'
-                strokeWidth='2'
-                className='text-t-secondary'
-              >
-                <path d='M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6' />
-                <polyline points='15 3 21 3 21 9' />
-                <line x1='10' y1='14' x2='21' y2='3' />
-              </svg>
-              <span>{t('preview.openInSystemApp')}</span>
-            </div>
-          )}
-          {preferActionButtonsInFront && showDownload && (
-            <div className={toolbarBtn} onClick={() => void onDownload()} title={t('preview.downloadFile')}>
-              <svg
-                width={toolbarIconSize}
-                height={toolbarIconSize}
-                viewBox='0 0 24 24'
-                fill='none'
-                stroke='currentColor'
-                strokeWidth='2'
-                className='text-t-secondary'
-              >
-                <path d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4' />
-                <polyline points='7 10 12 15 17 10' />
-                <line x1='12' y1='15' x2='12' y2='3' />
-              </svg>
-              <span>{t('common.download')}</span>
-            </div>
-          )}
-          {leftExtra}
-        </div>
-
-        <div className='flex items-center gap-4px flex-shrink-0'>
-          {/* 刷新：放在这个稳定容器里，不进下面那两个「前置/后置」重复块 ——
-              那两块由 preferActionButtonsInFront 二选一，只有 PDF 注入 leftExtra，
-              所以按钮会随 tab 类型左右跳。
-              Refresh lives in this stable container rather than in the duplicated
-              front/back action blocks below: those two are selected by
-              preferActionButtonsInFront, and only PDF injects leftExtra, so anything
-              placed in them jumps sides when the tab type changes. */}
-          {refreshState !== undefined && refreshState !== 'hidden' && (
-            <div
+                />
+              </Tooltip>
+            )}
+          </>
+        )}
+        {preferActionButtonsInFront && openButton}
+        {preferActionButtonsInFront && downloadButton}
+        {leftExtra ? <div className={chrome.panelMetadata}>{leftExtra}</div> : null}
+      </div>
+      <div className={chrome.panelActions}>
+        {refreshState !== undefined && refreshState !== 'hidden' && (
+          <Tooltip content={refreshLabel}>
+            <Button
+              type='text'
+              icon={<Refresh size={16} />}
               data-testid='preview-refresh'
               data-refresh-state={refreshState}
-              className={`${toolbarBtn} ${refreshState === 'updated' ? '!text-warning-6' : ''} ${
-                refreshActionable ? '' : '!cursor-not-allowed opacity-50'
-              }`}
-              onClick={refreshActionable ? onRefresh : undefined}
-              title={
-                refreshState === 'updated'
-                  ? t('preview.refresh.hasUpdate')
-                  : refreshState === 'idle-no-signal'
-                    ? t('preview.refresh.noSignalSource')
-                    : refreshState === 'disabled'
-                      ? t('preview.refresh.unavailable')
-                      : t('preview.refresh.tooltip')
+              className={refreshState === 'updated' ? chrome.attention : undefined}
+              disabled={!refreshActionable}
+              onClick={onRefresh}
+              aria-label={refreshLabel}
+            />
+          </Tooltip>
+        )}
+        {rightExtra}
+        {!preferActionButtonsInFront && openButton}
+        {!preferActionButtonsInFront && downloadButton}
+        {isHTML && !hasNoRenderableContent && onInspectModeToggle && (
+          <Tooltip
+            content={inspectMode ? t('preview.html.inspectElementDisable') : t('preview.html.inspectElementEnable')}
+          >
+            <Button
+              type='text'
+              icon={<Inspection size={16} />}
+              aria-pressed={inspectMode}
+              aria-label={
+                inspectMode ? t('preview.html.inspectElementDisable') : t('preview.html.inspectElementEnable')
               }
-            >
-              <svg
-                width={toolbarIconSize}
-                height={toolbarIconSize}
-                viewBox='0 0 24 24'
-                fill='none'
-                stroke='currentColor'
-                strokeWidth='2'
-              >
-                <path d='M21 12a9 9 0 1 1-3-6.7' />
-                <polyline points='21 3 21 9 15 9' />
-              </svg>
-              <span>{t('preview.refresh.label')}</span>
-            </div>
-          )}
-
-          {rightExtra}
-
-          {!preferActionButtonsInFront && showOpenInSystemButton && (
-            <div className={toolbarBtn} onClick={onOpenInSystem} title={t('preview.openInSystemApp')}>
-              <svg
-                width={toolbarIconSize}
-                height={toolbarIconSize}
-                viewBox='0 0 24 24'
-                fill='none'
-                stroke='currentColor'
-                strokeWidth='2'
-                className='text-t-secondary'
-              >
-                <path d='M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6' />
-                <polyline points='15 3 21 3 21 9' />
-                <line x1='10' y1='14' x2='21' y2='3' />
-              </svg>
-              <span>{t('preview.openInSystemApp')}</span>
-            </div>
-          )}
-
-          {!preferActionButtonsInFront && showDownload && (
-            <div className={toolbarBtn} onClick={() => void onDownload()} title={t('preview.downloadFile')}>
-              <svg
-                width={toolbarIconSize}
-                height={toolbarIconSize}
-                viewBox='0 0 24 24'
-                fill='none'
-                stroke='currentColor'
-                strokeWidth='2'
-                className='text-t-secondary'
-              >
-                <path d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4' />
-                <polyline points='7 10 12 15 17 10' />
-                <line x1='12' y1='15' x2='12' y2='3' />
-              </svg>
-              <span>{t('common.download')}</span>
-            </div>
-          )}
-
-          {isHTML && !hasNoRenderableContent && onInspectModeToggle && (
-            <div
-              className={`${toolbarBtn} ${inspectMode ? toolbarBtnActive : ''}`}
               onClick={onInspectModeToggle}
-              title={inspectMode ? t('preview.html.inspectElementDisable') : t('preview.html.inspectElementEnable')}
-            >
-              <svg
-                width={toolbarIconSize}
-                height={toolbarIconSize}
-                viewBox='0 0 24 24'
-                fill='none'
-                stroke='currentColor'
-                strokeWidth='2'
-                strokeLinecap='round'
-                strokeLinejoin='round'
-                className={inspectMode ? 'text-white' : 'text-t-secondary'}
-              >
-                <path d='M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z' />
-                <path d='M13 13l6 6' />
-              </svg>
-              <span>{inspectMode ? t('preview.html.inspecting') : t('preview.html.inspectElement')}</span>
-            </div>
-          )}
-
-          {/* 保存：可编辑类型才出现，放在这一栏最后、最靠右；无未保存修改时置灰不可点。
-              Save: appears only for editable types, placed last (rightmost) in this row;
-              greyed out and non-clickable when there is nothing unsaved. */}
-          {showSave && (
-            <div
+            />
+          </Tooltip>
+        )}
+        {showSave && (
+          <Tooltip content={saveActionable ? t('preview.save.tooltip') : t('preview.save.clean')}>
+            <Button
+              type='text'
+              icon={<Save size={16} />}
               data-testid='preview-save'
-              className={`${toolbarBtn} ${saveActionable ? '!text-warning-6' : '!cursor-not-allowed opacity-50'}`}
-              onClick={saveActionable ? onSave : undefined}
-              title={saveActionable ? t('preview.save.tooltip') : t('preview.save.clean')}
-            >
-              <svg
-                width={toolbarIconSize}
-                height={toolbarIconSize}
-                viewBox='0 0 24 24'
-                fill='none'
-                stroke='currentColor'
-                strokeWidth='2'
-                strokeLinecap='round'
-                strokeLinejoin='round'
-              >
-                <path d='M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z' />
-                <polyline points='17 21 17 13 7 13 7 21' />
-                <polyline points='7 3 7 8 15 8' />
-              </svg>
-              <span>{t('common.save')}</span>
-            </div>
-          )}
-        </div>
+              disabled={!saveActionable}
+              className={saveActionable ? chrome.attention : undefined}
+              onClick={onSave}
+              aria-label={t('common.save')}
+            />
+          </Tooltip>
+        )}
       </div>
     </div>
   );

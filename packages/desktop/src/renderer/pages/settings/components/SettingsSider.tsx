@@ -1,4 +1,5 @@
 import siderStyles from '@renderer/components/layout/Sider/Sider.module.css';
+import styles from './SettingsPageWrapper.module.css';
 import { isElectronDesktop, resolveExtensionAssetUrl } from '@/renderer/utils/platform';
 import { type IExtensionSettingsTab } from '@/common/adapter/ipcBridge';
 import { useExtI18n } from '@/renderer/hooks/system/useExtI18n';
@@ -10,6 +11,7 @@ import {
   Earth,
   Inbox,
   Info,
+  Help,
   Lightning,
   LinkCloud,
   Puzzle,
@@ -37,6 +39,7 @@ export const BUILTIN_TAB_IDS = [
   'pet',
   'system',
   'archived',
+  'help',
   'about',
 ] as const;
 
@@ -60,7 +63,7 @@ const GROUP_HEADER_BEFORE: Record<string, string> = {
   agent: 'settings.groupAiCore',
   appearance: 'settings.groupApp',
   archived: 'settings.archived.title',
-  about: 'settings.groupAbout',
+  help: 'settings.groupAbout',
 };
 
 type SiderItem = {
@@ -123,6 +126,7 @@ const SettingsSider: React.FC<{ collapsed?: boolean; tooltipEnabled?: boolean }>
         path: 'archived',
       },
       about: { id: 'about', label: t('settings.about'), icon: <Info />, path: 'about' },
+      help: { id: 'help', label: t('settings.help.title'), icon: <Help />, path: 'help' },
     };
 
     // Start with ordered builtin IDs, hiding desktop-only tabs in browser mode
@@ -205,9 +209,13 @@ const SettingsSider: React.FC<{ collapsed?: boolean; tooltipEnabled?: boolean }>
   const siderTooltipProps = getSiderTooltipProps(tooltipEnabled);
   return (
     <div
-      className={classNames('h-full settings-sider flex flex-col gap-2px overflow-y-auto overflow-x-hidden', {
-        'settings-sider--collapsed': collapsed,
-      })}
+      className={classNames(
+        styles.sider,
+        'h-full settings-sider flex flex-col gap-2px overflow-y-auto overflow-x-hidden',
+        {
+          'settings-sider--collapsed': collapsed,
+        }
+      )}
     >
       {menus.map((item, index) => {
         const isSelected = pathname.includes(item.path);

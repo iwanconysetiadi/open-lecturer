@@ -21,8 +21,8 @@
   align-items: center;
   gap: 8px;
   max-width: 100%;
-  font-size: 14px;
-  line-height: 20px;
+  font-size: var(--settings-body-size, var(--app-font-size, 14px));
+  line-height: 1.5;
   font-weight: 600;
   color: var(--text-primary);
 }
@@ -36,8 +36,8 @@
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
-  font-size: 12px;
-  line-height: 18px;
+  font-size: var(--settings-detail-size, calc(var(--app-font-size, 14px) - 2px));
+  line-height: 1.5;
   color: var(--text-secondary);
 }
 .avatar {

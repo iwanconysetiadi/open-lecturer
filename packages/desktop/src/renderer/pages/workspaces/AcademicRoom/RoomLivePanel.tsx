@@ -8,13 +8,14 @@ import styles from './AcademicRoom.module.css';
 
 type Props = {
   monitor: ReturnType<typeof useRoomMonitor>;
+  activityTitle: string;
   submittedBrief: string;
   submittedAt?: number;
   onOpen: () => void;
 };
 
 /** Displays observed tasks and messages separately from planned activity-map outputs. */
-export default function RoomLivePanel({ monitor, submittedBrief, submittedAt, onOpen }: Props) {
+export default function RoomLivePanel({ monitor, activityTitle, submittedBrief, submittedAt, onOpen }: Props) {
   const { t, i18n } = useTranslation();
   const complete = monitor.tasks.filter((task) => task.status === 'completed').length;
   const active = (monitor.run?.slot_work ?? []).filter((work) => ['running', 'starting'].includes(work.state)).length;
@@ -31,6 +32,7 @@ export default function RoomLivePanel({ monitor, submittedBrief, submittedAt, on
           <h2>{t('workspace.room.monitorTitle')}</h2>
           <p>{t('workspace.room.monitorHint')}</p>
         </div>
+        <Tag size='small'>{activityTitle}</Tag>
         <Button type='text' size='small' onClick={onOpen} icon={<ArrowRight size={14} />}>
           {t('workspace.room.viewDiscussion')}
         </Button>

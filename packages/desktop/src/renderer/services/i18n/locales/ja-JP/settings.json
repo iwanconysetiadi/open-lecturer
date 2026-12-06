@@ -1604,7 +1604,8 @@
       "book": "Books",
       "paper": "Papers",
       "slides": "Slides",
-      "report": "Reports"
+      "report": "Reports",
+      "others": "Others"
     },
     "priorityHint": "Teams use your explicit requirements or the existing project template first, then the configured default for that output type. Template files remain in their original location.",
     "saved": "Template settings saved.",
@@ -1625,5 +1626,53 @@
     "browse": "Choose template folder",
     "entrypoint": "Main file or style file",
     "existingHint": "Register existing templates rather than uploading them again. Includes, styles, assets and licenses are preserved. Teams check file access and dependencies before using a template; removing a registration does not delete its files."
+  },
+  "help": {
+    "title": "ヘルプ",
+    "description": "Open Lecturer のすべてのページと機能のガイドです。検索、エリア別の閲覧、または読んでいるページを開けます。",
+    "searchPlaceholder": "ヘルプを検索",
+    "all": "All",
+    "articleCount": "{{total}} articles",
+    "noResults": "No help article matches your search.",
+    "backToList": "All articles",
+    "openPage": "Open this page",
+    "stillStuck": "Still stuck? Note the page name and any error code before you report the issue.",
+    "limitationsNote": "Some capabilities are still partial. The Current limitations article lists the ones that affect daily work.",
+    "categories": {
+      "start": "はじめに",
+      "workspaces": "ワークスペースとプロジェクト",
+      "studios": "スタジオ",
+      "references": "参考文献と引用",
+      "collaboration": "チームと自動化",
+      "settings": "設定",
+      "support": "トラブルシューティング",
+      "tutorials": "チュートリアル"
+    },
+    "homeTitle": "Open Lecturer ヘルプ",
+    "overview": "概要",
+    "onThisPage": "このページの内容",
+    "pageInfo": "ページ情報",
+    "categoryLabel": "カテゴリ",
+    "documentedPage": "対象ページ",
+    "copyLink": "リンクをコピー",
+    "linkCopied": "リンクをコピーしました",
+    "askNora": "Nora に聞く",
+    "askNoraPrompt": "Open Lecturer の使い方に困っています。このページを順を追って説明してください:",
+    "searchResults": "「{{query}}」の検索結果",
+    "browseByArea": "エリア別に見る",
+    "quickLinks": "クイックリンク",
+    "readArticle": "記事を読む",
+    "jumpToArticle": "記事へ移動",
+    "previous": "前へ",
+    "next": "次へ",
+    "matchCount": "{{total}} 件",
+    "hideNavigation": "ナビゲーションを隠す",
+    "showNavigation": "ナビゲーションを表示",
+    "callouts": {
+      "note": "補足",
+      "tip": "ヒント",
+      "important": "重要",
+      "warning": "警告"
+    }
   }
 }

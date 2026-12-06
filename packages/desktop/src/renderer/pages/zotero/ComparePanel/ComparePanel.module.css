@@ -1,0 +1,229 @@
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-base);
+  font-size: var(--references-body-size, var(--app-font-size, 14px));
+  line-height: 1.5;
+}
+
+.controls :global(.arco-textarea) {
+  font-size: var(--references-body-size, var(--app-font-size, 14px));
+  line-height: 1.5;
+}
+
+.questionLabel {
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.selectedPapers {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.selectedPapers:empty {
+  display: none;
+}
+
+.selectedPaper {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.selectedPaper :global(.arco-btn) {
+  flex-shrink: 0;
+}
+
+.matrixWorkspace {
+  --references-body-size: var(--app-font-size, 14px);
+  --references-detail-size: calc(var(--references-body-size) - 2px);
+  display: flex;
+  height: 100%;
+  min-height: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border-base);
+  border-radius: 6px;
+  font-size: var(--references-body-size, var(--app-font-size, 14px));
+}
+
+.matrixToolbar {
+  display: flex;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--border-base);
+}
+
+.matrixToolbar :global(.arco-input-search) {
+  width: 200px;
+}
+
+.matrixWorkspace :global(.arco-btn) {
+  font-size: var(--references-body-size, var(--app-font-size, 14px));
+}
+
+.matrixLayout {
+  min-height: 0;
+  flex: 1;
+  width: 100%;
+}
+
+.matrixLayout :global(.arco-resizebox-split-pane) {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.matrixLayout :global(.arco-resizebox-trigger) {
+  background: var(--border-base);
+}
+
+.matrixLayout :global(.arco-resizebox-trigger:hover) {
+  background: var(--assistant-cita-accent);
+}
+
+.matrixChat {
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.matrixScroll {
+  min-width: 0;
+  height: 100%;
+  overflow: auto;
+}
+
+.matrix {
+  width: max-content;
+  min-width: 100%;
+  border-spacing: 0;
+  table-layout: fixed;
+  text-align: start;
+}
+
+.matrix th,
+.matrix td {
+  width: 210px;
+  min-width: 210px;
+  max-width: 210px;
+  padding: 0;
+  border-bottom: 1px solid var(--border-base);
+  border-inline-end: 1px solid var(--border-base);
+  text-align: start;
+  vertical-align: top;
+}
+
+.matrix thead th {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  padding: 8px;
+  background: var(--bg-1);
+  font-size: var(--references-body-size, var(--app-font-size, 14px));
+  font-weight: 600;
+}
+
+.matrix tr > th:first-child {
+  position: sticky;
+  z-index: 1;
+  inset-inline-start: 0;
+  width: 240px;
+  min-width: 240px;
+  max-width: 240px;
+  padding: 8px;
+  background: var(--bg-base);
+}
+
+.matrix thead tr > th:first-child {
+  z-index: 3;
+  background: var(--bg-1);
+}
+
+.paperTitle,
+.cellQuote {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: var(--references-body-size, var(--app-font-size, 14px));
+  font-weight: 500;
+  line-height: 1.5;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.paperMetadata,
+.cellState,
+.locator {
+  display: block;
+  color: var(--text-tertiary);
+  font-size: var(--references-detail-size, calc(var(--app-font-size, 14px) - 2px));
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.matrix .matrixCell {
+  display: flex;
+  width: 100%;
+  height: auto;
+  min-height: 60px;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px;
+  border-radius: 0;
+  color: var(--text-primary);
+  text-align: start;
+  white-space: normal;
+}
+
+.activeCell {
+  background: color-mix(in srgb, var(--assistant-cita-accent) 9%, var(--bg-base));
+}
+
+.evidenceInspector {
+  max-width: 420px;
+  max-height: 60vh;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 10px;
+  overflow: auto;
+  padding: 12px;
+  border-inline-start: 1px solid var(--border-base);
+}
+
+.sectionHeading {
+  color: var(--text-tertiary);
+  font-size: var(--references-detail-size, calc(var(--app-font-size, 14px) - 2px));
+  text-transform: uppercase;
+}
+
+.supportingQuote {
+  margin: 0;
+  padding: 10px;
+  border-inline-start: 2px solid var(--assistant-cita-accent);
+  background: var(--bg-1);
+  font-size: var(--references-body-size, var(--app-font-size, 14px));
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.locator {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 760px) {
+  .matrixLayout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(180px, 1fr) minmax(160px, 1fr);
+  }
+}

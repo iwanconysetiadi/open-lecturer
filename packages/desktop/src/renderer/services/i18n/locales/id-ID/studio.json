@@ -86,6 +86,7 @@
   },
   "presentation": {
     "description": "Buat dek dari kerangka, edit slide dan catatan, presentasikan, dan ekspor ke PDF.",
+    "noBeamerSlides": "Tidak ada file Beamer .tex di dalam folder slides project ini.",
     "deckTitle": "Judul dek",
     "audience": "Audiens",
     "slides": "Slide",

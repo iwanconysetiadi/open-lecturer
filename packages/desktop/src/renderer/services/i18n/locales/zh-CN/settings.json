@@ -1603,7 +1603,8 @@
       "book": "Books",
       "paper": "Papers",
       "slides": "Slides",
-      "report": "Reports"
+      "report": "Reports",
+      "others": "Others"
     },
     "priorityHint": "Teams use your explicit requirements or the existing project template first, then the configured default for that output type. Template files remain in their original location.",
     "saved": "Template settings saved.",
@@ -1624,5 +1625,53 @@
     "browse": "Choose template folder",
     "entrypoint": "Main file or style file",
     "existingHint": "Register existing templates rather than uploading them again. Includes, styles, assets and licenses are preserved. Teams check file access and dependencies before using a template; removing a registration does not delete its files."
+  },
+  "help": {
+    "title": "帮助",
+    "description": "Open Lecturer 中每个页面和功能的指南。搜索、按区域浏览，或打开你正在阅读的页面。",
+    "searchPlaceholder": "搜索帮助",
+    "all": "All",
+    "articleCount": "{{total}} articles",
+    "noResults": "No help article matches your search.",
+    "backToList": "All articles",
+    "openPage": "Open this page",
+    "stillStuck": "Still stuck? Note the page name and any error code before you report the issue.",
+    "limitationsNote": "Some capabilities are still partial. The Current limitations article lists the ones that affect daily work.",
+    "categories": {
+      "start": "快速开始",
+      "workspaces": "工作区与项目",
+      "studios": "工作室",
+      "references": "参考文献与引用",
+      "collaboration": "团队与自动化",
+      "settings": "设置",
+      "support": "故障排除",
+      "tutorials": "教程"
+    },
+    "homeTitle": "Open Lecturer 帮助",
+    "overview": "概览",
+    "onThisPage": "本页内容",
+    "pageInfo": "页面信息",
+    "categoryLabel": "分类",
+    "documentedPage": "对应页面",
+    "copyLink": "复制链接",
+    "linkCopied": "链接已复制",
+    "askNora": "询问 Nora",
+    "askNoraPrompt": "我需要 Open Lecturer 的使用帮助。请逐步说明这个页面：",
+    "searchResults": "“{{query}}”的搜索结果",
+    "browseByArea": "按区域浏览",
+    "quickLinks": "快速链接",
+    "readArticle": "阅读文章",
+    "jumpToArticle": "跳转到文章",
+    "previous": "上一页",
+    "next": "下一页",
+    "matchCount": "{{total}} 个结果",
+    "hideNavigation": "隐藏导航",
+    "showNavigation": "显示导航",
+    "callouts": {
+      "note": "说明",
+      "tip": "提示",
+      "important": "重要",
+      "warning": "警告"
+    }
   }
 }

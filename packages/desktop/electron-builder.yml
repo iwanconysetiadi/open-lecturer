@@ -113,6 +113,9 @@ extraResources:
   # open-lecturer-core binary (pre-compiled per platform/arch, ships its own bun runtime)
   - from: resources/bundled-open-lecturer-core
     to: bundled-open-lecturer-core
+  # OfficeCLI is bundled per target platform and architecture by build-with-builder.js.
+  - from: resources/bundled-officecli
+    to: bundled-officecli
   - from: resources/hub
     to: hub
 win:

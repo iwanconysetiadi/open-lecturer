@@ -322,6 +322,12 @@ export const useGuidComposer = (options: GuidComposerOptions = {}): GuidComposer
       },
       availableModes: agentSelection.currentAgentModeOptions.map((mode) => mode.value),
       availableThoughtLevels: agentSelection.currentThoughtLevelOption?.options.map((option) => option.value) ?? [],
+      availableMcpServers: availableMcpServers.map((server) => ({
+        id: server.id,
+        name: server.name,
+        enabled: server.enabled,
+        builtin: server.builtin,
+      })),
     });
     if (appliedAssistantDefaultsKeyRef.current === signature) {
       return;
@@ -388,7 +394,15 @@ export const useGuidComposer = (options: GuidComposerOptions = {}): GuidComposer
           agentSelection.setSelectedThoughtLevelValue(fallbackThoughtLevel, { persistPreference: false });
         }
       }
-      setGuidSelectedMcpServerIds(resolvedDefaults.mcpIds);
+      const zoteroServer =
+        selectedAssistantId === 'zotero-references'
+          ? availableMcpServers.find(
+              (server) => server.name === 'open-lecturer-zotero' && server.enabled && server.builtin === true
+            )
+          : undefined;
+      setGuidSelectedMcpServerIds(
+        [...new Set([...resolvedDefaults.mcpIds, ...(zoteroServer ? [zoteroServer.id] : [])])]
+      );
     };
 
     void applyAssistantDefaults().catch((error) => {
@@ -402,6 +416,7 @@ export const useGuidComposer = (options: GuidComposerOptions = {}): GuidComposer
     agentSelection.setSelectedAcpModel,
     agentSelection.setSelectedMode,
     agentSelection.setSelectedThoughtLevelValue,
+    availableMcpServers,
     modelSelection.modelList,
     modelSelection.resetCurrentModel,
     modelSelection.setCurrentModel,

@@ -1,0 +1,122 @@
+site_name: Open Lecturer Help
+site_description: Documentation for every page and feature in Open Lecturer.
+docs_dir: content
+theme:
+  name: material
+  language: en
+  features:
+    - navigation.sections
+    - navigation.indexes
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+plugins:
+  - search
+  - i18n:
+      docs_structure: folder
+      languages:
+        - locale: en
+          default: true
+          name: English
+        - locale: id
+          name: Bahasa Indonesia
+          nav_translations:
+            Getting started: Memulai
+            What is Open Lecturer?: Apa itu Open Lecturer?
+            Interface tour: Tur antarmuka
+            Start your first conversation: Mulai percakapan pertama
+            Set up models, agents, and skills: Menyiapkan model, agent, dan skill
+            Providers and models: Provider dan model
+            Agents: Agent
+            Skills: Skill
+            Workspaces and projects: Ruang kerja dan proyek
+            Home: Beranda
+            New task: Tugas baru
+            Conversation workspace: Ruang kerja percakapan
+            Projects: Proyek
+            Research workspace: Ruang kerja Research
+            Teaching workspace: Ruang kerja Teaching
+            Writing workspace: Ruang kerja Writing
+            Review workspace: Ruang kerja Review
+            Studios: Studio
+            LaTeX Studio: LaTeX Studio
+            Presentation Studio: Presentation Studio
+            Scientific Data Studio: Scientific Data Studio
+            References and citations: Referensi dan sitasi
+            Teams and automation: Tim dan otomasi
+            Teams: Tim
+            Assistants: Asisten
+            Scheduled tasks: Tugas terjadwal
+            Settings: Pengaturan
+            Settings overview: Ringkasan Pengaturan
+            Templates: Template
+            Tools and MCP servers: Tool dan server MCP
+            Appearance, remote access, and system: Tampilan, akses jarak jauh, dan sistem
+            Troubleshooting: Pemecahan masalah
+            Keyboard shortcuts: Pintasan keyboard
+            Glossary: Glosarium
+            Current limitations: Keterbatasan saat ini
+            Tutorials: Tutorial
+            From Zotero to an evidence matrix: From Zotero to an evidence matrix
+            From CSV to figure and report: From CSV to figure and report
+            From outline to lecture deck: From outline to lecture deck
+            From manuscript to review findings and revision: From manuscript to review findings and revision
+            From course outcomes to materials and assessment: From course outcomes to materials and assessment
+            Running a research team from brief to outputs: Running a research team from brief to outputs
+            Set up a weekly literature digest: Set up a weekly literature digest
+            From template to compiled LaTeX project: From template to compiled LaTeX project
+            Frequently asked questions: Frequently asked questions
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - tables
+  - attr_list
+nav:
+  - Getting started:
+      - What is Open Lecturer?: overview.md
+      - Interface tour: interface.md
+      - Start your first conversation: first-conversation.md
+      - Set up models, agents, and skills: setup.md
+      - Providers and models: providers.md
+      - Agents: agents.md
+      - Skills: skills.md
+  - Workspaces and projects:
+      - Home: home.md
+      - New task: new-task.md
+      - Conversation workspace: conversation.md
+      - Projects: projects.md
+      - Research workspace: research.md
+      - Teaching workspace: teaching.md
+      - Writing workspace: writing.md
+      - Review workspace: review.md
+  - Studios:
+      - LaTeX Studio: latex.md
+      - Presentation Studio: presentation.md
+      - Scientific Data Studio: scientific-data.md
+  - References and citations:
+      - References and citations: references.md
+  - Teams and automation:
+      - Teams: teams.md
+      - Assistants: assistants.md
+      - Scheduled tasks: scheduled.md
+  - Settings:
+      - Settings overview: settings-overview.md
+      - Templates: templates.md
+      - Tools and MCP servers: skills-tools.md
+      - Appearance, remote access, and system: appearance-system.md
+  - Tutorials:
+      - From Zotero to an evidence matrix: tutorial-zotero-evidence.md
+      - From CSV to figure and report: tutorial-data-figure.md
+      - From outline to lecture deck: tutorial-lecture-deck.md
+      - From manuscript to review findings and revision: tutorial-review-revision.md
+      - From course outcomes to materials and assessment: tutorial-course-design.md
+      - Running a research team from brief to outputs: tutorial-team-research.md
+      - Set up a weekly literature digest: tutorial-weekly-digest.md
+      - From template to compiled LaTeX project: tutorial-template-project.md
+  - Troubleshooting:
+      - Troubleshooting: troubleshooting.md
+      - Keyboard shortcuts: shortcuts.md
+      - Glossary: glossary.md
+      - Current limitations: limitations.md
+      - Frequently asked questions: faq.md

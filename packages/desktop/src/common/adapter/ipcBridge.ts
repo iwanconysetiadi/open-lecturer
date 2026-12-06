@@ -1717,14 +1717,14 @@ export type LatexCompileResponse = {
 export type AuthoringTemplate = {
   id: string;
   name: string;
-  category: 'book' | 'paper' | 'slides' | 'report';
+  category: 'book' | 'paper' | 'slides' | 'report' | 'others';
   source: 'folder' | 'builtin';
   location: string;
   entrypoint: string;
   isDefault: boolean;
 };
 
-export type AuthoringTemplatePreferences = { version: 1; templates: AuthoringTemplate[] };
+export type AuthoringTemplatePreferences = { version: 1; templates: AuthoringTemplate[]; examplesSeeded?: boolean };
 
 export const authoring = {
   getTemplates: httpGetClientSetting<AuthoringTemplatePreferences>('authoring.templates'),

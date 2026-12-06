@@ -44,6 +44,8 @@
     "format": "oxfmt",
     "format:check": "oxfmt --check",
     "i18n:types": "node scripts/generate-i18n-types.js",
+    "help:build": "node scripts/generate-help-content.js",
+    "help:check": "node scripts/generate-help-content.js --check",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",

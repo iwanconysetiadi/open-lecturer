@@ -86,6 +86,7 @@
   },
   "presentation": {
     "description": "Crie uma apresentação a partir de um roteiro, edite slides e notas, apresente e exporte em PDF.",
+    "noBeamerSlides": "Nenhum arquivo Beamer .tex foi encontrado na pasta slides deste projeto.",
     "deckTitle": "Título da apresentação",
     "audience": "Público",
     "slides": "Slides",

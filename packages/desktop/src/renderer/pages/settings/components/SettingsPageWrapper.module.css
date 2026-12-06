@@ -1,0 +1,181 @@
+/* Settings-only typography shared by every settings destination. */
+.page {
+  --settings-body-size: var(--app-font-size, 14px);
+  --settings-detail-size: calc(var(--settings-body-size) - 2px);
+  --settings-heading-size: calc(var(--settings-body-size) + 2px);
+  font-size: var(--settings-body-size);
+  line-height: 1.5;
+}
+
+.description {
+  margin: 0;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--border-base);
+  color: var(--text-secondary);
+  font-size: var(--settings-body-size, 14px);
+  line-height: 1.5;
+}
+
+.content {
+  font-size: var(--settings-body-size);
+  line-height: 1.5;
+}
+
+.sider :global(.settings-sider__item-label) {
+  font-size: var(--sidebar-menu-font-size);
+  line-height: 1.5;
+}
+
+.sider :global(.settings-sider__group-header) {
+  font-size: var(--sidebar-group-font-size);
+  line-height: 1.5;
+}
+
+.tabCount {
+  color: var(--text-tertiary);
+  font-size: calc(var(--app-font-size, 14px) - 2px);
+}
+
+/* Existing page components share a scale while retaining their text roles. */
+.content :global(.text-9px),
+.content :global(.text-10px),
+.content :global(.text-11px),
+.content :global(.text-12px) {
+  font-size: var(--settings-detail-size);
+  line-height: 1.5;
+}
+
+.content :global(.text-xs) {
+  font-size: var(--settings-detail-size);
+  line-height: 1.5;
+}
+
+.content :global(.text-sm),
+.content :global(.text-base) {
+  font-size: var(--settings-body-size);
+  line-height: 1.5;
+}
+
+.content :global(.text-lg),
+.content :global(.text-xl) {
+  font-size: var(--settings-heading-size);
+  line-height: 1.5;
+}
+
+.content :global(.text-13px),
+.content :global(.text-14px) {
+  font-size: var(--settings-body-size);
+  line-height: 1.5;
+}
+
+.content :global([class~='!text-10px']),
+.content :global([class~='!text-11px']),
+.content :global([class~='!text-12px']) {
+  font-size: var(--settings-detail-size) !important;
+}
+
+.content :global([class~='!text-13px']),
+.content :global([class~='!text-14px']) {
+  font-size: var(--settings-body-size) !important;
+}
+
+.content :global(.text-15px),
+.content :global(.text-16px),
+.content :global(.text-18px),
+.content :global(.text-20px) {
+  font-size: var(--settings-heading-size);
+  line-height: 1.5;
+}
+
+.content :global(.arco-btn),
+.content :global(.arco-input),
+.content :global(.arco-textarea),
+.content :global(.arco-select-view),
+.content :global(.arco-form-label-item),
+.content :global(.arco-checkbox-text),
+.content :global(.arco-radio-text),
+.content :global(.arco-tabs-header-title-text),
+.content :global(.arco-table-th),
+.content :global(.arco-table-td) {
+  font-size: var(--settings-body-size);
+}
+
+.content :global(.arco-form-item-extra),
+.content :global(.arco-tag) {
+  font-size: var(--settings-detail-size);
+  line-height: 1.5;
+}
+
+/* Settings mobile top nav */
+@media (max-width: 767px) {
+  .mobileNav {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding-top: 14px;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+  }
+
+  .mobileNav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .mobileNavItem {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 36px;
+    padding: 0 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border-base);
+    background: var(--bg-1);
+    color: var(--text-secondary);
+    font-size: var(--settings-body-size);
+    line-height: 1.5;
+  }
+
+  .mobileNavItemActive {
+    background: var(--bg-active);
+    color: var(--text-primary);
+    border-color: var(--border-base);
+  }
+
+  .mobileNavIcon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 0;
+  }
+
+  .mobileNavLabel {
+    white-space: nowrap;
+    font-weight: 500;
+  }
+}
+
+.page :global([data-workspace-header]) {
+  font-size: var(--settings-body-size);
+}
+
+.page :global([data-workspace-header] h1) {
+  font-size: calc(var(--settings-body-size) + 1px);
+  line-height: 1.5;
+}
+
+.page :global([data-workspace-header] .arco-btn),
+.page :global([data-workspace-header] .arco-select-view) {
+  font-size: var(--settings-body-size);
+}
+
+.content :global(code),
+.content :global(pre),
+.content :global(.cm-scroller) {
+  font-family: var(--font-mono, monospace);
+  font-size: var(--code-font-size, 13px);
+  font-weight: var(--font-mono-weight, normal);
+}

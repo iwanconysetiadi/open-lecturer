@@ -775,6 +775,19 @@ try {
     version: resolveOpenLecturerCoreVersion(projectRoot),
   });
 
+  // Bundle OfficeCLI beside the backend so Office previews work without a
+  // separate user install. Each distributable carries only its target runtime.
+  const officeCliPlatform = builderArgs.includes('--win')
+    ? 'win32'
+    : builderArgs.includes('--mac')
+      ? 'darwin'
+      : builderArgs.includes('--linux')
+        ? 'linux'
+        : process.platform;
+  const officeCliArchitectures = multiArch ? archArgs : [targetArch];
+  const { prepareOfficeCli } = require('../packages/shared-scripts/src/prepare-officecli.js');
+  prepareOfficeCli({ projectRoot, platform: officeCliPlatform, architectures: officeCliArchitectures });
+
   // 6. Prepare hub resources (index.json + extension zips for offline fallback)
   execSync('node scripts/prepareHubResources.js', { stdio: 'inherit', env: process.env });
 

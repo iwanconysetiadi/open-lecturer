@@ -224,7 +224,8 @@ separately authorized.
 ## Templates and team paper writing
 
 - Settings → Templates registers existing template folders, their main/style
-  files, and one default per output category: book, paper, slides, or report.
+  files, and one default per output category: book, paper, slides, report, or
+  others.
   Registrations are stored in the current user's backend client preferences;
   removing a registration leaves the source files intact. Academic Beamer reuses
   the bundled skill assets. Book and paper templates come from registered folders

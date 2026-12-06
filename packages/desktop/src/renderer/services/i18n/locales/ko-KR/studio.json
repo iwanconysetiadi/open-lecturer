@@ -86,6 +86,7 @@
   },
   "presentation": {
     "description": "개요에서 덱을 만들고 슬라이드와 노트를 편집하고 발표한 뒤 PDF로 내보냅니다.",
+    "noBeamerSlides": "? ????? slides ???? Beamer .tex ??? ?? ? ????.",
     "deckTitle": "덱 제목",
     "audience": "대상",
     "slides": "슬라이드",

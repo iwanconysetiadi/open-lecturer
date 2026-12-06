@@ -1,0 +1,276 @@
+.chatPanel {
+  font-family: var(--app-font-family, inherit);
+  font-weight: var(--app-font-weight, normal);
+  display: flex;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+  font-size: var(--references-body-size, var(--app-font-size, 14px));
+}
+
+.chatHeader {
+  display: flex;
+  min-width: 0;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border-base);
+  border-top: 2px solid var(--assistant-cita-accent);
+}
+
+.assistantIdentity {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+}
+
+.assistantAvatar {
+  flex-shrink: 0;
+  background: var(--bg-1);
+  color: var(--assistant-cita-accent);
+}
+
+.assistantDescription {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.assistantName {
+  color: var(--text-primary);
+  font-size: var(--references-body-size, var(--app-font-size, 14px));
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.assistantRole {
+  color: var(--text-tertiary);
+  font-size: var(--references-detail-size, calc(var(--app-font-size, 14px) - 2px));
+  line-height: 1.5;
+}
+
+.questionPicker,
+.customQuestion {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.questionPicker {
+  padding: 0;
+}
+
+.questionOptions,
+.questionOptions :global(.arco-select-option) {
+  font-family: var(--app-font-family, inherit);
+  font-size: var(--app-font-size, 14px);
+  line-height: 1.5;
+}
+
+.questionPicker > :global(.arco-btn) {
+  align-self: flex-start;
+  color: var(--assistant-cita-accent);
+}
+
+.questionPicker :global(.arco-select-view) {
+  border-color: var(--border-base);
+  background: var(--bg-base);
+}
+
+.questionPicker :global(.arco-select-arrow-icon) {
+  color: var(--text-tertiary);
+}
+
+.questionPicker :global(.arco-textarea:focus) {
+  border-color: var(--assistant-cita-accent);
+}
+
+.questionPicker :global(.arco-select-focused .arco-select-view),
+.questionPicker :global(.arco-select-view:hover) {
+  border-color: var(--assistant-cita-accent);
+}
+
+.questionOptions :global(.arco-select-option-selected) {
+  color: var(--assistant-cita-accent);
+  background: color-mix(in srgb, var(--assistant-cita-accent) 9%, var(--bg-base));
+}
+
+.setup :global(.arco-btn-primary:not(.arco-btn-disabled)) {
+  background: var(--assistant-cita-accent);
+  color: var(--inverse);
+}
+
+.setup :global(.arco-btn-primary:not(.arco-btn-disabled):hover) {
+  background: color-mix(in srgb, var(--assistant-cita-accent) 88%, var(--text-primary));
+}
+
+.customQuestion {
+  padding: 6px;
+  border: 1px solid var(--border-base);
+  border-radius: 4px;
+  background: var(--bg-base);
+}
+
+.chatBody {
+  min-height: 0;
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+}
+
+.chatPanel > .controls {
+  min-height: 0;
+  overflow: auto;
+}
+
+.setup {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+  gap: 8px;
+  overflow: auto;
+  padding: 10px;
+  color: var(--text-secondary);
+  font-size: var(--references-body-size, var(--app-font-size, 14px));
+  line-height: 1.5;
+}
+
+.setup > .controls {
+  padding: 0;
+}
+
+.controls,
+.results {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--text-secondary);
+  font-size: var(--references-body-size, var(--app-font-size, 14px));
+  line-height: 1.5;
+}
+
+.controls {
+  padding: 10px;
+  border-bottom: 1px solid var(--border-base);
+}
+
+.controls :global(.arco-textarea),
+.controls :global(.arco-btn),
+.controls :global(.arco-select-view) {
+  font-size: var(--references-body-size, var(--app-font-size, 14px));
+}
+
+.controls :global(.arco-textarea) {
+  line-height: 1.5;
+}
+
+.toolbar,
+.selectedPaper,
+.sourceActions {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 4px;
+}
+
+.toolbar,
+.selectedPaper {
+  justify-content: space-between;
+}
+
+.toolbar > span {
+  color: var(--text-primary);
+}
+
+.selectedPapers {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.selectedPaper :global(.arco-btn) {
+  flex-shrink: 0;
+}
+
+.sourceActions {
+  flex-wrap: wrap;
+}
+
+.results {
+  padding-top: 8px;
+  border-top: 1px solid var(--border-base);
+}
+
+.quote {
+  max-height: 240px;
+  overflow: auto;
+  margin: 0;
+  padding: 8px;
+  border-inline-start: 2px solid var(--assistant-cita-accent);
+  background: var(--bg-1);
+  color: var(--text-primary);
+  font-size: var(--references-body-size, var(--app-font-size, 14px));
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.locator {
+  font-size: var(--references-detail-size, calc(var(--app-font-size, 14px) - 2px));
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  color: var(--text-tertiary);
+}
+
+.unavailableSource {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* Match the library type scale throughout question controls, including Arco placeholders. */
+.setup :global(.arco-btn),
+.setup :global(.arco-select-view),
+.questionPicker :global(.arco-btn),
+.questionPicker :global(.arco-textarea),
+.questionPicker :global(.arco-select-view),
+.questionPicker :global(.arco-select-view-value),
+.questionPicker :global(.arco-select-view-input),
+.questionPicker :global(.arco-select-view-placeholder) {
+  font-family: var(--app-font-family, inherit);
+  font-size: var(--references-body-size, var(--app-font-size, 14px));
+  font-weight: var(--app-font-weight, normal);
+  font-style: normal;
+  line-height: 1.5;
+}
+
+.questionPicker :global(.arco-textarea::placeholder) {
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  font-style: normal;
+}
+
+/* Arco renders the select prompt as an input placeholder; keep it on the UI scale. */
+.questionPicker :global(.arco-select-view-input::placeholder) {
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  font-style: normal;
+  line-height: inherit;
+}
+
+.setup > :global(.text-t-tertiary) {
+  font-size: var(--references-detail-size, calc(var(--app-font-size, 14px) - 2px));
+}

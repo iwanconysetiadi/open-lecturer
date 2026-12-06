@@ -95,6 +95,18 @@
   "askOther": "Outro",
   "askOtherPlaceholder": "Digite sua resposta",
   "requestDetails": "Detalhes da solicitação:",
+  "memory": {
+    "defaultAssistant": "Assistant",
+    "savedByAssistant": "Remembered by {{assistant}} - {{scope}}",
+    "savedTooltip": "{{assistant}} saved {{file}} in {{scope}} memory.",
+    "projectNamed": "Project: {{name}}",
+    "scope": {
+      "assistant": "This assistant",
+      "project": "Project",
+      "team": "Team",
+      "user": "All assistants"
+    }
+  },
   "delivery": {
     "pending": "Não lido"
   }

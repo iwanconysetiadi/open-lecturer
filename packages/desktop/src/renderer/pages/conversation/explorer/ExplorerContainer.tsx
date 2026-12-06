@@ -16,8 +16,10 @@
  * reveal / explicit add-to-chat; see {@link SearchPanel}).
  */
 
-import { Button, Input, Message, Modal, Spin, Tooltip } from '@arco-design/web-react';
-import { FoldUpOne, FolderPlus, Refresh } from '@icon-park/react';
+import { Button, Input, Message, Modal, Popover, Spin, Tooltip } from '@arco-design/web-react';
+import { FoldUpOne, FolderPlus, More, Refresh } from '@icon-park/react';
+import { WorkspaceHeader } from '@renderer/components/workspace/WorkspaceShell';
+import chrome from '@renderer/components/workspace/WorkspaceShell.module.css';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import useSWR from 'swr';
@@ -513,7 +515,8 @@ export const ExplorerContainer: React.FC<ExplorerContainerProps> = ({ projectId 
     <Button
       type='text'
       size='small'
-      className={`flex-shrink-0 !px-8px ${activeTab === key ? '!text-t-primary !font-medium !bg-2' : '!text-t-secondary'}`}
+      className={chrome.panelTab}
+      aria-pressed={activeTab === key}
       onClick={() => setActiveTab(key)}
     >
       {label}
@@ -539,12 +542,12 @@ export const ExplorerContainer: React.FC<ExplorerContainerProps> = ({ projectId 
           text / search icon / tree arrow) starts at 20px. 12px is not arbitrary —
           the sider's resize handle covers the leftmost 12px and sits above this
           content, so anything placed to its left cannot be clicked. */}
-      <div className='flex items-center gap-4px ps-12px pe-8px py-4px flex-shrink-0 border-b border-[var(--bg-3)]'>
-        <div className='flex items-center gap-2px overflow-x-auto flex-1 min-w-0'>
+      <WorkspaceHeader title={t('conversation.explorer.tabs.files')} className={chrome.panelHeader}>
+        <div className={chrome.panelTabs}>
           {tabButton('files', t('conversation.explorer.tabs.files'))}
           {tabButton('changes', t('conversation.explorer.tabs.changes'))}
         </div>
-        <div className='flex items-center gap-2px flex-shrink-0'>
+        <div className={chrome.panelActions}>
           {/* Right cluster order (VS Code parity): project-scope actions first (add
               folder, open workspace), then view actions grouped at the far right
               (refresh, collapse-all). Refresh shows on both tabs (tab-scoped
@@ -554,17 +557,32 @@ export const ExplorerContainer: React.FC<ExplorerContainerProps> = ({ projectId 
               不能包裹 Dropdown（会取到非 DOM 节点而崩），这里包的是普通 Button，安全。
               Note: an Arco Tooltip must not wrap a Dropdown (it would resolve a
               non-DOM node and crash); wrapping a plain Button like this is safe. */}
-          <Tooltip content={t('conversation.explorer.addFolder')} mini position='br'>
-            <Button
-              type='text'
-              size='small'
-              className='flex items-center justify-center'
-              icon={<FolderPlus theme='outline' size='16' />}
-              aria-label={t('conversation.explorer.addFolder')}
-              onClick={handleAddFolder}
-            />
-          </Tooltip>
-          {workspacePath && <WorkspaceOpenButton workspacePath={workspacePath} isTemporary={false} />}
+          <Popover
+            trigger='click'
+            position='br'
+            content={
+              <div className={chrome.panelMore}>
+                <Button
+                  type='text'
+                  size='small'
+                  className='flex items-center justify-center'
+                  icon={<FolderPlus theme='outline' size='16' />}
+                  aria-label={t('conversation.explorer.addFolder')}
+                  onClick={handleAddFolder}
+                >
+                  {t('conversation.explorer.addFolder')}
+                </Button>
+                {workspacePath && (
+                  <div className={chrome.panelMoreRow}>
+                    <span>{t('common.workspace')}</span>
+                    <WorkspaceOpenButton workspacePath={workspacePath} isTemporary={false} />
+                  </div>
+                )}
+              </div>
+            }
+          >
+            <Button type='text' size='small' icon={<More size={16} />} aria-label={t('common.more')} />
+          </Popover>
           <Tooltip
             content={
               activeTab === 'changes'
@@ -601,7 +619,7 @@ export const ExplorerContainer: React.FC<ExplorerContainerProps> = ({ projectId 
             </Tooltip>
           )}
         </div>
-      </div>
+      </WorkspaceHeader>
       {/* Files tab (explorer): kept mounted across tab switches so the tree + WS
           state survive (only hidden when the changes tab is active). */}
       {/* Search area is persistent at the top of the files tab; the tree renders

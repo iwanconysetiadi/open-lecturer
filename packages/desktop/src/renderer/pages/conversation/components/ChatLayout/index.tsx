@@ -25,6 +25,8 @@ import { Layout as ArcoLayout } from '@arco-design/web-react';
 import React, { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import './chat-layout.css';
+import { WorkspaceHeader } from '@renderer/components/workspace/WorkspaceShell';
+import styles from './ChatLayout.module.css';
 
 // headerExtra allows injecting custom actions (e.g., model picker) into the header's right area
 const ChatLayout: React.FC<{
@@ -208,7 +210,7 @@ const ChatLayout: React.FC<{
   }, [layout?.isMobile]);
 
   const desktopHeader = (
-    <ArcoLayout.Header className={classNames('chat-layout-header chat-layout-header--glass')}>
+    <WorkspaceHeader title={props.title} className={classNames('chat-layout-header', styles.header)}>
       <ChatTitleEditor
         editingTitle={editingTitle}
         titleDraft={titleDraft}
@@ -224,7 +226,9 @@ const ChatLayout: React.FC<{
         actions={
           <div className='flex items-center gap-8px'>
             {isPreviewOpen && !previewMaximized && !isMobile && containerWidth >= 900 ? (
-              <FocusModeToggle mode={focusMode} onChange={handleFocusModeChange} />
+              <div className={styles.focusControl}>
+                <FocusModeToggle mode={focusMode} onChange={handleFocusModeChange} />
+              </div>
             ) : null}
             {props.headerExtra}
           </div>
@@ -244,7 +248,7 @@ const ChatLayout: React.FC<{
           ))
         }
       />
-    </ArcoLayout.Header>
+    </WorkspaceHeader>
   );
 
   const headerBlock = (
