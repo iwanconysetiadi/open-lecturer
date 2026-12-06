@@ -47,7 +47,7 @@ const StudioHeader: React.FC<StudioHeaderProps> = ({
       title={t('common.visualization.title')}
       icon={<ChartLine size={18} />}
       context={
-        <div className='flex min-w-0 items-center gap-7px text-11px text-t-secondary'>
+        <div className='flex h-28px min-w-0 items-center gap-7px rounded-full border border-solid border-border-2 bg-1 px-10px text-11px text-t-secondary'>
           <span
             className='max-w-240px truncate text-12px font-500 text-t-primary'
             title={source ? `${datasetName} — ${source}` : datasetName}
