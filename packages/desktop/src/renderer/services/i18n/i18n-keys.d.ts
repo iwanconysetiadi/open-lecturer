@@ -4235,9 +4235,21 @@ export type I18nKey =
   | 'zotero.references'
   | 'zotero.retry'
   | 'zotero.search'
+  | 'zotero.tabLibrary'
+  | 'zotero.tabUsage'
   | 'zotero.title'
   | 'zotero.titleColumn'
   | 'zotero.typeColumn'
+  | 'zotero.usageCopied'
+  | 'zotero.usageCopyLocation'
+  | 'zotero.usageEmpty'
+  | 'zotero.usageFiles'
+  | 'zotero.usageMissingTitle'
+  | 'zotero.usageNoProject'
+  | 'zotero.usageProject'
+  | 'zotero.usageScanFailed'
+  | 'zotero.usageSummary'
+  | 'zotero.usageUnusedTitle'
   | 'zotero.yearColumn';
 
 export type I18nModule =
