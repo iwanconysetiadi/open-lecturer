@@ -85,32 +85,6 @@
   line-height: 18px;
 }
 
-.studio [data-studio='header'] {
-  background: var(--bg-base);
-  border-bottom: 1px solid var(--studio-line);
-}
-
-.studio [data-studio='dataset-strip'] {
-  min-height: 32px;
-  padding: 6px 16px;
-  border-top: 0;
-  gap: 8px;
-  font-size: 11px;
-}
-
-.studio [data-studio='dataset-strip'] > span:first-child {
-  margin-inline-end: 10px;
-  font-size: 12px;
-  font-weight: 500;
-}
-
-.studio [data-studio='quality'] {
-  padding: 2px 7px;
-  border: 1px solid color-mix(in srgb, var(--success) 20%, var(--bg-base));
-  border-radius: 4px;
-  background: color-mix(in srgb, var(--success) 5%, var(--bg-base));
-}
-
 .studio [data-studio='tabs'] {
   height: 38px;
   gap: 4px;
