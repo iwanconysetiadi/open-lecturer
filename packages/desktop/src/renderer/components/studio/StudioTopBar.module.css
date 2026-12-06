@@ -1,0 +1,99 @@
+/**
+ * @license
+ * Copyright 2025 AionUi (aionui.com)
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+.projectControl:global(.arco-btn) {
+  display: flex;
+  height: 32px;
+  align-items: center;
+  gap: 8px;
+  border-radius: 8px;
+  padding: 0 9px;
+  color: var(--text-primary);
+  text-align: start;
+}
+
+.projectControl:global(.arco-btn:hover) {
+  background: var(--bg-hover);
+}
+
+.projectContext {
+  display: flex;
+  min-width: 0;
+  align-items: baseline;
+  gap: 5px;
+}
+
+.projectEyebrow {
+  flex-shrink: 0;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+}
+
+.projectName {
+  max-width: 220px;
+  overflow: hidden;
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.projectMenu {
+  min-width: 240px;
+  max-width: 280px;
+}
+
+.projectMenuItem {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+}
+
+.projectMenuName {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.projectMenuCheck {
+  flex-shrink: 0;
+  color: var(--primary);
+}
+
+.profileButton:global(.arco-btn) {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--bg-1);
+  color: var(--text-primary);
+  padding: 0;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.profileButton:global(.arco-btn:hover) {
+  background: var(--bg-2);
+}
+
+@media (max-width: 680px) {
+  .projectEyebrow {
+    display: none;
+  }
+
+  .projectName {
+    max-width: 140px;
+  }
+}

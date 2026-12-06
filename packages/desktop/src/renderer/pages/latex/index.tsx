@@ -5,13 +5,13 @@ import { useTranslation } from 'react-i18next';
 import useSWR from 'swr';
 import { ipcBridge } from '@/common';
 import type { LatexCompileResponse, LatexDiagnosticDto } from '@/common/adapter/ipcBridge';
-import { WorkspaceHeader, WorkspaceShell } from '@renderer/components/workspace/WorkspaceShell';
+import { WorkspaceShell } from '@renderer/components/workspace/WorkspaceShell';
+import StudioTopBar from '@renderer/components/studio/StudioTopBar';
 import { useResizableSplit } from '@renderer/hooks/ui/useResizableSplit';
 import ProjectSourceBrowser from '@renderer/components/workspace/ProjectSourceBrowser';
 import type { ProjectSourceFile } from '@renderer/components/workspace/ProjectSourceBrowser';
 import WorkspaceOpenButton from '@renderer/pages/conversation/components/ChatLayout/WorkspaceOpenButton';
 import { projectFileRef } from '@/common/types/chatFile';
-import { useSidebarProjects } from '@renderer/hooks/workspace/useSidebarProjects';
 import {
   getSelectedStudioProjectId,
   setSelectedStudioProjectId,
@@ -29,7 +29,6 @@ const LATEX_DOCUMENT_CLASS_PATTERN = /(^|\n)\s*\\documentclass(?:\s*\[[^\]]*\])?
 
 const LatexStudio: React.FC = () => {
   const { t } = useTranslation();
-  const { projects } = useSidebarProjects();
   const {
     data: engineData,
     isLoading: enginesLoading,
@@ -62,21 +61,14 @@ const LatexStudio: React.FC = () => {
     unit: 'px',
     storageKey: 'latex-assets-width',
   });
-  const projectName = projects.find((project) => project.projectId === projectId)?.name;
-  const {
-    data: projectDetail,
-    error: projectDetailError,
-  } = useSWR(projectId ? ['latex-project', projectId] : null, () =>
-    ipcBridge.project.get.invoke({ project_id: projectId! })
+  const { data: projectDetail, error: projectDetailError } = useSWR(
+    projectId ? ['latex-project', projectId] : null,
+    () => ipcBridge.project.get.invoke({ project_id: projectId! })
   );
   const roots = projectDetail?.explorer?.entries.filter((entry) => entry.runtime_status === 'available') ?? [];
-  const projectWorkspaceRoot =
-    roots.find((root) => root.pe_id === projectDetail?.explorer.workspace_pe_id) ?? roots[0];
+  const projectWorkspaceRoot = roots.find((root) => root.pe_id === projectDetail?.explorer.workspace_pe_id) ?? roots[0];
   const rootsKey = roots.map((root) => `${root.pe_id}:${root.display_path}`).join('|');
-  const {
-    data: projectFiles = [],
-    error: projectFilesError,
-  } = useSWR<ProjectSourceFile[]>(
+  const { data: projectFiles = [], error: projectFilesError } = useSWR<ProjectSourceFile[]>(
     projectId && roots.length > 0 ? ['latex-project-tex-files', projectId, rootsKey] : null,
     async () =>
       (
@@ -298,20 +290,12 @@ const LatexStudio: React.FC = () => {
       className={styles.studio}
       contentClassName='!overflow-hidden'
       header={
-        <WorkspaceHeader
+        <StudioTopBar
           title={t('studio.latex.ui.title')}
           icon={<FileText size={18} />}
-          context={
-            <nav className={styles.breadcrumb} aria-label={t('common.navigation.projects')}>
-              <span>{t('common.navigation.projects')}</span>
-              <span>/</span>
-              <span>{projectName ?? t('workspace.entry.noProject')}</span>
-              <span>/</span>
-              <span title={sourceFile ? normalizedPath(sourceFile.relativePath) : undefined}>
-                {sourceFile ? normalizedPath(sourceFile.relativePath) : t('common.navigation.latex')}
-              </span>
-            </nav>
-          }
+          activeProjectId={projectId}
+          onSelectProject={(nextProjectId) => switchProject(nextProjectId)}
+          projectDisabled={compiling || isDirty || saving}
           actions={
             <>
               <ProjectSourceBrowser
@@ -372,19 +356,6 @@ const LatexStudio: React.FC = () => {
         ) : null}
         <div className={styles.toolbar}>
           <div className={styles.contextControls}>
-            <label className={`${styles.field} ${styles.projectField}`}>
-              <span>{t('workspace.entry.projectLabel')}</span>
-              <Select
-                size='small'
-                className={styles.projectSelect}
-                value={projectId ?? undefined}
-                aria-label={t('workspace.entry.projectLabel')}
-                options={projects.map((project) => ({ value: project.projectId, label: project.name }))}
-                placeholder={t('workspace.entry.noProject')}
-                disabled={compiling || isDirty || saving}
-                onChange={switchProject}
-              />
-            </label>
             <label className={`${styles.field} ${styles.documentField}`}>
               <span>{t('studio.latex.document')}</span>
               <Select

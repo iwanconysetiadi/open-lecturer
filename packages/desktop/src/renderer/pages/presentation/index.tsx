@@ -1,5 +1,5 @@
 import { Alert, Button, Empty, Input, Select, Spin } from '@arco-design/web-react';
-import { Check, Download, FileText, FolderOpen, LoadingOne, PlayOne, Save, Search } from '@icon-park/react';
+import { Check, Download, FileText, LoadingOne, PlayOne, Save, Search } from '@icon-park/react';
 import { langs } from '@uiw/codemirror-extensions-langs';
 import CodeMirror from '@uiw/react-codemirror';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
@@ -8,11 +8,11 @@ import useSWR from 'swr';
 import { ipcBridge } from '@/common';
 import type { LatexCompileResponse, LatexDiagnosticDto } from '@/common/adapter/ipcBridge';
 import { projectFileRef } from '@/common/types/chatFile';
-import { WorkspaceHeader, WorkspaceShell } from '@renderer/components/workspace/WorkspaceShell';
+import { WorkspaceShell } from '@renderer/components/workspace/WorkspaceShell';
+import StudioTopBar from '@renderer/components/studio/StudioTopBar';
 import type { ProjectSourceFile } from '@renderer/components/workspace/ProjectSourceBrowser';
 import { usePdfBlobUrl } from '@renderer/hooks/ui/usePdfBlobUrl';
 import { useThemeContext } from '@renderer/hooks/context/ThemeContext';
-import { useSidebarProjects } from '@renderer/hooks/workspace/useSidebarProjects';
 import {
   getSelectedStudioProjectId,
   setSelectedStudioProjectId,
@@ -50,7 +50,6 @@ function beamerRootPriority(file: ProjectSourceFile): number {
 const PresentationStudio: React.FC = () => {
   const { t } = useTranslation();
   const { theme } = useThemeContext();
-  const { projects } = useSidebarProjects();
   const [projectId, setProjectId] = useState<string | null>(() => getSelectedStudioProjectId());
   const [sourceFile, setSourceFile] = useState<ProjectSourceFile | null>(null);
   const [source, setSource] = useState('');
@@ -87,7 +86,11 @@ const PresentationStudio: React.FC = () => {
   );
   const roots = projectDetail?.explorer?.entries.filter((entry) => entry.runtime_status === 'available') ?? [];
   const rootsKey = roots.map((root) => `${root.pe_id}:${root.display_path}`).join('|');
-  const { data: projectFiles = [], error: projectFilesError, isLoading: filesLoading } = useSWR<ProjectSourceFile[]>(
+  const {
+    data: projectFiles = [],
+    error: projectFilesError,
+    isLoading: filesLoading,
+  } = useSWR<ProjectSourceFile[]>(
     projectId && roots.length > 0 ? ['presentation-project-files', projectId, rootsKey] : null,
     async () =>
       (
@@ -155,7 +158,6 @@ const PresentationStudio: React.FC = () => {
     value: sourceIdentity(file),
     label: normalizedPath(file.relativePath),
   }));
-  const projectName = projects.find((project) => project.projectId === projectId)?.name;
   const isLoadingProjectFiles = Boolean(projectId && (projectDetail?.explorer == null || filesLoading));
   const visibleSlidesFiles = slidesFiles.filter((file) =>
     normalizedPath(file.relativePath).toLowerCase().includes(fileSearch.trim().toLowerCase())
@@ -182,7 +184,9 @@ const PresentationStudio: React.FC = () => {
   useEffect(() => {
     if (sourceFile || rootsLoading || !slideTexFiles.length) return;
     const initial = beamerRoots[0] ?? slideTexFiles[0];
-    void openDocument(initial).catch((cause: unknown) => setError(cause instanceof Error ? cause.message : String(cause)));
+    void openDocument(initial).catch((cause: unknown) =>
+      setError(cause instanceof Error ? cause.message : String(cause))
+    );
   }, [beamerRoots, openDocument, rootsLoading, slideTexFiles, sourceFile]);
 
   useEffect(() => {
@@ -277,112 +281,97 @@ const PresentationStudio: React.FC = () => {
       title={t('common.navigation.presentation')}
       contentClassName='!overflow-hidden'
       header={
-        <WorkspaceHeader
+        <StudioTopBar
           title={t('common.navigation.presentation')}
           icon={<FileText size={18} />}
-          context={
-            <nav className='flex min-w-0 items-center gap-8px text-12px text-t-secondary' aria-label={t('common.navigation.projects')}>
-              <span>{t('common.navigation.projects')}</span>
-              <span>/</span>
-              <span>{projectName ?? t('workspace.entry.noProject')}</span>
-              <span>/</span>
-              <span className='truncate text-t-primary' title={sourceFile ? normalizedPath(sourceFile.relativePath) : undefined}>
-                {sourceFile ? normalizedPath(sourceFile.relativePath) : t('studio.presentation.slides')}
-              </span>
-            </nav>
-          }
-          actions={
-            <div className='flex items-center gap-8px'>
-              {sourceFile ? (
-                <span className='flex items-center gap-4px text-11px text-t-secondary' role='status'>
-                  {saving ? <LoadingOne size={13} /> : !isDirty ? <Check size={13} className='text-success' /> : null}
-                  {t(saving ? 'studio.latex.ui.saving' : isDirty ? 'studio.latex.unsaved' : 'studio.latex.saved')}
-                </span>
-              ) : null}
-              <Button
-                disabled={!sourceFile || !isDirty || compiling || saving}
-                icon={<Save size={14} />}
-                onClick={() => void saveSource().catch((cause: unknown) => setError(cause instanceof Error ? cause.message : String(cause)))}
-              >
-                {t('common.save')}
-              </Button>
-              <Button
-                type='primary'
-                icon={<PlayOne size={14} />}
-                loading={compiling}
-                disabled={!hasEngine || !compileEntryFile || !sourceFile || saving}
-                onClick={() => void compile()}
-              >
-                {t(compiling ? 'studio.latex.compiling' : 'studio.latex.compile')}
-              </Button>
-            </div>
-          }
+          activeProjectId={projectId}
+          onSelectProject={switchProject}
+          projectDisabled={isDirty || compiling || saving}
         />
       }
     >
       <div className='flex h-full min-h-0 flex-col'>
-        <div className='flex shrink-0 flex-wrap items-center gap-8px border-b border-[var(--bg-3)] px-12px py-8px'>
-          <label className='flex h-32px min-w-180px items-center gap-8px rounded-6px border border-[var(--bg-3)] px-8px text-11px text-t-secondary'>
-            <span>{t('workspace.entry.projectLabel')}</span>
-            <Select
+        <div className='flex shrink-0 flex-wrap items-center gap-8px border-b border-[var(--studio-line)] px-16px py-10px'>
+          <div className='flex min-w-0 flex-1 items-center gap-10px'>
+            <label className='flex h-32px min-w-220px flex-1 items-center gap-8px rounded-6px border border-[var(--studio-line)] px-8px text-11px text-t-secondary'>
+              <span>{t('studio.latex.document')}</span>
+              <Select
+                size='small'
+                className='min-w-0 flex-1'
+                value={sourceFile ? sourceIdentity(sourceFile) : undefined}
+                options={documentOptions}
+                aria-label={t('studio.latex.selectDocument')}
+                placeholder={t('studio.latex.selectDocument')}
+                disabled={!slideTexFiles.length || isDirty || compiling || saving}
+                onChange={(value) => {
+                  const next = slideTexFiles.find((file) => sourceIdentity(file) === value);
+                  if (next) handleFileOpen(next);
+                }}
+              />
+            </label>
+            {sourceFile ? (
+              <span className='flex shrink-0 items-center gap-4px text-11px text-t-secondary' role='status'>
+                {saving ? <LoadingOne size={13} /> : !isDirty ? <Check size={13} className='text-success' /> : null}
+                {t(saving ? 'studio.latex.ui.saving' : isDirty ? 'studio.latex.unsaved' : 'studio.latex.saved')}
+              </span>
+            ) : null}
+            {isDirty ? (
+              <Button
+                type='text'
+                size='small'
+                icon={<Save size={14} />}
+                disabled={compiling || saving}
+                onClick={() =>
+                  void saveSource().catch((cause: unknown) =>
+                    setError(cause instanceof Error ? cause.message : String(cause))
+                  )
+                }
+              >
+                {t('common.save')}
+              </Button>
+            ) : null}
+          </div>
+          <div className='flex shrink-0 items-center gap-10px border-l border-[var(--studio-line)] pl-12px'>
+            <label className='flex h-32px min-w-200px items-center gap-8px rounded-6px border border-[var(--studio-line)] px-8px text-11px text-t-secondary'>
+              <span>{t('studio.latex.ui.root')}</span>
+              <Select
+                size='small'
+                className='min-w-0 flex-1'
+                value={compileEntryFile ? sourceIdentity(compileEntryFile) : undefined}
+                options={beamerRoots.map((file) => ({
+                  value: sourceIdentity(file),
+                  label: normalizedPath(file.relativePath),
+                }))}
+                aria-label={t('studio.latex.ui.root')}
+                placeholder={t('studio.latex.selectDocument')}
+                disabled={!beamerRoots.length || isDirty || compiling || saving}
+                onChange={(value) => setCompileEntryIdentity(value as string)}
+              />
+            </label>
+            <label className='flex h-32px min-w-140px items-center gap-8px rounded-6px border border-[var(--studio-line)] px-8px text-11px text-t-secondary'>
+              <span>{t('studio.latex.engine')}</span>
+              <Select
+                size='small'
+                className='min-w-0 flex-1'
+                value={engine}
+                options={engineOptions}
+                aria-label={t('studio.latex.engine')}
+                placeholder={t('studio.latex.engine')}
+                disabled={!hasEngine}
+                onChange={(value) => setEngine(value as string)}
+              />
+            </label>
+            <Button
               size='small'
-              className='min-w-0 flex-1'
-              value={projectId ?? undefined}
-              aria-label={t('workspace.entry.projectLabel')}
-              options={projects.map((project) => ({ value: project.projectId, label: project.name }))}
-              placeholder={t('workspace.entry.noProject')}
-              disabled={isDirty || compiling || saving}
-              onChange={switchProject}
-            />
-          </label>
-          <label className='flex h-32px min-w-260px flex-1 items-center gap-8px rounded-6px border border-[var(--bg-3)] px-8px text-11px text-t-secondary'>
-            <span>{t('studio.latex.document')}</span>
-            <Select
-              size='small'
-              className='min-w-0 flex-1'
-              value={sourceFile ? sourceIdentity(sourceFile) : undefined}
-              options={documentOptions}
-              aria-label={t('studio.latex.selectDocument')}
-              placeholder={t('studio.latex.selectDocument')}
-              disabled={!slideTexFiles.length || isDirty || compiling || saving}
-              onChange={(value) => {
-                const next = slideTexFiles.find((file) => sourceIdentity(file) === value);
-                if (next) handleFileOpen(next);
-              }}
-            />
-          </label>
-          <label className='flex h-32px min-w-220px items-center gap-8px rounded-6px border border-[var(--bg-3)] px-8px text-11px text-t-secondary'>
-            <span>{t('studio.latex.ui.root')}</span>
-            <Select
-              size='small'
-              className='min-w-0 flex-1'
-              value={compileEntryFile ? sourceIdentity(compileEntryFile) : undefined}
-              options={beamerRoots.map((file) => ({
-                value: sourceIdentity(file),
-                label: normalizedPath(file.relativePath),
-              }))}
-              aria-label={t('studio.latex.ui.root')}
-              placeholder={t('studio.latex.selectDocument')}
-              disabled={!beamerRoots.length || isDirty || compiling || saving}
-              onChange={(value) => setCompileEntryIdentity(value as string)}
-            />
-          </label>
-          <label className='flex h-32px min-w-140px items-center gap-8px rounded-6px border border-[var(--bg-3)] px-8px text-11px text-t-secondary'>
-            <span>{t('studio.latex.engine')}</span>
-            <Select
-              size='small'
-              className='min-w-0 flex-1'
-              value={engine}
-              options={engineOptions}
-              aria-label={t('studio.latex.engine')}
-              placeholder={t('studio.latex.engine')}
-              disabled={!hasEngine}
-              onChange={(value) => setEngine(value as string)}
-            />
-          </label>
-          <span className='ml-auto inline-flex items-center gap-5px text-11px text-t-secondary'>
-            <FolderOpen size={14} /> {t('studio.presentation.slides')}
-          </span>
+              type='primary'
+              icon={<PlayOne size={14} />}
+              loading={compiling}
+              disabled={!hasEngine || !compileEntryFile || !sourceFile || saving}
+              onClick={() => void compile()}
+            >
+              {t(compiling ? 'studio.latex.compiling' : 'studio.latex.compile')}
+            </Button>
+          </div>
         </div>
 
         {projectId && (projectDetailError || projectFilesError) ? (
@@ -457,9 +446,7 @@ const PresentationStudio: React.FC = () => {
             ) : (
               <div className='flex flex-1 items-center justify-center p-16px text-center text-12px text-t-secondary'>
                 <Empty
-                  description={
-                    projectId ? t('studio.presentation.noBeamerSlides') : t('studio.sources.selectProject')
-                  }
+                  description={projectId ? t('studio.presentation.noBeamerSlides') : t('studio.sources.selectProject')}
                 />
               </div>
             )}
@@ -523,7 +510,9 @@ const PresentationStudio: React.FC = () => {
                   <div className='flex h-36px items-center justify-between px-12px'>
                     <span className='text-12px font-600 text-t-secondary'>{t('studio.latex.diagnostics')}</span>
                     {duration !== null && !compiling ? (
-                      <span className='mr-auto ml-10px text-11px text-t-secondary'>{(duration / 1000).toFixed(1)} s</span>
+                      <span className='mr-auto ml-10px text-11px text-t-secondary'>
+                        {(duration / 1000).toFixed(1)} s
+                      </span>
                     ) : null}
                     <Button type='text' size='mini' onClick={() => setBuildExpanded((expanded) => !expanded)}>
                       {t(buildExpanded ? 'studio.latex.ui.collapseBuild' : 'studio.latex.ui.expandBuild')}
@@ -562,9 +551,7 @@ const PresentationStudio: React.FC = () => {
           ) : (
             <div className='flex min-w-0 flex-1 items-center justify-center bg-1'>
               <Empty
-                description={
-                  projectId ? t('studio.presentation.noBeamerSlides') : t('studio.sources.selectProject')
-                }
+                description={projectId ? t('studio.presentation.noBeamerSlides') : t('studio.sources.selectProject')}
               />
             </div>
           )}
