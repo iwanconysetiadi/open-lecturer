@@ -107,7 +107,7 @@ const AboutModalContent: React.FC = () => {
         <img src={appLogo} alt='' className='w-80px h-80px object-contain shrink-0' />
         <div className='flex-1 min-w-180px'>
           <div className='text-12px text-t-secondary mb-6px'>{t('settings.about')}</div>
-          <Typography.Title heading={3} className='!m-0 !text-28px !font-600'>
+          <Typography.Title heading={3} className='!m-0 !text-15px !font-600'>
             Open Lecturer
           </Typography.Title>
           <p className='text-14px leading-24px text-t-secondary mt-8px mb-0'>

@@ -1,9 +1,10 @@
 import { Button, Input, Message, Select } from '@arco-design/web-react';
-import { BookOne, DoubleLeft, List, MessageOne, Search } from '@icon-park/react';
+import { DoubleLeft, List, MessageOne, Search } from '@icon-park/react';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router-dom';
 import SettingsPageWrapper from '../components/SettingsPageWrapper';
+import SettingsPageHeader from '../components/SettingsPageHeader';
 import { HelpArticleAside, HelpHomeAside } from './HelpAside';
 import HelpArticleView from './HelpArticleView';
 import HelpHomeView from './HelpHomeView';
@@ -201,35 +202,30 @@ const HelpSettings: React.FC = () => {
 
   return (
     <SettingsPageWrapper contentClassName='max-w-none md:max-w-none'>
-      <div className={styles.workspace} data-testid='help-workspace'>
-        <header className={styles.header} data-testid='help-topbar'>
-          <div className={styles.headerInner}>
-            <div className={styles.headerIdentity}>
-              <span className={styles.navToggle}>
-                <div
-                  role='button'
-                  tabIndex={0}
-                  className={styles.iconButton}
-                  aria-label={navCollapsed ? t('settings.help.showNavigation') : t('settings.help.hideNavigation')}
-                  title={navCollapsed ? t('settings.help.showNavigation') : t('settings.help.hideNavigation')}
-                  data-testid='help-nav-toggle'
-                  onClick={toggleNav}
-                  onKeyDown={(event) => {
-                    if (event.key === 'Enter' || event.key === ' ') {
-                      event.preventDefault();
-                      toggleNav();
-                    }
-                  }}
-                >
-                  {navCollapsed ? <List theme='outline' size={16} /> : <DoubleLeft theme='outline' size={16} />}
-                </div>
-              </span>
-              <span className={styles.headerIcon}>
-                <BookOne theme='outline' size={18} />
-              </span>
-              <span className={styles.headerTitle}>{t('settings.help.title')}</span>
-              <span className={styles.headerMeta}>{t('settings.help.articleCount', { total: articles.length })}</span>
-            </div>
+      <SettingsPageHeader
+        data-testid='help-topbar'
+        title={t('settings.help.title')}
+        context={
+          <>
+            <span className={styles.navToggle}>
+              <div
+                role='button'
+                tabIndex={0}
+                className={styles.iconButton}
+                aria-label={navCollapsed ? t('settings.help.showNavigation') : t('settings.help.hideNavigation')}
+                title={navCollapsed ? t('settings.help.showNavigation') : t('settings.help.hideNavigation')}
+                data-testid='help-nav-toggle'
+                onClick={toggleNav}
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    toggleNav();
+                  }
+                }}
+              >
+                {navCollapsed ? <List theme='outline' size={16} /> : <DoubleLeft theme='outline' size={16} />}
+              </div>
+            </span>
 
             <div className={styles.headerSearch} ref={searchWrapRef}>
               <Input
@@ -245,21 +241,23 @@ const HelpSettings: React.FC = () => {
               />
             </div>
 
-            <div className={styles.headerActions}>
-              <Button
-                type='text'
-                size='small'
-                icon={<MessageOne size={14} />}
-                className={styles.askNora}
-                onClick={askNora}
-                data-testid='help-ask-nora'
-              >
-                <span className='hidden sm:inline'>{t('settings.help.askNora')}</span>
-              </Button>
-            </div>
-          </div>
-        </header>
-
+            <span className={styles.headerMeta}>{t('settings.help.articleCount', { total: articles.length })}</span>
+          </>
+        }
+        actions={
+          <Button
+            type='text'
+            size='small'
+            icon={<MessageOne size={14} />}
+            className={styles.askNora}
+            onClick={askNora}
+            data-testid='help-ask-nora'
+          >
+            <span className='hidden sm:inline'>{t('settings.help.askNora')}</span>
+          </Button>
+        }
+      />
+      <div className={styles.workspace} data-testid='help-workspace'>
         <div
           className={styles.layout}
           data-nav={String(!navCollapsed)}

@@ -560,7 +560,7 @@ const WebuiModalContent: React.FC = () => {
       <div className='flex flex-col h-full w-full'>
         <AionScrollArea className='flex-1 min-h-0 pb-16px' disableOverflow={isPageMode}>
           <div className='space-y-16px'>
-            <h2 className='text-20px font-500 text-t-primary m-0'>{t('settings.channels', 'Channels')}</h2>
+            <h2 className='text-15px font-600 text-t-primary m-0'>{t('settings.channels', 'Channels')}</h2>
             <Suspense fallback={<div className='text-13px text-t-secondary'>{t('common.loading')}</div>}>
               <ChannelModalContentLazy />
             </Suspense>
@@ -574,7 +574,7 @@ const WebuiModalContent: React.FC = () => {
     <AionScrollArea className='flex-1 min-h-0 pb-16px' disableOverflow={isPageMode}>
       <div className='space-y-12px px-[12px] md:px-[28px]'>
         {/* 标题 / Title */}
-        <h2 className='text-20px font-500 text-t-primary m-0'>WebUI</h2>
+        <h2 className='text-15px font-600 text-t-primary m-0'>WebUI</h2>
 
         {/* 描述说明 / Description */}
         <div className='space-y-6px'>
