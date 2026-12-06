@@ -16,7 +16,7 @@ import React, { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { ProjectSourceFile } from '@renderer/components/workspace/ProjectSourceBrowser';
 import { assetKind, buildFileTree, fileIdentity, fileName, type AssetKind, type FileTreeNode } from './documentModel';
-import styles from '../../components/studio/Studio.module.css';
+import styles from './Studio.module.css';
 
 const GROUPS: AssetKind[] = ['manuscript', 'figures', 'tables', 'references', 'data', 'templates', 'other'];
 const ICONS = {

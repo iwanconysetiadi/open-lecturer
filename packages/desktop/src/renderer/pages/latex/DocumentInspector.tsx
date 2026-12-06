@@ -13,7 +13,7 @@ import {
   fileIdentity,
   fileName,
   normalizedPath,
-} from './documentModel';
+} from '../../components/studio/documentModel';
 import styles from '../../components/studio/Studio.module.css';
 
 export type InspectorTab = 'document' | 'citations' | 'assets';

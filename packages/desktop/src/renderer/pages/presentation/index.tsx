@@ -1,5 +1,5 @@
-import { Alert, Button, Empty, Input, ResizeBox, Select, Spin } from '@arco-design/web-react';
-import { Check, FileText, LoadingOne, PlayOne, Save, Search } from '@icon-park/react';
+import { Alert, Button, Empty, ResizeBox, Select, Spin, Tooltip } from '@arco-design/web-react';
+import { Check, FileText, FolderOpen, LoadingOne, PlayOne, Save } from '@icon-park/react';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import useSWR from 'swr';
@@ -12,7 +12,10 @@ import BuildDrawer, { type BuildTab } from '@renderer/components/studio/BuildDra
 import PreviewPane from '@renderer/components/studio/PreviewPane';
 import SourceEditor, { type SourceEditorHandle } from '@renderer/components/studio/SourceEditor';
 import studioStyles from '@renderer/components/studio/Studio.module.css';
-import type { ProjectSourceFile } from '@renderer/components/workspace/ProjectSourceBrowser';
+import AssetNavigator from '@renderer/components/studio/AssetNavigator';
+import ProjectSourceBrowser, { type ProjectSourceFile } from '@renderer/components/workspace/ProjectSourceBrowser';
+import WorkspaceOpenButton from '@renderer/pages/conversation/components/ChatLayout/WorkspaceOpenButton';
+import { useResizableSplit } from '@renderer/hooks/ui/useResizableSplit';
 import {
   getSelectedStudioProjectId,
   setSelectedStudioProjectId,
@@ -44,8 +47,15 @@ const PresentationStudio: React.FC = () => {
   const [buildExpanded, setBuildExpanded] = useState(false);
   const [buildTab, setBuildTab] = useState<BuildTab>('problems');
   const [sourceRatio, setSourceRatio] = useState(0.5);
-  const [fileSearch, setFileSearch] = useState('');
+  const [slidesOpen, setSlidesOpen] = useState(true);
   const editorRef = useRef<SourceEditorHandle>(null);
+  const { splitRatio: slidesWidth, createDragHandle } = useResizableSplit({
+    defaultWidth: 248,
+    minWidth: 200,
+    maxWidth: 380,
+    unit: 'px',
+    storageKey: 'presentation-slides-width',
+  });
 
   const { data: engineData } = useSWR('authoring/engines', () => ipcBridge.authoring.listEngines.invoke());
   const engineOptions = useMemo(
@@ -66,6 +76,7 @@ const PresentationStudio: React.FC = () => {
     () => ipcBridge.project.get.invoke({ project_id: projectId! })
   );
   const roots = projectDetail?.explorer?.entries.filter((entry) => entry.runtime_status === 'available') ?? [];
+  const projectWorkspaceRoot = roots.find((root) => root.pe_id === projectDetail?.explorer.workspace_pe_id) ?? roots[0];
   const rootsKey = roots.map((root) => `${root.pe_id}:${root.display_path}`).join('|');
   const {
     data: projectFiles = [],
@@ -140,9 +151,6 @@ const PresentationStudio: React.FC = () => {
     label: normalizedPath(file.relativePath),
   }));
   const isLoadingProjectFiles = Boolean(projectId && (projectDetail?.explorer == null || filesLoading));
-  const visibleSlidesFiles = slidesFiles.filter((file) =>
-    normalizedPath(file.relativePath).toLowerCase().includes(fileSearch.trim().toLowerCase())
-  );
 
   const openDocument = useCallback(
     async (file: ProjectSourceFile) => {
@@ -187,7 +195,6 @@ const PresentationStudio: React.FC = () => {
     setError(null);
     setDuration(null);
     setBuildExpanded(false);
-    setFileSearch('');
   };
 
   const saveSource = async () => {
@@ -256,6 +263,7 @@ const PresentationStudio: React.FC = () => {
   return (
     <WorkspaceShell
       title={t('common.navigation.presentation')}
+      className={studioStyles.studio}
       contentClassName='!overflow-hidden'
       header={
         <StudioTopBar
@@ -264,17 +272,46 @@ const PresentationStudio: React.FC = () => {
           activeProjectId={projectId}
           onSelectProject={switchProject}
           projectDisabled={isDirty || compiling || saving}
+          actions={
+            <>
+              <ProjectSourceBrowser
+                disabled={isDirty || compiling || saving}
+                projectId={projectId}
+                onProjectChange={switchProject}
+                importExtensions={['tex']}
+                showProjectSelector={false}
+                onImport={(file) => {
+                  void openDocument(file).catch((cause: unknown) =>
+                    setError(cause instanceof Error ? cause.message : String(cause))
+                  );
+                }}
+              />
+              {projectWorkspaceRoot ? (
+                <WorkspaceOpenButton workspacePath={projectWorkspaceRoot.display_path} isTemporary={false} />
+              ) : null}
+              <Tooltip content={t('studio.presentation.slides')}>
+                <Button
+                  type='text'
+                  size='mini'
+                  icon={<FolderOpen size={16} />}
+                  aria-label={t('studio.presentation.slides')}
+                  aria-pressed={slidesOpen}
+                  onClick={() => setSlidesOpen((open) => !open)}
+                />
+              </Tooltip>
+            </>
+          }
         />
       }
     >
       <div className='flex h-full min-h-0 flex-col'>
-        <div className='flex shrink-0 flex-wrap items-center gap-8px border-b border-[var(--studio-line)] px-16px py-10px'>
-          <div className='flex min-w-0 flex-1 items-center gap-10px'>
-            <label className='flex h-32px min-w-220px flex-1 items-center gap-8px rounded-6px border border-[var(--studio-line)] px-8px text-11px text-t-secondary'>
+        <div className={studioStyles.toolbar}>
+          <div className={studioStyles.contextControls}>
+            <label className={`${studioStyles.field} ${studioStyles.documentField}`}>
               <span>{t('studio.latex.document')}</span>
               <Select
                 size='small'
-                className='min-w-0 flex-1'
+                className={studioStyles.documentSelect}
                 value={sourceFile ? sourceIdentity(sourceFile) : undefined}
                 options={documentOptions}
                 aria-label={t('studio.latex.selectDocument')}
@@ -287,8 +324,8 @@ const PresentationStudio: React.FC = () => {
               />
             </label>
             {sourceFile ? (
-              <span className='flex shrink-0 items-center gap-4px text-11px text-t-secondary' role='status'>
-                {saving ? <LoadingOne size={13} /> : !isDirty ? <Check size={13} className='text-success' /> : null}
+              <span className={`${studioStyles.saveState} ${isDirty ? studioStyles.unsaved : ''}`} role='status'>
+                {saving ? <LoadingOne size={13} /> : !isDirty ? <Check size={13} /> : null}
                 {t(saving ? 'studio.latex.ui.saving' : isDirty ? 'studio.latex.unsaved' : 'studio.latex.saved')}
               </span>
             ) : null}
@@ -308,12 +345,12 @@ const PresentationStudio: React.FC = () => {
               </Button>
             ) : null}
           </div>
-          <div className='flex shrink-0 items-center gap-10px border-l border-[var(--studio-line)] pl-12px'>
-            <label className='flex h-32px min-w-200px items-center gap-8px rounded-6px border border-[var(--studio-line)] px-8px text-11px text-t-secondary'>
+          <div className={studioStyles.compileControls}>
+            <label className={studioStyles.field}>
               <span>{t('studio.latex.ui.root')}</span>
               <Select
                 size='small'
-                className='min-w-0 flex-1'
+                className={studioStyles.rootSelect}
                 value={compileEntryFile ? sourceIdentity(compileEntryFile) : undefined}
                 options={beamerRoots.map((file) => ({
                   value: sourceIdentity(file),
@@ -325,11 +362,11 @@ const PresentationStudio: React.FC = () => {
                 onChange={(value) => setCompileEntryIdentity(value as string)}
               />
             </label>
-            <label className='flex h-32px min-w-140px items-center gap-8px rounded-6px border border-[var(--studio-line)] px-8px text-11px text-t-secondary'>
+            <label className={`${studioStyles.field} ${studioStyles.engineField}`}>
               <span>{t('studio.latex.engine')}</span>
               <Select
                 size='small'
-                className='min-w-0 flex-1'
+                className={studioStyles.engineSelect}
                 value={engine}
                 options={engineOptions}
                 aria-label={t('studio.latex.engine')}
@@ -341,6 +378,7 @@ const PresentationStudio: React.FC = () => {
             <Button
               size='small'
               type='primary'
+              className={studioStyles.compileButton}
               icon={<PlayOne size={14} />}
               loading={compiling}
               disabled={!hasEngine || !compileEntryFile || !sourceFile || saving}
@@ -373,61 +411,24 @@ const PresentationStudio: React.FC = () => {
           />
         ) : null}
 
-        <div className='flex min-h-0 flex-1'>
-          <div className='flex w-250px shrink-0 flex-col border-r border-[var(--bg-3)] bg-base'>
-            <div className='flex h-36px shrink-0 items-center justify-between border-b border-[var(--bg-3)] px-12px'>
-              <span className='text-12px font-600 text-t-primary'>{t('studio.presentation.slides')}</span>
-              <span className='text-11px text-t-secondary'>{slidesFiles.length}</span>
-            </div>
-            {isLoadingProjectFiles ? (
-              <div className='flex flex-1 items-center justify-center'>
-                <Spin />
-              </div>
-            ) : slidesFiles.length ? (
-              <div className='flex min-h-0 flex-1 flex-col'>
-                <div className='shrink-0 p-8px'>
-                  <Input
-                    size='small'
-                    prefix={<Search size={14} />}
-                    value={fileSearch}
-                    allowClear
-                    placeholder={t('studio.sources.search')}
-                    aria-label={t('studio.sources.search')}
-                    onChange={setFileSearch}
-                  />
+        <div className={studioStyles.main}>
+          {slidesOpen ? (
+            <aside className={studioStyles.assetPane} style={{ width: slidesWidth }}>
+              {isLoadingProjectFiles ? (
+                <div className={`${studioStyles.scrollPane} flex items-center justify-center`}>
+                  <Spin />
                 </div>
-                <div className='min-h-0 flex-1 overflow-auto px-8px pb-8px'>
-                  {visibleSlidesFiles.map((file) => {
-                    const active = sourceFile && fileIdentity(sourceFile) === fileIdentity(file);
-                    const texFile = isTexFile(file);
-                    return (
-                      <Button
-                        key={fileIdentity(file)}
-                        type='text'
-                        long
-                        disabled={!texFile || (isDirty && !active) || compiling || saving}
-                        className={`mb-2px h-auto min-h-32px justify-start rounded-6px px-8px py-6px ${active ? 'bg-1 text-primary' : ''}`}
-                        title={normalizedPath(file.relativePath)}
-                        onClick={() => handleFileOpen(file)}
-                      >
-                        <FileText size={14} />
-                        <span className='min-w-0 truncate text-left text-12px'>
-                          {normalizedPath(file.relativePath).split('/').slice(-2).join('/')}
-                        </span>
-                      </Button>
-                    );
-                  })}
-                  {!visibleSlidesFiles.length ? <Empty description={t('studio.sources.empty')} /> : null}
-                </div>
-              </div>
-            ) : (
-              <div className='flex flex-1 items-center justify-center p-16px text-center text-12px text-t-secondary'>
-                <Empty
-                  description={projectId ? t('studio.presentation.noBeamerSlides') : t('studio.sources.selectProject')}
+              ) : (
+                <AssetNavigator
+                  files={slidesFiles}
+                  activeFile={sourceFile}
+                  disabled={compiling || isDirty || saving}
+                  onOpen={handleFileOpen}
                 />
-              </div>
-            )}
-          </div>
+              )}
+              {createDragHandle({ className: 'end-0' })}
+            </aside>
+          ) : null}
 
           {sourceFile ? (
             <div className='flex min-h-0 min-w-0 flex-1 flex-col'>
