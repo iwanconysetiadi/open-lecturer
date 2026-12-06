@@ -211,6 +211,8 @@
 .authoringFlex > :global(.arco-resizebox) {
   flex: 1 1 0;
   min-height: 0;
+  height: auto;
+  overflow: hidden;
 }
 .split {
   height: 100%;
