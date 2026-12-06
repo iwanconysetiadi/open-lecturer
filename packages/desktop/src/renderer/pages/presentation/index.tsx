@@ -57,7 +57,11 @@ const PresentationStudio: React.FC = () => {
     storageKey: 'presentation-slides-width',
   });
 
-  const { data: engineData } = useSWR('authoring/engines', () => ipcBridge.authoring.listEngines.invoke());
+  const {
+    data: engineData,
+    isLoading: enginesLoading,
+    mutate: refreshEngines,
+  } = useSWR('authoring/engines', () => ipcBridge.authoring.listEngines.invoke());
   const engineOptions = useMemo(
     () =>
       (engineData?.engines ?? [])
@@ -398,14 +402,17 @@ const PresentationStudio: React.FC = () => {
         {projectId && slideTexFiles.length > 0 && !rootsLoading && beamerRoots.length === 0 ? (
           <Alert className='mx-12px mt-8px' type='info' content={t('studio.presentation.noBeamerSlides')} />
         ) : null}
-        {!hasEngine ? (
+        {!enginesLoading && !hasEngine ? (
           <Alert
-            className='mx-12px mt-8px'
             type='warning'
             content={
-              <div>
-                <div className='font-600'>{t('studio.latex.noEngine')}</div>
-                <div className='mt-4px text-12px'>{t('studio.latex.noEngineHint')}</div>
+              <div className='flex flex-wrap items-center gap-8px'>
+                <span>
+                  {t('studio.latex.noEngine')} {t('studio.latex.noEngineHint')}
+                </span>
+                <Button size='mini' onClick={() => void refreshEngines()}>
+                  {t('common.refresh')}
+                </Button>
               </div>
             }
           />
@@ -431,62 +438,42 @@ const PresentationStudio: React.FC = () => {
           ) : null}
 
           {sourceFile ? (
-            <div className='flex min-h-0 min-w-0 flex-1 flex-col'>
-              <div className={`${studioStyles.authoring} !h-auto min-h-0`}>
-                <ResizeBox.Split
-                  className={studioStyles.split}
-                  size={sourceRatio}
-                  min={0.25}
-                  max={0.75}
-                  onMoving={(_event, ratio) => setSourceRatio(Number(ratio))}
-                  panes={[
-                    <SourceEditor
-                      key='source'
-                      ref={editorRef}
-                      source={source}
-                      name={sourceFile.name}
-                      path={normalizedPath(sourceFile.relativePath)}
-                      onChange={(nextSource) => {
-                        setSource(nextSource);
-                        setResult(null);
-                        setError(null);
-                      }}
-                      editable={!compiling && !saving}
-                      diagnostics={diagnostics}
-                    />,
-                    <PreviewPane
-                      key='preview'
-                      result={result}
-                      error={error}
-                      compiling={compiling}
-                      outputName={compileEntryFile ? compileEntryFile.name.replace(/\.tex$/i, '.pdf') : undefined}
-                      canJump={canJump}
-                      onJump={onJump}
-                      onProblems={() => {
-                        setBuildTab('problems');
-                        setBuildExpanded(true);
-                      }}
-                    />,
-                  ]}
-                />
-              </div>
-              <BuildDrawer
-                result={result}
-                error={error}
-                compiling={compiling}
-                duration={duration}
-                expanded={buildExpanded}
-                tab={buildTab}
-                onTab={(tab) => {
-                  setBuildTab(tab);
-                  setBuildExpanded(true);
-                }}
-                onToggle={() => setBuildExpanded((open) => !open)}
-                canJump={canJump}
-                onJump={onJump}
-                sourceLine={(diagnostic) =>
-                  diagnostic.line && canJump(diagnostic) ? (source.split('\n')[diagnostic.line - 1] ?? null) : null
-                }
+            <div className={studioStyles.authoring}>
+              <ResizeBox.Split
+                className={studioStyles.split}
+                size={sourceRatio}
+                min={0.25}
+                max={0.75}
+                onMoving={(_event, ratio) => setSourceRatio(Number(ratio))}
+                panes={[
+                  <SourceEditor
+                    key='source'
+                    ref={editorRef}
+                    source={source}
+                    name={sourceFile.name}
+                    path={normalizedPath(sourceFile.relativePath)}
+                    onChange={(nextSource) => {
+                      setSource(nextSource);
+                      setResult(null);
+                      setError(null);
+                    }}
+                    editable={!compiling && !saving}
+                    diagnostics={diagnostics}
+                  />,
+                  <PreviewPane
+                    key='preview'
+                    result={result}
+                    error={error}
+                    compiling={compiling}
+                    outputName={compileEntryFile ? compileEntryFile.name.replace(/\.tex$/i, '.pdf') : undefined}
+                    canJump={canJump}
+                    onJump={onJump}
+                    onProblems={() => {
+                      setBuildTab('problems');
+                      setBuildExpanded(true);
+                    }}
+                  />,
+                ]}
               />
             </div>
           ) : (
@@ -497,6 +484,24 @@ const PresentationStudio: React.FC = () => {
             </div>
           )}
         </div>
+        <BuildDrawer
+          result={result}
+          error={error}
+          compiling={compiling}
+          duration={duration}
+          expanded={buildExpanded}
+          tab={buildTab}
+          onTab={(tab) => {
+            setBuildTab(tab);
+            setBuildExpanded(true);
+          }}
+          onToggle={() => setBuildExpanded((open) => !open)}
+          canJump={canJump}
+          onJump={onJump}
+          sourceLine={(diagnostic) =>
+            diagnostic.line && canJump(diagnostic) ? (source.split('\n')[diagnostic.line - 1] ?? null) : null
+          }
+        />
       </div>
     </WorkspaceShell>
   );
