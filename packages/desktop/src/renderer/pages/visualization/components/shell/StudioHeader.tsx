@@ -4,6 +4,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { WorkspaceHeader } from '@renderer/components/workspace/WorkspaceShell';
 import type { ComputeRuntime } from '../../notebook';
+import styles from '../../ScientificDataStudio.module.css';
 
 type StudioHeaderProps = {
   datasetName: string;
@@ -47,7 +48,9 @@ const StudioHeader: React.FC<StudioHeaderProps> = ({
       title={t('common.visualization.title')}
       icon={<ChartLine size={18} />}
       context={
-        <div className='flex h-28px min-w-0 items-center gap-7px rounded-full border border-solid border-border-2 bg-1 px-10px text-11px text-t-secondary'>
+        <div
+          className={`${styles.datasetPill} flex h-28px min-w-0 items-center gap-7px rounded-full border border-solid px-10px text-11px text-t-secondary`}
+        >
           <span
             className='max-w-240px truncate text-12px font-500 text-t-primary'
             title={source ? `${datasetName} — ${source}` : datasetName}

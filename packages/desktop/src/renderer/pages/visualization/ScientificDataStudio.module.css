@@ -85,6 +85,11 @@
   line-height: 18px;
 }
 
+.datasetPill {
+  background: color-mix(in srgb, var(--primary) 7%, var(--bg-base));
+  border-color: color-mix(in srgb, var(--primary) 22%, var(--bg-base));
+}
+
 .studio [data-studio='tabs'] {
   height: 38px;
   gap: 4px;
