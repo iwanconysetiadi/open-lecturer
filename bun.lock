@@ -213,6 +213,23 @@
         "vitest": "^4.1.0",
       },
     },
+    "packages/website": {
+      "name": "@open-lecturer/website",
+      "version": "0.0.0",
+      "dependencies": {
+        "@arco-design/web-react": "^2.66.1",
+        "@icon-park/react": "^1.4.2",
+        "react": "^19.1.0",
+        "react-dom": "^19.1.0",
+      },
+      "devDependencies": {
+        "@types/node": "^24.3.1",
+        "@types/react": "^19.2.14",
+        "@types/react-dom": "^19.1.6",
+        "typescript": "^5.8.3",
+        "vite": "^6.4.1",
+      },
+    },
   },
   "overrides": {
     "@codemirror/language": "6.12.3",
@@ -771,6 +788,8 @@
     "@open-lecturer/web-cli": ["@open-lecturer/web-cli@workspace:packages/web-cli"],
 
     "@open-lecturer/web-host": ["@open-lecturer/web-host@workspace:packages/web-host"],
+
+    "@open-lecturer/website": ["@open-lecturer/website@workspace:packages/website"],
 
     "@opentelemetry/api": ["@opentelemetry/api@1.9.0", "", {}, "sha512-3giAOQvZiH5F9bMlMiv8+GSPMeqg0dbaeo58/0SlA9sxSqZhnUtxzX9/2FzyhS9sWQf5S0GJE0AKBrFqjpeYcg=="],
 
