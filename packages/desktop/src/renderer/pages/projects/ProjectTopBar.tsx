@@ -89,6 +89,7 @@ const ProjectTopBar: React.FC<ProjectTopBarProps> = ({
             <Button type='text' className={styles.projectControl}>
               <FolderOpen theme='outline' size='16' />
               <span className={styles.projectContext}>
+                <span className={styles.projectEyebrow}>{t('common.navigation.projects')} /</span>
                 <span className={styles.projectName}>{activeProjectName}</span>
               </span>
               <Down theme='outline' size='12' />
