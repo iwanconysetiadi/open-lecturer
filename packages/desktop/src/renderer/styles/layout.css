@@ -38,6 +38,13 @@
   border-inline-end: 1px solid var(--border-base);
 }
 
+/* The icon rail renders its tooltips as pills positioned outside the 64px rail;
+   allow the popup to escape instead of being clipped by the sider. */
+.layout-sider.collapsed,
+.layout-sider.arco-layout-sider-collapsed {
+  overflow: visible !important;
+}
+
 /* Arco Layout inner container needs flex layout so Header + Content + Footer
    stack vertically and Content fills the remaining space (avoids a fixed
    calc() that breaks when header height changes). */

@@ -673,15 +673,15 @@ body[arco-theme='dark'] .arco-message-error {
 
 /* Sider rail tooltips: compact themed pill instead of the default dark box. */
 .sider-tooltip-popup .arco-tooltip-content {
-  padding: 5px 10px;
-  border: 1px solid color-mix(in srgb, var(--primary) 18%, var(--border-base));
+  padding: 6px 12px;
+  border: 1px solid color-mix(in srgb, var(--primary) 22%, var(--border-base));
   border-radius: 999px;
-  background: color-mix(in srgb, var(--primary) 7%, var(--bg-base));
+  background: var(--bg-base);
   color: var(--text-primary);
   font-size: 12px;
   font-weight: 500;
   line-height: 18px;
-  box-shadow: 0 6px 18px color-mix(in srgb, var(--text-primary) 12%, transparent);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--text-primary) 16%, transparent);
 }
 
 .sider-tooltip-popup .arco-tooltip-content-inner {

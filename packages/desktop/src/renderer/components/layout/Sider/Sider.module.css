@@ -51,6 +51,14 @@
   flex-shrink: 0;
 }
 
+.railNewChat {
+  background: color-mix(in srgb, var(--text-primary) 14%, var(--bg-base));
+}
+
+.railNewChat:hover {
+  background: color-mix(in srgb, var(--text-primary) 20%, var(--bg-base));
+}
+
 .navItem:focus-visible,
 .groupTitle:focus-visible {
   outline: 2px solid var(--primary);

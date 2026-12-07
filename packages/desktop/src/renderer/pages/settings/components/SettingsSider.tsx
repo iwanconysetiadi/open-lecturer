@@ -268,7 +268,7 @@ const SettingsSider: React.FC<{ collapsed?: boolean; tooltipEnabled?: boolean }>
                       }>,
                       {
                         theme: 'outline',
-                        size: '16',
+                        size: collapsed ? '20' : '16',
                         fill: 'currentColor',
                         className: 'block leading-none',
                       }

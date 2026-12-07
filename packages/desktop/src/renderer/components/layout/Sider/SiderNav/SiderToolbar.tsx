@@ -39,7 +39,8 @@ const SiderToolbar: React.FC<SiderToolbarProps> = ({
         <Tooltip {...siderTooltipProps} content={t('conversation.welcome.newConversation')} position='right'>
           <div
             className={classNames(
-              'h-36px w-40px mx-auto flex items-center justify-center cursor-pointer transition-colors text-t-primary rd-10px bg-fill-3 hover:bg-fill-4 active:bg-fill-4',
+              'h-36px w-40px mx-auto flex items-center justify-center cursor-pointer transition-colors text-t-primary rd-10px',
+              styles.railNewChat,
               styles.newChatTrigger
             )}
             onClick={onNewChat}
