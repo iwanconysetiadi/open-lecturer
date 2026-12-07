@@ -72,14 +72,15 @@ const SiderNavItem: React.FC<SiderNavItemProps> = ({
 
   if (collapsed) {
     return (
-      <Tooltip {...siderTooltipProps} content={label} position='right'>
+      <div className={classNames('relative flex justify-center', styles.railPillHost)}>
         <div
           role='button'
           tabIndex={0}
           aria-current={isActive ? 'page' : undefined}
+          aria-label={label}
           className={classNames(
             styles.navItem,
-            'h-36px w-40px mx-auto flex items-center justify-center cursor-pointer transition-colors rd-10px',
+            'h-36px w-40px flex items-center justify-center cursor-pointer transition-colors rd-10px',
             isActive ? styles.railItemActive : 'text-t-primary hover:bg-fill-3 active:bg-fill-4'
           )}
           onClick={onClick}
@@ -93,7 +94,10 @@ const SiderNavItem: React.FC<SiderNavItemProps> = ({
             style={{ lineHeight: 0 }}
           />
         </div>
-      </Tooltip>
+        <span className={styles.railPill} aria-hidden='true'>
+          {label}
+        </span>
+      </div>
     );
   }
 

@@ -68,7 +68,7 @@
 
 .layout-sider.collapsed .arco-layout-sider-children,
 .layout-sider.arco-layout-sider-collapsed .arco-layout-sider-children {
-  overflow-x: hidden;
+  overflow: visible;
 }
 
 /* Disable transition during drag for smooth dragging */

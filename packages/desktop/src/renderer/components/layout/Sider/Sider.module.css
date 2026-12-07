@@ -59,6 +59,40 @@
   background: color-mix(in srgb, var(--text-primary) 20%, var(--bg-base));
 }
 
+.railPillHost {
+  position: relative;
+}
+
+.railPill {
+  position: absolute;
+  left: calc(100% + 10px);
+  top: 50%;
+  z-index: 60;
+  padding: 6px 12px;
+  border: 1px solid color-mix(in srgb, var(--primary) 22%, var(--border-base));
+  border-radius: 999px;
+  background: var(--bg-base);
+  color: var(--text-primary);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--text-primary) 16%, transparent);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-50%) scale(0.96);
+  transform-origin: left center;
+  transition:
+    opacity 120ms ease,
+    transform 120ms ease;
+}
+
+.railPillHost:hover .railPill,
+.railPillHost:focus-within .railPill {
+  opacity: 1;
+  transform: translateY(-50%) scale(1);
+}
+
 .navItem:focus-visible,
 .groupTitle:focus-visible {
   outline: 2px solid var(--primary);

@@ -24,8 +24,6 @@ import classNames from 'classnames';
 import React, { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { Tooltip } from '@arco-design/web-react';
-import { getSiderTooltipProps } from '@/renderer/utils/ui/siderTooltip';
 
 /** Builtin settings tab IDs in display order (must match router paths). */
 export const BUILTIN_TAB_IDS = [
@@ -75,10 +73,7 @@ type SiderItem = {
   path: string;
 };
 
-const SettingsSider: React.FC<{ collapsed?: boolean; tooltipEnabled?: boolean }> = ({
-  collapsed = false,
-  tooltipEnabled = false,
-}) => {
+const SettingsSider: React.FC<{ collapsed?: boolean; tooltipEnabled?: boolean }> = ({ collapsed = false }) => {
   const navigate = useNavigate();
   const { t } = useTranslation();
   const { pathname } = useLocation();
@@ -206,13 +201,12 @@ const SettingsSider: React.FC<{ collapsed?: boolean; tooltipEnabled?: boolean }>
     return { menus: result, groupHeaderAt: headerAt };
   }, [t, isDesktop, extensionTabs, resolveExtTabName]);
 
-  const siderTooltipProps = getSiderTooltipProps(tooltipEnabled);
   return (
     <div
       className={classNames(
         styles.sider,
-        'h-full settings-sider flex flex-col overflow-y-auto overflow-x-hidden',
-        collapsed ? 'gap-4px' : 'gap-2px',
+        'h-full settings-sider flex flex-col',
+        collapsed ? 'gap-4px overflow-visible' : 'gap-2px overflow-y-auto overflow-x-hidden',
         {
           'settings-sider--collapsed': collapsed,
         }
@@ -234,58 +228,66 @@ const SettingsSider: React.FC<{ collapsed?: boolean; tooltipEnabled?: boolean }>
           ) : null;
         return (
           <React.Fragment key={item.id}>
+            {collapsed && groupHeaderKey && index > 0 ? (
+              <div className={siderStyles.railDivider} aria-hidden='true' />
+            ) : null}
             {groupHeader}
-            <Tooltip {...siderTooltipProps} content={item.label} position='right'>
-              <div
-                data-settings-id={item.id}
-                data-settings-path={item.path}
-                aria-current={isSelected ? 'page' : undefined}
-                className={classNames(
-                  siderStyles.navItem,
-                  'settings-sider__item rd-8px flex items-center gap-8px group cursor-pointer relative overflow-hidden shrink-0 transition-colors',
-                  collapsed ? 'h-36px w-40px mx-auto justify-center rd-10px' : 'h-34px justify-start ps-10px pe-8px',
-                  {
-                    'hover:bg-fill-3': !isSelected,
-                  }
+            <div
+              data-settings-id={item.id}
+              data-settings-path={item.path}
+              aria-current={isSelected ? 'page' : undefined}
+              aria-label={collapsed ? item.label : undefined}
+              className={classNames(
+                siderStyles.navItem,
+                siderStyles.railPillHost,
+                'settings-sider__item flex items-center gap-8px group cursor-pointer relative shrink-0 transition-colors',
+                collapsed ? 'h-36px w-40px mx-auto justify-center rd-10px' : 'h-34px justify-start ps-10px pe-8px',
+                {
+                  'hover:bg-fill-3': !isSelected,
+                }
+              )}
+              onClick={() => {
+                Promise.resolve(navigate(`/settings/${item.path}`, { replace: true })).catch((error) => {
+                  console.error('Navigation failed:', error);
+                });
+              }}
+            >
+              {/* Leading icon — 22px slot to align with main sider rows */}
+              <span className='size-22px flex items-center justify-center shrink-0 line-height-0'>
+                {item.isImageIcon ? (
+                  <span className='w-16px h-16px flex items-center justify-center'>{item.icon}</span>
+                ) : (
+                  React.cloneElement(
+                    item.icon as React.ReactElement<{
+                      theme?: string;
+                      size?: string | number;
+                      className?: string;
+                      strokeWidth?: number;
+                      fill?: string;
+                    }>,
+                    {
+                      theme: 'outline',
+                      size: collapsed ? '20' : '16',
+                      fill: 'currentColor',
+                      className: 'block leading-none',
+                    }
+                  )
                 )}
-                onClick={() => {
-                  Promise.resolve(navigate(`/settings/${item.path}`, { replace: true })).catch((error) => {
-                    console.error('Navigation failed:', error);
-                  });
-                }}
+              </span>
+              <span
+                className={classNames(
+                  siderStyles.navLabel,
+                  'settings-sider__item-label collapsed-hidden flex-1 min-w-0 truncate'
+                )}
               >
-                {/* Leading icon — 22px slot to align with main sider rows */}
-                <span className='size-22px flex items-center justify-center shrink-0 line-height-0'>
-                  {item.isImageIcon ? (
-                    <span className='w-16px h-16px flex items-center justify-center'>{item.icon}</span>
-                  ) : (
-                    React.cloneElement(
-                      item.icon as React.ReactElement<{
-                        theme?: string;
-                        size?: string | number;
-                        className?: string;
-                        strokeWidth?: number;
-                        fill?: string;
-                      }>,
-                      {
-                        theme: 'outline',
-                        size: collapsed ? '20' : '16',
-                        fill: 'currentColor',
-                        className: 'block leading-none',
-                      }
-                    )
-                  )}
-                </span>
-                <span
-                  className={classNames(
-                    siderStyles.navLabel,
-                    'settings-sider__item-label collapsed-hidden flex-1 min-w-0 truncate'
-                  )}
-                >
+                {item.label}
+              </span>
+              {collapsed ? (
+                <span className={siderStyles.railPill} aria-hidden='true'>
                   {item.label}
                 </span>
-              </div>
-            </Tooltip>
+              ) : null}
+            </div>
           </React.Fragment>
         );
       })}
