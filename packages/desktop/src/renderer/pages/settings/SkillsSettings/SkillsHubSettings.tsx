@@ -71,23 +71,6 @@ const normalizeTestId = (name: string): string => {
   return name.replace(/[:/\s<>"'|?*]/g, '-');
 };
 
-const getAvatarColorClass = (name: string) => {
-  if (!name) return 'bg-[#165DFF] text-white';
-  const colors = [
-    'bg-[#165DFF] text-white', // Blue
-    'bg-[#00B42A] text-white', // Green
-    'bg-[#722ED1] text-white', // Purple
-    'bg-[#F5319D] text-white', // Pink
-    'bg-[#F77234] text-white', // Orange
-    'bg-[#14C9C9] text-white', // Cyan
-  ];
-  let hash = 0;
-  for (let i = 0; i < name.length; i++) {
-    hash = name.charCodeAt(i) + ((hash << 5) - hash);
-  }
-  return colors[Math.abs(hash) % colors.length];
-};
-
 const formatBytes = (bytes?: number): string | null => {
   if (typeof bytes !== 'number' || !Number.isFinite(bytes)) return null;
   if (bytes < 1024) return `${bytes} B`;
@@ -657,10 +640,8 @@ const SkillsHubSettings: React.FC<SkillsHubSettingsProps> = ({ withWrapper = tru
               )}
             </div>
           ) : (
-            <div
-              className={`w-40px h-40px rd-10px flex items-center justify-center font-bold text-16px shadow-sm text-transform-uppercase ${getAvatarColorClass(skill.name)}`}
-            >
-              {skill.name.charAt(0).toUpperCase()}
+            <div className='w-40px h-40px rd-10px bg-[rgba(var(--primary-6),0.08)] flex items-center justify-center shadow-sm'>
+              <Lightning theme='filled' size={20} fill='rgb(var(--primary-6))' />
             </div>
           )}
         </div>
@@ -841,10 +822,8 @@ const SkillsHubSettings: React.FC<SkillsHubSettingsProps> = ({ withWrapper = tru
                 </div>
               )}
               <div className='shrink-0 flex items-start sm:mt-2px'>
-                <div
-                  className={`w-40px h-40px rd-10px flex items-center justify-center font-bold text-16px shadow-sm text-transform-uppercase ${getAvatarColorClass(skill.name)}`}
-                >
-                  {skill.name.charAt(0).toUpperCase()}
+                <div className='w-40px h-40px rd-10px bg-[rgba(var(--warning-6),0.10)] flex items-center justify-center shadow-sm'>
+                  <Lightning theme='filled' size={20} fill='rgb(var(--warning-6))' />
                 </div>
               </div>
 
