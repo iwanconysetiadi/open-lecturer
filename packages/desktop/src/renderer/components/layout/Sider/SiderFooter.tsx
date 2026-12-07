@@ -66,8 +66,10 @@ const SiderFooter: React.FC<SiderFooterProps> = ({
             onClick={onSettingsClick}
             className={classNames(
               styles.navItem,
-              'group h-34px flex items-center rd-0.5rem cursor-pointer transition-colors',
-              collapsed ? 'w-full justify-center' : 'flex-1 min-w-0 justify-start gap-8px ps-10px pe-8px',
+              'group flex items-center cursor-pointer transition-colors',
+              collapsed
+                ? 'w-40px h-36px mx-auto justify-center rd-10px'
+                : 'h-34px flex-1 min-w-0 justify-start gap-8px ps-10px pe-8px',
               isMobile && 'sider-footer-btn-mobile',
               {
                 'bg-fill-3': isSettings,

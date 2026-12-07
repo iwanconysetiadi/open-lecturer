@@ -79,8 +79,8 @@ const SiderNavItem: React.FC<SiderNavItemProps> = ({
           aria-current={isActive ? 'page' : undefined}
           className={classNames(
             styles.navItem,
-            'w-full h-34px flex items-center justify-center cursor-pointer transition-colors rd-8px text-t-primary',
-            isActive ? 'bg-fill-3' : 'hover:bg-fill-3 active:bg-fill-4'
+            'h-36px w-40px mx-auto flex items-center justify-center cursor-pointer transition-colors rd-10px',
+            isActive ? styles.railItemActive : 'text-t-primary hover:bg-fill-3 active:bg-fill-4'
           )}
           onClick={onClick}
           onKeyDown={handleKeyDown}

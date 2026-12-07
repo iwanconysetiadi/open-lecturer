@@ -193,7 +193,7 @@ const Sider: React.FC<SiderProps> = ({ onSessionClick, collapsed = false }) => {
               siderTooltipProps={siderTooltipProps}
               onNavigate={handleNavigate}
             />
-            {!isHome ? (
+            {!isHome && !collapsed ? (
               <>
                 {/* Project and conversation history stays available in its existing context views. */}
                 <div
