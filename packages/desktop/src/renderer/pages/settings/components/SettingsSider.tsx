@@ -241,8 +241,8 @@ const SettingsSider: React.FC<{ collapsed?: boolean; tooltipEnabled?: boolean }>
                 aria-current={isSelected ? 'page' : undefined}
                 className={classNames(
                   siderStyles.navItem,
-                  'settings-sider__item h-34px rd-8px flex items-center gap-8px group cursor-pointer relative overflow-hidden shrink-0 conversation-item [&.conversation-item+&.conversation-item]:mt-2px transition-colors',
-                  collapsed ? 'w-full justify-center px-0' : 'justify-start px-10px',
+                  'settings-sider__item rd-8px flex items-center gap-8px group cursor-pointer relative overflow-hidden shrink-0 transition-colors',
+                  collapsed ? 'h-36px w-40px mx-auto justify-center rd-10px' : 'h-34px justify-start ps-10px pe-8px',
                   {
                     'hover:bg-fill-3': !isSelected,
                   }

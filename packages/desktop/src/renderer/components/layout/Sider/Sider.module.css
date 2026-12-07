@@ -46,9 +46,8 @@
 
 .railDivider {
   height: 1px;
-  margin: 6px 14px;
-  background: var(--border-base);
-  opacity: 0.9;
+  margin: 8px 12px;
+  background: color-mix(in srgb, var(--text-primary) 16%, transparent);
   flex-shrink: 0;
 }
 

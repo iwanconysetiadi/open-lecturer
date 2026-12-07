@@ -39,18 +39,17 @@ const SiderToolbar: React.FC<SiderToolbarProps> = ({
         <Tooltip {...siderTooltipProps} content={t('conversation.welcome.newConversation')} position='right'>
           <div
             className={classNames(
-              'h-36px w-40px mx-auto flex items-center justify-center cursor-pointer transition-colors text-t-primary rd-10px hover:bg-fill-3 active:bg-fill-4',
+              'h-36px w-40px mx-auto flex items-center justify-center cursor-pointer transition-colors text-t-primary rd-10px bg-fill-3 hover:bg-fill-4 active:bg-fill-4',
               styles.newChatTrigger
             )}
             onClick={onNewChat}
           >
             <Plus
               theme='outline'
-              size='18'
-              strokeWidth={3}
+              size='16'
               fill='currentColor'
-              className={classNames('block leading-none text-t-primary', styles.newChatIcon)}
-              style={{ lineHeight: 0, color: 'var(--text-primary)' }}
+              className={classNames('block leading-none', styles.newChatIcon)}
+              style={{ lineHeight: 0 }}
             />
           </div>
         </Tooltip>
