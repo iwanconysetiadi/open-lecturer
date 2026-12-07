@@ -69,13 +69,13 @@
   top: 50%;
   z-index: 60;
   padding: 6px 12px;
-  border: 1px solid color-mix(in srgb, var(--primary) 22%, var(--border-base));
+  border: 1px solid color-mix(in srgb, var(--text-primary) 12%, transparent);
   border-radius: 999px;
-  background: var(--bg-base);
-  color: var(--text-primary);
-  box-shadow: 0 8px 24px color-mix(in srgb, var(--text-primary) 16%, transparent);
+  background: var(--text-primary);
+  color: var(--bg-base);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--text-primary) 26%, transparent);
   font-size: 12px;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 18px;
   white-space: nowrap;
   opacity: 0;
