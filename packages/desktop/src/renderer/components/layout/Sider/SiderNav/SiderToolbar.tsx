@@ -46,10 +46,11 @@ const SiderToolbar: React.FC<SiderToolbarProps> = ({
           >
             <Plus
               theme='outline'
-              size='16'
+              size='18'
+              strokeWidth={3}
               fill='currentColor'
-              className={classNames('block leading-none', styles.newChatIcon)}
-              style={{ lineHeight: 0 }}
+              className={classNames('block leading-none text-t-primary', styles.newChatIcon)}
+              style={{ lineHeight: 0, color: 'var(--text-primary)' }}
             />
           </div>
         </Tooltip>

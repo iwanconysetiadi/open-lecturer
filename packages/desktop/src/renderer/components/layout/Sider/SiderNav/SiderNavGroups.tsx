@@ -70,7 +70,7 @@ const SiderNavGroups: React.FC<SiderNavGroupsProps> = ({
 
         return (
           <React.Fragment key={group.id}>
-            {collapsed && index > 0 ? <div className='mx-2 my-1 h-1px bg-border-2' aria-hidden='true' /> : null}
+            {collapsed && index > 0 ? <div className={styles.railDivider} aria-hidden='true' /> : null}
             <div className='flex flex-col gap-1px'>
               {!collapsed ? (
                 <div

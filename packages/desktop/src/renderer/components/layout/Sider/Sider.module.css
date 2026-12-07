@@ -44,6 +44,14 @@
   color: var(--primary);
 }
 
+.railDivider {
+  height: 1px;
+  margin: 6px 14px;
+  background: var(--border-base);
+  opacity: 0.9;
+  flex-shrink: 0;
+}
+
 .navItem:focus-visible,
 .groupTitle:focus-visible {
   outline: 2px solid var(--primary);
