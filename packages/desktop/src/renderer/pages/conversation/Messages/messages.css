@@ -117,9 +117,9 @@
 }
 
 .message-user-bubble {
-  border: 1px solid color-mix(in srgb, var(--color-border-2) 64%, transparent);
-  background: color-mix(in srgb, var(--color-fill-1) 82%, var(--bg-1)) !important;
-  box-shadow: 0 1px 1px color-mix(in srgb, var(--text-primary) 3%, transparent);
+  border: 1px solid color-mix(in srgb, var(--primary) 22%, transparent);
+  background: color-mix(in srgb, var(--primary) 10%, var(--bg-base)) !important;
+  box-shadow: 0 1px 1px color-mix(in srgb, var(--primary) 10%, transparent);
 }
 
 /* Assistant replies read as document prose rather than message cards. */
