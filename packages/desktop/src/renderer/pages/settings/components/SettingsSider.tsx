@@ -211,7 +211,8 @@ const SettingsSider: React.FC<{ collapsed?: boolean; tooltipEnabled?: boolean }>
     <div
       className={classNames(
         styles.sider,
-        'h-full settings-sider flex flex-col gap-2px overflow-y-auto overflow-x-hidden',
+        'h-full settings-sider flex flex-col overflow-y-auto overflow-x-hidden',
+        collapsed ? 'gap-4px' : 'gap-2px',
         {
           'settings-sider--collapsed': collapsed,
         }

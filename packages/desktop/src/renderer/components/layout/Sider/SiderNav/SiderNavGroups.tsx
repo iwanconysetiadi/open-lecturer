@@ -71,7 +71,7 @@ const SiderNavGroups: React.FC<SiderNavGroupsProps> = ({
         return (
           <React.Fragment key={group.id}>
             {collapsed && index > 0 ? <div className={styles.railDivider} aria-hidden='true' /> : null}
-            <div className='flex flex-col gap-1px'>
+            <div className={classNames('flex flex-col', collapsed ? 'gap-4px' : 'gap-1px')}>
               {!collapsed ? (
                 <div
                   role='button'
