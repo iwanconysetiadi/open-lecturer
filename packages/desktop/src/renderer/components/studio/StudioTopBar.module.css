@@ -9,14 +9,20 @@
   height: 32px;
   align-items: center;
   gap: 8px;
+  border: 1px solid color-mix(in srgb, var(--primary) 20%, var(--bg-base));
   border-radius: 8px;
+  background: color-mix(in srgb, var(--primary) 6%, var(--bg-base));
   padding: 0 9px;
   color: var(--text-primary);
   text-align: start;
+  transition:
+    border-color 140ms ease,
+    background 140ms ease;
 }
 
 .projectControl:global(.arco-btn:hover) {
-  background: var(--bg-hover);
+  border-color: color-mix(in srgb, var(--primary) 34%, var(--bg-base));
+  background: color-mix(in srgb, var(--primary) 10%, var(--bg-base));
 }
 
 .projectContext {
