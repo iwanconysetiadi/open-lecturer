@@ -660,3 +660,13 @@ body[arco-theme='dark'] .arco-message-error {
   padding-bottom: 2px;
   background-color: var(--color-bg-popup);
 }
+
+/* Compact select options across workspace pickers. */
+.arco-select-popup .arco-select-option {
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.arco-select-popup .arco-select-option-content {
+  font-size: 12px;
+}

@@ -1,11 +1,14 @@
-import { Button, Empty, Input, Message, Modal, Select, Spin, Tag } from '@arco-design/web-react';
+import { Button, Dropdown, Empty, Input, Menu, Message, Modal, Select, Spin, Tag } from '@arco-design/web-react';
 import {
   ArrowRight,
   BookOne,
   ChartHistogram,
+  CheckOne,
   Connection,
+  Down,
   EditName,
   Experiment,
+  FolderOpen,
   Loading,
   Peoples,
   PlayOne,
@@ -25,6 +28,7 @@ import { useSidebarProjects } from '@renderer/hooks/workspace/useSidebarProjects
 import { createActivityTeam, NORA_ASSISTANT_ID } from '@renderer/pages/home/createActivityTeam';
 import AssistantAvatar from '@renderer/pages/settings/AssistantSettings/AssistantAvatar';
 import { academicActivities } from '@renderer/pages/settings/SkillsSettings/academicActivities';
+import chipStyles from '@renderer/components/studio/StudioTopBar.module.css';
 import { getConversationCreateErrorMessage } from '@renderer/pages/conversation/utils/conversationCreateError';
 import styles from './AcademicRoom.module.css';
 import { roomLayout } from './roomLayout';
@@ -272,16 +276,39 @@ const AcademicRoom: React.FC<AcademicRoomProps> = ({ kind, actions }) => {
                 }))}
                 className={styles.activitySelect}
               />
-              <Select
-                allowClear
-                aria-label={t('workspace.entry.projectLabel')}
-                value={projectId}
+              <Dropdown
+                trigger='click'
+                position='bl'
                 disabled={creating}
-                onChange={setProjectId}
-                placeholder={t('workspace.entry.noProject')}
-                options={projects.map((item) => ({ value: item.projectId, label: item.name }))}
-                className={styles.projectSelect}
-              />
+                droplist={
+                  <Menu selectedKeys={projectId ? [projectId] : []} onClickMenuItem={(key) => setProjectId(key)}>
+                    <Menu.ItemGroup title={t('workspace.projects.switchProject')}>
+                      {projects.map((item) => (
+                        <Menu.Item key={item.projectId}>
+                          <span className={chipStyles.projectMenuItem}>
+                            <FolderOpen theme='outline' size={14} />
+                            <span className={chipStyles.projectMenuName}>{item.name}</span>
+                            {item.projectId === projectId ? (
+                              <CheckOne theme='outline' size={14} className={chipStyles.projectMenuCheck} />
+                            ) : null}
+                          </span>
+                        </Menu.Item>
+                      ))}
+                    </Menu.ItemGroup>
+                  </Menu>
+                }
+              >
+                <Button type='text' className={chipStyles.projectControl} disabled={creating}>
+                  <FolderOpen theme='outline' size={16} />
+                  <span className={chipStyles.projectContext}>
+                    <span className={chipStyles.projectEyebrow}>{t('common.navigation.projects')} /</span>
+                    <span className={chipStyles.projectName}>
+                      {projects.find((item) => item.projectId === projectId)?.name ?? t('workspace.entry.noProject')}
+                    </span>
+                  </span>
+                  <Down theme='outline' size={12} />
+                </Button>
+              </Dropdown>
             </>
           }
           actions={
