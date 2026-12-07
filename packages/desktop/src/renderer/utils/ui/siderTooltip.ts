@@ -7,11 +7,6 @@ import type { TooltipProps } from '@arco-design/web-react';
  */
 export const getSiderPopupContainer = (_node: HTMLElement): Element => document.body;
 
-const isNoHoverDevice = (): boolean => {
-  if (typeof window === 'undefined') return false;
-  return window.matchMedia('(hover: none)').matches || window.matchMedia('(pointer: coarse)').matches;
-};
-
 const SIDER_TOOLTIP_CLASS = 'sider-tooltip-popup';
 
 export const cleanupSiderTooltips = () => {
@@ -26,14 +21,17 @@ export type SiderTooltipProps = Pick<
 >;
 
 export const getSiderTooltipProps = (enabled = false): SiderTooltipProps => {
-  const disabled = !enabled || isNoHoverDevice();
+  // Hover tooltips are only useful in the icon rail. Keep them enabled there even
+  // on devices that report a coarse pointer: without a hover trigger they simply
+  // never appear, and the old device check could silently disable them on
+  // touchscreen laptops that still use a mouse.
   return {
     className: SIDER_TOOLTIP_CLASS,
-    trigger: (disabled ? [] : 'hover') as 'hover' | 'hover'[],
-    disabled,
+    trigger: (enabled ? 'hover' : []) as 'hover' | 'hover'[],
+    disabled: !enabled,
     unmountOnExit: true,
     popupHoverStay: false,
-    popupVisible: disabled ? false : undefined,
+    popupVisible: enabled ? undefined : false,
     getPopupContainer: getSiderPopupContainer,
   };
 };
