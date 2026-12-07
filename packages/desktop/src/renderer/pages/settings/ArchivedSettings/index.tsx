@@ -459,7 +459,7 @@ const ArchivedSettings: React.FC = () => {
   return (
     <SettingsPageWrapper>
       <SettingsPageHeader
-        title={t('settings.archived.navLabel')}
+        title={t('workspace.projects.conversation')}
         actions={
           total > 0 ? (
             <div className='flex min-w-0 items-center justify-end gap-10px'>

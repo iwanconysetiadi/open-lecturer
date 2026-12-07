@@ -92,7 +92,7 @@ export function getBuiltinSettingsNavItems(isDesktop: boolean, t: TranslateFn): 
     system: { id: 'system', label: t('settings.system'), icon: <System theme='outline' size='16' />, path: 'system' },
     archived: {
       id: 'archived',
-      label: t('settings.archived.navLabel'),
+      label: t('workspace.projects.conversation'),
       icon: <Inbox theme='outline' size='16' />,
       path: 'archived',
     },

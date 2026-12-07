@@ -121,7 +121,7 @@ const SettingsSider: React.FC<{ collapsed?: boolean; tooltipEnabled?: boolean }>
       system: { id: 'system', label: t('settings.system'), icon: <System />, path: 'system' },
       archived: {
         id: 'archived',
-        label: t('settings.archived.navLabel'),
+        label: t('workspace.projects.conversation'),
         icon: <Inbox />,
         path: 'archived',
       },
