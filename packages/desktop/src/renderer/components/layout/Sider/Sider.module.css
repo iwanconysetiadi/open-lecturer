@@ -65,7 +65,7 @@
 
 .railPill {
   position: absolute;
-  left: calc(100% + 10px);
+  left: calc(100% + 4px);
   top: 50%;
   z-index: 60;
   padding: 6px 12px;
