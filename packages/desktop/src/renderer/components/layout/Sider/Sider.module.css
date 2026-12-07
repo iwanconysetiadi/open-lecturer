@@ -15,12 +15,12 @@
     color 140ms ease;
 }
 
-.navItem > span,
-.navItem > span > span {
+.navItem > span:not(.railPill),
+.navItem > span:not(.railPill) > span {
   color: inherit;
 }
 
-.navItem > span:last-child {
+.navItem > span:last-child:not(.railPill) {
   font-size: var(--sidebar-menu-font-size);
   font-weight: 500;
 }
