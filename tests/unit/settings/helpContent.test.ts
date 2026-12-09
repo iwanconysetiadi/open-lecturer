@@ -33,8 +33,8 @@ describe('generated help content', () => {
   it('contains the English and Indonesian bundles', () => {
     expect(bundle.defaultLocale).toBe('en');
     expect(Object.keys(bundle.locales).toSorted()).toEqual(['en', 'id']);
-    expect(bundle.locales.en.articles).toHaveLength(39);
-    expect(bundle.locales.id.articles).toHaveLength(39);
+    expect(bundle.locales.en.articles).toHaveLength(40);
+    expect(bundle.locales.id.articles).toHaveLength(40);
   });
 
   it('keeps article metadata and order valid', () => {

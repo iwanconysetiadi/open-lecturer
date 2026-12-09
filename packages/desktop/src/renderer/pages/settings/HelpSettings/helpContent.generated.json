@@ -1543,6 +1543,45 @@
           ],
           "searchText": "Frequently asked questions Short answers to the questions that come up most often across setup, studios, references, teams, and scheduling. Getting started Do I need a project to start? No. A project is optional for a quick question. Use one when the work will produce or modify files. Where are my files stored? In the workspace folder you chose when the project was created. Template files stay in their original location; the app only remembers the path. Can I use the app offline? Local work, local models, and local studios can run without a network. Cloud compute handoffs and online providers need a connection. Models and providers Why is the Start button disabled? Usually no model is configured or enabled. Check Settings → Model, then confirm the model appears in the assistant's default model picker. What happens when the quota runs out? The conversation offers a fallback model. You can accept it or switch manually. Existing work is not lost. Do model changes affect old conversations? No. Model and engine changes apply to new conversations; old conversations keep their starting configuration. Agents and teams What does \"online\" mean for an agent? The process started and the protocol handshake succeeded. It does not guarantee that every provider is authenticated. Why does a team member fail to start? Its model or runtime is unavailable. Change the model or remove the member, then retry. If the leader fails, check the leader first. Can a team run on a schedule? Yes, but the scheduled task must stay in the owning team conversation, so its execution mode cannot be changed. Studios and files Does LaTeX Studio apply my registered template? No. Copy the template files into the project or start from a project that already uses them. The registry is used by team leaders and explicit template paths. Why is my CSV showing one column? The delimiter is wrong. Re-import with the correct delimiter and check the decimal separator. Where do exported decks and reports go? They are downloaded or saved through the studio action you used. The project keeps the source and artifacts that the studio created. Zotero Why does Compare find no text? The attachment may be a scanned PDF with no indexed text. Check the attachment in Zotero or run OCR first. Can I see page numbers in evidence citations? Not yet. Evidence uses character offsets; page navigation and highlighting are not available. Scheduled tasks Why did my task not run? The computer may have been asleep, or the task may be paused. Check the status, the last error, and Keep awake. Can I change the execution mode later? No. Delete and recreate the task if you need a different mode. Settings and data Where is Help? Settings → Help, above About. The content is written in Markdown under docs/help/content. Does removing an archived item delete project files? Deleting an archived conversation or team removes that item. It does not delete the project workspace files on disk. How do I reset a preference? Change it back in the relevant settings page. Deleting archived items is the destructive action to use with care.",
           "locale": "en"
+        },
+        {
+          "id": "help-usage",
+          "order": 40,
+          "category": "support",
+          "title": "Using Help",
+          "summary": "Search the guide, jump to the page a topic documents, copy a link, or ask the assistant for a walkthrough.",
+          "sections": [
+            {
+              "title": "",
+              "markdown": "Help is the in-app guide. Open **Settings → Help**, in the Other group above About."
+            },
+            {
+              "title": "The Help home",
+              "markdown": "The home page lists every article by category, with the article number in the reading order. The quick links open the setup guide, the first-conversation guide, LaTeX Studio, and troubleshooting. **Ask Nora** starts a walkthrough from the assistant side."
+            },
+            {
+              "title": "Search",
+              "markdown": "Type in the search box, or press `Ctrl+K` / `Cmd+K`, to search titles, summaries, and article text.\n\n- `↑` / `↓` move through the results.\n- `Enter` opens the active result.\n- `Esc` clears the search.\n\nSearch is a plain text match, not a semantic search. Search for the exact label you see on screen, such as a button name or a settings page, when you know it."
+            },
+            {
+              "title": "Reading an article",
+              "markdown": "- The breadcrumb returns to the Help home or to the category.\n- **On this page** lists the sections and highlights the one you are reading.\n- **Open this page** jumps to the screen the article documents, when the article has a route.\n- **Copy link** copies a deep link to the current article.\n- Previous and next move through the guide in reading order.\n- On a narrow window, a selector replaces the sidebar so you can jump between articles.\n\nThe right panel also shows the category and the documented page path, so you can confirm that the article matches the screen you have open."
+            },
+            {
+              "title": "Ask Nora",
+              "markdown": "The **Ask Nora** button opens the New Chat page with the current page context: category, title, summary, the active section, and an excerpt of the article. Use it when the article explains the concept but you are stuck on your specific data or error. Add the exact error message and the page name to the prompt."
+            },
+            {
+              "title": "Languages and scope",
+              "markdown": "The guide follows the app language and falls back to English when a translation is missing. Labels in the text match the interface; keyboard shortcuts use `Cmd` on macOS and `Ctrl` on Windows and Linux.\n\nHelp describes the app as it behaves now. When a capability is partial or missing, the Current limitations article is the place to check first."
+            },
+            {
+              "title": "If you cannot find an answer",
+              "markdown": "1. Search for the exact button or page name.\n2. Open the matching article and read the troubleshooting section.\n3. Use **Ask Nora** with the error text and what you expected to happen.\n4. Note the page name and any error code before you report the issue."
+            }
+          ],
+          "searchText": "Using Help Search the guide, jump to the page a topic documents, copy a link, or ask the assistant for a walkthrough. Help is the in-app guide. Open Settings → Help, in the Other group above About. The Help home The home page lists every article by category, with the article number in the reading order. The quick links open the setup guide, the first-conversation guide, LaTeX Studio, and troubleshooting. Ask Nora starts a walkthrough from the assistant side. Search Type in the search box, or press Ctrl+K / Cmd+K, to search titles, summaries, and article text. ↑ / ↓ move through the results. Enter opens the active result. Esc clears the search. Search is a plain text match, not a semantic search. Search for the exact label you see on screen, such as a button name or a settings page, when you know it. Reading an article The breadcrumb returns to the Help home or to the category. On this page lists the sections and highlights the one you are reading. Open this page jumps to the screen the article documents, when the article has a route. Copy link copies a deep link to the current article. Previous and next move through the guide in reading order. On a narrow window, a selector replaces the sidebar so you can jump between articles. The right panel also shows the category and the documented page path, so you can confirm that the article matches the screen you have open. Ask Nora The Ask Nora button opens the New Chat page with the current page context: category, title, summary, the active section, and an excerpt of the article. Use it when the article explains the concept but you are stuck on your specific data or error. Add the exact error message and the page name to the prompt. Languages and scope The guide follows the app language and falls back to English when a translation is missing. Labels in the text match the interface; keyboard shortcuts use Cmd on macOS and Ctrl on Windows and Linux. Help describes the app as it behaves now. When a capability is partial or missing, the Current limitations article is the place to check first. If you cannot find an answer Search for the exact button or page name. Open the matching article and read the troubleshooting section. Use Ask Nora with the error text and what you expected to happen. Note the page name and any error code before you report the issue.",
+          "locale": "en"
         }
       ]
     },
@@ -3087,6 +3126,45 @@
             }
           ],
           "searchText": "Frequently asked questions Short answers to the questions that come up most often across setup, studios, references, teams, and scheduling. Memulai Apakah saya perlu proyek untuk mulai? Tidak. Proyek opsional untuk pertanyaan singkat. Gunakan proyek saat pekerjaan akan menghasilkan atau mengubah berkas. Di mana berkas saya disimpan? Di folder workspace yang Anda pilih saat proyek dibuat. Berkas template tetap di lokasi aslinya; aplikasi hanya mengingat path-nya. Apakah aplikasi bisa dipakai offline? Pekerjaan lokal, model lokal, dan studio lokal bisa berjalan tanpa jaringan. Handoff cloud dan provider online membutuhkan koneksi. Model dan provider Mengapa tombol Start nonaktif? Biasanya belum ada model yang dikonfigurasi atau diaktifkan. Periksa Settings → Model, lalu pastikan model muncul di picker model default asisten. Apa yang terjadi saat kuota habis? Percakapan menawarkan model fallback. Anda bisa menerimanya atau mengganti manual. Pekerjaan yang sudah ada tidak hilang. Apakah perubahan model memengaruhi percakapan lama? Tidak. Perubahan model dan engine berlaku untuk percakapan baru; percakapan lama mempertahankan konfigurasi awalnya. Agent dan tim Apa arti \"online\" pada agent? Proses berjalan dan handshake protokol berhasil. Itu tidak menjamin semua provider sudah terautentikasi. Mengapa anggota tim gagal start? Model atau runtime-nya tidak tersedia. Ganti model atau hapus anggota, lalu coba lagi. Jika leader gagal, periksa leader lebih dulu. Apakah tim bisa berjalan terjadwal? Bisa, tetapi tugas terjadwal harus tetap di percakapan tim pemiliknya, sehingga execution mode-nya tidak bisa diubah. Studio dan berkas Apakah LaTeX Studio menerapkan template terdaftar? Tidak. Salin berkas template ke proyek atau mulai dari proyek yang sudah memakainya. Registry dipakai oleh team leader dan path template eksplisit. Mengapa CSV saya hanya satu kolom? Delimiter-nya salah. Impor ulang dengan delimiter yang benar dan periksa pemisah desimal. Ke mana deck dan report hasil ekspor pergi? Diunduh atau disimpan melalui aksi studio yang Anda pakai. Proyek menyimpan sumber dan artefak yang dibuat studio. Zotero Mengapa Compare tidak menemukan teks? Lampirannya mungkin PDF hasil scan tanpa teks terindeks. Periksa lampiran di Zotero atau jalankan OCR lebih dulu. Apakah nomor halaman terlihat di sitasi bukti? Belum. Bukti memakai offset karakter; navigasi halaman dan highlighting belum tersedia. Tugas terjadwal Mengapa tugas saya tidak berjalan? Komputer mungkin tidur, atau tugas dijeda. Periksa status, error terakhir, dan Keep awake. Apakah execution mode bisa diubah nanti? Tidak. Hapus dan buat ulang tugas jika butuh mode berbeda. Pengaturan dan data Di mana Help? Settings → Help, di atas About. Kontennya ditulis dalam Markdown di docs/help/content. Apakah menghapus item arsip menghapus berkas proyek? Menghapus percakapan atau tim yang diarsipkan menghapus item itu. Berkas workspace proyek di disk tidak ikut terhapus. Bagaimana mereset preferensi? Ubah kembali di halaman pengaturan terkait. Menghapus item arsip adalah aksi destruktif yang perlu hati-hati.",
+          "locale": "id"
+        },
+        {
+          "id": "help-usage",
+          "order": 40,
+          "category": "support",
+          "title": "Menggunakan Help",
+          "summary": "Cari panduan, lompat ke halaman yang didokumentasikan, salin tautan, atau minta penjelasan langkah demi langkah dari asisten.",
+          "sections": [
+            {
+              "title": "",
+              "markdown": "Help adalah panduan di dalam aplikasi. Buka **Settings → Help**, di grup Other di atas About."
+            },
+            {
+              "title": "Beranda Help",
+              "markdown": "Beranda menampilkan semua artikel per kategori, dengan nomor artikel sesuai urutan baca. Tautan cepat membuka panduan setup, percakapan pertama, LaTeX Studio, dan pemecahan masalah. **Ask Nora** memulai penjelasan dari sisi asisten."
+            },
+            {
+              "title": "Pencarian",
+              "markdown": "Ketik di kotak pencarian, atau tekan `Ctrl+K` / `Cmd+K`, untuk mencari judul, ringkasan, dan isi artikel.\n\n- `↑` / `↓` berpindah antar hasil.\n- `Enter` membuka hasil aktif.\n- `Esc` membersihkan pencarian.\n\nPencarian mencocokkan teks apa adanya, bukan pencarian semantik. Cari label persis yang Anda lihat di layar, seperti nama tombol atau halaman pengaturan, bila Anda sudah tahu."
+            },
+            {
+              "title": "Membaca artikel",
+              "markdown": "- Breadcrumb kembali ke beranda Help atau ke kategorinya.\n- **On this page** mencantumkan bagian artikel dan menyorot bagian yang sedang Anda baca.\n- **Open this page** melompat ke halaman yang didokumentasikan artikel, bila artikel punya route.\n- **Copy link** menyalin deep link ke artikel saat ini.\n- Previous dan next berpindah mengikuti urutan baca.\n- Di jendela sempit, selector menggantikan sidebar agar Anda bisa berpindah artikel.\n\nPanel kanan juga menampilkan kategori dan path halaman yang didokumentasikan, jadi Anda bisa memastikan artikelnya cocok dengan layar yang sedang terbuka."
+            },
+            {
+              "title": "Ask Nora",
+              "markdown": "Tombol **Ask Nora** membuka halaman New Chat dengan konteks halaman saat ini: kategori, judul, ringkasan, bagian aktif, dan kutipan artikel. Gunakan saat artikel menjelaskan konsepnya tetapi Anda tersangkut pada data atau error tertentu. Tambahkan pesan error persis dan nama halamannya ke prompt."
+            },
+            {
+              "title": "Bahasa dan cakupan",
+              "markdown": "Panduan mengikuti bahasa aplikasi dan kembali ke bahasa Inggris bila terjemahan belum ada. Label di teks mengikuti antarmuka; pintasan keyboard memakai `Cmd` di macOS dan `Ctrl` di Windows dan Linux.\n\nHelp menjelaskan aplikasi sesuai perilakunya sekarang. Bila sebuah kemampuan masih parsial atau belum ada, artikel Keterbatasan saat ini adalah tempat pertama yang perlu dicek."
+            },
+            {
+              "title": "Jika jawaban belum ditemukan",
+              "markdown": "1. Cari nama tombol atau halaman yang persis.\n2. Buka artikel yang cocok dan baca bagian pemecahan masalahnya.\n3. Gunakan **Ask Nora** dengan teks error dan hasil yang Anda harapkan.\n4. Catat nama halaman dan kode error sebelum melaporkan masalah."
+            }
+          ],
+          "searchText": "Menggunakan Help Cari panduan, lompat ke halaman yang didokumentasikan, salin tautan, atau minta penjelasan langkah demi langkah dari asisten. Help adalah panduan di dalam aplikasi. Buka Settings → Help, di grup Other di atas About. Beranda Help Beranda menampilkan semua artikel per kategori, dengan nomor artikel sesuai urutan baca. Tautan cepat membuka panduan setup, percakapan pertama, LaTeX Studio, dan pemecahan masalah. Ask Nora memulai penjelasan dari sisi asisten. Pencarian Ketik di kotak pencarian, atau tekan Ctrl+K / Cmd+K, untuk mencari judul, ringkasan, dan isi artikel. ↑ / ↓ berpindah antar hasil. Enter membuka hasil aktif. Esc membersihkan pencarian. Pencarian mencocokkan teks apa adanya, bukan pencarian semantik. Cari label persis yang Anda lihat di layar, seperti nama tombol atau halaman pengaturan, bila Anda sudah tahu. Membaca artikel Breadcrumb kembali ke beranda Help atau ke kategorinya. On this page mencantumkan bagian artikel dan menyorot bagian yang sedang Anda baca. Open this page melompat ke halaman yang didokumentasikan artikel, bila artikel punya route. Copy link menyalin deep link ke artikel saat ini. Previous dan next berpindah mengikuti urutan baca. Di jendela sempit, selector menggantikan sidebar agar Anda bisa berpindah artikel. Panel kanan juga menampilkan kategori dan path halaman yang didokumentasikan, jadi Anda bisa memastikan artikelnya cocok dengan layar yang sedang terbuka. Ask Nora Tombol Ask Nora membuka halaman New Chat dengan konteks halaman saat ini: kategori, judul, ringkasan, bagian aktif, dan kutipan artikel. Gunakan saat artikel menjelaskan konsepnya tetapi Anda tersangkut pada data atau error tertentu. Tambahkan pesan error persis dan nama halamannya ke prompt. Bahasa dan cakupan Panduan mengikuti bahasa aplikasi dan kembali ke bahasa Inggris bila terjemahan belum ada. Label di teks mengikuti antarmuka; pintasan keyboard memakai Cmd di macOS dan Ctrl di Windows dan Linux. Help menjelaskan aplikasi sesuai perilakunya sekarang. Bila sebuah kemampuan masih parsial atau belum ada, artikel Keterbatasan saat ini adalah tempat pertama yang perlu dicek. Jika jawaban belum ditemukan Cari nama tombol atau halaman yang persis. Buka artikel yang cocok dan baca bagian pemecahan masalahnya. Gunakan Ask Nora dengan teks error dan hasil yang Anda harapkan. Catat nama halaman dan kode error sebelum melaporkan masalah.",
           "locale": "id"
         }
       ]
