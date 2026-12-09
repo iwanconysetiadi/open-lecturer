@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import generated from '@/renderer/pages/settings/HelpSettings/helpContent.generated.json';
+import { ROUTE_PATHS } from '@/renderer/config/routes';
 
 type GeneratedArticle = {
   id: string;
@@ -27,6 +28,26 @@ const CATEGORIES = new Set([
   'settings',
   'tutorials',
   'support',
+]);
+
+/** Routes declared directly in the router rather than the navigation registry. */
+const ROUTER_ONLY_ROUTES = new Set(['/guid']);
+
+/** Settings pages are nested under a single sidebar route, so list them explicitly. */
+const SETTINGS_PAGE_ROUTES = new Set([
+  '/settings/agent',
+  '/settings/model',
+  '/settings/skills',
+  '/settings/tools',
+  '/settings/templates',
+  '/settings/appearance',
+  '/settings/help',
+]);
+
+const APPLICATION_ROUTES = new Set<string>([
+  ...Object.values(ROUTE_PATHS),
+  ...ROUTER_ONLY_ROUTES,
+  ...SETTINGS_PAGE_ROUTES,
 ]);
 
 describe('generated help content', () => {
@@ -79,6 +100,30 @@ describe('generated help content', () => {
         expect(article.searchText).not.toContain('```');
         expect(article.searchText).not.toContain('!!!');
       }
+    }
+  });
+
+  it('points every documented page at a real application route', () => {
+    for (const [locale, { articles }] of Object.entries(bundle.locales)) {
+      for (const article of articles) {
+        if (!article.route) continue;
+        expect(APPLICATION_ROUTES.has(article.route), `${locale}/${article.id} route ${article.route}`).toBe(true);
+      }
+    }
+  });
+
+  it('keeps article ids, order, and routes identical across locales', () => {
+    const byLocale = Object.entries(bundle.locales).map(([locale, { articles }]) => ({
+      locale,
+      articles: articles.map((article) => ({
+        id: article.id,
+        order: article.order,
+        route: article.route ?? null,
+      })),
+    }));
+    const [reference, ...rest] = byLocale;
+    for (const candidate of rest) {
+      expect(candidate.articles, `${candidate.locale} vs ${reference.locale}`).toEqual(reference.articles);
     }
   });
 });
