@@ -9,7 +9,7 @@ summary: Plan studies, read literature, design methods, and assemble evidence.
 
 The Research workspace starts research work from an activity map.
 
-- Choose an activity such as planning a study, reading literature, designing a method, or assembling evidence.
+- Choose an activity: **Research** for planning a study and designing the method, **Reference & Library** for reading literature and managing sources, **Proposal** for building a proposal, or **Report** for writing the report.
 - The room shows the brief, the suggested specialists, and the expected outputs before anything runs.
 - Write the shared objective, adjust the team, then run the brief.
 - A connected team session shows status, tasks, and the latest activity, refreshed every five seconds.
@@ -19,7 +19,7 @@ The activity map also supplies the default team and the output plan, so the firs
 
 ## The activity map
 
-The activity map turns a research goal into a sequence of steps. Each step names the specialist and the skills used. Choose an activity such as planning a study, reading literature, designing a method, or assembling evidence.
+The activity map turns a research goal into a sequence of steps. Each step names the specialist and the skills used. The research workspace offers **Research**, **Reference & Library**, **Proposal**, and **Report**.
 
 The map is a plan, not a record of completed work. It helps you see who will do what before the team starts.
 

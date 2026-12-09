@@ -9,7 +9,7 @@ summary: Rancang mata kuliah, tulis materi, susun asesmen, dan siapkan laborator
 
 Ruang kerja Teaching mirip dengan Research, dengan aktivitas pengajaran.
 
-- Pilih aktivitas: perencanaan mata kuliah, materi pembelajaran, desain asesmen, persiapan laboratorium, atau pemetaan capaian.
+- Pilih aktivitas: **Teaching** untuk perencanaan mata kuliah dan materi, **Assessment** untuk desain asesmen, **Curriculum** untuk pemetaan capaian dan keselarasan, atau **Laboratory** untuk persiapan laboratorium.
 - Isi brief dengan mata kuliah, audiens, capaian, dan materi yang Anda butuhkan.
 - Tinjau spesialis yang disarankan dan output yang diharapkan, lalu jalankan brief.
 - Buka sesi tim untuk memantau progres, menjawab pertanyaan, dan meninjau draf.
@@ -17,7 +17,7 @@ Ruang kerja Teaching mirip dengan Research, dengan aktivitas pengajaran.
 
 ## Aktivitas pengajaran
 
-Ruang kerja Teaching memakai model room yang sama dengan Research. Aktivitasnya meliputi perencanaan mata kuliah, materi pembelajaran, desain asesmen, persiapan laboratorium, dan pemetaan capaian.
+Ruang kerja Teaching memakai model room yang sama dengan Research. Aktivitasnya adalah **Teaching** (perencanaan mata kuliah dan materi), **Assessment**, **Curriculum** (pemetaan capaian dan keselarasan), dan **Laboratory** (persiapan laboratorium).
 
 ## Menulis brief
 

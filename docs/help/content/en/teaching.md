@@ -9,7 +9,7 @@ summary: Plan courses, write materials, build assessments, and prepare laborator
 
 The Teaching workspace mirrors Research, with teaching activities.
 
-- Pick an activity: course planning, learning materials, assessment design, laboratory preparation, or outcome mapping.
+- Pick an activity: **Teaching** for course planning and materials, **Assessment** for assessment design, **Curriculum** for outcome mapping and alignment, or **Laboratory** for laboratory preparation.
 - Fill in the brief with the course, audience, outcomes, and materials you need.
 - Review the suggested specialists and expected outputs, then run the brief.
 - Open the team session to watch progress, answer questions, and review drafts.
@@ -17,7 +17,7 @@ The Teaching workspace mirrors Research, with teaching activities.
 
 ## Teaching activities
 
-The Teaching workspace uses the same room model as Research. Activities include course planning, learning materials, assessment design, laboratory preparation, and outcome mapping.
+The Teaching workspace uses the same room model as Research. Activities are **Teaching** (course planning and materials), **Assessment**, **Curriculum** (outcome mapping and alignment), and **Laboratory** (laboratory preparation).
 
 ## Writing the brief
 

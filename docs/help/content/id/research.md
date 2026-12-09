@@ -9,7 +9,7 @@ summary: Rencanakan studi, baca literatur, rancang metode, dan susun bukti.
 
 Ruang kerja Research memulai pekerjaan riset dari activity map.
 
-- Pilih aktivitas seperti merencanakan studi, membaca literatur, merancang metode, atau menyusun bukti.
+- Pilih aktivitas: **Research** untuk merencanakan studi dan merancang metode, **Reference & Library** untuk membaca literatur dan mengelola sumber, **Proposal** untuk menyusun proposal, atau **Report** untuk menulis laporan.
 - Tampilan room menampilkan brief, spesialis yang disarankan, dan output yang diharapkan sebelum apa pun dijalankan.
 - Tulis tujuan bersama, sesuaikan tim, lalu jalankan brief.
 - Sesi tim yang terhubung menampilkan status, tugas, dan aktivitas terbaru, diperbarui setiap lima detik.
@@ -19,7 +19,7 @@ Activity map juga menyediakan tim default dan rencana output, sehingga run perta
 
 ## Activity map
 
-Activity map mengubah tujuan riset menjadi rangkaian langkah. Setiap langkah menyebut spesialis dan skill yang dipakai. Pilih aktivitas seperti merencanakan studi, membaca literatur, merancang metode, atau menyusun bukti.
+Activity map mengubah tujuan riset menjadi rangkaian langkah. Setiap langkah menyebut spesialis dan skill yang dipakai. Ruang kerja Research menawarkan **Research**, **Reference & Library**, **Proposal**, dan **Report**.
 
 Peta ini adalah rencana, bukan catatan pekerjaan yang selesai. Peta membantu Anda melihat siapa mengerjakan apa sebelum tim mulai.
 
