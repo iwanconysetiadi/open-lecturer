@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import generated from '@/renderer/pages/settings/HelpSettings/helpContent.generated.json';
+import helpRoutes from '@/renderer/pages/settings/HelpSettings/helpRoutes.generated.json';
+import { findHelpArticleIdForPath } from '@/renderer/pages/settings/HelpSettings/helpRoutes';
 import { ROUTE_PATHS } from '@/renderer/config/routes';
 
 type GeneratedArticle = {
@@ -9,11 +11,14 @@ type GeneratedArticle = {
   route?: string;
   title: string;
   summary: string;
+  keywords?: string[];
+  related?: string[];
   sections: Array<{ title: string; markdown: string }>;
   searchText: string;
 };
 
 type GeneratedBundle = {
+  version: string;
   defaultLocale: string;
   locales: Record<string, { articles: GeneratedArticle[] }>;
 };
@@ -125,5 +130,52 @@ describe('generated help content', () => {
     for (const candidate of rest) {
       expect(candidate.articles, `${candidate.locale} vs ${reference.locale}`).toEqual(reference.articles);
     }
+  });
+
+  it('carries a version and searchable keywords', () => {
+    expect(bundle.version).toMatch(/^\d+\.\d+\.\d+/);
+    for (const [locale, { articles }] of Object.entries(bundle.locales)) {
+      for (const article of articles) {
+        expect(Array.isArray(article.keywords), `${locale}/${article.id} keywords`).toBe(true);
+        for (const keyword of article.keywords ?? []) {
+          expect(article.searchText.toLowerCase(), `${locale}/${article.id} ${keyword}`).toContain(
+            keyword.toLowerCase()
+          );
+        }
+      }
+    }
+  });
+
+  it('links related articles that exist and never points at itself', () => {
+    for (const [locale, { articles }] of Object.entries(bundle.locales)) {
+      const ids = new Set(articles.map((article) => article.id));
+      for (const article of articles) {
+        expect(article.related?.length ?? 0, `${locale}/${article.id} related`).toBeGreaterThan(0);
+        expect(article.related?.length ?? 0).toBeLessThanOrEqual(3);
+        for (const related of article.related ?? []) {
+          expect(ids.has(related), `${locale}/${article.id} -> ${related}`).toBe(true);
+          expect(related).not.toBe(article.id);
+        }
+      }
+    }
+  });
+
+  it('maps every documented route to an existing article', () => {
+    const ids = new Set(bundle.locales.en.articles.map((article) => article.id));
+    for (const [route, id] of Object.entries(helpRoutes)) {
+      expect(ids.has(id), `${route} -> ${id}`).toBe(true);
+    }
+    expect(helpRoutes['/guid']).toBe('new-task');
+    expect(helpRoutes['/home']).toBe('home');
+    expect(helpRoutes['/settings/model']).toBe('providers');
+  });
+
+  it('resolves nested routes and hides the link on Help itself', () => {
+    expect(findHelpArticleIdForPath('/projects/42')).toBe('projects');
+    expect(findHelpArticleIdForPath('/settings/skills/detail/latex')).toBe('skills');
+    expect(findHelpArticleIdForPath('/settings/agent/claude/repair')).toBe('agents');
+    expect(findHelpArticleIdForPath('/settings')).toBe('settings-overview');
+    expect(findHelpArticleIdForPath('/settings/help/overview')).toBeNull();
+    expect(findHelpArticleIdForPath('/unknown-page')).toBeNull();
   });
 });

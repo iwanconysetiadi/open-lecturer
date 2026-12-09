@@ -5,6 +5,18 @@ category: references
 route: /zotero
 title: References and citations
 summary: Browse Zotero, ask the library, compare evidence, and discover papers.
+keywords:
+  - zotero
+  - bibtex
+  - citation
+  - sitasi
+  - doi
+  - pdf
+  - library
+  - pustaka
+  - compare
+  - evidence
+  - bukti
 ---
 
 References connects to your local Zotero library. In Zotero, enable Allow other applications on this computer to communicate with Zotero under Settings, then Advanced.

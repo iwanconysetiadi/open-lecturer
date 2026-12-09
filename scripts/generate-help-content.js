@@ -17,6 +17,11 @@ const yaml = require('js-yaml');
 const ROOT = process.cwd();
 const CONTENT_DIR = path.join(ROOT, 'docs/help/content');
 const OUTPUT = path.join(ROOT, 'packages/desktop/src/renderer/pages/settings/HelpSettings/helpContent.generated.json');
+const ROUTES_OUTPUT = path.join(
+  ROOT,
+  'packages/desktop/src/renderer/pages/settings/HelpSettings/helpRoutes.generated.json'
+);
+const APP_VERSION = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')).version;
 
 const CATEGORY_IDS = new Set([
   'start',
@@ -142,9 +147,19 @@ function toArticle(locale, file) {
 
   const sections = splitSections(body);
   if (sections.length === 0) throw new Error(`Empty article: ${file}`);
+  const keywordSource = Array.isArray(data.keywords)
+    ? data.keywords
+    : typeof data.keywords === 'string'
+      ? data.keywords.split(',')
+      : [];
+  const keywords = keywordSource.map((keyword) => String(keyword).trim()).filter(Boolean);
+  const explicitRelated = Array.isArray(data.related)
+    ? data.related.map((related) => String(related).trim()).filter(Boolean)
+    : [];
   const searchText = [
     title,
     summary,
+    ...keywords,
     ...sections.map((section) => `${section.title} ${stripMarkdown(section.markdown)}`),
   ]
     .join(' ')
@@ -158,6 +173,8 @@ function toArticle(locale, file) {
     ...(typeof data.route === 'string' && data.route.trim() ? { route: data.route.trim() } : {}),
     title,
     summary,
+    keywords,
+    related: explicitRelated,
     sections,
     searchText,
     locale,
@@ -182,6 +199,23 @@ function loadLocale(locale) {
     ids.add(article.id);
     orders.add(article.order);
   }
+
+  for (const article of articles) {
+    const explicit = article.related.filter((id) => id !== article.id && ids.has(id));
+    const siblings = articles.filter((other) => other.id !== article.id && other.category === article.category);
+    const candidates = siblings.length > 0 ? siblings : articles.filter((other) => other.id !== article.id);
+    article.related =
+      explicit.length > 0
+        ? explicit.slice(0, 3)
+        : candidates
+            .toSorted(
+              (left, right) =>
+                Math.abs(left.order - article.order) - Math.abs(right.order - article.order) || left.order - right.order
+            )
+            .slice(0, 3)
+            .map((other) => other.id);
+  }
+
   return articles;
 }
 
@@ -197,7 +231,7 @@ function main() {
     .map((entry) => entry.name)
     .sort();
 
-  const bundle = { defaultLocale: 'en', locales: {} };
+  const bundle = { version: APP_VERSION, defaultLocale: 'en', locales: {} };
   for (const locale of locales) {
     const articles = loadLocale(locale);
     if (articles.length === 0) continue;
@@ -210,13 +244,36 @@ function main() {
     process.exit(1);
   }
 
+  const routeEntries = {};
+  const routeCandidates = bundle.locales.en.articles.toSorted((left, right) => {
+    const leftTutorial = left.category === 'tutorials' ? 1 : 0;
+    const rightTutorial = right.category === 'tutorials' ? 1 : 0;
+    return leftTutorial - rightTutorial || left.order - right.order;
+  });
+  for (const article of routeCandidates) {
+    if (article.route && !routeEntries[article.route]) routeEntries[article.route] = article.id;
+  }
+  // A few routes are documented by more than one article; choose the page
+  // guide over an introductory or tutorial article.
+  const routeOverrides = {
+    '/guid': 'new-task',
+    '/home': 'home',
+    '/settings/model': 'providers',
+  };
+  for (const [route, id] of Object.entries(routeOverrides)) {
+    if (bundle.locales.en.articles.some((article) => article.id === id)) routeEntries[route] = id;
+  }
+  const routes = Object.fromEntries(Object.entries(routeEntries).sort(([left], [right]) => left.localeCompare(right)));
+
   const serialized = `${JSON.stringify(bundle, null, 2)}\n`;
+  const routesSerialized = `${JSON.stringify(routes, null, 2)}\n`;
   const check = process.argv.includes('--check');
 
   if (check) {
     const current = fs.existsSync(OUTPUT) ? fs.readFileSync(OUTPUT, 'utf8') : '';
-    if (current !== serialized) {
-      console.error('helpContent.generated.json is out of date. Run: bun run help:build');
+    const currentRoutes = fs.existsSync(ROUTES_OUTPUT) ? fs.readFileSync(ROUTES_OUTPUT, 'utf8') : '';
+    if (current !== serialized || currentRoutes !== routesSerialized) {
+      console.error('Help content is out of date. Run: bun run help:build');
       process.exit(1);
     }
     console.log('Help content is up to date');
@@ -224,7 +281,9 @@ function main() {
   }
 
   fs.writeFileSync(OUTPUT, serialized);
+  fs.writeFileSync(ROUTES_OUTPUT, routesSerialized);
   console.log(`Wrote ${path.relative(ROOT, OUTPUT)}`);
+  console.log(`Wrote ${path.relative(ROOT, ROUTES_OUTPUT)}`);
 }
 
 main();

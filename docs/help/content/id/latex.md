@@ -5,6 +5,18 @@ category: studios
 route: /latex
 title: LaTeX Studio
 summary: Edit sumber LaTeX, kompilasi dengan engine lokal, dan baca diagnostik di samping PDF.
+keywords:
+  - compile
+  - compilation
+  - engine
+  - xelatex
+  - lualatex
+  - tectonic
+  - latexmk
+  - pdf
+  - error
+  - kompilasi
+  - galat
 ---
 
 LaTeX Studio mengompilasi dengan engine LaTeX lokal. Pasang XeLaTeX, LuaLaTeX, Tectonic, atau latexmk lebih dulu; studio menampilkan petunjuk bila engine tidak ditemukan.

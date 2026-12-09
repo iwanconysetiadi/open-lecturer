@@ -5,6 +5,16 @@ category: start
 route: /settings/agent
 title: Agents
 summary: Detect, test, configure, and repair the local runtimes that execute work.
+keywords:
+  - runtime
+  - agent
+  - cli
+  - offline
+  - missing
+  - login
+  - auth
+  - repair
+  - test connection
 ---
 
 Agents are the local runtimes that execute assistant work. The Agents page lists detected runtimes and any custom agents you added.

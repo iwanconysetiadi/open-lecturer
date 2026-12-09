@@ -5,6 +5,18 @@ category: studios
 route: /latex
 title: LaTeX Studio
 summary: Edit LaTeX sources, compile with a local engine, and read diagnostics beside the PDF.
+keywords:
+  - compile
+  - compilation
+  - engine
+  - xelatex
+  - lualatex
+  - tectonic
+  - latexmk
+  - pdf
+  - error
+  - kompilasi
+  - galat
 ---
 
 LaTeX Studio compiles with a local LaTeX engine. Install XeLaTeX, LuaLaTeX, Tectonic, or latexmk first; the studio shows a hint when no engine is found.

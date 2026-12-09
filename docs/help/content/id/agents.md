@@ -5,6 +5,16 @@ category: start
 route: /settings/agent
 title: Agent
 summary: Deteksi, uji, konfigurasi, dan perbaiki runtime lokal yang menjalankan pekerjaan.
+keywords:
+  - runtime
+  - agent
+  - cli
+  - offline
+  - missing
+  - login
+  - auth
+  - repair
+  - test connection
 ---
 
 Agent adalah runtime lokal yang menjalankan pekerjaan asisten. Halaman Agents menampilkan runtime yang terdeteksi dan agent kustom yang Anda tambahkan.

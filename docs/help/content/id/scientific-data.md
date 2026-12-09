@@ -5,6 +5,18 @@ category: studios
 route: /visualization
 title: Scientific Data Studio
 summary: Impor data, jelajahi variabel, jalankan statistik dan fit, buat figure, lalu terbitkan report.
+keywords:
+  - csv
+  - data
+  - chart
+  - figure
+  - plot
+  - statistics
+  - fit
+  - signal
+  - notebook
+  - kaggle
+  - dataset
 ---
 
 Scientific Data Studio menangani dataset dan figure. Studio diatur dalam tab, dan setiap tab membaca dataset aktif yang sama.

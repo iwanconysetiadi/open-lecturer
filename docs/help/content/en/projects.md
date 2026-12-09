@@ -5,6 +5,13 @@ category: workspaces
 route: /projects
 title: Projects
 summary: Group conversations, files, documents, and studio artifacts.
+keywords:
+  - project
+  - workspace
+  - files
+  - archive
+  - proyek
+  - folder
 ---
 
 Projects keeps related work in one place. **Projects** lists every project; opening one shows its detail page.

@@ -5,6 +5,14 @@ category: collaboration
 route: /scheduled
 title: Tugas terjadwal
 summary: Jalankan prompt sesuai jadwal, dengan queue protection dan riwayat run.
+keywords:
+  - scheduled
+  - cron
+  - timer
+  - automation
+  - task
+  - jadwal
+  - tugas
 ---
 
 Scheduled Tasks menjalankan prompt asisten sesuai jadwal. Di sidebar entrinya berlabel **Automation**; halamannya sendiri berjudul **Scheduled Tasks**.

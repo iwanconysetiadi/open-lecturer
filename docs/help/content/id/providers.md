@@ -5,6 +5,16 @@ category: start
 route: /settings/model
 title: Provider dan model
 summary: Hubungkan provider LLM, tambahkan model, pilih default, dan uji koneksinya.
+keywords:
+  - provider
+  - api key
+  - model
+  - quota
+  - endpoint
+  - base url
+  - health
+  - token
+  - kunci
 ---
 
 Buka Settings, Model. Halaman ini menampilkan semua provider yang sudah dikonfigurasi.

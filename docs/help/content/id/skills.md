@@ -5,6 +5,14 @@ category: start
 route: /settings/skills
 title: Skill
 summary: Impor paket skill, periksa, pasang ke asisten, dan petakan aktivitas.
+keywords:
+  - skill
+  - import
+  - zip
+  - SKILL.md
+  - custom
+  - official
+  - activity map
 ---
 
 Skill adalah paket instruksi yang mengajari asisten alur kerja khusus. Buka Settings, Skills.

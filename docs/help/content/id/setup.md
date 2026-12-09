@@ -5,6 +5,14 @@ category: start
 route: /settings/model
 title: Menyiapkan model, agent, dan skill
 summary: 'Tiga lapisan di balik setiap asisten: provider dan model, runtime agent, serta skill.'
+keywords:
+  - setup
+  - install
+  - configure
+  - provider
+  - agent
+  - skill
+  - persiapan
 ---
 
 Asisten hanya bekerja bila tiga lapisan tersedia: provider model, runtime agent, dan skill yang bisa dipakainya.

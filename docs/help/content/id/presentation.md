@@ -5,6 +5,16 @@ category: studios
 route: /presentation
 title: Presentation Studio
 summary: Edit sumber Beamer, kompilasi dengan engine lokal, lalu tinjau PDF dan diagnostiknya.
+keywords:
+  - beamer
+  - slides
+  - deck
+  - presentation
+  - compile
+  - pdf
+  - pptx
+  - slide
+  - presentasi
 ---
 
 Presentation Studio adalah sisi Beamer dari ruang kerja LaTeX. Studio ini mengedit berkas `.tex` di folder `slides` proyek Anda dan mengompilasinya dengan engine LaTeX lokal.

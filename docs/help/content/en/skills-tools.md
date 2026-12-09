@@ -5,6 +5,14 @@ category: settings
 route: /settings/tools
 title: Tools and MCP servers
 summary: Connect external services through MCP and enable built-in tools such as image generation.
+keywords:
+  - mcp
+  - server
+  - json
+  - oauth
+  - tools
+  - image generation
+  - tool
 ---
 
 Tools connects MCP servers and built-in tools to the app. Open Settings, Tools.

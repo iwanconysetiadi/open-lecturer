@@ -5,6 +5,14 @@ category: start
 route: /settings/skills
 title: Skills
 summary: Import skill packs, inspect them, attach them to assistants, and map activities.
+keywords:
+  - skill
+  - import
+  - zip
+  - SKILL.md
+  - custom
+  - official
+  - activity map
 ---
 
 Skills are instruction packs that teach an assistant a specialised workflow. Open Settings, Skills.

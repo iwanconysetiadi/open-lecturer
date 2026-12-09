@@ -48,8 +48,14 @@ summary: Connect an LLM provider, add models, choose defaults, and test them.
 - `order` is the global order used by the sidebar and previous/next navigation.
 - `category` must be one of: `start`, `workspaces`, `studios`, `references`,
   `collaboration`, `settings`, `tutorials`, `support`.
-- `route` is optional and adds an **Open this page** action.
+- `route` is optional and adds an **Open this page** action plus a contextual
+  Help link on that page.
 - `title` and `summary` are required.
+- `keywords` is an optional list of search synonyms (for example `xelatex` or
+  `kompilasi`). Keywords are added to the search text only; they are not shown.
+- `related` is an optional list of article ids. Without it, the build picks up to
+  three articles from the same category (or the nearest articles by order when
+  the category has only one entry).
 
 ### Article structure
 
@@ -78,8 +84,8 @@ Supported admonition kinds: `note`, `tip`, `important`, `warning`.
 bun run help:build
 ```
 
-Commit the regenerated `helpContent.generated.json`. To verify it is current in
-CI:
+Commit the regenerated `helpContent.generated.json` and
+`helpRoutes.generated.json`. To verify they are current in CI:
 
 ```bash
 bun run help:check

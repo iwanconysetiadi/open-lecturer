@@ -4,6 +4,13 @@ order: 27
 category: support
 title: Troubleshooting
 summary: Common problems and where to look first.
+keywords:
+  - error
+  - fix
+  - failed
+  - gagal
+  - masalah
+  - not working
 ---
 
 Start with the page that shows the problem.

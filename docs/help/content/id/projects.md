@@ -5,6 +5,13 @@ category: workspaces
 route: /projects
 title: Proyek
 summary: Kelompokkan percakapan, berkas, dokumen, dan artefak studio.
+keywords:
+  - project
+  - workspace
+  - files
+  - archive
+  - proyek
+  - folder
 ---
 
 Proyek menyimpan pekerjaan terkait dalam satu tempat. **Projects** menampilkan semua proyek; membuka salah satunya menampilkan halaman detailnya.

@@ -4,6 +4,15 @@ order: 10
 category: workspaces
 title: Conversation workspace
 summary: Chat, work output, review, and activity in one place.
+keywords:
+  - chat
+  - conversation
+  - draft
+  - btw
+  - focus
+  - tabs
+  - activity
+  - work
 ---
 
 A conversation has a chat side and a workspace side. The workspace changes with the work.

@@ -1,0 +1,22 @@
+{
+  "/assistants": "assistants",
+  "/guid": "new-task",
+  "/home": "home",
+  "/latex": "latex",
+  "/presentation": "presentation",
+  "/projects": "projects",
+  "/research": "research",
+  "/review": "review",
+  "/scheduled": "scheduled",
+  "/settings/agent": "agents",
+  "/settings/appearance": "appearance-system",
+  "/settings/model": "providers",
+  "/settings/skills": "skills",
+  "/settings/templates": "templates",
+  "/settings/tools": "skills-tools",
+  "/teaching": "teaching",
+  "/team": "teams",
+  "/visualization": "scientific-data",
+  "/writing": "writing",
+  "/zotero": "references"
+}

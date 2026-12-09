@@ -5,6 +5,16 @@ category: studios
 route: /presentation
 title: Presentation Studio
 summary: Edit Beamer source, compile it with a local engine, and review the PDF and diagnostics.
+keywords:
+  - beamer
+  - slides
+  - deck
+  - presentation
+  - compile
+  - pdf
+  - pptx
+  - slide
+  - presentasi
 ---
 
 Presentation Studio is the Beamer side of the LaTeX workspace. It edits the `.tex` files inside your project's `slides` folder and compiles them with a local LaTeX engine.

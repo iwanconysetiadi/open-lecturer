@@ -4,6 +4,15 @@ order: 10
 category: workspaces
 title: Ruang kerja percakapan
 summary: Chat, hasil kerja, review, dan aktivitas dalam satu tempat.
+keywords:
+  - chat
+  - conversation
+  - draft
+  - btw
+  - focus
+  - tabs
+  - activity
+  - work
 ---
 
 Percakapan memiliki sisi chat dan sisi ruang kerja. Ruang kerja berubah sesuai pekerjaan.

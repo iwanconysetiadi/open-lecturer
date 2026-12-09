@@ -5,6 +5,15 @@ category: workspaces
 route: /guid
 title: Percakapan baru
 summary: 'Composer sambutan: pilih asisten dan proyek, atur model dan skill, lalu kirim pesan pertama.'
+keywords:
+  - new chat
+  - send
+  - model
+  - permission
+  - skills
+  - mcp
+  - project
+  - prompt
 ---
 
 Tombol **New Chat** dan composer di Beranda membuka halaman sambutan. Ini titik awal percakapan baru.

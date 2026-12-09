@@ -5,6 +5,15 @@ category: workspaces
 route: /guid
 title: New conversation
 summary: 'The welcome composer: pick an assistant and project, adjust model and skills, and send the first message.'
+keywords:
+  - new chat
+  - send
+  - model
+  - permission
+  - skills
+  - mcp
+  - project
+  - prompt
 ---
 
 The **New Chat** button and the Home composer open the welcome page. This is the starting point for a new conversation.

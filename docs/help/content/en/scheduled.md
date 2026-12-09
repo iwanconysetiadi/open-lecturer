@@ -5,6 +5,14 @@ category: collaboration
 route: /scheduled
 title: Scheduled tasks
 summary: Run prompts on a schedule, with queue protection and run history.
+keywords:
+  - scheduled
+  - cron
+  - timer
+  - automation
+  - task
+  - jadwal
+  - tugas
 ---
 
 Scheduled Tasks runs an assistant prompt on a timer. In the sidebar the entry is labelled **Automation**; the page itself is titled **Scheduled Tasks**.

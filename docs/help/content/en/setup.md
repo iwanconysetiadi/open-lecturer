@@ -5,6 +5,14 @@ category: start
 route: /settings/model
 title: Set up models, agents, and skills
 summary: 'The three layers behind every assistant: providers and models, agent runtimes, and skills.'
+keywords:
+  - setup
+  - install
+  - configure
+  - provider
+  - agent
+  - skill
+  - persiapan
 ---
 
 An assistant only works when three layers are in place: a model provider, an agent runtime, and the skills it can use.

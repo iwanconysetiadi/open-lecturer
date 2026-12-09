@@ -33,6 +33,8 @@ export type HelpArticle = {
   route?: string;
   title: string;
   summary: string;
+  keywords: string[];
+  related: string[];
   sections: HelpArticleSection[];
   searchText: string;
 };
@@ -44,11 +46,17 @@ type GeneratedArticle = Omit<HelpArticle, 'sections'> & {
 };
 
 type GeneratedBundle = {
+  version: string;
   defaultLocale: string;
   locales: Record<string, { articles: GeneratedArticle[] }>;
 };
 
 const BUNDLE = generated as unknown as GeneratedBundle;
+
+/** App version the bundled guides were generated for. */
+export function getHelpVersion(): string {
+  return BUNDLE.version;
+}
 
 export const HELP_CATEGORIES: HelpCategory[] = [
   { id: 'start', labelKey: 'settings.help.categories.start', icon: <Help /> },

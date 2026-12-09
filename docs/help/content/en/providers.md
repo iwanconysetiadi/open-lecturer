@@ -5,6 +5,16 @@ category: start
 route: /settings/model
 title: Providers and models
 summary: Connect an LLM provider, add models, choose defaults, and test them.
+keywords:
+  - provider
+  - api key
+  - model
+  - quota
+  - endpoint
+  - base url
+  - health
+  - token
+  - kunci
 ---
 
 Open Settings, Model. The page lists every provider you have configured.

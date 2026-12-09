@@ -5,6 +5,14 @@ category: settings
 route: /settings/tools
 title: Tool dan server MCP
 summary: Hubungkan layanan eksternal melalui MCP dan aktifkan tool bawaan seperti image generation.
+keywords:
+  - mcp
+  - server
+  - json
+  - oauth
+  - tools
+  - image generation
+  - tool
 ---
 
 Tools menghubungkan server MCP dan tool bawaan ke aplikasi. Buka Settings, Tools.

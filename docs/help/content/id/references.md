@@ -5,6 +5,18 @@ category: references
 route: /zotero
 title: Referensi dan sitasi
 summary: Jelajahi Zotero, tanya pustaka, bandingkan bukti, dan temukan paper.
+keywords:
+  - zotero
+  - bibtex
+  - citation
+  - sitasi
+  - doi
+  - pdf
+  - library
+  - pustaka
+  - compare
+  - evidence
+  - bukti
 ---
 
 References terhubung ke pustaka Zotero lokal Anda. Di Zotero, aktifkan Allow other applications on this computer to communicate with Zotero di Settings, lalu Advanced.

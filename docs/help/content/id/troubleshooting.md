@@ -4,6 +4,13 @@ order: 27
 category: support
 title: Pemecahan masalah
 summary: Masalah umum dan tempat pertama yang perlu diperiksa.
+keywords:
+  - error
+  - fix
+  - failed
+  - gagal
+  - masalah
+  - not working
 ---
 
 Mulai dari halaman yang menunjukkan masalah.
