@@ -12,7 +12,7 @@ Ruang kerja Research memulai pekerjaan riset dari activity map.
 - Pilih aktivitas seperti merencanakan studi, membaca literatur, merancang metode, atau menyusun bukti.
 - Tampilan room menampilkan brief, spesialis yang disarankan, dan output yang diharapkan sebelum apa pun dijalankan.
 - Tulis tujuan bersama, sesuaikan tim, lalu jalankan brief.
-- Sesi tim yang terhubung menampilkan status, tugas, dan aktivitas terbaru, diperbarui setiap beberapa detik.
+- Sesi tim yang terhubung menampilkan status, tugas, dan aktivitas terbaru, diperbarui setiap lima detik.
 - Open discussion bergabung ke percakapan tim. Untuk tugas kecil, lanjutkan di percakapan tunggal saja.
 
 Activity map juga menyediakan tim default dan rencana output, sehingga run pertama punya struktur yang jelas.
@@ -29,7 +29,7 @@ Room berisi brief, spesialis yang disarankan, dan output yang diharapkan. Tulis 
 
 ## Sesi tim
 
-Sesi tim yang terhubung menampilkan status, tugas, dan aktivitas terbaru. Sesi diperbarui setiap beberapa detik. Buka diskusi untuk bergabung, menjawab pertanyaan, atau mengarahkan pekerjaan.
+Sesi tim yang terhubung menampilkan status, tugas, dan aktivitas terbaru. Sesi diperbarui setiap lima detik. Buka diskusi untuk bergabung, menjawab pertanyaan, atau mengarahkan pekerjaan.
 
 ## Output
 

@@ -7,7 +7,7 @@ title: Ruang kerja Review
 summary: Periksa bukti, metode, dan temuan, lalu rencanakan revisi.
 ---
 
-Ruang kerja Review terbuka di room bersama. Buka Findings untuk menelusuri dokumen.
+Ruang kerja Review tercantum sebagai **Analysis** di sidebar. Buka Findings untuk menelusuri dokumen.
 
 - Pilih dokumen dari proyek, atau tempel teks yang akan ditinjau.
 - Tambahkan temuan dan tetapkan tingkat keparahan: info, warning, atau error.

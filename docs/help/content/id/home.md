@@ -15,7 +15,7 @@ Beranda adalah titik awal harian.
 - Recent Conversations dan Recent Projects membawa Anda kembali ke pekerjaan yang sedang berjalan.
 - View All membuka daftar lengkap percakapan atau proyek.
 
-Jika Anda sudah tahu asisten dan proyek yang dibutuhkan, gunakan tombol chat baru untuk langsung membuka New task.
+Jika Anda sudah tahu asisten dan proyek yang dibutuhkan, gunakan tombol chat baru untuk langsung membuka halaman New Chat.
 
 ## Composer
 

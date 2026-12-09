@@ -15,7 +15,7 @@ Home is the daily starting point.
 - Recent Conversations and Recent Projects let you jump back into ongoing work.
 - View All opens the full list of conversations or projects.
 
-If you already know the assistant and project you need, use the new-chat button to open New task directly.
+If you already know the assistant and project you need, use the new-chat button to open the New Chat page directly.
 
 ## The composer
 

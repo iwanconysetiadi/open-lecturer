@@ -7,13 +7,14 @@ title: Tim
 summary: Biarkan beberapa asisten berkolaborasi di bawah satu leader.
 ---
 
-Tim menempatkan beberapa asisten pada satu tujuan. Buat tim dari Teams, lalu pilih nama, team leader, anggota, dan folder proyek.
+Tim menempatkan beberapa asisten pada satu tujuan. Buat tim dari Teams, lalu pilih nama, team leader, anggota tim, dan folder workspace.
 
 - Leader memahami tujuan dan mengoordinasikan anggota.
 - Asisten yang sama bisa dipilih lebih dari sekali.
 - View beralih antara tata letak parallel, single, dan board.
 - Activity feed memfilter berdasarkan anggota, pesan, tugas, dan pesan sistem.
 - Add member menambah asisten lain; Anda juga bisa meminta leader mengaturnya.
+- Rename tim dari menu header-nya.
 - Aksi anggota menghubungkan ulang asisten atau memulai konteks baru sambil mempertahankan riwayat chat dan tugas.
 - Archive mengeluarkan tim dari daftar aktif tanpa menghapus riwayatnya.
 
@@ -21,7 +22,7 @@ Jika anggota gagal start, ganti modelnya atau hapus dari member bar, lalu coba l
 
 ## Membuat tim
 
-Buka **Teams**, pilih **New Team**, lalu atur nama, team leader, anggota, dan folder proyek. Leader memahami tujuan dan mengoordinasikan anggota. Asisten yang sama bisa dipilih lebih dari sekali, berguna saat satu spesialis menangani beberapa tugas paralel.
+Buka **Teams**, pilih **New Team**, lalu atur nama tim, team leader, anggota tim, dan folder workspace. Leader memahami tujuan dan mengoordinasikan anggota. Asisten yang sama bisa dipilih lebih dari sekali, berguna saat satu spesialis menangani beberapa tugas paralel. Rename tim nanti dari menu header-nya; pengarsipan tetap menyimpan riwayatnya.
 
 ## Leader dan anggota
 

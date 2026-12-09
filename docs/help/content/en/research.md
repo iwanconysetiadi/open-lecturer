@@ -12,7 +12,7 @@ The Research workspace starts research work from an activity map.
 - Choose an activity such as planning a study, reading literature, designing a method, or assembling evidence.
 - The room shows the brief, the suggested specialists, and the expected outputs before anything runs.
 - Write the shared objective, adjust the team, then run the brief.
-- A connected team session shows status, tasks, and the latest activity, refreshed every few seconds.
+- A connected team session shows status, tasks, and the latest activity, refreshed every five seconds.
 - Open discussion joins the team conversation. For small tasks, continue in a single conversation instead.
 
 The activity map also supplies the default team and the output plan, so the first run has a clear structure.
@@ -29,7 +29,7 @@ The room contains the brief, the suggested specialists, and the expected outputs
 
 ## The team session
 
-A connected team session shows status, tasks, and the latest activity. It refreshes every few seconds. Open the discussion to join the conversation, answer questions, or redirect the work.
+A connected team session shows status, tasks, and the latest activity. It refreshes every five seconds. Open the discussion to join the conversation, answer questions, or redirect the work.
 
 ## Outputs
 

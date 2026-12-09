@@ -3,30 +3,41 @@ id: new-task
 order: 9
 category: workspaces
 route: /guid
-title: New task
-summary: 'The launch page for a conversation: assistant, project, and prompt.'
+title: New conversation
+summary: 'The welcome composer: pick an assistant and project, adjust model and skills, and send the first message.'
 ---
 
-New task is the starting point for a new conversation.
+The **New Chat** button and the Home composer open the welcome page. This is the starting point for a new conversation.
 
-- Assistant chooses who does the work. The list shows each assistant's model and available skills.
-- Project is optional. Choosing a project gives the assistant access to its files and keeps the conversation in that project.
-- Prompt describes the outcome. Prompt examples show the kind of work each assistant handles well.
-- Start creates the conversation and opens the workspace beside the chat.
+- Pick a provider preset above the composer, or an assistant from the **Choose an assistant** row below it.
+- The workspace pill selects a project folder. Without one, the conversation runs without project files.
+- The composer takes the prompt; `/` opens commands and `@` references files.
+- The action row sets the model, thought level (ACP agents), permission mode, files, skills, and MCP servers.
+- Example prompts appear after you select an assistant.
+- The send button creates the conversation and opens the workspace beside the chat.
 
-When you arrive from a workspace, studio, Zotero panel, or scheduled task, the page may already be prefilled with an assistant, project, or prompt.
+When you arrive from a workspace, studio, Zotero panel, or scheduled task, the page may already have an assistant, project, or prompt filled in.
 
-## The three choices
+## Picking an assistant
 
-New task asks for three things: an assistant, an optional project, and a prompt.
+The page has two chip rows. The smaller row above the composer lists provider presets; the **Choose an assistant** row below lists the configured assistants, with their role and avatar. **More** opens the rest of a long list, and a search box appears when the list is long enough to scan.
 
-- **Assistant** — who does the work. The list shows the engine and the skills attached to each assistant.
-- **Project** — where the files live. Choose one when the task should produce or modify files.
-- **Prompt** — the outcome. Be specific about audience, inputs, format, and length.
+Only enabled assistants appear here. Enable or reorder them on the Assistants page.
 
-## Prefilled states
+## Project and files
 
-When you arrive from a workspace, a studio, Zotero, or a scheduled task, New task may already have an assistant, project, or prompt filled in. Review the selections before pressing Start, especially the project, because it determines which files the assistant can read.
+The workspace pill under the composer reads **Work in a project** when no folder is selected. Choose a recent folder or browse for another one; the pill then shows the project name, and the **×** removes the project from this conversation. Pick a project when the task will produce or modify files.
+
+## Composer controls
+
+The action row under the input changes the settings for this conversation only:
+
+- **Model** — pick another enabled model for the assistant.
+- **Thought level** — available for ACP agents that expose it.
+- **Permission** — choose the permission mode for this run.
+- **Add files** — upload from the device or pick from the project.
+- **Skills** — enable or disable skills for this conversation.
+- **MCP** — enable or disable MCP servers for this conversation.
 
 ## Prompt patterns
 
@@ -35,6 +46,6 @@ When you arrive from a workspace, a studio, Zotero, or a scheduled task, New tas
 - **Check**: "Review this manuscript section for unsupported claims and list each issue with a fix."
 - **Analyse**: "Inspect this CSV, describe the columns, and propose three useful plots."
 
-## After Start
+## After sending
 
-The new conversation opens immediately. You can keep editing the prompt in the chat, attach more files, or switch the model. If the task was too broad, send a follow-up that narrows the scope instead of starting over.
+The new conversation opens immediately. The workspace panel shows generated files, previews, activity, or code changes depending on the work. You can keep editing the prompt in the chat, attach more files, or switch the model. If the task was too broad, send a follow-up that narrows the scope instead of starting over.

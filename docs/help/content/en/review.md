@@ -7,7 +7,7 @@ title: Review workspace
 summary: Check evidence, methods, and findings, then plan revisions.
 ---
 
-The Review workspace opens in the shared room. Open Findings to work through a document.
+The Review workspace is listed as **Analysis** in the sidebar. Open Findings to work through a document.
 
 - Choose a document from the project, or paste text to review.
 - Add findings and set severity: info, warning, or error.

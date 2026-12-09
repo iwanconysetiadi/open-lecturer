@@ -7,20 +7,22 @@ title: Start your first conversation
 summary: Pick an assistant, choose a project, and send your first message.
 ---
 
-Open New task from the new-chat button in the sidebar, or start from a quick start card on Home.
+Open **New Chat** from the sidebar, or start from a quick start card on Home.
 
 1. Choose an assistant. Each assistant has its own model, skills, and tools.
 2. Optionally choose a project. The assistant then works with that project's files and the results stay together.
 3. Describe the outcome you want. Use a suggested prompt or write your own.
-4. Press Start.
+4. Press the send button.
 
 The conversation opens with the chat and a workspace panel beside it. The panel shows generated files, previews, activity, or code changes depending on the work.
+
+Before sending, the action row lets you change the model, permission mode, skills, MCP servers, and attached files for this conversation.
 
 From the conversation header you can change the model, attach files, open mode and permission settings, or switch the assistant.
 
 ## Before you start
 
-You need a working provider and model. If the assistant list is empty or the Start button stays disabled, open **Settings → Model**, add a provider, and make sure at least one model is enabled. For local runtimes, open **Settings → Agents** and run **Test Connection**.
+You need a working provider and model. If the assistant list is empty or the send button stays disabled, open **Settings → Model**, add a provider, and make sure at least one model is enabled. For local runtimes, open **Settings → Agents** and run **Test Connection**.
 
 ## Choosing an assistant
 
@@ -47,7 +49,7 @@ A good prompt names the outcome, the inputs, and the constraints. For example:
 
 Mention the audience, language, length, and any file the assistant should use.
 
-## What happens after Start
+## What happens after sending
 
 The conversation opens with Chat and a workspace panel. The assistant may ask a clarifying question, read files, run commands, or produce artifacts. Use **Work** to inspect generated files, **Review** to see changes, and **Activity** to follow the plan and skills used.
 

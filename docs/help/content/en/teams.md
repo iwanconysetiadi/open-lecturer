@@ -7,13 +7,14 @@ title: Teams
 summary: Let several assistants collaborate under one leader.
 ---
 
-Teams put several assistants on one goal. Create a team from Teams, then choose a name, a team leader, members, and a project folder.
+Teams put several assistants on one goal. Create a team from Teams, then choose a name, a team leader, team members, and a workspace folder.
 
 - The leader understands the goal and coordinates the members.
 - The same assistant can be selected more than once.
 - Views switch between parallel, single, and board layouts.
 - The activity feed filters by member, messages, tasks, and system messages.
 - Add member adds another assistant; you can also ask the leader to arrange it.
+- Rename the team from its header menu.
 - Member actions reconnect an assistant or start a new context while keeping chat history and tasks.
 - Archive removes a team from the active list without deleting its history.
 
@@ -21,7 +22,7 @@ If a member fails to start, switch its model or remove it from the member bar, t
 
 ## Creating a team
 
-Open **Teams**, choose **New Team**, then set a name, a team leader, members, and a project folder. The leader understands the goal and coordinates the members. The same assistant can be selected more than once, which is useful when one specialist handles several parallel tasks.
+Open **Teams**, choose **New Team**, then set a team name, a team leader, team members, and a workspace folder. The leader understands the goal and coordinates the members. The same assistant can be selected more than once, which is useful when one specialist handles several parallel tasks. Rename a team later from its header menu; archiving keeps its history.
 
 ## Leader and members
 
