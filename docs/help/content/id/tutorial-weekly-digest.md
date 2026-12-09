@@ -3,8 +3,8 @@ id: tutorial-weekly-digest
 order: 37
 category: tutorials
 route: /scheduled
-title: Set up a weekly literature digest
-summary: Create a scheduled task that summarizes new papers, keeps a history, and can become a reusable skill.
+title: Menyiapkan digest literatur mingguan
+summary: Buat tugas terjadwal yang merangkum paper baru, menyimpan riwayat, dan bisa menjadi skill yang dipakai ulang.
 ---
 
 ## Yang Anda butuhkan
@@ -15,7 +15,7 @@ summary: Create a scheduled task that summarizes new papers, keeps a history, an
 
 ## Langkah
 
-1. Buka **Scheduled Tasks** dan pilih **New task**.
+1. Buka **Scheduled Tasks** (berlabel **Automation** di sidebar) dan pilih **New task**.
 2. Beri nama, misalnya "Digest bacaan mingguan".
 3. Tulis prompt: folder mana yang dibaca, pertanyaan apa yang dijawab, format ringkasan, dan panjang maksimum.
 4. Pilih asisten dan, opsional, proyeknya.

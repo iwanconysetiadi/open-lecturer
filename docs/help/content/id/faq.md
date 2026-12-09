@@ -2,8 +2,8 @@
 id: faq
 order: 39
 category: support
-title: Frequently asked questions
-summary: Short answers to the questions that come up most often across setup, studios, references, teams, and scheduling.
+title: Pertanyaan yang sering diajukan
+summary: Jawaban singkat untuk pertanyaan yang paling sering muncul tentang setup, studio, referensi, tim, dan penjadwalan.
 ---
 
 ## Memulai
@@ -19,7 +19,7 @@ Pekerjaan lokal, model lokal, dan studio lokal bisa berjalan tanpa jaringan. Han
 
 ## Model dan provider
 
-**Mengapa tombol Start nonaktif?**
+**Mengapa tombol kirim nonaktif?**
 Biasanya belum ada model yang dikonfigurasi atau diaktifkan. Periksa **Settings → Model**, lalu pastikan model muncul di picker model default asisten.
 
 **Apa yang terjadi saat kuota habis?**
@@ -48,7 +48,7 @@ Tidak. Salin berkas template ke proyek atau mulai dari proyek yang sudah memakai
 Delimiter-nya salah. Impor ulang dengan delimiter yang benar dan periksa pemisah desimal.
 
 **Ke mana deck dan report hasil ekspor pergi?**
-Diunduh atau disimpan melalui aksi studio yang Anda pakai. Proyek menyimpan sumber dan artefak yang dibuat studio.
+PDF presentasi diunduh dari Preview di Presentation Studio. Report data disalin sebagai Markdown dari tab Report. Proyek menyimpan berkas sumber dan artefak yang dibuat studio.
 
 ## Zotero
 

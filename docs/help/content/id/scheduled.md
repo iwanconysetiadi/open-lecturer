@@ -7,7 +7,7 @@ title: Tugas terjadwal
 summary: Jalankan prompt sesuai jadwal, dengan queue protection dan riwayat run.
 ---
 
-Scheduled Tasks menjalankan prompt asisten sesuai jadwal.
+Scheduled Tasks menjalankan prompt asisten sesuai jadwal. Di sidebar entrinya berlabel **Automation**; halamannya sendiri berjudul **Scheduled Tasks**.
 
 - Buat tugas dari halaman ini atau minta pembuatannya di percakapan mana pun.
 - Atur nama, prompt, asisten, frekuensi (manual, hourly, daily, weekdays, weekly, atau cron kustom), dan deskripsi jadwal.

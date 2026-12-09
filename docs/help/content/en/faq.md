@@ -19,7 +19,7 @@ Local work, local models, and local studios can run without a network. Cloud com
 
 ## Models and providers
 
-**Why is the Start button disabled?**
+**Why is the send button disabled?**
 Usually no model is configured or enabled. Check **Settings → Model**, then confirm the model appears in the assistant's default model picker.
 
 **What happens when the quota runs out?**
@@ -48,7 +48,7 @@ No. Copy the template files into the project or start from a project that alread
 The delimiter is wrong. Re-import with the correct delimiter and check the decimal separator.
 
 **Where do exported decks and reports go?**
-They are downloaded or saved through the studio action you used. The project keeps the source and artifacts that the studio created.
+The presentation PDF is downloaded from Preview in Presentation Studio. The data report is copied as Markdown from the Report tab. The project keeps the source files and artifacts the studio created.
 
 ## Zotero
 

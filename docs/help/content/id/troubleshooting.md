@@ -9,7 +9,7 @@ summary: Masalah umum dan tempat pertama yang perlu diperiksa.
 Mulai dari halaman yang menunjukkan masalah.
 
 - Tidak ada model atau tidak bisa mengirim: buka Settings, Model, pilih provider dan model, lalu coba lagi. Jika kuota habis, percakapan menawarkan model fallback.
-- LaTeX tidak mau kompilasi: pasang XeLaTeX, LuaLaTeX, Tectonic, atau latexmk, segarkan daftar engine, dan baca Diagnostics. Periksa compile root saat mengedit berkas yang disertakan.
+- LaTeX tidak mau kompilasi: pasang XeLaTeX, LuaLaTeX, Tectonic, atau latexmk, segarkan daftar engine, dan baca Problems. Periksa compile root saat mengedit berkas yang disertakan.
 - Anggota tim gagal start: ganti modelnya atau hapus, lalu coba lagi. Jika seluruh tim gagal, periksa leader lebih dulu.
 - Zotero tidak terhubung: aktifkan Allow other applications on this computer to communicate with Zotero di pengaturan Zotero, lalu hubungkan ulang.
 - Tugas terjadwal tidak berjalan: komputer harus terjaga. Periksa status tugas, riwayat run, dan error terakhir.
@@ -41,7 +41,7 @@ Pesan error menyertakan kode. Simpan kode, nama halaman, dan langkah yang memicu
 ## Studio
 
 - LaTeX: pasang engine, segarkan, dan atur compile root.
-- Presentation: regenerate sumber Beamer jika slide dan source sudah berbeda.
+- Presentation: pastikan deck ada di folder slides proyek dan compile root adalah berkas Beamer utama.
 - Data: pastikan delimiter CSV dan kolom numerik; gunakan Compute untuk pekerjaan berat.
 - Artefak hilang: pastikan proyek terbuka dan berkasnya masih ada.
 

@@ -164,7 +164,7 @@ describe('HelpSettings', () => {
     render(<HelpSettings />);
 
     expect(screen.getByText('Important')).toBeInTheDocument();
-    expect(screen.getByText(/the template registry is injected into a team leader's context/)).toBeInTheDocument();
+    expect(screen.getByText(/The template registry is injected into a team leader's context/)).toBeInTheDocument();
   });
 
   it('copies a link to the current article', () => {

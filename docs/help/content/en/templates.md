@@ -19,7 +19,7 @@ How templates are chosen: an explicit requirement in the task or an existing pro
 
 !!! important
 
-    the template registry is injected into a team leader's context when the team starts. Single conversations only use a template when you give an explicit path. LaTeX Studio does not apply a registered template with one click, so copy the template files into the project or start from a project that already uses them.
+    The template registry is injected into a team leader's context when the team starts. Single conversations only use a template when you give an explicit path. LaTeX Studio does not apply a registered template with one click, so copy the template files into the project or start from a project that already uses them.
 
 ## Registering a template
 

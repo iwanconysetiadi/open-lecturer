@@ -15,7 +15,7 @@ summary: Create a scheduled task that summarizes new papers, keeps a history, an
 
 ## Steps
 
-1. Open **Scheduled Tasks** and choose **New task**.
+1. Open **Scheduled Tasks** (labelled **Automation** in the sidebar) and choose **New task**.
 2. Name the task, for example "Weekly reading digest".
 3. Write the prompt: which folder to read, which questions to answer, the summary format, and the maximum length.
 4. Choose the assistant and, optionally, the project.

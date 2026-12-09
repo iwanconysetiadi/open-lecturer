@@ -26,11 +26,11 @@ Scheduled tasks run only while the computer is awake unless **Keep awake** is en
 
 ## Zotero
 
-PDF preview is read-only. Evidence citations use character offsets; page navigation and highlighting are not available yet. Discover access labels are not verified. Scanned PDFs may have no indexed text for Compare or Ask Library.
+PDF preview is read-only. Evidence citations use character offsets; page navigation and highlighting are not available yet. Discover access labels are not verified. Scanned PDFs may have no indexed text for Compare or Ask.
 
 ## LaTeX
 
-A local engine must be installed. The studio does not bundle one. A compile can succeed while the PDF still shows an overfull box or a missing figure; read Diagnostics and check the output.
+A local engine must be installed. The studio does not bundle one. A compile can succeed while the PDF still shows an overfull box or a missing figure; read Problems and check the output.
 
 ## Partial routes
 

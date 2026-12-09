@@ -19,7 +19,7 @@ Cara template dipilih: permintaan eksplisit dalam tugas atau template proyek yan
 
 !!! important
 
-    registry template disuntikkan ke konteks team leader saat tim dimulai. Percakapan tunggal hanya memakai template jika Anda memberi path eksplisit. LaTeX Studio tidak menerapkan template terdaftar dengan sekali klik, jadi salin berkas template ke proyek atau mulai dari proyek yang sudah memakainya.
+    Registry template disuntikkan ke konteks team leader saat tim dimulai. Percakapan tunggal hanya memakai template jika Anda memberi path eksplisit. LaTeX Studio tidak menerapkan template terdaftar dengan sekali klik, jadi salin berkas template ke proyek atau mulai dari proyek yang sudah memakainya.
 
 ## Mendaftarkan template
 

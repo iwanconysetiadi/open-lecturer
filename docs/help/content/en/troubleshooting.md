@@ -9,7 +9,7 @@ summary: Common problems and where to look first.
 Start with the page that shows the problem.
 
 - No model or cannot send: open Settings, Model, choose a provider and model, then retry. If the quota is exhausted, the conversation offers a fallback model.
-- LaTeX will not compile: install XeLaTeX, LuaLaTeX, Tectonic, or latexmk, refresh the engine list, and read Diagnostics. Check the compile root when editing an included file.
+- LaTeX will not compile: install XeLaTeX, LuaLaTeX, Tectonic, or latexmk, refresh the engine list, and read Problems. Check the compile root when editing an included file.
 - A team member fails to start: switch its model or remove it, then retry. If the whole team fails, check the leader first.
 - Zotero is not connected: enable Allow other applications on this computer to communicate with Zotero in Zotero settings, then reconnect.
 - A scheduled task did not run: the computer must be awake. Check the task status, run history, and last error.
@@ -41,7 +41,7 @@ Error messages include a code. Keep the code, the page name, and the steps that 
 ## Studios
 
 - LaTeX: install an engine, refresh, and set the compile root.
-- Presentation: regenerate the Beamer source if the slides and source diverged.
+- Presentation: confirm the deck is in the project's slides folder and that the compile root is the main Beamer file.
 - Data: confirm the CSV delimiter and numeric columns; use Compute for heavy work.
 - Missing artifact: confirm the project is open and the file still exists.
 

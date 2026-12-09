@@ -3,7 +3,7 @@ id: limitations
 order: 30
 category: support
 title: Keterbatasan saat ini
-summary: Kekurangan yang diketahui dan memengaruhi pekerjaan harian.
+summary: Keterbatasan yang diketahui dan memengaruhi pekerjaan harian.
 ---
 
 Keterbatasan ini adalah perilaku saat ini, bukan kesalahan penyiapan.
@@ -26,11 +26,11 @@ Tugas terjadwal hanya berjalan saat komputer terjaga, kecuali **Keep awake** dia
 
 ## Zotero
 
-Pratinjau PDF read-only. Sitasi bukti memakai offset karakter; navigasi halaman dan highlighting belum tersedia. Label akses Discover belum diverifikasi. PDF hasil scan mungkin tidak punya teks terindeks untuk Compare atau Ask Library.
+Pratinjau PDF read-only. Sitasi bukti memakai offset karakter; navigasi halaman dan highlighting belum tersedia. Label akses Discover belum diverifikasi. PDF hasil scan mungkin tidak punya teks terindeks untuk Compare atau Ask.
 
 ## LaTeX
 
-Engine lokal harus dipasang. Studio tidak menyertakannya. Kompilasi bisa berhasil meski PDF masih menampilkan overfull box atau figure hilang; baca Diagnostics dan periksa output.
+Engine lokal harus dipasang. Studio tidak menyertakannya. Kompilasi bisa berhasil meski PDF masih menampilkan overfull box atau figure hilang; baca Problems dan periksa output.
 
 ## Route parsial
 
