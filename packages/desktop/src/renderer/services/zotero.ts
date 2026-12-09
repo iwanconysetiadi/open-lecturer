@@ -50,28 +50,55 @@ export function getZoteroReferences(options: {
   if (options.collectionKey) params.set('collectionKey', options.collectionKey);
   if (typeof options.start === 'number') params.set('start', String(options.start));
   if (typeof options.limit === 'number') params.set('limit', String(options.limit));
-  return httpRequest<ZoteroReferencePage | ZoteroReference[]>('GET', `/api/zotero/references?${params.toString()}`).then(
-    (response): ZoteroReferencePage => {
-      // Older local core builds returned the page as a bare array. Accept that
-      // shape during renderer/core upgrades so References remains usable.
-      if (Array.isArray(response)) {
-        return {
-          items: response,
-          total: null,
-          start: options.start ?? 0,
-          limit: options.limit ?? response.length,
-        };
-      }
-
-      if (response && Array.isArray(response.items)) return response;
-      throw new Error('Invalid Zotero references response');
+  return httpRequest<ZoteroReferencePage | ZoteroReference[]>(
+    'GET',
+    `/api/zotero/references?${params.toString()}`
+  ).then((response): ZoteroReferencePage => {
+    // Older local core builds returned the page as a bare array. Accept that
+    // shape during renderer/core upgrades so References remains usable.
+    if (Array.isArray(response)) {
+      return {
+        items: response,
+        total: null,
+        start: options.start ?? 0,
+        limit: options.limit ?? response.length,
+      };
     }
-  );
+
+    if (response && Array.isArray(response.items)) return response;
+    throw new Error('Invalid Zotero references response');
+  });
 }
 
 export function getZoteroBibtex(key: string) {
   return httpRequest<string>('GET', `/api/zotero/references/${encodeURIComponent(key)}/bibtex`);
 }
+
+export type ZoteroCreateCreator = {
+  firstName?: string;
+  lastName?: string;
+  name?: string;
+};
+
+export type ZoteroCreateItemInput = {
+  itemType?: string;
+  title: string;
+  creators?: ZoteroCreateCreator[];
+  date?: string;
+  publicationTitle?: string;
+  doi?: string;
+  url?: string;
+  abstractNote?: string;
+};
+
+export type ZoteroCreateItemResult = {
+  key?: string | null;
+  duplicate: boolean;
+};
+
+/** Create one item through Zotero's connector API; duplicate DOI is reported, not re-created. */
+export const createZoteroItem = (input: ZoteroCreateItemInput) =>
+  httpRequest<ZoteroCreateItemResult>('POST', '/api/zotero/items', input);
 
 export type ZoteroAttachment = {
   key: string;

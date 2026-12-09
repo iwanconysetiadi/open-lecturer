@@ -13,10 +13,11 @@ import {
   Skeleton,
   Tag,
 } from '@arco-design/web-react';
-import { Copy, Info, Search } from '@icon-park/react';
+import { Copy, Info, Plus, Search } from '@icon-park/react';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { openExternalUrl } from '@renderer/utils/platform';
+import { createZoteroItem } from '@renderer/services/zotero';
 import styles from './DiscoverPanel.module.css';
 import {
   DISCOVER_RESULT_LIMIT,
@@ -25,6 +26,7 @@ import {
   mergeDiscoveryResults,
   sortDiscoveryRecords,
   type DiscoverProvider,
+  type DiscoveryCreator,
   type DiscoveryProviderPage,
   type DiscoveryRecord,
   type DiscoverySort,
@@ -90,19 +92,90 @@ const authorNames = (authors: unknown): string => {
     .join(', ');
 };
 
+const splitDisplayName = (value: string): DiscoveryCreator => {
+  const parts = value.trim().split(/\s+/u).filter(Boolean);
+  if (parts.length < 2) return { name: value.trim() };
+  return { firstName: parts.slice(0, -1).join(' '), lastName: parts[parts.length - 1] };
+};
+
+const crossrefCreators = (authors: unknown): DiscoveryCreator[] => {
+  if (!Array.isArray(authors)) return [];
+  return authors
+    .map((author): DiscoveryCreator | null => {
+      if (!author || typeof author !== 'object') return null;
+      const item = author as Record<string, unknown>;
+      const name = typeof item.name === 'string' ? item.name.trim() : '';
+      if (name) return { name };
+      const firstName = typeof item.given === 'string' ? item.given.trim() : '';
+      const lastName = typeof item.family === 'string' ? item.family.trim() : '';
+      if (!firstName && !lastName) return null;
+      return { firstName: firstName || undefined, lastName: lastName || undefined };
+    })
+    .filter((creator): creator is DiscoveryCreator => creator !== null);
+};
+
+const openAlexItemType = (value: unknown): string => {
+  switch (String(value ?? '').toLowerCase()) {
+    case 'preprint':
+      return 'preprint';
+    case 'book':
+      return 'book';
+    case 'book-chapter':
+      return 'bookSection';
+    case 'proceedings-article':
+      return 'conferencePaper';
+    case 'dissertation':
+      return 'thesis';
+    case 'report':
+      return 'report';
+    default:
+      return 'journalArticle';
+  }
+};
+
+const crossrefItemType = (value: unknown): string => {
+  switch (String(value ?? '').toLowerCase()) {
+    case 'posted-content':
+      return 'preprint';
+    case 'book':
+      return 'book';
+    case 'book-chapter':
+      return 'bookSection';
+    case 'proceedings-article':
+      return 'conferencePaper';
+    case 'dissertation':
+      return 'thesis';
+    case 'report':
+      return 'report';
+    default:
+      return 'journalArticle';
+  }
+};
+
+const europePmcItemType = (value: unknown): string => {
+  const type = String(value ?? '').toLowerCase();
+  if (type.includes('preprint')) return 'preprint';
+  if (type.includes('book')) return 'book';
+  return 'journalArticle';
+};
+
 const mapOpenAlex = (results: Array<Record<string, unknown>>): DiscoveryRecord[] =>
   results.map((item): DiscoveryRecord => {
     const id = String(item.id ?? '');
     const access = item.open_access as { is_oa?: boolean; oa_url?: string | null } | undefined;
     const authorships = item.authorships as Array<{ author?: { display_name?: string } }> | undefined;
+    const creators = (authorships ?? [])
+      .map((entry) => entry.author?.display_name)
+      .filter((name): name is string => Boolean(name))
+      .map(splitDisplayName);
+    const source = (item.primary_location as { source?: { display_name?: string } } | undefined)?.source;
     return {
       id: id || String(item.doi ?? item.title ?? Math.random()),
       provider: 'openalex',
       providerId: id.split('/').pop() ?? id,
       title: String(item.title ?? ''),
-      authors: (authorships ?? [])
-        .map((entry) => entry.author?.display_name)
-        .filter(Boolean)
+      authors: creators
+        .map((creator) => [creator.firstName, creator.lastName, creator.name].filter(Boolean).join(' '))
         .slice(0, 8)
         .join(', '),
       year: String(item.publication_year ?? ''),
@@ -110,6 +183,9 @@ const mapOpenAlex = (results: Array<Record<string, unknown>>): DiscoveryRecord[]
       abstract: '',
       url: id,
       openAccess: typeof access?.is_oa === 'boolean' ? access.is_oa : null,
+      creators,
+      publicationTitle: source?.display_name,
+      itemType: openAlexItemType(item.type),
     };
   });
 
@@ -118,7 +194,7 @@ const fetchOpenAlexPage = async (query: string, perPage: number, cursor: string)
     search: query,
     per_page: String(perPage),
     cursor,
-    select: 'id,doi,title,publication_year,authorships,open_access,biblio',
+    select: 'id,doi,title,publication_year,authorships,open_access,biblio,type,primary_location',
     mailto: 'service@open-lecturer.com',
   });
   return readJson<{
@@ -172,6 +248,8 @@ const searchCrossref = async (query: string, cursor: string | null): Promise<Dis
     const title = Array.isArray(item.title) ? String(item.title[0] ?? '') : '';
     const doi = String(item.DOI ?? '');
     const date = item.published as { 'date-parts'?: number[][] } | undefined;
+    const creators = crossrefCreators(item.author);
+    const container = Array.isArray(item['container-title']) ? String(item['container-title'][0] ?? '') : '';
     return {
       id: doi || `crossref-${offset + index}-${title}`,
       provider: 'crossref',
@@ -183,6 +261,9 @@ const searchCrossref = async (query: string, cursor: string | null): Promise<Dis
       abstract: stripTags(String(item.abstract ?? '')),
       url: doi ? `https://doi.org/${encodeURIComponent(doi)}` : String(item.URL ?? ''),
       openAccess: null,
+      creators,
+      publicationTitle: container || undefined,
+      itemType: crossrefItemType(item.type),
     };
   });
   const total = numericTotal(data.message?.['total-results']);
@@ -232,12 +313,13 @@ const searchPubMed = async (query: string, cursor: string | null): Promise<Disco
   );
   const records = (summary.result?.uids ?? []).map((uid): DiscoveryRecord => {
     const item = summary.result?.[uid] as Record<string, unknown> | undefined;
-    const authors = Array.isArray(item?.authors)
+    const creators = Array.isArray(item?.authors)
       ? item.authors
           .map((author) => (author as { name?: string }).name)
-          .filter(Boolean)
-          .join(', ')
-      : '';
+          .filter((name): name is string => Boolean(name))
+          .map((name) => ({ name }))
+      : [];
+    const authors = creators.map((creator) => creator.name).join(', ');
     return {
       id: `pubmed:${uid}`,
       provider: 'pubmed',
@@ -249,6 +331,9 @@ const searchPubMed = async (query: string, cursor: string | null): Promise<Disco
       abstract: '',
       url: `https://pubmed.ncbi.nlm.nih.gov/${encodeURIComponent(uid)}/`,
       openAccess: null,
+      creators,
+      publicationTitle: String(item?.fulljournalname ?? item?.source ?? '') || undefined,
+      itemType: 'journalArticle',
     };
   });
   const next = total !== null && start + ids.length < total && ids.length > 0 ? String(start + ids.length) : null;
@@ -269,18 +354,45 @@ const searchEuropePmc = async (query: string, cursor: string | null): Promise<Di
     nextCursorMark?: string;
     resultList?: { result?: Array<Record<string, unknown>> };
   }>(`https://www.ebi.ac.uk/europepmc/webservices/rest/search?${params}`);
-  const records = (data.resultList?.result ?? []).map((item, index) => ({
-    id: `europepmc:${String(item.id ?? index)}`,
-    provider: 'europepmc' as const,
-    providerId: String(item.id ?? ''),
-    title: String(item.title ?? ''),
-    authors: String(item.authorString ?? ''),
-    year: String(item.firstPublicationDate ?? '').slice(0, 4),
-    doi: String(item.doi ?? ''),
-    abstract: stripTags(String(item.abstractText ?? '')),
-    url: `https://europepmc.org/article/${String(item.source ?? 'MED')}/${String(item.id ?? '')}`,
-    openAccess: typeof item.isOpenAccess === 'string' ? item.isOpenAccess === 'Y' : null,
-  }));
+  const records = (data.resultList?.result ?? []).map((item, index): DiscoveryRecord => {
+    const authorList = (item.authorList as { author?: Array<Record<string, unknown>> } | undefined)?.author;
+    const creators: DiscoveryCreator[] = Array.isArray(authorList)
+      ? authorList
+          .map((author): DiscoveryCreator | null => {
+            const firstName = String(author.firstName ?? '').trim();
+            const lastName = String(author.lastName ?? '').trim();
+            if (firstName || lastName) {
+              return { firstName: firstName || undefined, lastName: lastName || undefined };
+            }
+            const fullName = String(author.fullName ?? '').trim();
+            return fullName ? splitDisplayName(fullName) : null;
+          })
+          .filter((creator): creator is DiscoveryCreator => creator !== null)
+      : String(item.authorString ?? '')
+          .split(/,\s*/u)
+          .map((name) => name.trim())
+          .filter(Boolean)
+          .map((name) => ({ name }));
+    const journal = (item.journalInfo as { journal?: { title?: string } } | undefined)?.journal;
+    return {
+      id: `europepmc:${String(item.id ?? index)}`,
+      provider: 'europepmc',
+      providerId: String(item.id ?? ''),
+      title: String(item.title ?? ''),
+      authors: creators
+        .map((creator) => [creator.firstName, creator.lastName, creator.name].filter(Boolean).join(' '))
+        .slice(0, 8)
+        .join(', '),
+      year: String(item.firstPublicationDate ?? '').slice(0, 4),
+      doi: String(item.doi ?? ''),
+      abstract: stripTags(String(item.abstractText ?? '')),
+      url: `https://europepmc.org/article/${String(item.source ?? 'MED')}/${String(item.id ?? '')}`,
+      openAccess: typeof item.isOpenAccess === 'string' ? item.isOpenAccess === 'Y' : null,
+      creators,
+      publicationTitle: journal?.title || String(item.journalTitle ?? '') || undefined,
+      itemType: europePmcItemType(item.pubType),
+    };
+  });
   const next =
     data.nextCursorMark && data.nextCursorMark !== cursorMark && records.length > 0 ? data.nextCursorMark : null;
   return { records, total: numericTotal(data.hitCount), next };
@@ -320,6 +432,8 @@ const DiscoverPanel: React.FC = () => {
   const [expandedAbstracts, setExpandedAbstracts] = useState<Set<string>>(new Set());
   const [abstracts, setAbstracts] = useState<Record<string, string>>({});
   const [abstractLoading, setAbstractLoading] = useState<Set<string>>(new Set());
+  const [addingIds, setAddingIds] = useState<Set<string>>(new Set());
+  const [addedIds, setAddedIds] = useState<Set<string>>(new Set());
   const [recentSearches, setRecentSearches] = useState<RecentSearch[]>([]);
   const [yearFrom, setYearFrom] = useState<number | undefined>();
   const [yearTo, setYearTo] = useState<number | undefined>();
@@ -452,6 +566,47 @@ const DiscoverPanel: React.FC = () => {
       Message.success(t('zotero.discoverDoiCopied'));
     } catch {
       Message.error(t('common.failed'));
+    }
+  };
+
+  const addToZotero = async (record: DiscoveryRecord) => {
+    const abstractText = abstracts[record.id] ?? record.abstract;
+    setAddingIds((current) => new Set(current).add(record.id));
+    try {
+      const result = await createZoteroItem({
+        itemType: record.itemType ?? 'journalArticle',
+        title: record.title.trim() || t('zotero.discoverUntitled'),
+        creators:
+          record.creators && record.creators.length > 0
+            ? record.creators
+            : record.authors
+              ? record.authors
+                  .split(/,\s*/u)
+                  .map((name) => name.trim())
+                  .filter(Boolean)
+                  .map((name) => ({ name }))
+              : [],
+        date: record.year || undefined,
+        publicationTitle: record.publicationTitle,
+        doi: record.doi || undefined,
+        url: record.url || undefined,
+        abstractNote: abstractText || undefined,
+      });
+      if (result.duplicate) {
+        Message.info(t('zotero.discoverAlreadyInLibrary'));
+        return;
+      }
+      setAddedIds((current) => new Set(current).add(record.id));
+      Message.success(t('zotero.discoverAddedToZotero'));
+    } catch (cause) {
+      console.error('Could not add the record to Zotero:', cause);
+      Message.error(t('zotero.discoverAddFailed'));
+    } finally {
+      setAddingIds((current) => {
+        const next = new Set(current);
+        next.delete(record.id);
+        return next;
+      });
     }
   };
 
@@ -808,6 +963,19 @@ const DiscoverPanel: React.FC = () => {
                   <div className={styles.cardFooter}>
                     {record.doi ? <code className={styles.doi}>{record.doi}</code> : <span />}
                     <div className={styles.cardActions}>
+                      {addedIds.has(record.id) ? (
+                        <Tag color='green'>{t('zotero.discoverAdded')}</Tag>
+                      ) : (
+                        <Button
+                          type='text'
+                          size='mini'
+                          icon={<Plus size={12} />}
+                          loading={addingIds.has(record.id)}
+                          onClick={() => void addToZotero(record)}
+                        >
+                          {t('zotero.discoverAddToZotero')}
+                        </Button>
+                      )}
                       {record.doi ? (
                         <Button
                           type='text'

@@ -1,5 +1,11 @@
 export type DiscoverProvider = 'openalex' | 'crossref' | 'pubmed' | 'europepmc';
 
+export type DiscoveryCreator = {
+  firstName?: string;
+  lastName?: string;
+  name?: string;
+};
+
 export type DiscoveryRecord = {
   id: string;
   provider: DiscoverProvider;
@@ -11,6 +17,10 @@ export type DiscoveryRecord = {
   abstract: string;
   url: string;
   openAccess: boolean | null;
+  /** Structured creators for Zotero import; optional for cached/older data. */
+  creators?: DiscoveryCreator[];
+  publicationTitle?: string;
+  itemType?: string;
 };
 
 export type DiscoverySearchResult = {

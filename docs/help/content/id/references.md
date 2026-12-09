@@ -46,7 +46,7 @@ Compare memilih maksimal delapan paper dan menerima maksimal enam pertanyaan ris
 
 ## Discover
 
-Discover mencari di OpenAlex, Crossref, PubMed, dan Europe PMC, satu provider atau semuanya sekaligus. Setiap pencarian memuat hingga 300 rekaman per provider, **Load more** melanjutkan dari cursor provider, dan ringkasan menampilkan jumlah yang dimuat dibanding total hasil provider. Abstrak dimuat sesuai permintaan untuk rekaman OpenAlex dan PubMed. Label akses seperti metadata atau open access ditampilkan, tetapi aksesnya belum diverifikasi. Gunakan Discover untuk menemukan kandidat, lalu tambahkan yang dibutuhkan ke Zotero.
+Discover mencari di OpenAlex, Crossref, PubMed, dan Europe PMC, satu provider atau semuanya sekaligus. Setiap pencarian memuat hingga 300 rekaman per provider, **Load more** melanjutkan dari cursor provider, dan ringkasan menampilkan jumlah yang dimuat dibanding total hasil provider. Abstrak dimuat sesuai permintaan untuk rekaman OpenAlex dan PubMed. **Tambah ke Zotero** menyimpan satu rekaman melalui konektor Zotero lokal dan melewati DOI yang sudah ada di pustaka. Label akses seperti metadata atau open access ditampilkan, tetapi aksesnya belum diverifikasi. Gunakan Discover untuk menemukan kandidat, lalu tambahkan yang dibutuhkan ke Zotero.
 
 ## Pratinjau PDF
 
