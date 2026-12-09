@@ -2,7 +2,7 @@ import { Button, Input, Message, Select } from '@arco-design/web-react';
 import { DoubleLeft, List, MessageOne, Search } from '@icon-park/react';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import SettingsPageWrapper from '../components/SettingsPageWrapper';
 import SettingsPageHeader from '../components/SettingsPageHeader';
 import { HelpArticleAside, HelpHomeAside } from './HelpAside';
@@ -10,9 +10,10 @@ import HelpArticleView from './HelpArticleView';
 import HelpHomeView from './HelpHomeView';
 import HelpSidebar from './HelpSidebar';
 import styles from './HelpSettings.module.css';
-import { getHelpArticles, HELP_CATEGORIES, type HelpArticle } from './helpContent';
+import { getHelpArticles, getHelpVersion, HELP_CATEGORIES, type HelpArticle } from './helpContent';
 
 const NAV_COLLAPSED_KEY = 'help.navCollapsed';
+const SUGGESTED_IDS = ['overview', 'setup', 'troubleshooting'];
 
 function matchesQuery(article: HelpArticle, query: string): boolean {
   const needle = query.trim().toLowerCase();
@@ -23,6 +24,20 @@ function matchesQuery(article: HelpArticle, query: string): boolean {
 
 function escapeRegExp(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+/** Keep section deep links inside the hash route used by HashRouter. */
+function withSectionLink(href: string, sectionId: string): string {
+  const [base, hash = ''] = href.split('#');
+  if (!hash) {
+    const url = new URL(href);
+    url.searchParams.set('section', sectionId);
+    return url.toString();
+  }
+  const [pathPart, query = ''] = hash.split('?');
+  const params = new URLSearchParams(query);
+  params.set('section', sectionId);
+  return `${base}#${pathPart}?${params.toString()}`;
 }
 
 const Highlight: React.FC<{ text: string; query: string }> = ({ text, query }) => {
@@ -48,6 +63,9 @@ const HelpSettings: React.FC = () => {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const { articleId } = useParams<{ articleId?: string }>();
+  const [searchParams] = useSearchParams();
+  const sectionParam = searchParams.get('section');
+  const version = getHelpVersion();
   const [query, setQuery] = useState('');
   const [collapsedCategories, setCollapsedCategories] = useState<Set<string>>(new Set());
   const [activeResult, setActiveResult] = useState(0);
@@ -82,6 +100,21 @@ const HelpSettings: React.FC = () => {
     [articles, matchIds, query]
   );
 
+  const relatedArticles = useMemo(
+    () =>
+      selected
+        ? selected.related
+            .map((id) => articles.find((article) => article.id === id))
+            .filter((article): article is HelpArticle => Boolean(article))
+        : [],
+    [articles, selected]
+  );
+
+  const suggestedArticles = useMemo(
+    () => SUGGESTED_IDS.map((id) => articles.find((article) => article.id === id)).filter(Boolean) as HelpArticle[],
+    [articles]
+  );
+
   const selectedIndex = selected ? articles.findIndex((item) => item.id === selected.id) : -1;
   const previousArticle = selectedIndex > 0 ? articles[selectedIndex - 1] : undefined;
   const nextArticle =
@@ -97,6 +130,14 @@ const HelpSettings: React.FC = () => {
   useEffect(() => {
     setActiveSectionId(selected?.sections[0]?.id);
   }, [selected]);
+
+  useEffect(() => {
+    if (!selected || !sectionParam) return;
+    const frame = requestAnimationFrame(() => {
+      document.getElementById(sectionParam)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [sectionParam, selected]);
 
   useEffect(() => {
     const focusSearch = () => {
@@ -157,6 +198,31 @@ const HelpSettings: React.FC = () => {
       .then(() => Message.success(t('settings.help.linkCopied')))
       .catch(() => Message.error(t('common.failed')));
   }, [t]);
+
+  const copySectionLink = useCallback(
+    (sectionId: string) => {
+      const clipboard = navigator.clipboard;
+      if (!clipboard) {
+        Message.error(t('common.failed'));
+        return;
+      }
+      clipboard
+        .writeText(withSectionLink(window.location.href, sectionId))
+        .then(() => Message.success(t('settings.help.sectionLinkCopied')))
+        .catch(() => Message.error(t('common.failed')));
+    },
+    [t]
+  );
+
+  const askNoraWithQuery = useCallback(
+    (searchQuery: string) => {
+      const context = [t('settings.help.searchResults', { query: searchQuery }), t('settings.help.noResults')].join(
+        '\n'
+      );
+      navigate('/guid', { state: { prefillPrompt: `${t('settings.help.askNoraPrompt')}\n\n${context}` } });
+    },
+    [navigate, t]
+  );
 
   const toggleCategory = useCallback((categoryId: string) => {
     setCollapsedCategories((current) => {
@@ -241,7 +307,10 @@ const HelpSettings: React.FC = () => {
               />
             </div>
 
-            <span className={styles.headerMeta}>{t('settings.help.articleCount', { total: articles.length })}</span>
+            <span className={styles.headerMeta}>
+              {t('settings.help.articleCount', { total: articles.length })} ·{' '}
+              {t('settings.help.versionLabel', { version })}
+            </span>
           </>
         }
         actions={
@@ -309,6 +378,31 @@ const HelpSettings: React.FC = () => {
                   <div className={styles.emptyState} data-testid='help-empty'>
                     <Search size={18} />
                     <span>{t('settings.help.noResults')}</span>
+                    <div className={styles.emptySuggestions}>
+                      <span className={styles.emptyHint}>{t('settings.help.tryInstead')}</span>
+                      <div className={styles.emptyActions}>
+                        {suggestedArticles.map((article) => (
+                          <Button
+                            key={article.id}
+                            size='small'
+                            type='outline'
+                            data-testid={`help-suggestion-${article.id}`}
+                            onClick={() => openArticle(article.id)}
+                          >
+                            {article.title}
+                          </Button>
+                        ))}
+                        <Button
+                          size='small'
+                          type='text'
+                          icon={<MessageOne size={14} />}
+                          data-testid='help-ask-about-query'
+                          onClick={() => askNoraWithQuery(query.trim())}
+                        >
+                          {t('settings.help.askNora')}
+                        </Button>
+                      </div>
+                    </div>
                   </div>
                 ) : (
                   <div className={styles.resultsList}>
@@ -352,11 +446,13 @@ const HelpSettings: React.FC = () => {
                 t={t}
                 previous={previousArticle}
                 next={nextArticle}
+                related={relatedArticles}
                 onBackHome={backHome}
                 onOpenPage={() => {
                   if (selected.route) navigate(selected.route);
                 }}
                 onCopyLink={copyLink}
+                onCopySectionLink={copySectionLink}
                 onOpenArticle={openArticle}
               />
             ) : (

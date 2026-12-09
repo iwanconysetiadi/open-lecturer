@@ -12,9 +12,11 @@ type HelpArticleViewProps = {
   t: HelpTranslate;
   previous?: HelpArticle;
   next?: HelpArticle;
+  related?: HelpArticle[];
   onBackHome: () => void;
   onOpenPage: () => void;
   onCopyLink: () => void;
+  onCopySectionLink: (sectionId: string) => void;
   onOpenArticle: (articleId: string) => void;
 };
 
@@ -24,9 +26,11 @@ const HelpArticleView: React.FC<HelpArticleViewProps> = ({
   t,
   previous,
   next,
+  related = [],
   onBackHome,
   onOpenPage,
   onCopyLink,
+  onCopySectionLink,
   onOpenArticle,
 }) => {
   const overviewSection = article.sections[0]?.title === '' ? article.sections[0] : undefined;
@@ -96,12 +100,46 @@ const HelpArticleView: React.FC<HelpArticleViewProps> = ({
               data-help-section
               className={styles.section}
             >
-              {!isOverview ? <h2 className={styles.h2}>{section.title}</h2> : null}
+              {!isOverview ? (
+                <div className={styles.sectionHeader}>
+                  <h2 className={styles.h2}>{section.title}</h2>
+                  <Button
+                    type='text'
+                    size='mini'
+                    className={styles.sectionLink}
+                    icon={<Copy size={12} />}
+                    aria-label={t('settings.help.copySectionLink')}
+                    title={t('settings.help.copySectionLink')}
+                    data-testid={`help-copy-section-${section.id}`}
+                    onClick={() => onCopySectionLink(section.id)}
+                  />
+                </div>
+              ) : null}
               <HelpMarkdown markdown={section.markdown} t={t} />
             </section>
           );
         })}
       </div>
+
+      {related.length > 0 ? (
+        <section className={styles.related} data-testid='help-related'>
+          <h2 className={styles.relatedTitle}>{t('settings.help.related')}</h2>
+          <div className={styles.relatedList}>
+            {related.map((item) => (
+              <Button
+                key={item.id}
+                type='outline'
+                size='small'
+                className={styles.relatedItem}
+                data-testid={`help-related-${item.id}`}
+                onClick={() => onOpenArticle(item.id)}
+              >
+                {item.title}
+              </Button>
+            ))}
+          </div>
+        </section>
+      ) : null}
 
       <div className={styles.footerNav}>
         {previous ? (

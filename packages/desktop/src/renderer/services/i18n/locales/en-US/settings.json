@@ -1668,6 +1668,12 @@
     "matchCount": "{{total}} matches",
     "hideNavigation": "Hide navigation",
     "showNavigation": "Show navigation",
+    "contextual": "Help for this page",
+    "versionLabel": "Help for v{{version}}",
+    "related": "Related articles",
+    "copySectionLink": "Copy section link",
+    "sectionLinkCopied": "Section link copied",
+    "tryInstead": "Try one of these instead",
     "callouts": {
       "note": "Note",
       "tip": "Tip",

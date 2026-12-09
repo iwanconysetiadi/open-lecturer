@@ -10,6 +10,7 @@ import { Tooltip } from '@arco-design/web-react';
 import { ArrowCircleLeft, CloseOne, Moon, SettingTwo, SunOne } from '@icon-park/react';
 import classNames from 'classnames';
 import styles from './Sider.module.css';
+import ContextualHelpButton from './ContextualHelpButton';
 import { iconColors } from '@renderer/styles/colors';
 import type { SiderTooltipProps } from '@renderer/utils/ui/siderTooltip';
 
@@ -61,6 +62,7 @@ const SiderFooter: React.FC<SiderFooterProps> = ({
   return (
     <div className='shrink-0 sider-footer mt-auto pt-8px pb-8px border-t border-solid border-[var(--color-border-2)] border-s-0 border-e-0 border-b-0'>
       <div className={classNames('flex', collapsed ? 'flex-col gap-2px' : 'items-center gap-2px')}>
+        <ContextualHelpButton collapsed={collapsed} isMobile={isMobile} siderTooltipProps={siderTooltipProps} />
         <Tooltip {...siderTooltipProps} content={isSettings ? t('common.back') : t('common.settings')} position='right'>
           <div
             onClick={onSettingsClick}

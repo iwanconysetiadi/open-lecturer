@@ -17,6 +17,7 @@ const { navigateMock, paramsMock, writeTextMock } = vi.hoisted(() => ({
 vi.mock('react-router-dom', () => ({
   useNavigate: () => navigateMock,
   useParams: () => paramsMock(),
+  useSearchParams: () => [new URLSearchParams(), vi.fn()],
 }));
 
 vi.mock('react-i18next', () => ({
@@ -119,6 +120,17 @@ describe('HelpSettings', () => {
     fireEvent.change(screen.getByTestId('help-search'), { target: { value: 'nothing-matches-this' } });
 
     expect(screen.getByTestId('help-empty')).toBeInTheDocument();
+    expect(screen.getByTestId('help-suggestion-overview')).toBeInTheDocument();
+    expect(screen.getByTestId('help-ask-about-query')).toBeInTheDocument();
+  });
+
+  it('renders related articles and section links on an article', () => {
+    paramsMock.mockReturnValue({ articleId: 'latex' });
+    const { container } = render(<HelpSettings />);
+
+    expect(screen.getByTestId('help-related')).toBeInTheDocument();
+    expect(screen.getByTestId('help-related-presentation')).toBeInTheDocument();
+    expect(container.querySelector('[data-testid^="help-copy-section-"]')).not.toBeNull();
   });
 
   it('opens an article from the sidebar', () => {

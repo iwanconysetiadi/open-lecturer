@@ -255,6 +255,12 @@
     "matchCount": "{{total}} hasil",
     "hideNavigation": "Sembunyikan navigasi",
     "showNavigation": "Tampilkan navigasi",
+    "contextual": "Bantuan untuk halaman ini",
+    "versionLabel": "Bantuan untuk v{{version}}",
+    "related": "Artikel terkait",
+    "copySectionLink": "Salin tautan bagian",
+    "sectionLinkCopied": "Tautan bagian disalin",
+    "tryInstead": "Coba salah satu ini",
     "callouts": {
       "note": "Catatan",
       "tip": "Tips",
