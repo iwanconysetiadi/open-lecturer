@@ -25,17 +25,19 @@ function collectNavFiles(node: unknown, files: string[] = []): string[] {
 function listArticles(locale: string): string[] {
   return fs
     .readdirSync(path.join(contentDir, locale))
-    .filter((file) => file.endsWith('.md'))
+    .filter((file) => file.endsWith('.md') && file !== 'index.md')
     .toSorted();
 }
 
 describe('MkDocs Help navigation', () => {
   const navFiles = collectNavFiles(config.nav).toSorted();
+  const navArticles = navFiles.filter((file) => file !== 'index.md');
 
   it('lists every article in both locales exactly once', () => {
     expect(new Set(navFiles).size, 'duplicate nav entries').toBe(navFiles.length);
     for (const locale of ['en', 'id']) {
-      expect(navFiles, `${locale} nav`).toEqual(listArticles(locale));
+      expect(navArticles, `${locale} nav`).toEqual(listArticles(locale));
+      expect(navFiles).toContain('index.md');
     }
   });
 

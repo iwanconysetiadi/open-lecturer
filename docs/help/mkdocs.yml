@@ -21,6 +21,7 @@ plugins:
         - locale: id
           name: Bahasa Indonesia
           nav_translations:
+            Help home: Beranda Help
             Getting started: Memulai
             What is Open Lecturer?: Apa itu Open Lecturer?
             Interface tour: Tur antarmuka
@@ -74,6 +75,7 @@ markdown_extensions:
   - tables
   - attr_list
 nav:
+  - Help home: index.md
   - Getting started:
       - What is Open Lecturer?: overview.md
       - Interface tour: interface.md

@@ -170,7 +170,7 @@ function loadLocale(locale) {
 
   const articles = fs
     .readdirSync(dir)
-    .filter((name) => name.endsWith('.md'))
+    .filter((name) => name.endsWith('.md') && name !== 'index.md')
     .map((name) => toArticle(locale, path.join(dir, name)))
     .sort((left, right) => left.order - right.order);
 
