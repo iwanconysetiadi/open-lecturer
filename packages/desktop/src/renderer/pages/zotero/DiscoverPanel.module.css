@@ -1,0 +1,238 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-size: var(--references-body-size, var(--app-font-size, 14px));
+}
+
+.toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid var(--border-base);
+  border-radius: 12px;
+  background: var(--bg-base);
+}
+
+.providerGroup {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.searchRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.searchInput {
+  flex: 1;
+  min-width: 240px;
+  max-width: 560px;
+}
+
+.summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.resultCount {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.summaryHint {
+  color: var(--text-tertiary);
+}
+
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.card {
+  padding: 14px 16px;
+  border: 1px solid var(--border-base);
+  border-radius: 12px;
+  background: var(--bg-base);
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.card:hover {
+  border-color: var(--primary-6);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 6%);
+}
+
+.cardHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--text-primary);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: start;
+  cursor: pointer;
+}
+
+.title:hover {
+  color: var(--primary-6);
+}
+
+.badges {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 6px;
+}
+
+.year {
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+
+.authors {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.abstract {
+  display: -webkit-box;
+  margin: 8px 0 0;
+  overflow: hidden;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.55;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.abstractOpen {
+  display: block;
+  -webkit-line-clamp: unset;
+}
+
+.abstractToggle {
+  margin-top: 2px;
+  padding: 0;
+}
+
+.cardFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.doi {
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--fill-1);
+  color: var(--text-tertiary);
+  font-size: 11px;
+}
+
+.cardActions {
+  display: flex;
+  gap: 2px;
+}
+
+.pagerRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.noMore {
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 24px 12px;
+}
+
+.examples {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.exampleChip,
+.historyChip {
+  border-radius: 999px;
+}
+
+.skeletonList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.skeletonCard {
+  padding: 14px 16px;
+  border: 1px solid var(--border-base);
+  border-radius: 12px;
+}
+
+.history {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.historyTitle {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.historyChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.errorRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+@media (max-width: 767px) {
+  .cardHeader {
+    flex-direction: column;
+  }
+
+  .badges {
+    flex-wrap: wrap;
+  }
+}

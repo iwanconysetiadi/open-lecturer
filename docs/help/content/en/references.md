@@ -46,7 +46,7 @@ Compare selects up to eight papers and accepts up to six research questions, one
 
 ## Discover
 
-Discover searches scholarly providers. Access labels such as metadata or open access are shown, but access is not verified. Use Discover to find candidates, then add the ones you need to Zotero.
+Discover searches OpenAlex, Crossref, PubMed, and Europe PMC, one provider at a time or all together. Each search loads up to 300 records per provider, **Load more** continues from the provider cursor, and the summary shows loaded records against the provider's total matches. Abstracts load on demand for OpenAlex and PubMed records. Access labels such as metadata or open access are shown, but access is not verified. Use Discover to find candidates, then add the ones you need to Zotero.
 
 ## PDF preview
 
