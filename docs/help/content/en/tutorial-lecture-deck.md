@@ -4,44 +4,46 @@ order: 33
 category: tutorials
 route: /presentation
 title: From outline to lecture deck
-summary: Turn a course outline into a slide deck with speaker notes, then present or export it.
+summary: Turn a course outline into a Beamer deck, compile it, and export the PDF.
 ---
 
 ## What you need
 
 - An outline, a chapter, or a set of notes.
 - The audience and the time limit.
-- A project if the deck should stay with the course files.
+- A project with a `slides` folder, and a local LaTeX engine (XeLaTeX, LuaLaTeX, Tectonic, or latexmk).
 
 ## Steps
 
-1. Open **Presentation** and set the deck title and audience.
-2. Add a title slide, then one slide per main idea. Keep one idea per slide.
-3. Choose a layout for each slide: title, content, or section. Use section slides to mark transitions, not to hide missing content.
-4. Put the bullet points in the content field and the explanation in speaker notes. The notes carry the detail; the slide carries the structure.
-5. Add the examples, figures, or data that the audience needs. If a figure is not ready, leave a placeholder and note the source.
-6. Open **Preview** and check the flow. Delete slides that repeat, and split slides that try to do too much.
-7. Add **Beamer source** checks only if you need custom LaTeX. Regenerate from slides after editing the visual side.
-8. Use **Present** for a full-screen run, then **Export PDF** or **Export PPTX** for sharing.
-9. Check the exported file: fonts, figure placement, and notes are the common breakages.
+1. Put the deck in the project's `slides` folder as `slides/main.tex`, or ask an assistant in a project conversation to draft a Beamer file there.
+2. Write the title, author, and date in the preamble, then add `\section` and `\begin{frame}` blocks. Keep one idea per frame.
+3. Use `\section` frames for transitions, not to hide missing content.
+4. Put the bullet points in the frame and the explanation in `\note{}`. The notes carry the detail; the slide carries the structure.
+5. Add the figures the audience needs to the same folder tree, and reference them with paths relative to the compile root.
+6. Open **Presentation Studio**, choose the project, and confirm the Compile root is `slides/main.tex`.
+7. Choose an engine and **Compile**. Read the first error under Problems before fixing later ones.
+8. When the build succeeds, review the PDF in Preview. Use the zoom and full-screen controls to check overflow and figure placement.
+9. Download the PDF from Preview, or open the workspace folder to share the project files.
+10. Check the PDF on a clean machine: fonts, figure paths, and overfull frames are the common breakages.
 
 ## What to expect
 
-- The visual editor and the Beamer source can diverge. **Detached** means the source has edits that no longer match the slides.
-- Export is a snapshot; changes after export are not included.
-- Speaker notes are for you; they are not shown during Present.
+- Presentation Studio edits Beamer source; there is no visual slide editor.
+- A compile saves pending edits first, so the PDF always matches the source you see.
+- Each compile is a snapshot; changes after compiling are not in the downloaded PDF.
 
 ## Checklist
 
-- One idea per slide.
-- Every slide has a title that states the point.
-- Speaker notes explain the evidence, not the bullet text.
+- One idea per frame.
+- Every frame has a title that states the point.
+- `\note{}` explains the evidence, not the bullet text.
 - Figures have sources and readable labels.
 - The deck fits the time limit.
-- The exported file opens on a clean machine.
+- The PDF opens on a clean machine.
 
 ## If something goes wrong
 
-- **Slides and source disagree**: regenerate from slides or edit the source and stop using the visual editor.
-- **Text overflows**: reduce the bullet count or split the slide.
-- **Export is missing a figure**: check the figure path and the export log.
+- **No Beamer .tex files**: the deck is not in the project's `slides` folder, or the file has no `\documentclass{beamer}`.
+- **Build failed**: open Problems, start at the first error, and check the file and line it names.
+- **Text overflows**: reduce the bullet count, split the frame, or shrink the font for that frame.
+- **Export is missing a figure**: check the figure path and that the file is inside the project.

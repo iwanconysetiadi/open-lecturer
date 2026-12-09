@@ -11,11 +11,11 @@ LaTeX Studio compiles with a local LaTeX engine. Install XeLaTeX, LuaLaTeX, Tect
 
 - Choose a project and a document, or open the studio from a project.
 - Compile root selects the main document. When you edit an included file, the studio keeps compiling the root.
-- Source edits the LaTeX; Preview shows the PDF; Diagnostics lists errors and warnings.
+- Source edits the LaTeX; Preview shows the PDF; the build drawer lists Problems, Warnings, the Build log, and Output.
 - Assets groups manuscript, references, figures, tables, templates and styles, and data from the project.
 - Save writes changes back to the project; an unsaved indicator marks pending edits.
 
-The project output panel shows what was produced. Templates are not applied with one click here: copy the template files into the project, or start from a project that already uses the template.
+The **Output** tab in the build drawer shows what the compile produced. Templates are not applied with one click here: copy the template files into the project, or start from a project that already uses the template.
 
 ## Choose an engine
 
@@ -27,7 +27,7 @@ The **Compile root** selector chooses the main document. When you edit a file in
 
 ## Source, preview, and diagnostics
 
-The source editor holds the LaTeX. **Preview** shows the compiled PDF. **Diagnostics** lists errors and warnings with their file and line. Read the first error before fixing later ones; a single missing package or brace can produce a long cascade.
+The source editor holds the LaTeX. **Preview** shows the compiled PDF. The build drawer groups errors under **Problems** and warnings under **Warnings**, and keeps the raw **Build log** and **Output** artifacts. Read the first error before fixing later ones; a single missing package or brace can produce a long cascade.
 
 ## Assets
 
@@ -35,7 +35,7 @@ The asset navigator groups the project into manuscript, references, figures, tab
 
 ## Saving and output
 
-**Save** writes changes back to the project. An unsaved indicator marks pending edits. The project output panel shows the produced PDF and auxiliary files.
+**Save** writes changes back to the project. An unsaved indicator marks pending edits. The **Output** tab in the build drawer lists the produced PDF and auxiliary files.
 
 ## Troubleshooting
 

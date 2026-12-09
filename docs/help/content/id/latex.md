@@ -11,11 +11,11 @@ LaTeX Studio mengompilasi dengan engine LaTeX lokal. Pasang XeLaTeX, LuaLaTeX, T
 
 - Pilih proyek dan dokumen, atau buka studio dari proyek.
 - Compile root memilih dokumen utama. Saat Anda mengedit berkas yang disertakan, studio tetap mengompilasi root.
-- Source mengedit LaTeX; Preview menampilkan PDF; Diagnostics mencantumkan error dan warning.
+- Source mengedit LaTeX; Preview menampilkan PDF; drawer build menampilkan Problems, Warnings, Build log, dan Output.
 - Assets mengelompokkan manuscript, references, figures, tables, templates and styles, dan data dari proyek.
 - Save menulis perubahan kembali ke proyek; indikator unsaved menandai editan yang belum disimpan.
 
-Panel project output menampilkan hasil kompilasi. Template tidak diterapkan dengan sekali klik di sini: salin berkas template ke proyek, atau mulai dari proyek yang sudah memakai template tersebut.
+Tab **Output** di drawer build menampilkan hasil kompilasi. Template tidak diterapkan dengan sekali klik di sini: salin berkas template ke proyek, atau mulai dari proyek yang sudah memakai template tersebut.
 
 ## Memilih engine
 
@@ -27,7 +27,7 @@ Pemilih **Compile root** menentukan dokumen utama. Saat Anda mengedit berkas yan
 
 ## Source, preview, dan diagnostics
 
-Editor source berisi LaTeX. **Preview** menampilkan PDF hasil kompilasi. **Diagnostics** mencantumkan error dan warning beserta berkas dan barisnya. Baca error pertama sebelum memperbaiki yang lain; satu package atau kurung kurawal yang hilang bisa memicu error berantai.
+Editor source berisi LaTeX. **Preview** menampilkan PDF hasil kompilasi. Drawer build mengelompokkan error di **Problems** dan peringatan di **Warnings**, serta menyimpan **Build log** dan artefak **Output**. Baca error pertama sebelum memperbaiki yang lain; satu package atau kurung kurawal yang hilang bisa memicu error berantai.
 
 ## Assets
 
@@ -35,7 +35,7 @@ Asset navigator mengelompokkan proyek menjadi manuscript, references, figures, t
 
 ## Menyimpan dan output
 
-**Save** menulis perubahan kembali ke proyek. Indikator unsaved menandai editan yang belum disimpan. Panel project output menampilkan PDF dan berkas bantu yang dihasilkan.
+**Save** menulis perubahan kembali ke proyek. Indikator unsaved menandai editan yang belum disimpan. Tab **Output** di drawer build mencantumkan PDF dan berkas bantu yang dihasilkan.
 
 ## Pemecahan masalah
 

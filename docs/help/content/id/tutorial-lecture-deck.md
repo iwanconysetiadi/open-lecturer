@@ -3,45 +3,47 @@ id: tutorial-lecture-deck
 order: 33
 category: tutorials
 route: /presentation
-title: From outline to lecture deck
-summary: Turn a course outline into a slide deck with speaker notes, then present or export it.
+title: Dari kerangka ke deck kuliah
+summary: Ubah kerangka menjadi deck Beamer, kompilasi, dan ekspor PDF.
 ---
 
 ## Yang Anda butuhkan
 
 - Kerangka, bab, atau catatan.
 - Audiens dan batas waktu.
-- Proyek, jika deck ingin disimpan bersama berkas mata kuliah.
+- Proyek dengan folder `slides`, dan engine LaTeX lokal (XeLaTeX, LuaLaTeX, Tectonic, atau latexmk).
 
 ## Langkah
 
-1. Buka **Presentation** dan atur judul deck serta audiens.
-2. Tambahkan slide judul, lalu satu slide per ide utama. Jaga satu ide per slide.
-3. Pilih layout tiap slide: title, content, atau section. Gunakan slide section untuk menandai transisi, bukan menutupi konten yang hilang.
-4. Taruh poin di kolom konten dan penjelasannya di catatan pembicara. Catatan membawa detail; slide membawa struktur.
-5. Tambahkan contoh, figure, atau data yang dibutuhkan audiens. Jika figure belum siap, tinggalkan placeholder dan catat sumbernya.
-6. Buka **Preview** dan periksa alurnya. Hapus slide yang mengulang, dan pecah slide yang terlalu padat.
-7. Periksa **Beamer source** hanya jika butuh LaTeX kustom. Regenerate from slides setelah mengedit sisi visual.
-8. Gunakan **Present** untuk tampilan layar penuh, lalu **Export PDF** atau **Export PPTX** untuk dibagikan.
-9. Periksa berkas hasil ekspor: font, posisi figure, dan catatan adalah masalah yang paling sering muncul.
+1. Letakkan deck di folder `slides` proyek sebagai `slides/main.tex`, atau minta asisten di percakapan proyek menyusun berkas Beamer di sana.
+2. Tulis judul, penulis, dan tanggal di preamble, lalu tambahkan blok `\section` dan `\begin{frame}`. Jaga satu ide per frame.
+3. Gunakan frame `\section` untuk transisi, bukan menutupi konten yang hilang.
+4. Taruh poin di frame dan penjelasannya di `\note{}`. Catatan membawa detail; slide membawa struktur.
+5. Tambahkan figure yang dibutuhkan audiens ke pohon folder yang sama, dan rujuk dengan path relatif terhadap compile root.
+6. Buka **Presentation Studio**, pilih proyek, dan pastikan Compile root adalah `slides/main.tex`.
+7. Pilih engine dan pilih **Compile**. Baca error pertama di Problems sebelum memperbaiki error berikutnya.
+8. Saat build berhasil, tinjau PDF di Preview. Gunakan kontrol zoom dan layar penuh untuk memeriksa luapan teks dan posisi figure.
+9. Unduh PDF dari Preview, atau buka folder workspace untuk membagikan berkas proyek.
+10. Periksa PDF di mesin lain: font, path figure, dan frame yang meluber adalah masalah yang paling sering muncul.
 
 ## Yang diharapkan
 
-- Editor visual dan sumber Beamer bisa berbeda. **Detached** berarti source punya editan yang tidak lagi cocok dengan slide.
-- Ekspor adalah snapshot; perubahan setelah ekspor tidak ikut.
-- Catatan pembicara untuk Anda; tidak ditampilkan saat Present.
+- Presentation Studio mengedit sumber Beamer; tidak ada editor slide visual.
+- Compile menyimpan editan tertunda lebih dulu, sehingga PDF selalu sesuai sumber yang Anda lihat.
+- Setiap kompilasi adalah snapshot; perubahan setelah kompilasi tidak masuk ke PDF yang diunduh.
 
 ## Checklist
 
-- Satu ide per slide.
-- Setiap slide punya judul yang menyatakan poinnya.
-- Catatan pembicara menjelaskan bukti, bukan mengulang bullet.
+- Satu ide per frame.
+- Setiap frame punya judul yang menyatakan poinnya.
+- `\note{}` menjelaskan bukti, bukan mengulang bullet.
 - Figure punya sumber dan label yang terbaca.
 - Deck muat dalam batas waktu.
-- Berkas hasil ekspor terbuka di mesin lain.
+- PDF terbuka di mesin lain.
 
 ## Jika ada masalah
 
-- **Slide dan source tidak cocok**: regenerate from slides atau edit source dan berhenti memakai editor visual.
-- **Teks meluber**: kurangi jumlah bullet atau pecah slide.
-- **Figure hilang saat ekspor**: periksa path figure dan log ekspor.
+- **Tidak ada berkas .tex Beamer**: deck tidak ada di folder `slides` proyek, atau berkasnya tidak memakai `\documentclass{beamer}`.
+- **Build gagal**: buka Problems, mulai dari error pertama, dan periksa berkas serta barisnya.
+- **Teks meluber**: kurangi jumlah bullet, pecah frame, atau perkecil font untuk frame itu.
+- **Figure hilang saat ekspor**: periksa path figure dan pastikan berkasnya berada di dalam proyek.

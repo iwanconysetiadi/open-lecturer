@@ -4,49 +4,51 @@ order: 17
 category: studios
 route: /presentation
 title: Presentation Studio
-summary: Build a deck, edit slides and notes, present it, and export PDF or PPTX.
+summary: Edit Beamer source, compile it with a local engine, and review the PDF and diagnostics.
 ---
 
-Presentation Studio turns an outline into a deck.
+Presentation Studio is the Beamer side of the LaTeX workspace. It edits the `.tex` files inside your project's `slides` folder and compiles them with a local LaTeX engine.
 
-- Slides is the visual editor; Beamer source is the LaTeX source.
-- Set the deck title and audience, then add slides. Each slide has a layout, a title, bullet content, and speaker notes.
-- Layouts include title, content, and section.
-- Move slides up or down, or remove them.
-- Preview shows the deck; Present runs a full-screen presentation.
-- Export PDF and Export PPTX produce files you can share.
-- Regenerate from slides rebuilds the Beamer source; Detached means the source has edits that no longer match the slides.
+- Choose a project, then a document from the slides folder.
+- Compile root selects the main Beamer file. The studio looks for `\documentclass{beamer}` and prefers `main.tex`, `slides.tex`, then `presentation.tex`.
+- Engine selects the local engine. Install XeLaTeX, LuaLaTeX, Tectonic, or latexmk first.
+- Source holds the Beamer LaTeX; Preview shows the compiled PDF.
+- Compile builds the deck. Problems, Warnings, Build log, and Output sit in the build drawer under the preview.
+- The Slides button in the top bar shows or hides the slides folder navigator.
+- The studio has no visual slide editor. Edit the Beamer source directly, then compile.
 
-Importing an existing Beamer file is supported from the project slides folder.
+## Choose a project and document
 
-## Deck setup
+Open Presentation Studio from a project, or pick a project in the top bar. The Document selector lists the `.tex` files in the `slides` folder. Open the file that contains the slides you want to change; use the slides folder navigator to switch files without leaving the studio.
 
-Set the deck title and audience first. The title is used in the exported deck; the audience guides the amount of context each slide needs. Add slides from the Slides tab and choose a layout for each one.
+## Compile root and included files
 
-## Slides and notes
+The studio scans the slides folder for files that use `\documentclass{beamer}` and fills the Compile root selector with them. Keep the compile root on the main deck when you edit an included file, so the output stays complete. If no Beamer file is found, the studio explains that the slides folder has no Beamer `.tex` file.
 
-Each slide has a layout, title, bullet content, and speaker notes. Layouts include title, content, and section. Use the move actions to reorder slides and the remove action to delete one. Speaker notes are exported with the deck and are not shown on the slide.
+## Source, preview, and build
 
-## Beamer source
+Source is a LaTeX editor with syntax highlighting. Preview shows the PDF after a successful compile and offers zoom, full-screen, and download actions. Compile saves pending edits first, so the PDF matches the source you see.
 
-**Beamer source** shows the generated LaTeX. **Regenerate from slides** rebuilds it after slide edits. **Detached** means the source has edits that no longer match the slide view; decide whether the source or the slides are authoritative before exporting.
+## Problems and diagnostics
 
-## Present and export
+The build drawer groups errors under Problems, warnings under Warnings, and keeps the raw Build log and Output artifacts. Choose a diagnostic to jump to its line when the error belongs to the open file. Read the first error before fixing later ones; a missing package or brace often produces a long cascade.
 
-**Preview** shows the deck in the studio. **Present** runs a full-screen presentation. **Export PDF** and **Export PPTX** produce shareable files. Check fonts and figures after export, especially when the deck uses custom LaTeX packages.
+## The slides folder
+
+The Slides button toggles the slides folder navigator beside the editor. It lists the files under `slides` so you can open another `.tex` file or confirm that a figure and its style files are in the right place. Only `.tex` files open in the editor.
 
 ## Importing an existing deck
 
-The studio can import a Beamer file from the project slides folder. Importing is a starting point: review the generated slides, then edit them in the visual editor or keep working in the Beamer source.
+Use the project source action in the top bar to import a `.tex` file. Importing is a starting point: review the Beamer preamble, theme, and `\input` paths, then compile once before editing content.
 
-## Layout reference
+## Troubleshooting
 
-| Layout  | Use for                    | Contains                    |
-| ------- | -------------------------- | --------------------------- |
-| Title   | Opening or section opener  | Title and optional subtitle |
-| Content | A normal teaching slide    | Title, bullets, and notes   |
-| Section | A transition between parts | Section label and notes     |
+- **No Beamer .tex files**: move or create a deck inside the project's `slides` folder.
+- **No engine**: install XeLaTeX, LuaLaTeX, Tectonic, or latexmk, then refresh the engine list.
+- **Build failed**: open Problems, start at the first error, and check the file and line it names.
+- **Figure or theme missing**: confirm the path is relative to the compile root and that the file is inside the project.
+- **Document changed outside the studio**: reopen it from the slides navigator before compiling.
 
 ## Example: a 45-minute lecture
 
-Plan three sections with a section slide before each one. Put the main claim in the slide title and the explanation in the notes. Add one figure per content slide at most; if a slide needs three figures, split it into three slides.
+Keep the deck in `slides/main.tex` and put figures in the same folder tree. Draft three sections with a section slide before each one, compile early to catch theme and package errors, then use Problems to fix one error at a time. Export the PDF from the preview when the deck is ready.

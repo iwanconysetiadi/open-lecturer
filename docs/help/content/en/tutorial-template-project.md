@@ -22,15 +22,15 @@ summary: Register a template, start a project from its files, set the compile ro
 5. Open **LaTeX Studio** from the project.
 6. Set **Compile root** to the main document.
 7. Open **Assets** and confirm the manuscript, references, figures, tables, and style files are inside the project.
-8. Compile. Read **Diagnostics** from the first error. Fix the earliest error before the later ones.
-9. Save the project and check the output panel for the PDF.
+8. Compile. Read **Problems** from the first error. Fix the earliest error before the later ones.
+9. Save the project and check the **Output** tab in the build drawer for the PDF.
 10. Open the PDF and verify figures, references, and page layout.
 
 ## What to expect
 
 - The template registry remembers a path; it does not copy files.
 - LaTeX Studio does not apply a registered template with one click. Copy the files or start from a project that already uses them.
-- A compile can succeed while the PDF still has layout problems. Diagnostics and the PDF both matter.
+- A compile can succeed while the PDF still has layout problems. The build drawer and the PDF both matter.
 
 ## Checklist
 
@@ -38,7 +38,7 @@ summary: Register a template, start a project from its files, set the compile ro
 - The entrypoint matches the real filename.
 - The project contains all style, figure, and bibliography files.
 - The compile root is the main file.
-- Diagnostics has no unresolved errors.
+- Problems has no unresolved errors.
 - The output PDF opens and the references resolve.
 
 ## If something goes wrong

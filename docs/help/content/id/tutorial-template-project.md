@@ -3,8 +3,8 @@ id: tutorial-template-project
 order: 38
 category: tutorials
 route: /settings/templates
-title: From template to compiled LaTeX project
-summary: Register a template, start a project from its files, set the compile root, and produce a clean PDF.
+title: Dari template ke proyek LaTeX terkompilasi
+summary: Daftarkan template, mulai proyek dari berkasnya, atur compile root, dan hasilkan PDF bersih.
 ---
 
 ## Yang Anda butuhkan
@@ -22,15 +22,15 @@ summary: Register a template, start a project from its files, set the compile ro
 5. Buka **LaTeX Studio** dari proyek.
 6. Set **Compile root** ke dokumen utama.
 7. Buka **Assets** dan pastikan manuscript, references, figures, tables, serta style file berada di dalam proyek.
-8. Kompilasi. Baca **Diagnostics** dari error pertama. Perbaiki error paling awal sebelum yang berikutnya.
-9. Simpan proyek dan periksa panel output untuk PDF.
+8. Kompilasi. Baca **Problems** dari error pertama. Perbaiki error paling awal sebelum yang berikutnya.
+9. Simpan proyek dan periksa tab **Output** di drawer build untuk PDF.
 10. Buka PDF dan verifikasi figure, referensi, serta tata letak halaman.
 
 ## Yang diharapkan
 
 - Registry template mengingat path; tidak menyalin berkas.
 - LaTeX Studio tidak menerapkan template terdaftar dengan sekali klik. Salin berkasnya atau mulai dari proyek yang sudah memakainya.
-- Kompilasi bisa berhasil meski PDF masih punya masalah tata letak. Diagnostics dan PDF sama-sama penting.
+- Kompilasi bisa berhasil meski PDF masih punya masalah tata letak. Drawer build dan PDF sama-sama penting.
 
 ## Checklist
 
@@ -38,7 +38,7 @@ summary: Register a template, start a project from its files, set the compile ro
 - Entrypoint cocok dengan nama berkas sebenarnya.
 - Proyek berisi semua style, figure, dan bibliography.
 - Compile root adalah berkas utama.
-- Diagnostics tidak punya error yang belum terselesaikan.
+- Problems tidak punya error yang belum terselesaikan.
 - PDF output terbuka dan referensinya resolve.
 
 ## Jika ada masalah
