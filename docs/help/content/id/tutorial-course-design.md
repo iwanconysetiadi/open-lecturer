@@ -3,8 +3,8 @@ id: tutorial-course-design
 order: 35
 category: tutorials
 route: /teaching
-title: From course outcomes to materials and assessment
-summary: Use the Teaching room to align outcomes, materials, activities, and assessment before generating content.
+title: Dari capaian pembelajaran ke materi dan asesmen
+summary: Gunakan Teaching room untuk menyelaraskan capaian, materi, aktivitas, dan asesmen sebelum membuat konten.
 ---
 
 ## Yang Anda butuhkan

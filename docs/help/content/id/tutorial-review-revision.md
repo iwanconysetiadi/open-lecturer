@@ -3,8 +3,8 @@ id: tutorial-review-revision
 order: 34
 category: tutorials
 route: /review
-title: From manuscript to review findings and revision
-summary: Run a structured review, capture findings, discuss them with an assistant, and revise the manuscript.
+title: Dari manuskrip ke temuan review dan revisi
+summary: Jalankan review terstruktur, catat temuan, diskusikan dengan asisten, dan revisi manuskrip.
 ---
 
 ## Yang Anda butuhkan

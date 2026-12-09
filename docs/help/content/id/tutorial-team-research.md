@@ -3,8 +3,8 @@ id: tutorial-team-research
 order: 36
 category: tutorials
 route: /research
-title: Running a research team from brief to outputs
-summary: Set a shared objective, choose specialists, monitor the team session, and review the outputs.
+title: Menjalankan tim riset dari brief ke output
+summary: Tetapkan tujuan bersama, pilih spesialis, pantau sesi tim, dan tinjau output.
 ---
 
 ## Yang Anda butuhkan

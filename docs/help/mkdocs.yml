@@ -31,7 +31,7 @@ plugins:
             Skills: Skill
             Workspaces and projects: Ruang kerja dan proyek
             Home: Beranda
-            New task: Tugas baru
+            New conversation: Percakapan baru
             Conversation workspace: Ruang kerja percakapan
             Projects: Proyek
             Research workspace: Ruang kerja Research
@@ -57,15 +57,16 @@ plugins:
             Glossary: Glosarium
             Current limitations: Keterbatasan saat ini
             Tutorials: Tutorial
-            From Zotero to an evidence matrix: From Zotero to an evidence matrix
-            From CSV to figure and report: From CSV to figure and report
-            From outline to lecture deck: From outline to lecture deck
-            From manuscript to review findings and revision: From manuscript to review findings and revision
-            From course outcomes to materials and assessment: From course outcomes to materials and assessment
-            Running a research team from brief to outputs: Running a research team from brief to outputs
-            Set up a weekly literature digest: Set up a weekly literature digest
-            From template to compiled LaTeX project: From template to compiled LaTeX project
-            Frequently asked questions: Frequently asked questions
+            From Zotero to an evidence matrix: Dari Zotero ke matriks bukti
+            From CSV to figure and report: Dari CSV ke figure dan laporan
+            From outline to lecture deck: Dari kerangka ke deck kuliah
+            From manuscript to review findings and revision: Dari manuskrip ke temuan review dan revisi
+            From course outcomes to materials and assessment: Dari capaian pembelajaran ke materi dan asesmen
+            Running a research team from brief to outputs: Menjalankan tim riset dari brief ke output
+            Set up a weekly literature digest: Menyiapkan digest literatur mingguan
+            From template to compiled LaTeX project: Dari template ke proyek LaTeX terkompilasi
+            Frequently asked questions: Pertanyaan yang sering diajukan
+            Using Help: Menggunakan Help
 markdown_extensions:
   - admonition
   - pymdownx.details
@@ -83,7 +84,7 @@ nav:
       - Skills: skills.md
   - Workspaces and projects:
       - Home: home.md
-      - New task: new-task.md
+      - New conversation: new-task.md
       - Conversation workspace: conversation.md
       - Projects: projects.md
       - Research workspace: research.md
@@ -120,3 +121,4 @@ nav:
       - Glossary: glossary.md
       - Current limitations: limitations.md
       - Frequently asked questions: faq.md
+      - Using Help: help-usage.md
