@@ -15,7 +15,7 @@ Pet configures the desktop pet. It is available on desktop only; browser mode hi
 
 System holds system-level preferences and update actions.
 
-Archived lists archived conversations and teams. Restore returns an item to the sidebar; Delete removes it permanently. Delete all clears the archived list and cannot be undone.
+Conversation, under the Archived group, lists archived conversations and teams. Restore returns an item to the sidebar; Delete removes it permanently. Delete all clears the archived list and cannot be undone.
 
 ## Appearance
 
@@ -35,7 +35,7 @@ System contains updates, system-level preferences, diagnostics, and app informat
 
 ## Archived
 
-Archived lists conversations and teams that were removed from the active sidebar. **Restore** returns an item; **Delete** removes it permanently. **Delete all** clears the list and cannot be undone. Restoring a project restores all archived items under it.
+The **Archived** group holds the **Conversation** item. It lists conversations and teams that were removed from the active sidebar. **Restore** returns an item; **Delete** removes it permanently. **Delete all** clears the list and cannot be undone. Restoring a project restores all archived items under it.
 
 ## Data and reset
 

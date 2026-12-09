@@ -15,7 +15,7 @@ Pet mengatur desktop pet. Fitur ini hanya tersedia di desktop; mode browser meny
 
 System menyimpan preferensi tingkat sistem dan aksi update.
 
-Archived menampilkan percakapan dan tim yang diarsipkan. Restore mengembalikan item ke sidebar; Delete menghapusnya permanen. Delete all membersihkan daftar arsip dan tidak bisa dibatalkan.
+Conversation, di grup Archived, menampilkan percakapan dan tim yang diarsipkan. Restore mengembalikan item ke sidebar; Delete menghapusnya permanen. Delete all membersihkan daftar arsip dan tidak bisa dibatalkan.
 
 ## Appearance
 
@@ -35,7 +35,7 @@ System berisi update, preferensi tingkat sistem, diagnostik, dan informasi aplik
 
 ## Archived
 
-Archived menampilkan percakapan dan tim yang dikeluarkan dari sidebar aktif. **Restore** mengembalikan item; **Delete** menghapus permanen. **Delete all** membersihkan daftar dan tidak bisa dibatalkan. Memulihkan proyek memulihkan semua item yang diarsipkan di bawahnya.
+Grup **Archived** berisi item **Conversation**. Item ini menampilkan percakapan dan tim yang dikeluarkan dari sidebar aktif. **Restore** mengembalikan item; **Delete** menghapus permanen. **Delete all** membersihkan daftar dan tidak bisa dibatalkan. Memulihkan proyek memulihkan semua item yang diarsipkan di bawahnya.
 
 ## Data dan reset
 

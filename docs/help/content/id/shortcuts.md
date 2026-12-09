@@ -3,8 +3,10 @@ id: shortcuts
 order: 28
 category: support
 title: Pintasan keyboard
-summary: Perintah, referensi berkas, riwayat, dan pencarian global.
+summary: Perintah, referensi berkas, navigasi, pencarian, dan pencarian Help.
 ---
+
+Pintasan keyboard berlaku di aplikasi desktop. Di versi browser, pintasan browser lebih diutamakan.
 
 ## Di composer
 
@@ -14,26 +16,23 @@ summary: Perintah, referensi berkas, riwayat, dan pencarian global.
 - Tekan Cmd+Enter atau Ctrl+Enter untuk menyimpan pesan ke draft box saat asisten masih bekerja.
 - Tekan Cmd+M di macOS untuk memulai input suara.
 
+## Navigasi
+
+- `Ctrl+B` / `Cmd+B` — lipat atau buka sidebar.
+- `Ctrl+T` / `Cmd+T` — mulai percakapan baru.
+- `Ctrl+Tab` / `Ctrl+Shift+Tab` — pindah ke percakapan berikutnya atau sebelumnya.
+- `Ctrl+L` / `Cmd+L` — tampilkan atau sembunyikan panel ruang kerja di percakapan.
+
+## Pencarian
+
+- `Ctrl+K` / `Cmd+K` di Home — cari isi pesan.
+- `Ctrl+F` / `Cmd+F` di percakapan — cari di percakapan saat ini.
+- `Ctrl+Shift+F` / `Cmd+Shift+F` — buka popover pencarian percakapan.
+- Pencarian sidebar — cari isi pesan dari halaman mana pun.
+
 ## Di tempat lain
 
-- Tekan Cmd+K atau Ctrl+K di Beranda untuk mencari percakapan.
 - Tekan Escape, Enter, atau Space untuk menutup side question.
-- Gunakan tombol pencarian di sidebar untuk mencari percakapan dari halaman mana pun.
-
-## Composer
-
-- `/` — perintah.
-- `@` — referensikan berkas proyek.
-- `@@` — referensikan percakapan lain.
-- `↑` / `↓` — riwayat pesan.
-- `Ctrl+Enter` / `Cmd+Enter` — simpan ke draft box.
-- `Cmd+M` — mulai input suara di macOS.
-
-## Percakapan
-
-- `Esc`, `Enter`, atau `Space` — tutup side question.
-- `Ctrl+K` / `Cmd+K` di Home — cari percakapan.
-- Pencarian sidebar — cari percakapan dari halaman mana pun.
 
 ## Help
 
@@ -44,4 +43,4 @@ summary: Perintah, referensi berkas, riwayat, dan pencarian global.
 
 ## Catatan
 
-Label yang memakai `Cmd` untuk macOS; gunakan `Ctrl` di Windows dan Linux. Pintasan diabaikan saat dialog sedang fokus. Jika pintasan tidak bekerja, klik halaman dulu agar aplikasi menerima fokus keyboard.
+Label yang memakai `Cmd` untuk macOS; gunakan `Ctrl` di Windows dan Linux. Pintasan diabaikan saat dialog atau editor teks sedang fokus. Jika pintasan tidak bekerja, klik halaman dulu agar aplikasi menerima fokus keyboard.

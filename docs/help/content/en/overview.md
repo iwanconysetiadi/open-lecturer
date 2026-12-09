@@ -15,7 +15,7 @@ Open Lecturer is a desktop workspace for academic work. You talk to AI assistant
 - Studios cover LaTeX, presentations, and scientific data.
 - References connects to your Zotero library.
 - Teams let several assistants work together; scheduled tasks run work on a timer.
-- Settings configures models, assistants, skills, tools, templates, and appearance.
+- Settings configures models, agent runtimes, skills, tools, templates, and appearance; assistants have their own page.
 
 ## What you can do here
 
@@ -24,7 +24,7 @@ Open Lecturer is organised around four kinds of academic work:
 - **Research** — plan a study, read literature, design a method, and assemble evidence.
 - **Teaching** — plan a course, write materials, build assessments, and prepare laboratories.
 - **Writing** — outline, draft, revise, and prepare manuscripts with citations.
-- **Analysis** — inspect data, run statistics, build figures, and review results.
+- **Analysis** — the Review workspace: check evidence, methods, and findings, then plan revisions.
 
 Each workspace opens a room where you describe the objective and, when needed, invite assistants. The room prepares a team and an output plan before work starts.
 

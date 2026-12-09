@@ -7,9 +7,9 @@ title: Ringkasan Pengaturan
 summary: Rail pengaturan dan fungsi tiap bagian.
 ---
 
-Settings membuka rail kedua. Urutannya Agent, Model, Skills, Tools, Templates, Appearance, Remote, Pet, System, Archived, Help, dan About.
+Settings membuka rail kedua. Urutannya Agents, Model, Skills, Tools, Templates, Appearance, Remote, Pet, System, Conversation, Help, dan About.
 
-- Agent: runtime lokal, status, environment variable, dan perbaikan.
+- Agents: runtime lokal, status, environment variable, dan perbaikan.
 - Model: provider, kredensial, dan daftar model.
 - Skills: pasang, periksa, dan hapus skill; petakan aktivitas akademik ke asisten.
 - Tools: server MCP, statusnya, dan daftar tool.
@@ -18,7 +18,7 @@ Settings membuka rail kedua. Urutannya Agent, Model, Skills, Tools, Templates, A
 - Remote: akses web dan pengaturan koneksi jarak jauh.
 - Pet: opsi desktop pet, hanya tersedia di desktop.
 - System: preferensi tingkat sistem dan update.
-- Archived: pulihkan atau hapus permanen percakapan dan tim yang diarsipkan.
+- Conversation (di grup Archived): pulihkan atau hapus permanen percakapan dan tim yang diarsipkan.
 - Help: panduan ini.
 - About: versi dan informasi produk.
 
@@ -43,7 +43,7 @@ Empat bagian ini menentukan kemampuan asisten. Siapkan sebelum membuat tim atau 
 
 ## Archived dan Other
 
-**Archived** memulihkan atau menghapus permanen percakapan dan tim yang diarsipkan. **Other** berisi **Help**, **About**, dan tab pengaturan ekstensi. Tab ekstensi bisa dipasang sebelum atau sesudah tab bawaan, jadi urutannya bisa berbeda.
+Grup **Archived** berisi **Conversation**, yang memulihkan atau menghapus permanen percakapan dan tim yang diarsipkan. **Other** berisi **Help**, **About**, dan tab pengaturan ekstensi. Tab ekstensi bisa dipasang sebelum atau sesudah tab bawaan, jadi urutannya bisa berbeda.
 
 ## Urutan yang disarankan
 

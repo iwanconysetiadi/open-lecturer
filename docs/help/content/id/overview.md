@@ -15,7 +15,7 @@ Open Lecturer adalah ruang kerja desktop untuk pekerjaan akademik. Anda berbicar
 - Studio mencakup LaTeX, presentasi, dan data ilmiah.
 - Referensi terhubung ke pustaka Zotero Anda.
 - Tim memungkinkan beberapa asisten bekerja bersama; tugas terjadwal menjalankan pekerjaan sesuai jadwal.
-- Pengaturan mengatur model, asisten, skill, tool, template, dan tampilan.
+- Pengaturan mengatur model, runtime agent, skill, tool, template, dan tampilan; asisten punya halaman sendiri.
 
 ## Yang bisa Anda lakukan di sini
 
@@ -24,7 +24,7 @@ Open Lecturer disusun untuk empat jenis pekerjaan akademik:
 - **Research** — merencanakan studi, membaca literatur, merancang metode, dan menyusun bukti.
 - **Teaching** — merancang mata kuliah, menulis materi, menyusun asesmen, dan menyiapkan laboratorium.
 - **Writing** — membuat kerangka, menulis, merevisi, dan menyiapkan manuskrip dengan sitasi.
-- **Analysis** — memeriksa data, menjalankan statistik, membuat figure, dan meninjau hasil.
+- **Analysis** — ruang kerja Review: periksa bukti, metode, dan temuan, lalu rencanakan revisi.
 
 Setiap ruang kerja membuka room tempat Anda menjelaskan tujuan dan, bila perlu, mengundang asisten. Room menyiapkan tim dan rencana output sebelum pekerjaan dimulai.
 

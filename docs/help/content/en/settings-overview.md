@@ -7,9 +7,9 @@ title: Settings overview
 summary: The settings rail and what each section controls.
 ---
 
-Settings opens a second rail. The order is Agent, Model, Skills, Tools, Templates, Appearance, Remote, Pet, System, Archived, Help, and About.
+Settings opens a second rail. The order is Agents, Model, Skills, Tools, Templates, Appearance, Remote, Pet, System, Conversation, Help, and About.
 
-- Agent: local runtimes, status, environment variables, and repair.
+- Agents: local runtimes, status, environment variables, and repair.
 - Model: providers, credentials, and the model list.
 - Skills: install, inspect, and remove skills; map academic activities to assistants.
 - Tools: MCP servers, their status, and tool lists.
@@ -18,7 +18,7 @@ Settings opens a second rail. The order is Agent, Model, Skills, Tools, Template
 - Remote: web access and remote connection settings.
 - Pet: desktop pet options, available on desktop only.
 - System: system-level preferences and updates.
-- Archived: restore or permanently delete archived conversations and teams.
+- Conversation (under the Archived group): restore or permanently delete archived conversations and teams.
 - Help: this guide.
 - About: version and product information.
 
@@ -43,7 +43,7 @@ These four sections decide what an assistant can do. Set them up before creating
 
 ## Archived and Other
 
-**Archived** restores or permanently deletes archived conversations and teams. **Other** contains **Help**, **About**, and any extension settings tabs. Extension tabs can be anchored before or after a built-in tab, so the order may vary.
+The **Archived** group contains **Conversation**, which restores or permanently deletes archived conversations and teams. **Other** contains **Help**, **About**, and any extension settings tabs. Extension tabs can be anchored before or after a built-in tab, so the order may vary.
 
 ## Recommended order
 

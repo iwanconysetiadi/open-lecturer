@@ -8,20 +8,18 @@ summary: Cara sidebar, area utama, dan rail pengaturan saling terhubung.
 
 Sidebar adalah peta aplikasi. Sidebar terbagi menjadi beberapa grup:
 
-- Main: Beranda dan Proyek.
-- Workspaces: Research, Teaching, Writing, dan Review.
-- Studios: Scientific Data, LaTeX, dan Presentation.
-- Resources: References dan Assistants.
-- Collaboration: Scheduled Tasks. Tim memiliki bagiannya sendiri di sidebar.
-- Settings berada di bawah dan membuka rail kedua berisi Agent, Model, Skills, Tools, Templates, Appearance, Remote, Pet, System, Archived, Help, dan About.
+- Main: Home dan Projects.
+- Workspaces: Research, Teaching, Writing, dan Analysis.
+- Studios: Data, LaTeX, dan Presentation.
+- Resources: References serta Assistants & Skills.
+- Collaboration: Automation. Tim memiliki bagiannya sendiri di sidebar.
+- Settings berada di bawah dan membuka rail kedua berisi Agents, Model, Skills, Tools, Templates, Appearance, Remote, Pet, System, Conversation, Help, dan About.
 
-Klik judul grup untuk melipat atau membukanya. Tombol pencarian di atas sidebar mencari percakapan.
+Sidebar lebar bekerja seperti accordion: satu grup terbuka pada satu waktu. Klik judul grup untuk membukanya, dan klik lagi judul yang terbuka untuk melipatnya. Grup yang memiliki halaman aktif terbuka otomatis. Lipat seluruh sidebar menjadi icon rail dengan `Ctrl+B` / `Cmd+B`; rail menampilkan semua tujuan dengan pemisah, dan mengarahkan kursor ke ikon akan menampilkan labelnya.
 
 Area utama menampilkan halaman yang dipilih. Sebagian besar halaman menggabungkan header, area konten, dan panel samping atau drawer untuk berkas, pratinjau, atau detail.
 
 ## Grup di sidebar
-
-Sidebar adalah peta aplikasi dan bisa dilipat per grup.
 
 - **Main** — Home dan Projects.
 - **Workspaces** — Research, Teaching, Writing, dan Analysis.
@@ -33,7 +31,7 @@ Footer menyimpan Settings. Jika footer tidak terlihat, maximize jendela; jendela
 
 ## Pencarian dan riwayat
 
-Tombol pencarian di atas sidebar mencari percakapan. Di Home, `Ctrl+K` / `Cmd+K` membuka pencarian yang sama. Riwayat percakapan dikelompokkan per proyek dan per waktu; menu proyek memungkinkan Anda mengarsipkan seluruh proyek.
+Tombol pencarian di atas sidebar mencari isi pesan di seluruh percakapan. Di Home, `Ctrl+K` / `Cmd+K` membuka pencarian yang sama. Riwayat percakapan dikelompokkan per proyek dan per waktu; menu proyek memungkinkan Anda mengarsipkan seluruh proyek.
 
 ## Area kerja utama
 
@@ -41,7 +39,7 @@ Setiap halaman punya header, area konten, dan biasanya panel samping atau drawer
 
 ## Rail Settings
 
-Settings membuka rail kedua. Bagiannya dikelompokkan menjadi AI Core, Application, Archived, dan Other. Help dan About berada di akhir, di atas informasi versi.
+Settings membuka rail kedua. Bagiannya dikelompokkan menjadi AI Core, Application, Archived, dan Other. **AI Core** berisi Agents, Model, Skills, dan Tools. **Application** berisi Templates, Appearance, Remote, Desktop Pet, dan System. Grup **Archived** berisi item Conversation, yang memulihkan atau menghapus percakapan dan tim yang diarsipkan. **Other** berisi Help dan About, di atas informasi versi.
 
 ## Jendela dan tampilan
 

@@ -9,19 +9,17 @@ summary: How the sidebar, main area, and settings rail fit together.
 The sidebar is the map of the app. It is organised into groups:
 
 - Main: Home and Projects.
-- Workspaces: Research, Teaching, Writing, and Review.
-- Studios: Scientific Data, LaTeX, and Presentation.
-- Resources: References and Assistants.
-- Collaboration: Scheduled Tasks. Teams have their own section in the sidebar.
-- Settings sits at the bottom and opens a second rail with Agent, Model, Skills, Tools, Templates, Appearance, Remote, Pet, System, Archived, Help, and About.
+- Workspaces: Research, Teaching, Writing, and Analysis.
+- Studios: Data, LaTeX, and Presentation.
+- Resources: References and Assistants & Skills.
+- Collaboration: Automation. Teams have their own section in the sidebar.
+- Settings sits at the bottom and opens a second rail with Agents, Model, Skills, Tools, Templates, Appearance, Remote, Pet, System, Conversation, Help, and About.
 
-Click a group header to collapse or expand it. The search button at the top of the sidebar searches conversations.
+The wide sidebar works as an accordion: one group is open at a time. Click a group header to open it, and click the open header again to collapse it. The group that owns the current page opens automatically. Collapse the whole sidebar to an icon rail with `Ctrl+B` / `Cmd+B`; the rail shows every destination with dividers, and hovering an icon shows its label.
 
 The main area shows the selected page. Most pages combine a header, a content area, and a side panel or drawer for files, previews, or details.
 
 ## Sidebar groups
-
-The sidebar is the map of the app and can be collapsed group by group.
 
 - **Main** — Home and Projects.
 - **Workspaces** — Research, Teaching, Writing, and Analysis.
@@ -33,7 +31,7 @@ The footer holds Settings. If the footer is not visible, maximize the window; a 
 
 ## Search and history
 
-The search button at the top of the sidebar searches conversations. On Home, `Ctrl+K` / `Cmd+K` opens the same search. Conversation history is grouped by project and by recency; the project menu lets you archive a whole project.
+The search button at the top of the sidebar searches message content across conversations. On Home, `Ctrl+K` / `Cmd+K` opens the same search. Conversation history is grouped by project and by recency; the project menu lets you archive a whole project.
 
 ## Main workspace
 
@@ -41,7 +39,7 @@ Every page has a header, a content area, and usually a side panel or drawer. In 
 
 ## Settings rail
 
-Settings opens a second rail. The sections are grouped as AI Core, Application, Archived, and Other. Help and About sit at the end, above the version information.
+Settings opens a second rail. The sections are grouped as AI Core, Application, Archived, and Other. **AI Core** holds Agents, Model, Skills, and Tools. **Application** holds Templates, Appearance, Remote, Desktop Pet, and System. The **Archived** group contains the Conversation item, which restores or deletes archived conversations and teams. **Other** holds Help and About, above the version information.
 
 ## Window and display
 
