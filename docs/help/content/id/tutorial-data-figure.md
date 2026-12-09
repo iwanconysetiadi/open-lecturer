@@ -3,8 +3,8 @@ id: tutorial-data-figure
 order: 32
 category: tutorials
 route: /visualization
-title: From CSV to figure and report
-summary: Import a dataset, check its columns, build a figure, and turn the analysis into a notebook or report.
+title: Dari CSV ke figure dan laporan
+summary: Impor dataset, periksa kolomnya, buat figure, dan ubah analisis menjadi notebook atau laporan.
 ---
 
 ## Yang Anda butuhkan
@@ -17,8 +17,8 @@ summary: Import a dataset, check its columns, build a figure, and turn the analy
 
 1. Buka **Data** dan impor CSV. Periksa pratinjau: jumlah kolom harus cocok dengan berkas, bukan satu kolom raksasa.
 2. Periksa tipe kolom. Kolom numerik yang tersimpan sebagai teks tidak akan terplot benar; perbaiki sumber atau konversi sebelum analisis.
-3. Pilih variabel X dan satu atau lebih Y. Mulai dengan satu Y agar figure pertama mudah dibaca.
-4. Buka **Chart Preview**. Pilih jenis chart yang cocok dengan pertanyaan: bar untuk kategori, line untuk tren, scatter untuk hubungan, histogram untuk distribusi.
+3. Buka tab **Figure** dan pilih variabel X serta satu atau lebih Y. Mulai dengan satu Y agar figure pertama mudah dibaca.
+4. Pilih jenis chart yang cocok dengan pertanyaan: bar untuk kategori, line untuk tren, scatter untuk hubungan, histogram untuk distribusi.
 5. Tambahkan statistik atau fit hanya jika mendukung pertanyaan. Catat uji, pengelompokan, dan ukuran sampel yang dipakai.
 6. Gunakan **Compute** saat analisis membutuhkan Python, notebook, atau komputasi lebih besar. Handoff mengunduh berkas berisi baris data dan analisis Anda, lalu membuka Jupyter, Colab, atau Kaggle.
 7. Jalankan notebook di cloud runtime, unduh bundle output, lalu gunakan **Import results** untuk membawanya kembali beserta provenance.

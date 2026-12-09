@@ -17,19 +17,20 @@ If Compare says no readable text is available, the attachment is probably a scan
 
 ## Steps
 
-1. Open **References** and confirm the connection banner says **Connected to Zotero**. If not, enable local communication in Zotero Settings → Advanced and reconnect.
+1. Open **References** and confirm the status tag says **Connected to Zotero**. If it does not, enable local communication in Zotero Settings → Advanced and reconnect.
 2. In **Library**, search for the papers or open a collection.
-3. Switch to **Compare**, select two or more papers, and keep the selection under the limit shown at the top.
-4. Write one research question per line. Good questions are narrow: population, method, outcome, or reported effect.
+3. Switch to **Compare** and select up to eight papers. The selection counter shows how many of the eight are chosen.
+4. Write up to six research questions, one per line. Good questions are narrow: population, method, outcome, or reported effect.
 5. Choose **Find evidence**. Compare searches the indexed attachment text and builds an evidence matrix.
-6. Read each row before trusting it. The matrix shows the matching passage and the attachment locator.
-7. Choose **Ask Cita to extract** when you want the assistant to turn the quotes into a structured extraction.
-8. Save the result in your notes or copy the evidence into the Review or Writing workspace.
+6. Read each row before trusting it. The matrix shows the matching passage, the character offsets, and the attachment locator.
+7. Choose **Ask Cita to extract** when you want the assistant to turn the quotes into a structured extraction. **Sync Cita answers** brings that extraction back beside the quotes.
+8. Choose **Export CSV** to keep the matrix, or copy the evidence into the Review or Writing workspace.
 
 ## What to expect
 
 - Compare returns quotes, not page numbers; citations use character offsets.
 - A paper with no indexed text is skipped and called out in the result.
+- **Refresh sources** re-reads the attachments; a changed attachment is marked stale so you can rerun the question.
 - The matrix is evidence, not a finished synthesis. You still decide which claims the evidence supports.
 
 ## Checklist
@@ -43,4 +44,5 @@ If Compare says no readable text is available, the attachment is probably a scan
 
 - **No matching passage**: narrow the question or select a paper that discusses the topic directly.
 - **No indexed text**: check the attachment in Zotero; scanned PDFs need OCR.
+- **Stale source**: choose **Refresh sources** and run the question again.
 - **Connection lost**: reopen Zotero, then reconnect in References.

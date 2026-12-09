@@ -17,8 +17,8 @@ summary: Import a dataset, check its columns, build a figure, and turn the analy
 
 1. Open **Data** and import the CSV. Check the preview: the number of columns should match the file, not one giant column.
 2. Inspect the column types. A numeric column stored as text will not plot correctly; fix the source or convert it before analysis.
-3. Select the X variable and one or more Y variables. Start with one Y to keep the first figure readable.
-4. Open **Chart Preview**. Choose the chart type that matches the question: bar for categories, line for trends, scatter for relationships, histogram for distributions.
+3. Open the **Figure** tab and select the X variable and one or more Y variables. Start with one Y to keep the first figure readable.
+4. Choose the chart type that matches the question: bar for categories, line for trends, scatter for relationships, histogram for distributions.
 5. Add statistics or a fit only when they support the question. Record the test, the grouping, and the sample size used.
 6. Use **Compute** when the analysis needs Python, a notebook, or more compute. The handoff downloads a file with your rows and analysis, then opens Jupyter, Colab, or Kaggle.
 7. Run the notebook in the cloud runtime, download the output bundle, and use **Import results** to bring it back with provenance.
