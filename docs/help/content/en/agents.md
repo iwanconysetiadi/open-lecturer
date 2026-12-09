@@ -38,6 +38,7 @@ Disable, edit, or delete a custom agent from its card. Deleting an agent does no
 ## Status meanings
 
 - **Online** — the process started and the protocol handshake succeeded.
+- **Needs Sign-in** — the runtime is installed but requires an authentication step before it can run.
 - **Offline** — the process exists but the handshake failed, often because of authentication, a missing dependency, or a proxy.
 - **Missing** — the command was not found on the expected path.
 - **Unchecked** — the runtime has not been probed yet.
@@ -68,12 +69,13 @@ Use **Configure** when the runtime is installed but cannot start. The repair pag
 
 ## Status at a glance
 
-| Status    | Meaning                                     | Next action                            |
-| --------- | ------------------------------------------- | -------------------------------------- |
-| Online    | Process started and the handshake succeeded | Run a short conversation               |
-| Offline   | Process exists but the handshake failed     | Check auth, dependencies, and proxy    |
-| Missing   | Command not found on the expected path      | Install the CLI or set the launch path |
-| Unchecked | Not probed yet                              | Run Test Connection                    |
+| Status        | Meaning                                        | Next action                            |
+| ------------- | ---------------------------------------------- | -------------------------------------- |
+| Online        | Process started and the handshake succeeded    | Run a short conversation               |
+| Needs Sign-in | Runtime found, authentication step is required | Sign in through the CLI, then retest   |
+| Offline       | Process exists but the handshake failed        | Check auth, dependencies, and proxy    |
+| Missing       | Command not found on the expected path         | Install the CLI or set the launch path |
+| Unchecked     | Not probed yet                                 | Run Test Connection                    |
 
 ## Example: repairing a local CLI
 

@@ -4,28 +4,35 @@ order: 21
 category: collaboration
 route: /assistants
 title: Assistants
-summary: Create and manage the AI workers you talk to.
+summary: Create, enable, and configure the AI workers you talk to.
 ---
 
-Assistants is the top-level page for the AI workers in the app.
+Assistants is the top-level page for the AI workers in the app. The sidebar entry is labelled **Assistants & Skills**.
 
-- The list shows every assistant, with its avatar, model, and role. Built-in and custom assistants are separated.
-- Create or edit an assistant to set its name, avatar, description, instructions, engine, model, skills, MCP tools, prompts, and rules.
-- Engine selects the runtime that runs the assistant. Changing it updates which models and permission modes are available, and applies to new conversations.
-- Default Configuration sets the default model, permission mode, thought level, skills, and MCP servers. Choose a fixed value or Remember last used automatically.
-- Skills can be a fixed set for the assistant or automatic built-in skills.
-- Delete removes an assistant from the list; existing conversations keep their history.
-- Built-in assistants are partly read-only. Their identity stays managed, but you can adjust skills, engine, and defaults.
+- The header has three tabs: Enabled, My Assistants, and Official, each with a count.
+- **Enabled** lists the assistants that can be picked in a conversation; drag to reorder the list.
+- **My Assistants** lists the assistants you created or duplicated, with delete and enable actions.
+- **Official** lists the built-in assistants. They are partly read-only; you can duplicate one and adjust the copy.
+- The search box filters by name, description, or engine.
+- **Create Assistant** offers manual setup or help from the workspace assistant; **Add Skill** imports a skill without leaving this page.
+- An editor sets the name, avatar, description, instructions, engine, model, skills, MCP servers, prompts, and rules.
+- Engine selects the runtime that runs the assistant. Changing it updates which models and permission modes are available and applies to new conversations.
+- Default Configuration sets the default model, permission mode, thought level, skills, and MCP servers, either fixed or Remember last used automatically.
+- Deleting an assistant removes it from the list; existing conversations keep their history.
 
 Assistants are different from agents. An assistant is the configured worker; an agent is the runtime. Use Settings, Agents to test and repair runtimes.
 
 ## Assistant list
 
-The list separates built-in and custom assistants. A card shows the avatar, model, and role. Use the search and source filters when the list grows. Built-in assistants are partly read-only; you can adjust their skills, engine, and defaults, but not their identity or managed instructions.
+The three tabs separate what you use, what you made, and what ships with the app. A card shows the avatar, model, and role. Use the search box when the list grows, and use Enabled to keep the picker short: only enabled assistants appear when you start a conversation.
+
+## Creating an assistant
+
+Choose **Create Assistant**, then either create it manually or ask the workspace assistant to walk you through it. Manual creation asks for a name and optional avatar; everything else can be edited later. Duplicating an official assistant is the safest way to start from a managed preset.
 
 ## Editor sections
 
-The editor is organised into identity, engine, default configuration, prompts, and rules. Fill in a name and description first; they are shown in the picker. The engine determines which models and permission modes are available.
+The editor is organised into identity, prompts, engine, default configuration, and rules. Fill in a name and description first; they are shown in the picker. The engine determines which models and permission modes are available.
 
 ## Engine and model
 
@@ -43,5 +50,5 @@ A custom assistant is fully editable. A built-in assistant keeps its identity an
 
 - No models: connect a provider in Settings → Model.
 - Assistant fails to start: test the engine in Settings → Agents.
-- Skills missing: confirm they are assigned to this assistant.
+- Skills missing: confirm they are assigned to this assistant and enabled in Settings → Skills.
 - MCP tool missing: check the server status in Settings → Tools.

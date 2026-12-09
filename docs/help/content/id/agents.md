@@ -38,6 +38,7 @@ Nonaktifkan, edit, atau hapus agent kustom dari kartunya. Menghapus agent tidak 
 ## Arti status
 
 - **Online** — proses berjalan dan handshake protokol berhasil.
+- **Needs Sign-in** — runtime terpasang tetapi membutuhkan langkah autentikasi sebelum bisa berjalan.
 - **Offline** — proses ada tetapi handshake gagal, sering karena autentikasi, dependency hilang, atau proxy.
 - **Missing** — perintah tidak ditemukan di path yang diharapkan.
 - **Unchecked** — runtime belum diperiksa.
@@ -68,12 +69,13 @@ Gunakan **Configure** saat runtime terpasang tetapi tidak bisa start. Halaman re
 
 ## Status sekilas
 
-| Status    | Arti                                             | Aksi berikutnya                     |
-| --------- | ------------------------------------------------ | ----------------------------------- |
-| Online    | Proses berjalan dan handshake berhasil           | Jalankan percakapan singkat         |
-| Offline   | Proses ada tetapi handshake gagal                | Periksa auth, dependency, dan proxy |
-| Missing   | Perintah tidak ditemukan di path yang diharapkan | Pasang CLI atau atur launch path    |
-| Unchecked | Belum diperiksa                                  | Jalankan Test Connection            |
+| Status        | Arti                                             | Aksi berikutnya                     |
+| ------------- | ------------------------------------------------ | ----------------------------------- |
+| Online        | Proses berjalan dan handshake berhasil           | Jalankan percakapan singkat         |
+| Needs Sign-in | Runtime ditemukan, perlu langkah autentikasi     | Login lewat CLI, lalu uji ulang     |
+| Offline       | Proses ada tetapi handshake gagal                | Periksa auth, dependency, dan proxy |
+| Missing       | Perintah tidak ditemukan di path yang diharapkan | Pasang CLI atau atur launch path    |
+| Unchecked     | Belum diperiksa                                  | Jalankan Test Connection            |
 
 ## Contoh: memperbaiki CLI lokal
 

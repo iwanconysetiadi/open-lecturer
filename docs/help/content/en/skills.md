@@ -11,22 +11,25 @@ Skills are instruction packs that teach an assistant a specialised workflow. Ope
 
 ## Tabs
 
-- Custom lists skills you imported.
-- Official lists built-in skills and shows which are injected automatically.
-- Assistant skills shows, per assistant, which skills are assigned. Filter by built-in, generated, or user assistants, then expand an assistant to inspect its skills.
-- Activity map links an academic activity to the assistants and skills used at each step. It is a plan, not a record of past runs.
+- **Official** lists built-in skills maintained by the app. It also has read-only sections for extension skills and auto-injected skills.
+- **Custom** lists the skills you imported. Batch manage selects several skills for deletion.
+- **Assistant skills** shows, per assistant, which skills are assigned. Expand an assistant to inspect its skills.
+- **Activity map** links an academic activity to the assistants and skills used at each step. It is a plan, not a record of past runs.
+
+The header also has a search box, **Import history**, and **Add Skill**.
 
 ## Import a skill
 
-1. Choose Add Skill.
-2. Choose Add via chat to have an assistant help, or Import Skills to pick a folder, a parent folder containing skills, or a zip archive.
-3. The import needs a SKILL.md. A per-file and per-skill size limit applies.
-4. Importing a skill with the same name overwrites the existing skill.
-5. Check Import history when an import is rejected; it explains the reason and the repair step.
+1. Choose Add Skill, then Add via chat to have an assistant help, or Import Skills to pick a folder, a parent folder containing skills, or a zip archive.
+2. The import needs a SKILL.md. A per-file and per-skill size limit applies.
+3. Importing a skill with the same name overwrites the existing skill.
+4. Check Import history when an import is rejected; each record explains the reason and the repair step.
+
+Add Skill is also available on the Assistants page, so you can import and attach in one place.
 
 ## Use a skill
 
-- Open a custom skill to see its description, files, and the assistants that use it. Attach or detach an assistant from the detail page.
+- Open a skill to see its description, files, and the assistants that use it. The card shows avatars of the assistants using it.
 - In an assistant editor, set Default Configuration, Skills. Leave Remember last used automatically, or choose a fixed set.
 - Built-in auto skills are injected by default; disable one only when it conflicts with the work.
 - Changes affect new conversations. Deleting a skill leaves existing conversations untouched.
@@ -41,13 +44,14 @@ A skill is a folder with a `SKILL.md` file and optional supporting files. The `S
 
 - **Official** — installed with the app and updated by the app.
 - **Custom** — imported by you and editable.
+- **Extension** — supplied by an installed extension and read-only here.
 - **Generated** — created by an assistant or by turning a scheduled task into a skill.
 
 The source matters: official skills may be replaced on update, while custom skills stay until you remove them.
 
 ## Importing and attaching
 
-Import a folder, a parent folder, or a zip archive. The importer looks for `SKILL.md`, enforces size limits, and overwrites a skill with the same name. After importing, attach the skill to an assistant in **Assistants → Default Configuration → Skills**.
+Import a folder, a parent folder, or a zip archive. The importer looks for `SKILL.md`, enforces size limits, and overwrites a skill with the same name. Links and oversized files are rejected with a repair note in **Import history**. After importing, attach the skill to an assistant in **Assistants → Default Configuration → Skills**.
 
 ## Activity map
 
@@ -55,8 +59,8 @@ The activity map links an academic activity to the assistants and skills used at
 
 ## Troubleshooting
 
-- Import rejected: open **Import history** and read the reason; common causes are a missing `SKILL.md`, an oversized file, or a symlink.
-- Skill not available: check that it is attached to the assistant and that the conversation started after the change.
+- Import rejected: open **Import history** and read the repair note; common causes are a missing `SKILL.md`, an oversized file, a linked file, or an invalid name.
+- Skill not available: check that it is attached to the assistant, the assistant is enabled, and the conversation started after the change.
 - Skill conflicts: disable a built-in auto skill only when it duplicates or contradicts the custom skill.
 
 ## Skill sources
@@ -65,6 +69,7 @@ The activity map links an academic activity to the assistants and skills used at
 | --------- | -------- | -------------------- | ------------------------------------------- |
 | Official  | No       | Yes                  | Shared academic workflows                   |
 | Custom    | Yes      | No                   | Your own methods and house style            |
+| Extension | No       | With the extension   | Workflows added by an installed extension   |
 | Generated | Yes      | No                   | Turning a proven task into a reusable skill |
 
 ## Example: a house-style skill
