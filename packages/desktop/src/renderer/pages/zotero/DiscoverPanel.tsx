@@ -1,27 +1,33 @@
 import {
   Alert,
   Button,
+  Checkbox,
   Empty,
   Input,
+  InputNumber,
   Message,
   Pagination,
   Popover,
   Radio,
+  Select,
   Skeleton,
   Tag,
 } from '@arco-design/web-react';
 import { Copy, Info, Search } from '@icon-park/react';
-import React, { useCallback, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { openExternalUrl } from '@renderer/utils/platform';
 import styles from './DiscoverPanel.module.css';
 import {
   DISCOVER_RESULT_LIMIT,
   appendDiscoveryRecords,
+  filterDiscoveryRecords,
   mergeDiscoveryResults,
+  sortDiscoveryRecords,
   type DiscoverProvider,
   type DiscoveryProviderPage,
   type DiscoveryRecord,
+  type DiscoverySort,
 } from './discoverModel';
 
 type ProviderSelection = DiscoverProvider | 'all';
@@ -315,10 +321,30 @@ const DiscoverPanel: React.FC = () => {
   const [abstracts, setAbstracts] = useState<Record<string, string>>({});
   const [abstractLoading, setAbstractLoading] = useState<Set<string>>(new Set());
   const [recentSearches, setRecentSearches] = useState<RecentSearch[]>([]);
+  const [yearFrom, setYearFrom] = useState<number | undefined>();
+  const [yearTo, setYearTo] = useState<number | undefined>();
+  const [openAccessOnly, setOpenAccessOnly] = useState(false);
+  const [doiOnly, setDoiOnly] = useState(false);
+  const [providerFilter, setProviderFilter] = useState<DiscoverProvider[]>(ALL_PROVIDERS);
+  const [sort, setSort] = useState<DiscoverySort>('relevance');
 
   const activeProviders = useMemo<DiscoverProvider[]>(
     () => (provider === 'all' ? ALL_PROVIDERS : [provider]),
     [provider]
+  );
+
+  const providerFilterKey = providerFilter.join(',');
+  useEffect(() => {
+    setPage(1);
+  }, [yearFrom, yearTo, openAccessOnly, doiOnly, providerFilterKey, sort]);
+
+  const filteredRecords = useMemo(
+    () =>
+      sortDiscoveryRecords(
+        filterDiscoveryRecords(records, { yearFrom, yearTo, openAccessOnly, doiOnly, providers: providerFilter }),
+        sort
+      ),
+    [records, yearFrom, yearTo, openAccessOnly, doiOnly, providerFilter, sort]
   );
 
   const runSearch = useCallback(
@@ -407,6 +433,7 @@ const DiscoverPanel: React.FC = () => {
 
   const changeProvider = (value: ProviderSelection) => {
     setProvider(value);
+    setProviderFilter(value === 'all' ? ALL_PROVIDERS : [value]);
     setRecords([]);
     setResultMeta({ loaded: 0, total: null });
     setCursors({});
@@ -482,7 +509,34 @@ const DiscoverPanel: React.FC = () => {
         })
       : t('zotero.discoverResultCountUnknown', { loaded: resultMeta.loaded });
 
-  const pageRecords = records.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+  const hasProviderFilter = provider === 'all' && providerFilter.length !== ALL_PROVIDERS.length;
+  const hasActiveFilters = Boolean(
+    yearFrom != null || yearTo != null || openAccessOnly || doiOnly || sort !== 'relevance' || hasProviderFilter
+  );
+  const resetFilters = () => {
+    setYearFrom(undefined);
+    setYearTo(undefined);
+    setOpenAccessOnly(false);
+    setDoiOnly(false);
+    setProviderFilter(ALL_PROVIDERS);
+    setSort('relevance');
+  };
+  const yearFilterLabel =
+    yearFrom != null && yearTo != null
+      ? `${yearFrom}–${yearTo}`
+      : yearFrom != null
+        ? t('zotero.discoverFilterFromYear', { year: yearFrom })
+        : yearTo != null
+          ? t('zotero.discoverFilterUntilYear', { year: yearTo })
+          : '';
+  const sortLabels: Record<DiscoverySort, string> = {
+    relevance: t('zotero.discoverSortRelevance'),
+    newest: t('zotero.discoverSortNewest'),
+    oldest: t('zotero.discoverSortOldest'),
+    title: t('zotero.discoverSortTitle'),
+  };
+
+  const pageRecords = filteredRecords.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
   const exampleQueries = [
     t('zotero.discoverExampleTopic'),
     t('zotero.discoverExampleAuthor'),
@@ -534,6 +588,102 @@ const DiscoverPanel: React.FC = () => {
             />
           </Popover>
         </div>
+
+        <div className={styles.filterRow}>
+          <InputNumber
+            className={styles.yearInput}
+            value={yearFrom}
+            min={1900}
+            max={2100}
+            placeholder={t('zotero.discoverYearFrom')}
+            onChange={(value) => setYearFrom(typeof value === 'number' ? value : undefined)}
+          />
+          <span className={styles.yearSeparator}>–</span>
+          <InputNumber
+            className={styles.yearInput}
+            value={yearTo}
+            min={1900}
+            max={2100}
+            placeholder={t('zotero.discoverYearTo')}
+            onChange={(value) => setYearTo(typeof value === 'number' ? value : undefined)}
+          />
+          <Checkbox checked={openAccessOnly} onChange={setOpenAccessOnly}>
+            {t('zotero.discoverOpenAccessOnly')}
+          </Checkbox>
+          <Checkbox checked={doiOnly} onChange={setDoiOnly}>
+            {t('zotero.discoverDoiOnly')}
+          </Checkbox>
+          <Select
+            className={styles.sortSelect}
+            value={sort}
+            aria-label={t('zotero.discoverSort')}
+            onChange={(value) => setSort(value as DiscoverySort)}
+          >
+            {(Object.keys(sortLabels) as DiscoverySort[]).map((key) => (
+              <Select.Option key={key} value={key}>
+                {sortLabels[key]}
+              </Select.Option>
+            ))}
+          </Select>
+          {hasActiveFilters ? (
+            <Button type='text' size='mini' onClick={resetFilters}>
+              {t('zotero.discoverResetFilters')}
+            </Button>
+          ) : null}
+        </div>
+
+        {provider === 'all' ? (
+          <Checkbox.Group
+            className={styles.providerFilter}
+            value={providerFilter}
+            onChange={(values) => {
+              const next = values as DiscoverProvider[];
+              setProviderFilter(next.length > 0 ? next : ALL_PROVIDERS);
+            }}
+          >
+            {ALL_PROVIDERS.map((item) => (
+              <Checkbox key={item} value={item}>
+                {providerLabels[item]}
+              </Checkbox>
+            ))}
+          </Checkbox.Group>
+        ) : null}
+
+        {hasActiveFilters ? (
+          <div className={styles.activeFilters}>
+            {yearFilterLabel ? (
+              <Tag
+                closable
+                onClose={() => {
+                  setYearFrom(undefined);
+                  setYearTo(undefined);
+                }}
+              >
+                {yearFilterLabel}
+              </Tag>
+            ) : null}
+            {openAccessOnly ? (
+              <Tag closable onClose={() => setOpenAccessOnly(false)}>
+                {t('zotero.discoverOpenAccessOnly')}
+              </Tag>
+            ) : null}
+            {doiOnly ? (
+              <Tag closable onClose={() => setDoiOnly(false)}>
+                {t('zotero.discoverDoiOnly')}
+              </Tag>
+            ) : null}
+            {hasProviderFilter ? (
+              <Tag closable onClose={() => setProviderFilter(ALL_PROVIDERS)}>
+                {providerFilter.map((item) => providerLabels[item]).join(', ')}
+              </Tag>
+            ) : null}
+            {sort !== 'relevance' ? (
+              <Tag closable onClose={() => setSort('relevance')}>
+                {sortLabels[sort]}
+              </Tag>
+            ) : null}
+          </div>
+        ) : null}
       </div>
 
       {hasSearched && !error ? (
@@ -542,7 +692,11 @@ const DiscoverPanel: React.FC = () => {
             {resultSummary}
           </span>
           <span className={styles.summaryHint}>
-            {provider === 'all' ? t('zotero.discoverAllProviders') : providerLabels[provider]}
+            {hasActiveFilters
+              ? t('zotero.discoverFilteredCount', { filtered: filteredRecords.length, loaded: records.length })
+              : provider === 'all'
+                ? t('zotero.discoverAllProviders')
+                : providerLabels[provider]}
           </span>
         </div>
       ) : null}
@@ -592,6 +746,13 @@ const DiscoverPanel: React.FC = () => {
       ) : records.length === 0 && !searching ? (
         <div className={styles.emptyState}>
           <Empty description={t('zotero.discoverEmpty')} />
+        </div>
+      ) : filteredRecords.length === 0 && !searching ? (
+        <div className={styles.emptyState}>
+          <Empty description={t('zotero.discoverFilterEmpty')} />
+          <Button size='small' onClick={resetFilters}>
+            {t('zotero.discoverResetFilters')}
+          </Button>
         </div>
       ) : (
         <>
@@ -671,7 +832,7 @@ const DiscoverPanel: React.FC = () => {
             <Pagination
               current={page}
               pageSize={PAGE_SIZE}
-              total={records.length}
+              total={filteredRecords.length}
               showTotal
               size='small'
               onChange={setPage}

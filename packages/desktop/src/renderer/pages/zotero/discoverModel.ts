@@ -23,6 +23,16 @@ export type DiscoveryProviderPage = DiscoverySearchResult & {
   next: string | null;
 };
 
+export type DiscoverySort = 'relevance' | 'newest' | 'oldest' | 'title';
+
+export type DiscoveryFilters = {
+  yearFrom?: number | null;
+  yearTo?: number | null;
+  openAccessOnly?: boolean;
+  doiOnly?: boolean;
+  providers?: DiscoverProvider[];
+};
+
 /** Records requested from each provider per search or load-more step. */
 export const DISCOVER_RESULT_LIMIT = 300;
 
@@ -45,9 +55,34 @@ const yearValue = (record: DiscoveryRecord): number => {
   return Number.isFinite(parsed) ? parsed : 0;
 };
 
-/** Order newest work first, then by title for a stable list. */
-export const sortDiscoveryRecords = (records: DiscoveryRecord[]): DiscoveryRecord[] =>
-  records.toSorted((left, right) => yearValue(right) - yearValue(left) || left.title.localeCompare(right.title));
+/** Apply the client-side filters to the records already loaded. */
+export const filterDiscoveryRecords = (records: DiscoveryRecord[], filters: DiscoveryFilters): DiscoveryRecord[] =>
+  records.filter((record) => {
+    if (filters.providers?.length && !filters.providers.includes(record.provider)) return false;
+    if (filters.openAccessOnly && record.openAccess !== true) return false;
+    if (filters.doiOnly && !record.doi) return false;
+
+    if (filters.yearFrom != null || filters.yearTo != null) {
+      const year = Number.parseInt(record.year, 10);
+      if (!Number.isFinite(year)) return false;
+      if (filters.yearFrom != null && year < filters.yearFrom) return false;
+      if (filters.yearTo != null && year > filters.yearTo) return false;
+    }
+
+    return true;
+  });
+
+/** Order the loaded records; `relevance` keeps the provider order. */
+export const sortDiscoveryRecords = (records: DiscoveryRecord[], sort: DiscoverySort = 'newest'): DiscoveryRecord[] => {
+  if (sort === 'relevance') return [...records];
+  return records.toSorted((left, right) => {
+    if (sort === 'title') return left.title.localeCompare(right.title);
+    const difference = yearValue(right) - yearValue(left);
+    return sort === 'oldest'
+      ? -difference || left.title.localeCompare(right.title)
+      : difference || left.title.localeCompare(right.title);
+  });
+};
 
 /** Append a new page to the records already on screen. */
 export const appendDiscoveryRecords = (existing: DiscoveryRecord[], incoming: DiscoveryRecord[]): DiscoveryRecord[] =>

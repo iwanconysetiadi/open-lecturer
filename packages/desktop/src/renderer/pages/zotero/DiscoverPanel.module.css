@@ -236,3 +236,34 @@
     flex-wrap: wrap;
   }
 }
+
+.filterRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.yearInput {
+  width: 96px;
+}
+
+.yearSeparator {
+  color: var(--text-tertiary);
+}
+
+.sortSelect {
+  width: 160px;
+}
+
+.providerFilter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.activeFilters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
