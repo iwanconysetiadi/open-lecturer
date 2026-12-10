@@ -191,7 +191,6 @@ const ChannelModalContent: React.FC = () => {
   const larkModelSelection = useChannelModelSelection('lark');
   const dingtalkModelSelection = useChannelModelSelection('dingtalk');
   const weixinModelSelection = useChannelModelSelection('weixin');
-  const wecomModelSelection = useChannelModelSelection('wecom');
 
   // Load plugin status
   const loadPluginStatus = useCallback(async () => {
@@ -916,7 +915,6 @@ const ChannelModalContent: React.FC = () => {
     weixinModelSelection,
     wecomPluginStatus,
     wecomEnableLoading,
-    wecomModelSelection,
     webuiStatus,
     renderExtensionConfigForm,
     t,
