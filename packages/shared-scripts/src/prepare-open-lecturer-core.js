@@ -21,8 +21,8 @@ const os = require('os');
 const path = require('path');
 const { verifyBundledOpenLecturerCoreResources } = require('./verify-bundled-open-lecturer-core-resources');
 
-const GITHUB_OWNER = 'iOfficeAI';
-const GITHUB_REPO = 'OpenLecturerCore';
+const GITHUB_OWNER = 'iwanconysetiadi';
+const GITHUB_REPO = 'open-lecturer-core';
 
 const ACTIONS_ARTIFACT_TARGETS = {
   'darwin-arm64': {
