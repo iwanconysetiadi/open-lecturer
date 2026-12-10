@@ -48,7 +48,7 @@ const skillPaths = await invokeBridge(page, 'fs.getSkillPaths');
 - `~/.claude/skills` — Claude Code CLI
 - `~/.gemini/skills` — Gemini CLI
 - `~/.copilot/skills` — Copilot CLI
-- `/usr/local/share/aion-skills` — 系统级共享路径
+- `/usr/local/share/open-lecturer-skills` — 系统级共享路径
 - **自定义路径**: 通过 `fs.addCustomExternalPath` 动态添加
 
 ---

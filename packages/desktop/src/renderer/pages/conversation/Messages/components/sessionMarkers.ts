@@ -36,12 +36,6 @@ function extractBlock(
   startMarker: string,
   endMarker: string
 ): { body: string[]; text: string } | null {
-  // Read older stored messages while emitting only current product markers.
-  if (!content.includes(startMarker)) {
-    const legacyStart = startMarker.replace('OPEN_LECTURER_', 'AION_');
-    const legacyEnd = endMarker.replace('OPEN_LECTURER_', 'AION_');
-    if (content.includes(legacyStart)) return extractBlock(content, legacyStart, legacyEnd);
-  }
   const startIndex = content.indexOf(startMarker);
   if (startIndex === -1) return null;
   const endIndex = content.indexOf(endMarker, startIndex + startMarker.length);

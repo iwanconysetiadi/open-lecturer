@@ -71,7 +71,7 @@ const makeGitHubReleaseResponse = () => [
     tag_name: 'v1.9.22',
     name: 'v1.9.22',
     body: 'release notes',
-    html_url: 'https://github.com/iOfficeAI/AionUi/releases/tag/v1.9.22',
+    html_url: 'https://github.com/iwanconysetiadi/open-lecturer/releases/tag/v1.9.22',
     published_at: '2026-04-29T00:00:00Z',
     prerelease: false,
     draft: false,
@@ -79,20 +79,21 @@ const makeGitHubReleaseResponse = () => [
       {
         name: 'Open Lecturer-1.9.22-mac-arm64.dmg',
         browser_download_url:
-          'https://github.com/iOfficeAI/AionUi/releases/download/v1.9.22/AionUi-1.9.22-mac-arm64.dmg',
+          'https://github.com/iwanconysetiadi/open-lecturer/releases/download/v1.9.22/Open Lecturer-1.9.22-mac-arm64.dmg',
         size: 123,
         content_type: 'application/x-apple-diskimage',
       },
       {
         name: 'Open Lecturer-1.9.22-win-x64.exe',
-        browser_download_url: 'https://github.com/iOfficeAI/AionUi/releases/download/v1.9.22/AionUi-1.9.22-win-x64.exe',
+        browser_download_url:
+          'https://github.com/iwanconysetiadi/open-lecturer/releases/download/v1.9.22/Open Lecturer-1.9.22-win-x64.exe',
         size: 456,
         content_type: 'application/vnd.microsoft.portable-executable',
       },
       {
         name: 'Open Lecturer-1.9.22-linux-amd64.deb',
         browser_download_url:
-          'https://github.com/iOfficeAI/AionUi/releases/download/v1.9.22/AionUi-1.9.22-linux-amd64.deb',
+          'https://github.com/iwanconysetiadi/open-lecturer/releases/download/v1.9.22/Open Lecturer-1.9.22-linux-amd64.deb',
         size: 789,
       },
     ],
@@ -173,7 +174,7 @@ describe('updateBridge CDN URL rewriting', () => {
 
     try {
       const handler = await getCheckHandler();
-      const result = await handler({ repo: 'iOfficeAI/Open Lecturer' });
+      const result = await handler({ repo: 'iwanconysetiadi/open-lecturer' });
 
       expect(result.success).toBe(true);
       expect(result.data?.currentVersion).toBe('1.0.0');
@@ -184,7 +185,7 @@ describe('updateBridge CDN URL rewriting', () => {
       expect(macAsset).toBeDefined();
       expect(macAsset?.url).toBe('https://static.openlecturer.com/releases/1.9.22/Open Lecturer-1.9.22-mac-arm64.dmg');
       expect(macAsset?.fallbackUrl).toBe(
-        'https://github.com/iOfficeAI/AionUi/releases/download/v1.9.22/AionUi-1.9.22-mac-arm64.dmg'
+        'https://github.com/iwanconysetiadi/open-lecturer/releases/download/v1.9.22/Open Lecturer-1.9.22-mac-arm64.dmg'
       );
 
       const linuxAsset = assets.find((a: { name: string }) => a.name === 'Open Lecturer-1.9.22-linux-amd64.deb');
@@ -202,7 +203,7 @@ describe('updateBridge CDN URL rewriting', () => {
 
     try {
       const handler = await getCheckHandler();
-      const result = await handler({ repo: 'iOfficeAI/Open Lecturer' });
+      const result = await handler({ repo: 'iwanconysetiadi/open-lecturer' });
       const asset = result.data?.latest?.assets?.[0];
       expect(asset?.url).toMatch(/^https:\/\/static\.openlecturer\.com\/releases\/1\.9\.22\//);
       expect(asset?.url).not.toMatch(/\/v1\.9\.22\//);

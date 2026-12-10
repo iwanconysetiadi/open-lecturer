@@ -62,7 +62,7 @@ describe('buildAssistantEditorBackends', () => {
         backend: undefined,
         agent_type: 'open-lecturer',
         name: 'Open Lecturer Agent',
-        name_i18n: { 'zh-CN': 'Aion 命令行' },
+        name_i18n: { 'zh-CN': 'Lecturer 命令行' },
         status: 'online',
       }),
     ];
@@ -70,7 +70,7 @@ describe('buildAssistantEditorBackends', () => {
     expect(buildAssistantEditorBackends(agents, 'zh-CN')).toEqual([
       {
         id: 'agent-lecturer',
-        name: 'Aion 命令行',
+        name: 'Lecturer 命令行',
         runtimeKey: 'open-lecturer',
         modelOptions: [],
       },

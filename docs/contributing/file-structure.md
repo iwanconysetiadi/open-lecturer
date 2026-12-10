@@ -73,7 +73,7 @@ This project straddles two ecosystems. Each follows its own convention:
 >
 > **YES** → PascalCase. **NO** → lowercase.
 >
-> **Exception**: Platform directories under `renderer/pages/conversation/platforms/` (`acp/`, `aionrs/`, `gemini/`, `legacy/`) always use lowercase, even inside the renderer. They are named after the protocol the conversation speaks, not after a component.
+> **Exception**: Platform directories under `renderer/pages/conversation/platforms/` (`acp/`, `lecturer/`, `gemini/`, `legacy/`) always use lowercase, even inside the renderer. They are named after the protocol the conversation speaks, not after a component.
 
 ### Renderer examples
 
@@ -322,6 +322,6 @@ Inside a page module (e.g., `pages/conversation/`), three types of subdirectorie
 | ----------------------------------------------- | ---------- | --------------------------------------------- |
 | **Categorical** (standard role)                 | lowercase  | `components/`, `hooks/`, `context/`, `utils/` |
 | **Feature module** (business feature)           | PascalCase | `GroupedHistory/`, `Workspace/`, `Preview/`   |
-| **Platform directory** (conversation protocols) | lowercase  | `acp/`, `aionrs/`, `gemini/`, `legacy/`       |
+| **Platform directory** (conversation protocols) | lowercase  | `acp/`, `lecturer/`, `gemini/`, `legacy/`       |
 
 Platform directories are an exception to PascalCase. They are named after the protocol a conversation speaks, not after a component, and live under `packages/desktop/src/renderer/pages/conversation/platforms/`.

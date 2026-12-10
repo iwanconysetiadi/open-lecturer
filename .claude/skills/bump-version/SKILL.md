@@ -48,7 +48,7 @@ Display: "Bumping Open Lecturer: {current} → {target}"
 **Skip entirely if `--skip-core` is set.**
 
 ```bash
-gh release view --repo iOfficeAI/OpenLecturerCore --json tagName,body
+gh release view --repo iwanconysetiadi/open-lecturer-core --json tagName,body
 ```
 
 - If `--core <version>` provided → use that tag instead of latest
@@ -60,7 +60,7 @@ gh release view --repo iOfficeAI/OpenLecturerCore --json tagName,body
 **Skip if `--skip-core`.**
 
 ```bash
-gh release view <tag> --repo iOfficeAI/OpenLecturerCore --json assets --jq '.assets[].name'
+gh release view <tag> --repo iwanconysetiadi/open-lecturer-core --json assets --jq '.assets[].name'
 ```
 
 Verify all 7 expected assets exist:
@@ -119,7 +119,7 @@ Prepend the new entry in this format:
 ```markdown
 # Changelog
 
-## [{target}](https://github.com/iOfficeAI/AionUi/compare/v{previous}...v{target}) ({date YYYY-MM-DD})
+## [{target}](https://github.com/iwanconysetiadi/open-lecturer/compare/v{previous}...v{target}) ({date YYYY-MM-DD})
 
 ### Desktop
 
@@ -131,7 +131,7 @@ Prepend the new entry in this format:
 
 - **thinking:** add streaming indicator (#3015)
 
-### Core ([{core tag}](https://github.com/iOfficeAI/AionCore/releases/tag/{core tag}))
+### Core ([{core tag}](https://github.com/iwanconysetiadi/open-lecturer-core/releases/tag/{core tag}))
 
 #### Bug Fixes
 

@@ -113,7 +113,8 @@ describe('updateBridge manual download dedupe', () => {
     const handler = await getDownloadHandler();
     const request = {
       url: 'https://static.openlecturer.com/releases/2.2.0/Open Lecturer-2.2.0-mac-arm64.dmg',
-      fallbackUrl: 'https://github.com/iOfficeAI/AionUi/releases/download/v2.2.0/AionUi-2.2.0-mac-arm64.dmg',
+      fallbackUrl:
+        'https://github.com/example-org/open-lecturer/releases/download/v2.2.0/OpenLecturer-2.2.0-mac-arm64.dmg',
       file_name: 'Open Lecturer-2.2.0-mac-arm64.dmg',
     };
 
@@ -150,7 +151,8 @@ describe('updateBridge manual download dedupe', () => {
     const handler = await getDownloadHandler();
     const request = {
       url: 'https://static.openlecturer.com/releases/2.2.0/Open Lecturer-2.2.0-mac-arm64.dmg',
-      fallbackUrl: 'https://github.com/iOfficeAI/AionUi/releases/download/v2.2.0/AionUi-2.2.0-mac-arm64.dmg',
+      fallbackUrl:
+        'https://github.com/example-org/open-lecturer/releases/download/v2.2.0/OpenLecturer-2.2.0-mac-arm64.dmg',
       file_name: 'Open Lecturer-2.2.0-mac-arm64.dmg',
     };
 
@@ -194,7 +196,8 @@ describe('updateBridge manual download dedupe', () => {
     const { download, cancel, ipcBridge } = await getDownloadHandlers();
     const request = {
       url: 'https://static.openlecturer.com/releases/2.2.0/Open Lecturer-2.2.0-mac-arm64.dmg',
-      fallbackUrl: 'https://github.com/iOfficeAI/AionUi/releases/download/v2.2.0/AionUi-2.2.0-mac-arm64.dmg',
+      fallbackUrl:
+        'https://github.com/example-org/open-lecturer/releases/download/v2.2.0/OpenLecturer-2.2.0-mac-arm64.dmg',
       file_name: 'Open Lecturer-2.2.0-mac-arm64.dmg',
     };
 

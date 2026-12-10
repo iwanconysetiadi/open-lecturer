@@ -8,7 +8,6 @@ import { appendPromptToDraft } from '@/renderer/hooks/chat/useSendBoxDraft';
 import { uploadFileRef } from '@/common/types/chatFile';
 import lecturerIcon from '@renderer/assets/logos/brand/app.png';
 import { useInputFocusRing } from '@/renderer/hooks/chat/useInputFocusRing';
-import { openExternalUrl } from '@/renderer/utils/platform';
 import AssistantSelectionArea from './components/AssistantSelectionArea';
 import GuidComposer from './components/GuidComposer';
 import QuickActionButtons from './components/QuickActionButtons';
@@ -51,15 +50,6 @@ const GuidPage: React.FC = () => {
   const { agentSelection, input: guidInput, selectedAssistantPrompts } = composer;
   const localeKey = composer.localeKey;
   const selectedAssistantId = agentSelection.selectedAssistantId;
-
-  // Open external link
-  const openLink = useCallback(async (url: string) => {
-    try {
-      await openExternalUrl(url);
-    } catch (error) {
-      console.error('Failed to open external link:', error);
-    }
-  }, []);
 
   const handleSelectAssistant = useCallback(
     (assistantId: string) => {
@@ -206,11 +196,7 @@ const GuidPage: React.FC = () => {
           ) : null}
         </div>
 
-        <QuickActionButtons
-          onOpenLink={openLink}
-          inactiveBorderColor={inactiveBorderColor}
-          activeShadow={activeShadow}
-        />
+        <QuickActionButtons inactiveBorderColor={inactiveBorderColor} activeShadow={activeShadow} />
       </div>
     </ConfigProvider>
   );

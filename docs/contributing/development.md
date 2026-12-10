@@ -14,8 +14,8 @@ On Windows, install the Rust MSVC toolchain. If Rust compilation fails because n
 
 Open Lecturer development uses two repositories:
 
-- **Open Lecturer Core** (`https://github.com/iOfficeAI/AionCore.git`) builds the local backend binary: `open-lecturer-core` on macOS/Linux and `open-lecturer-core.exe` on Windows.
-- **Open Lecturer** (`https://github.com/iOfficeAI/AionUi.git`) starts the Electron desktop app and launches the backend binary automatically.
+- **Open Lecturer Core** (`https://github.com/iwanconysetiadi/open-lecturer-core.git`) builds the local backend binary: `open-lecturer-core` on macOS/Linux and `open-lecturer-core.exe` on Windows.
+- **Open Lecturer** (`https://github.com/iwanconysetiadi/open-lecturer.git`) starts the Electron desktop app and launches the backend binary automatically.
 
 Keep the repositories side by side when possible:
 
@@ -32,8 +32,8 @@ The desktop development server resolves the backend from the `PATH` inherited by
 ### 1. Clone Both Repositories
 
 ```bash
-git clone https://github.com/iOfficeAI/AionCore.git
-git clone https://github.com/iOfficeAI/AionUi.git
+git clone https://github.com/iwanconysetiadi/open-lecturer-core.git
+git clone https://github.com/iwanconysetiadi/open-lecturer.git
 ```
 
 Use the `main` branch for both repositories unless a maintainer asks you to test another branch.

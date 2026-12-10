@@ -1,12 +1,13 @@
 /**
  * prepareHubResources.js
  *
- * Downloads the AionHub index.json and all extension zip packages
+ * Downloads the hub index.json and all extension zip packages
  * into resources/hub/ so they are bundled with the app as local fallback.
  *
  * Called during the build pipeline before electron-builder runs.
  *
  * Environment variables:
+ *   OPEN_LECTURER_HUB_REPO   - GitHub 'owner/repo' hosting the hub index (required; skipped when unset)
  *   OPEN_LECTURER_HUB_TAG    - Git tag to fetch from (default: 'dist-latest')
  *   OPEN_LECTURER_HUB_SKIP   - Set to '1' to skip hub resource preparation
  */
@@ -19,10 +20,11 @@ const PROJECT_ROOT = path.resolve(__dirname, '..');
 const HUB_DIR = path.join(PROJECT_ROOT, 'resources', 'hub');
 
 const DEFAULT_TAG = 'dist-latest';
-const BASE_URLS = [
-  `https://raw.githubusercontent.com/iOfficeAI/AionHub/${process.env.OPEN_LECTURER_HUB_TAG || DEFAULT_TAG}/`,
-  `https://cdn.jsdelivr.net/gh/iOfficeAI/AionHub@${process.env.OPEN_LECTURER_HUB_TAG || DEFAULT_TAG}/`,
-];
+const HUB_REPO = process.env.OPEN_LECTURER_HUB_REPO || '';
+const HUB_TAG = process.env.OPEN_LECTURER_HUB_TAG || DEFAULT_TAG;
+const BASE_URLS = HUB_REPO
+  ? [`https://raw.githubusercontent.com/${HUB_REPO}/${HUB_TAG}/`, `https://cdn.jsdelivr.net/gh/${HUB_REPO}@${HUB_TAG}/`]
+  : [];
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -94,6 +96,10 @@ function downloadUrl(url, destPath) {
 // ---------------------------------------------------------------------------
 
 async function prepareHubResources() {
+  if (!HUB_REPO) {
+    console.log('[hub] Skipping hub resource preparation (OPEN_LECTURER_HUB_REPO is not set)');
+    return { skipped: true };
+  }
   if (process.env.OPEN_LECTURER_HUB_SKIP === '1') {
     console.log('[hub] Skipping hub resource preparation (OPEN_LECTURER_HUB_SKIP=1)');
     return { skipped: true };

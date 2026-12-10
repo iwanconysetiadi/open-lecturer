@@ -857,9 +857,9 @@ try {
     const winUnpackedDir = path.join(outDir, 'win-unpacked');
     let cleaned = tryRemoveDir(winUnpackedDir);
     if (!cleaned) {
-      const aionRunning = isProcessRunningWindows('Open Lecturer.exe');
+      const appRunning = isProcessRunningWindows('Open Lecturer.exe');
       const electronRunning = isProcessRunningWindows('electron.exe');
-      if (aionRunning || electronRunning) {
+      if (appRunning || electronRunning) {
         console.log('⚠️  Detected running Open Lecturer/Electron process. Attempting to close...');
         killWindowsProcesses(['Open Lecturer.exe', 'electron.exe']);
         cleaned = tryRemoveDir(winUnpackedDir);

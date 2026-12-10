@@ -74,8 +74,7 @@ export const parseFileMarker = (content: string, canParseFileMarker: boolean): P
   const lines = content.split(/\r?\n/);
   let markerLineIndex = -1;
   for (let index = lines.length - 1; index >= 0; index -= 1) {
-    // Existing message history retains the pre-rename attachment marker.
-    if ([OPEN_LECTURER_FILES_MARKER, '[[AION_FILES]]'].includes(lines[index].trim())) {
+    if (lines[index].trim() === OPEN_LECTURER_FILES_MARKER) {
       markerLineIndex = index;
       break;
     }

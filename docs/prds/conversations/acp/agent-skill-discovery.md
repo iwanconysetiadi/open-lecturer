@@ -42,7 +42,7 @@ ACP 支持通过 `_meta` 字段和自定义扩展方法做 vendor 扩展，也�
 - `/Users/zhoukai/Documents/github/open-lecturer-core/crates/open-lecturer-conversation/src/service.rs`
   - Lines 3210-3233：ACP agent 从 `agent_metadata` 查询 native skill dirs。
 - `/Users/zhoukai/Documents/github/open-lecturer-core/crates/open-lecturer-common/src/enums.rs`
-  - Lines 68-93：注释明确说明 ACP vendors 的 skill dirs 由 `agent_metadata` 管理；非 ACP 的 `Aionrs` 使用 `.aionrs/skills`。
+  - Lines 68-93：注释明确说明 ACP vendors 的 skill dirs 由 `agent_metadata` 管理；非 ACP 的 `Lecturer` 使用 `.lecturer/skills`。
 
 ### 会话创建时链接
 

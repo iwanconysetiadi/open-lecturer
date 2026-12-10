@@ -111,14 +111,15 @@ describe('UpdateNotificationCard', () => {
           version: '2.1.14',
           name: 'v2.1.14',
           body: 'notes',
-          htmlUrl: 'https://github.com/iOfficeAI/AionUi/releases/tag/v2.1.14',
+          htmlUrl: 'https://github.com/example-org/open-lecturer/releases/tag/v2.1.14',
           prerelease: false,
           draft: false,
           assets: [],
           recommendedAsset: {
             name: 'Open Lecturer-2.1.14-mac-arm64.dmg',
             url: 'https://static.openlecturer.com/releases/2.1.14/Open Lecturer-2.1.14-mac-arm64.dmg',
-            fallbackUrl: 'https://github.com/iOfficeAI/AionUi/releases/download/v2.1.14/AionUi-2.1.14-mac-arm64.dmg',
+            fallbackUrl:
+              'https://github.com/example-org/open-lecturer/releases/download/v2.1.14/OpenLecturer-2.1.14-mac-arm64.dmg',
             size: 123,
           },
         },

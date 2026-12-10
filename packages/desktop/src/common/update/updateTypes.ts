@@ -35,7 +35,7 @@ export interface UpdateCheckResult {
 
 export interface UpdateCheckRequest {
   includePrerelease?: boolean;
-  /** Defaults to iOfficeAI/Open Lecturer when omitted */
+  /** Defaults to iwanconysetiadi/open-lecturer when omitted */
   repo?: string;
 }
 

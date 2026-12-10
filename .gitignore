@@ -37,7 +37,7 @@ node_modules/
 node_modules
 jspm_packages/
 
-# Vendored backend: `core/` is its own git repository (AionCore fork, branch
+# Vendored backend: `core/` is its own git repository (branch
 # `open-lecturer-core`). Track it in that repo, not as an embedded gitlink here.
 /core/
 
@@ -225,7 +225,6 @@ dist-server/
 # machine (e.g. ~/.open-lecturer-dev/builtin-skills/...), so committing them gives
 # everyone else broken links. The repo's own skills live in real directories
 # next to them (.claude/skills/architecture/, /testing/, ...) and stay tracked.
-.aionrs/skills/
 .claude/skills/open-lecturer-config
 .claude/skills/antigravity-cli-issue-triage
 .claude/skills/cron

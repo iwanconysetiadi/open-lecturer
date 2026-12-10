@@ -16,14 +16,14 @@ describe('assistantSelectUtils', () => {
     const bareAssistant = makeAssistant({
       id: 'bare-lecturer',
       name: 'Open Lecturer Agent',
-      name_i18n: { 'zh-CN': 'Aion 命令行' },
+      name_i18n: { 'zh-CN': 'Lecturer 命令行' },
       source: 'generated',
       preset_agent_type: 'open-lecturer',
     });
 
     const option = assistantToOption(bareAssistant, 'zh-CN');
 
-    expect(option.name).toBe('Aion 命令行');
+    expect(option.name).toBe('Lecturer 命令行');
   });
 
   it('preserves backend-provided team availability for selectable assistants', () => {

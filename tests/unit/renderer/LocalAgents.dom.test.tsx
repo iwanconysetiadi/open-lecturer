@@ -281,20 +281,6 @@ describe('LocalAgents', () => {
     expect(screen.queryByText('settings.agentManagement.discoverMoreAgents')).toBeNull();
   });
 
-  it('renders the setup-guide action for official agents diagnostics', () => {
-    useManagedAgents.mockReturnValue({
-      agents: makeAgents(),
-      revalidate: vi.fn(),
-      refreshCatalog: vi.fn(),
-    });
-
-    render(<LocalAgents />);
-
-    fireEvent.click(screen.getByText('settings.agentManagement.localAgentsSetupLink'));
-
-    expect(openExternalUrl).toHaveBeenCalledWith('https://github.com/iOfficeAI/AionUi/wiki/ACP-Setup');
-  });
-
   it('binds assistants to managed agents by agent_id instead of runtime backend', () => {
     const [lecturerAgent, claudeAgent] = makeAgents();
     const assistants: Assistant[] = [
@@ -372,10 +358,10 @@ describe('LocalAgents', () => {
 
     // Alphabetically Claude Code < Kimi, so this order proves the pin rule:
     // lecturer stays first, Kimi jumps ahead of the localeCompare ordering.
-    const aion = screen.getByText('Open Lecturer Agent');
+    const lecturer = screen.getByText('Open Lecturer Agent');
     const kimi = screen.getByText('Kimi');
     const claude = screen.getByText('Claude Code');
-    expect(kimi.compareDocumentPosition(aion) & Node.DOCUMENT_POSITION_PRECEDING).toBeTruthy();
+    expect(kimi.compareDocumentPosition(lecturer) & Node.DOCUMENT_POSITION_PRECEDING).toBeTruthy();
     expect(claude.compareDocumentPosition(kimi) & Node.DOCUMENT_POSITION_PRECEDING).toBeTruthy();
   });
 

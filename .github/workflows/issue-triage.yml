@@ -70,9 +70,6 @@ jobs:
                   '1. Comment below with your fix approach (a brief plan is enough)',
                   '2. If it looks good, @IceyLiu will assign it to you',
                   '3. Submit your PR referencing this issue (`Fixes #' + issue_number + '`)',
-                  '',
-                  '📋 Full rules: https://x.com/Open Lecturer/status/2079493379914961069',
-                  '🙋 Claim your reward: https://github.com/iOfficeAI/AionUi/discussions/3640',
                 ].join('\n'),
               });
               core.info('Claim invitation posted.');

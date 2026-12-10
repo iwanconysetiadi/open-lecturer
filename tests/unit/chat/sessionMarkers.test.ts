@@ -11,12 +11,6 @@ import {
 } from '@/renderer/pages/conversation/Messages/components/sessionMarkers';
 
 describe('parseSessionsBlock', () => {
-  it('reads session references stored before the product rename', () => {
-    const content = 'Ask them\n\n[[AION_SESSIONS]]\nMethods\tconv_1\tworkspace: same\n[[/AION_SESSIONS]]';
-    expect(parseSessionsBlock(content)).toEqual({
-      text: 'Ask them',
-      sessions: [{ name: 'Methods', id: 'conv_1', workspace: 'same' }],
-    });
   });
   it('strips the block from the visible text and returns the chips', () => {
     const content = [

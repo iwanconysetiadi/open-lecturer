@@ -1,7 +1,7 @@
 appId: com.openlecturer.app
 productName: Open Lecturer
 executableName: OpenLecturer
-copyright: Copyright © 2024 AionUi
+copyright: Copyright © 2026 Open Lecturer
 
 protocols:
   - name: Open Lecturer Protocol
@@ -224,7 +224,7 @@ electronDownload:
 
 publish:
   provider: github
-  owner: iOfficeAI
-  repo: Open Lecturer
+  owner: iwanconysetiadi
+  repo: open-lecturer
   publishAutoUpdate: true
   releaseType: release

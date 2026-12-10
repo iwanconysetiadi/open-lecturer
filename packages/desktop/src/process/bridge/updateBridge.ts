@@ -60,7 +60,7 @@ interface AutoUpdateCheckParams {
   includePrerelease?: boolean;
 }
 
-const DEFAULT_REPO = 'iOfficeAI/Open Lecturer';
+const DEFAULT_REPO = 'iwanconysetiadi/open-lecturer';
 const DEFAULT_USER_AGENT = 'Open Lecturer';
 const ALLOWED_ASSET_EXTS = new Set(['.exe', '.msi', '.dmg', '.zip', '.deb', '.rpm']);
 const CDN_HOST = 'static.openlecturer.com';

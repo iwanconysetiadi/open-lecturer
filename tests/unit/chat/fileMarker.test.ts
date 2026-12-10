@@ -9,11 +9,6 @@ import { parseFileMarker, resolveMessageFilePath } from '@/renderer/pages/conver
 const FILES = '[[OPEN_LECTURER_FILES]]';
 
 describe('parseFileMarker', () => {
-  it('reads attachment paths stored before the product rename', () => {
-    expect(parseFileMarker('Review this\n\n[[AION_FILES]]\n/papers/methods.pdf', true)).toEqual({
-      text: 'Review this',
-      files: ['/papers/methods.pdf'],
-    });
   });
   it('is a no-op when the message cannot carry attachments', () => {
     const content = `hi\n\n${FILES}\n/abs/a.rs`;
