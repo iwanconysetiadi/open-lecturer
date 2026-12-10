@@ -157,6 +157,8 @@
       "outputExamples": "输出示例：{{outputs}}",
       "outputHint": "Nora 会先与您深入明确需求，包括文档、格式和模板，并沿用已有选择。",
       "outputBrief": "先进行深入的需求访谈，每轮提出三到五个相关问题。将 {{outputs}} 作为交付物示例，而非固定格式。沿用已提供的信息，澄清尚不明确的目的和读者、文档和必需章节、格式、模板文件或指定标准、语言和篇幅、资料和数据、引用、限制及验收检查。追问含糊的回答。没有模板时提供标准结构，并核实导出工具。用户要求按默认值继续时说明假设。制作前记录约定需求并传给各专家；保留必要的人工批准，不编造证据。",
+      "stepsBrief": "建议的专家、顺序和技能（请按实际团队成员调整）：{{steps}}。",
+      "approvalBrief": "在标有 {{marker}} 的步骤之前，请先请用户批准上一步的成果，将该步骤的任务创建为无负责人状态，获批后再指派负责人。",
       "tab": "?????",
       "description": "Choose an academic activity, then select a stage to explore the suggested assistant and skills. No command is required.",
       "planningOnly": "Planning guide, not execution status. Use only the stages and outputs needed for your request. Review, teaching, and analysis paths may branch by task.",

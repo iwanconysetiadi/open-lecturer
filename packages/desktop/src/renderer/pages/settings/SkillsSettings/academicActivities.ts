@@ -8,11 +8,36 @@ import type { TFunction } from 'i18next';
 
 export type AcademicActivityCategory = 'research' | 'teaching' | 'analysis' | 'writing' | 'others';
 
+/** Marker placed before a step that needs the user's approval before it starts. */
+export const APPROVAL_STEP_MARKER = '[approval first]';
+
+/**
+ * Describe the suggested specialists, order and skills for the leader. Nora is
+ * the lead, so the list starts at the first specialist. Assistant IDs are used
+ * because they are locale-independent and match the catalog IDs the leader sees.
+ */
+function buildStepsBrief(activity: AcademicActivity, t: TFunction): string {
+  const specialists = activity.steps.slice(1);
+  if (specialists.length === 0) return '';
+  const steps = specialists
+    .map((step) => {
+      const skills = step.skills.length > 0 ? ` (${step.skills.join(', ')})` : '';
+      return `${step.approvalBefore ? `${APPROVAL_STEP_MARKER} ` : ''}${step.assistantId}${skills}`;
+    })
+    .join(' \u2192 ');
+  const parts = [t('settings.skillsHub.activityMap.stepsBrief', { steps })];
+  if (specialists.some((step) => step.approvalBefore)) {
+    parts.push(t('settings.skillsHub.activityMap.approvalBrief', { marker: APPROVAL_STEP_MARKER }));
+  }
+  return parts.join(' ');
+}
+
 /** Prepare the same output discovery brief for Quick Start and academic rooms. */
 export function buildActivityBrief(activity: AcademicActivity, t: TFunction, brief = ''): string {
   return [
     t(`settings.skillsHub.activityMap.activities.${activity.id}`),
     t('settings.skillsHub.activityMap.outputBrief', { outputs: activity.outputs.join(', ') }),
+    buildStepsBrief(activity, t),
     brief.trim(),
   ]
     .filter(Boolean)
@@ -107,7 +132,7 @@ export const academicActivities: AcademicActivity[] = [
       { assistantId: 'open-lecturer-assistant', skills: [] },
       { assistantId: 'planning-with-files', skills: ['research-framing', 'work-package-design'] },
       { assistantId: 'research-methodology', skills: ['methodology-design', 'research-gap-analysis'] },
-      { assistantId: 'academic-paper', skills: ['academic-writing', 'section-structure'] },
+      { assistantId: 'academic-paper', skills: ['academic-writing', 'section-structure'], approvalBefore: true },
     ],
     outputs: ['proposal.md', 'budget.md'],
   },
@@ -139,7 +164,7 @@ export const academicActivities: AcademicActivity[] = [
     steps: [
       { assistantId: 'open-lecturer-assistant', skills: [] },
       { assistantId: 'learning-design', skills: ['learning-objectives', 'lesson-outline'] },
-      { assistantId: 'word-creator', skills: ['lecture-notes-writing', 'chapter-outline'] },
+      { assistantId: 'word-creator', skills: ['lecture-notes-writing', 'chapter-outline'], approvalBefore: true },
       { assistantId: 'word-form-creator', skills: ['assessment-blueprint', 'question-design'] },
     ],
     outputs: ['course-outcomes.md', 'rps.md'],
@@ -233,7 +258,7 @@ export const academicActivities: AcademicActivity[] = [
     category: 'analysis',
     steps: [
       { assistantId: 'open-lecturer-assistant', skills: [] },
-      { assistantId: 'excel-creator', skills: ['data-inspection', 'data-validation'] },
+      { assistantId: 'excel-creator', skills: ['data-inspection', 'data-validation'], approvalBefore: true },
       { assistantId: 'statistical-analysis', skills: ['statistical-analysis', 'analysis-plan'] },
     ],
     outputs: ['cleaned-data.csv', 'cleaning-log.md'],
@@ -318,7 +343,7 @@ export const academicActivities: AcademicActivity[] = [
     category: 'writing',
     steps: [
       { assistantId: 'open-lecturer-assistant', skills: [] },
-      { assistantId: 'academic-paper', skills: ['academic-writing', 'section-structure'] },
+      { assistantId: 'academic-paper', skills: ['academic-writing', 'section-structure'], approvalBefore: true },
       { assistantId: 'zotero-references', skills: ['reference-management', 'literature-mapping'] },
       { assistantId: 'latex-author', skills: ['document-export', 'reference-management'] },
     ],
@@ -329,7 +354,7 @@ export const academicActivities: AcademicActivity[] = [
     category: 'writing',
     steps: [
       { assistantId: 'open-lecturer-assistant', skills: [] },
-      { assistantId: 'academic-paper', skills: ['academic-writing', 'section-structure'] },
+      { assistantId: 'academic-paper', skills: ['academic-writing', 'section-structure'], approvalBefore: true },
       { assistantId: 'reviewer-response', skills: ['revision', 'scientific-review'] },
       { assistantId: 'zotero-references', skills: ['reference-management', 'literature-mapping'] },
     ],
@@ -340,7 +365,7 @@ export const academicActivities: AcademicActivity[] = [
     category: 'writing',
     steps: [
       { assistantId: 'open-lecturer-assistant', skills: [] },
-      { assistantId: 'academic-paper', skills: ['academic-writing', 'section-structure'] },
+      { assistantId: 'academic-paper', skills: ['academic-writing', 'section-structure'], approvalBefore: true },
       { assistantId: 'zotero-references', skills: ['reference-management', 'literature-mapping'] },
       { assistantId: 'latex-author', skills: ['document-export', 'reference-management'] },
     ],
@@ -363,7 +388,7 @@ export const academicActivities: AcademicActivity[] = [
     steps: [
       { assistantId: 'open-lecturer-assistant', skills: [] },
       { assistantId: 'planning-with-files', skills: ['research-framing', 'work-package-design'] },
-      { assistantId: 'academic-paper', skills: ['academic-writing', 'section-structure'] },
+      { assistantId: 'academic-paper', skills: ['academic-writing', 'section-structure'], approvalBefore: true },
       { assistantId: 'research-methodology', skills: ['methodology-design', 'research-gap-analysis'] },
     ],
     outputs: ['proposal.docx', 'budget.xlsx'],
@@ -396,7 +421,7 @@ export const academicActivities: AcademicActivity[] = [
     steps: [
       { assistantId: 'open-lecturer-assistant', skills: [] },
       { assistantId: 'reviewer-response', skills: ['revision', 'scientific-review'] },
-      { assistantId: 'academic-paper', skills: ['academic-writing', 'section-structure'] },
+      { assistantId: 'academic-paper', skills: ['academic-writing', 'section-structure'], approvalBefore: true },
       { assistantId: 'research-methodology', skills: ['methodology-design', 'research-gap-analysis'] },
     ],
     outputs: ['response-letter.md', 'revision-plan.md'],

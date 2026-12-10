@@ -165,6 +165,8 @@
       "outputExamples": "Приклади результатів: {{outputs}}",
       "outputHint": "Спочатку Nora докладно уточнить завдання, включно з документами, форматом і шаблоном. Наявні рішення зберігаються.",
       "outputBrief": "Почни з докладного обговорення завдання, ставлячи по три–п’ять доречних запитань за раз. {{outputs}} — приклади результатів, а не фіксовані формати. Використовуй надані відомості; уточни незрозумілі мету/аудиторію, документи/розділи, формат, файл шаблону або стандарт, мову/обсяг, джерела/дані, цитування, обмеження й критерії приймання. Уточнюй нечіткі відповіді. За відсутності шаблону запропонуй стандартну структуру та перевір засоби експорту. Якщо просять продовжити з типовими значеннями, зазнач припущення. До створення результатів запиши погоджене завдання та передай фахівцям; збережи обов’язкові погодження з людиною й не вигадуй доказів.",
+      "stepsBrief": "Suggested specialists, order and skills (adapt to the actual roster): {{steps}}.",
+      "approvalBrief": "Before a step marked {{marker}}, ask the user to approve the previous output, create that step's task without an owner, and assign it only after approval.",
       "tab": "????? ??????????",
       "description": "Choose an academic activity, then select a stage to explore the suggested assistant and skills. No command is required.",
       "planningOnly": "Planning guide, not execution status. Use only the stages and outputs needed for your request. Review, teaching, and analysis paths may branch by task.",

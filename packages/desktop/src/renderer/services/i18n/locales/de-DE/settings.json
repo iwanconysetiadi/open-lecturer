@@ -157,6 +157,8 @@
       "outputExamples": "Beispiele für Ergebnisse: {{outputs}}",
       "outputHint": "Nora klärt zuerst mit Ihnen die Anforderungen, einschließlich Dokumenten, Format und Vorlage. Vorhandene Entscheidungen werden übernommen.",
       "outputBrief": "Beginne mit einem vertiefenden Gespräch in kurzen Runden mit drei bis fünf relevanten Fragen. Nutze {{outputs}} als Beispiele, nicht als feste Formate. Verwende vorhandene Angaben. Kläre offene Fragen zu Zweck/Zielgruppe, Dokumenten/Abschnitten, Format, Vorlagendatei oder Standard, Sprache/Umfang, Quellen/Daten, Zitierstil, Grenzen und Abnahmekriterien. Frage bei unklaren Antworten nach. Ohne Vorlage biete eine Standardstruktur an und prüfe Exportwerkzeuge. Bei gewünschtem Vorgehen mit Standardwerten benenne Annahmen. Halte die vereinbarten Anforderungen fest und gib sie vor der Erstellung an Fachmitglieder weiter; wahre erforderliche menschliche Freigaben und erfinde keine Belege.",
+      "stepsBrief": "Suggested specialists, order and skills (adapt to the actual roster): {{steps}}.",
+      "approvalBrief": "Before a step marked {{marker}}, ask the user to approve the previous output, create that step's task without an owner, and assign it only after approval.",
       "tab": "Aktivit?ts?bersicht",
       "description": "Choose an academic activity, then select a stage to explore the suggested assistant and skills. No command is required.",
       "planningOnly": "Planning guide, not execution status. Use only the stages and outputs needed for your request. Review, teaching, and analysis paths may branch by task.",

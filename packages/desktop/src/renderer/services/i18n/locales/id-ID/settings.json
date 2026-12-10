@@ -38,6 +38,8 @@
       "outputExamples": "Contoh keluaran: {{outputs}}",
       "outputHint": "Nora menggali brief bersama Anda di awal, termasuk dokumen, format, dan template. Pilihan yang sudah jelas digunakan kembali.",
       "outputBrief": "Mulai dengan wawancara brief yang mendalam dalam putaran singkat berisi tiga sampai lima pertanyaan relevan. Gunakan {{outputs}} sebagai contoh keluaran, bukan format tetap. Gunakan informasi yang sudah diberikan. Gali tujuan/pembaca, dokumen/bagian wajib, format, file template atau standar yang dituju, bahasa/panjang, sumber/data, sitasi, batasan, dan kriteria selesai yang belum jelas. Tindak lanjuti jawaban yang kabur. Tawarkan struktur standar jika template belum ada dan periksa tool ekspor. Jika diminta lanjut dengan default, nyatakan asumsi. Catat brief yang disepakati dan teruskan kepada spesialis sebelum produksi; pertahankan persetujuan manusia yang diwajibkan dan jangan mengarang bukti.",
+      "stepsBrief": "Spesialis, urutan, dan skill yang disarankan (sesuaikan dengan roster sebenarnya): {{steps}}.",
+      "approvalBrief": "Sebelum langkah bertanda {{marker}}, minta persetujuan pengguna atas hasil sebelumnya, buat task langkah itu tanpa owner, dan tetapkan owner hanya setelah disetujui.",
       "tab": "Peta Aktivitas",
       "description": "Pilih aktivitas akademik, lalu pilih tahap untuk melihat assistant dan skill yang disarankan. Tidak perlu command.",
       "planningOnly": "Panduan perencanaan, bukan status eksekusi. Gunakan hanya tahap dan luaran yang diperlukan. Alur review, pengajaran, dan analisis dapat bercabang sesuai tugas.",

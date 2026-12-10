@@ -7,7 +7,11 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Assistant } from '@/common/types/agent/assistantTypes';
 import { createInstance } from 'i18next';
-import { academicActivities, buildActivityBrief } from '@/renderer/pages/settings/SkillsSettings/academicActivities';
+import {
+  academicActivities,
+  APPROVAL_STEP_MARKER,
+  buildActivityBrief,
+} from '@/renderer/pages/settings/SkillsSettings/academicActivities';
 import enSettings from '@/renderer/services/i18n/locales/en-US/settings.json';
 import idSettings from '@/renderer/services/i18n/locales/id-ID/settings.json';
 
@@ -56,6 +60,51 @@ describe('activity output discovery', () => {
     expect(brief).toContain('wawancara brief');
     expect(brief).toContain('literature-map.md, synthesis.md');
     expect(brief).not.toMatch(/\{\{outputs\}\}|undefined/);
+  });
+
+  it('lists the suggested specialists in order, without repeating the lead', async () => {
+    const i18n = createInstance();
+    await i18n.init({ lng: 'en-US', resources: { 'en-US': { translation: { settings: enSettings } } } });
+    const activity = academicActivities.find((item) => item.id === 'literatureReview')!;
+    const brief = buildActivityBrief(activity, i18n.t);
+    expect(brief).toContain(
+      'literature-review (literature-mapping, research-gap-analysis) → ' +
+        'research-reader (paper-reading, evidence-check) → ' +
+        'zotero-references (reference-management, literature-mapping)'
+    );
+    expect(brief).not.toContain('open-lecturer-assistant');
+    // No checkpoint is configured for this activity, so no approval wording is added.
+    expect(brief).not.toContain(APPROVAL_STEP_MARKER);
+    expect(brief).not.toContain('without an owner');
+  });
+
+  it('marks approval checkpoints and tells the lead to gate that step', async () => {
+    const i18n = createInstance();
+    await i18n.init({ lng: 'en-US', resources: { 'en-US': { translation: { settings: enSettings } } } });
+    const activity = academicActivities.find((item) => item.id === 'researchProposal')!;
+    const brief = buildActivityBrief(activity, i18n.t);
+    expect(brief).toContain(`${APPROVAL_STEP_MARKER} academic-paper (academic-writing, section-structure)`);
+    expect(brief).toContain(`Before a step marked ${APPROVAL_STEP_MARKER}`);
+    expect(brief).toContain('without an owner');
+    // Only the gated step carries the marker.
+    expect(brief.split(APPROVAL_STEP_MARKER).length - 1).toBe(2);
+  });
+
+  it('adds no step list for lead-only configuration activities', async () => {
+    const i18n = createInstance();
+    await i18n.init({ lng: 'en-US', resources: { 'en-US': { translation: { settings: enSettings } } } });
+    const activity = academicActivities.find((item) => item.id === 'configureOpenLecturer')!;
+    expect(buildActivityBrief(activity, i18n.t)).not.toContain('Suggested specialists');
+  });
+
+  it('localizes the step and approval wording', async () => {
+    const i18n = createInstance();
+    await i18n.init({ lng: 'id-ID', resources: { 'id-ID': { translation: { settings: idSettings } } } });
+    const activity = academicActivities.find((item) => item.id === 'writeManuscript')!;
+    const brief = buildActivityBrief(activity, i18n.t);
+    expect(brief).toContain('Spesialis, urutan, dan skill yang disarankan');
+    expect(brief).toContain('tanpa owner');
+    expect(brief).not.toMatch(/\{\{|undefined/);
   });
 });
 
