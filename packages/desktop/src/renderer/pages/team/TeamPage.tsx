@@ -556,9 +556,11 @@ const TeamPageContent: React.FC<TeamPageContentProps> = ({
   const leadAssistant = assistants.find((assistant) => assistant.role === 'leader');
   const teamRun = useTeamRunView(team.id);
 
-  // 进团队 warmup：以团队会话整体就绪为闸门（ensureSession resolve = 全员成功）。遮罩覆盖对话区。
-  // runtimeStatus 是各成员逐个的真实唤醒信号，用于遮罩头像的「唤醒中→点亮」及失败态定位。
-  // 仅在「唤醒进行中」禁用改成员；失败态（error/timeout）要放开，让用户能移除失败成员来自救。
+  // Team warmup gate: the team session status stream decides ready/failed, with the ensureSession promise as the
+  // fallback. Session Ready means the leader is attached; teammates stay dormant until their first delivery.
+  // runtimeStatus carries per-member detail for diagnostics and failure placement only. The overlay covers the
+  // chat area. Member edits are disabled only while warming; failure states stay open so the user can remove a
+  // failed member to recover.
   const isWarmingUp = warmupPhase === 'warming';
 
   const leaderConversationId = leadAssistant?.conversation_id ?? '';
