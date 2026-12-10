@@ -50,6 +50,8 @@ contextBridge.exposeInMainWorld('electronAPI', {
   logFeedbackEvent: (payload: { details?: unknown; level: 'info' | 'warn' | 'error'; message: string }) =>
     ipcRenderer.send('feedback:renderer-log', payload),
   recoverCorruptedDatabase: () => ipcRenderer.invoke('backend:recover-corrupted-database'),
+  // Tell the main process the application shell has rendered so it can drop the splash.
+  signalRendererReady: () => ipcRenderer.send('app:renderer-ready'),
 });
 
 // Synchronously fetch the open-lecturer-core port and expose it to the renderer

@@ -354,12 +354,10 @@ const createStartupSplash = (): void => {
   </body>
 </html>`;
 
-  void splash
-    .loadURL(`data:text/html;charset=utf-8,${encodeURIComponent(splashHtml)}`)
-    .catch((error: unknown) => {
-      console.warn('[Open Lecturer] Failed to load startup splash:', error);
-      if (startupSplashWindow === splash) closeStartupSplash();
-    });
+  void splash.loadURL(`data:text/html;charset=utf-8,${encodeURIComponent(splashHtml)}`).catch((error: unknown) => {
+    console.warn('[Open Lecturer] Failed to load startup splash:', error);
+    if (startupSplashWindow === splash) closeStartupSplash();
+  });
 };
 let ensureAdminUserPromise: Promise<void> | null = null;
 
@@ -641,30 +639,40 @@ const createWindow = ({ showOnReady = true }: { showOnReady?: boolean } = {}): v
 
   scheduleStartupLogReport(mainWindow);
 
-  // Show window after content is ready to prevent FOUC (Flash of Unstyled Content)
-  // Use 'ready-to-show' which fires when renderer has painted first frame,
-  // combined with 'did-finish-load' as belt-and-suspenders approach.
+  // Keep the startup splash up until the renderer reports that the application shell has
+  // rendered (backend connected, first paint settled), then reveal the main window maximized.
+  // 'ready-to-show' / 'did-finish-load' only mean the HTML shell loaded, which is much earlier.
   if (showOnReady) {
+    let revealed = false;
     const showWindow = () => {
+      if (revealed) return;
+      revealed = true;
+      ipcMain.removeListener('app:renderer-ready', onRendererReady);
       if (!mainWindow.isDestroyed() && !mainWindow.isVisible()) {
         console.log('[Open Lecturer] Showing main window');
+        mainWindow.maximize();
         mainWindow.show();
         mainWindow.focus();
       }
       closeStartupSplash();
     };
+    const onRendererReady = (event: Electron.IpcMainEvent) => {
+      if (event.sender === mainWindow.webContents) {
+        console.log('[Open Lecturer] Renderer reported ready');
+        showWindow();
+      }
+    };
+    ipcMain.on('app:renderer-ready', onRendererReady);
+    mainWindow.once('closed', () => ipcMain.removeListener('app:renderer-ready', onRendererReady));
     mainWindow.once('ready-to-show', () => {
       console.log('[Open Lecturer] Window ready-to-show');
-      showWindow();
     });
-    // Belt-and-suspenders: also show on did-finish-load in case ready-to-show already fired
     mainWindow.webContents.once('did-finish-load', () => {
       console.log('[Open Lecturer] Renderer did-finish-load');
-      showWindow();
       scheduleBackendMigrations();
     });
-    // Fallback: show window after 5s even if events don't fire (e.g. loadURL failure)
-    setTimeout(showWindow, 5000);
+    // Fallback: reveal after 25s even if the renderer never reports ready (e.g. loadURL failure).
+    setTimeout(showWindow, 25000);
   } else {
     closeStartupSplash();
     if (process.platform === 'darwin' && app.dock) {

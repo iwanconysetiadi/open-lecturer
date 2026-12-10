@@ -8,6 +8,7 @@
 import type { BackendStartupFailureInfo } from '@/common/types/platform/electron';
 import type { ReactNode } from 'react';
 import React, { useEffect, useState } from 'react';
+import { signalRendererReady } from '@renderer/utils/ui/rendererReady';
 
 // Fatal reasons that render the blocking failure dialog (instead of the App).
 // backend_startup_pending_slow is handled separately (benign "starting" view),
@@ -62,6 +63,14 @@ const BackendStartupGate: React.FC<BackendStartupGateProps> = ({ renderStarting,
     setState(bridge.getState());
     return bridge.subscribe((next) => setState(next));
   }, []);
+
+  // Starting/failure views are final screens: drop the splash for them right away.
+  const showsNonAppView =
+    state?.reason === 'backend_startup_pending_slow' ||
+    (state !== null && state !== undefined && shouldShowBackendStartupFailureDialog(state.reason));
+  useEffect(() => {
+    if (showsNonAppView) signalRendererReady();
+  }, [showsNonAppView]);
 
   if (state?.reason === 'backend_startup_pending_slow') {
     return <>{renderStarting()}</>;

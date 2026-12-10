@@ -15,6 +15,7 @@ import Titlebar from '@/renderer/components/layout/Titlebar';
 import { Button, Layout as ArcoLayout, Tooltip } from '@arco-design/web-react';
 import classNames from 'classnames';
 import React, { Suspense, useCallback, useEffect, useRef, useState } from 'react';
+import { signalRendererReadyWhenPainted } from '@renderer/utils/ui/rendererReady';
 import { useTranslation } from 'react-i18next';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { setGlobalNavigate } from '@/renderer/utils/navigation';
@@ -144,6 +145,11 @@ const Layout: React.FC<{
   useConversationShortcuts({ navigate, toggleSider });
   // Expose navigate to code running outside the Router tree (e.g. the globally
   // mounted FeedbackReportModal's "via chat" action).
+  // The shell has mounted (the backend gate already passed): let the main process drop the splash.
+  useEffect(() => {
+    signalRendererReadyWhenPainted();
+  }, []);
+
   useEffect(() => {
     setGlobalNavigate(navigate);
     return () => setGlobalNavigate(null);
