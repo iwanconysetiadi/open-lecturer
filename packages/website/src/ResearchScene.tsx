@@ -28,7 +28,7 @@ export default function ResearchScene({ copy }: { copy: Copy }): React.ReactElem
           decoding='async'
         />
         <figcaption>
-          <img src='./brand/logo-368.webp' alt='Open Lecturer' width='368' height='123' />
+          <img src='./brand/logo-368.webp' alt='Open Lecturer' width='368' height='87' />
           <span>{copy.heroAssetsWorkspace}</span>
         </figcaption>
       </figure>

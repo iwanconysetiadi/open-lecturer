@@ -64,7 +64,7 @@ export default function App(): React.ReactElement {
           <a href='#top' className='brand' aria-label='Open Lecturer'>
             <picture>
               <source srcSet='./brand/logo-368.webp 1x, ./brand/logo-552.webp 2x' type='image/webp' />
-              <img src='./brand/logo-368.png' alt='Open Lecturer' width='368' height='123' />
+              <img src='./brand/logo-368.png' alt='Open Lecturer' width='368' height='87' />
             </picture>
           </a>
           <nav className='desktop-nav' aria-label={copy.nav[0]}>
@@ -256,7 +256,7 @@ export default function App(): React.ReactElement {
             <a href='#top' className='brand'>
               <picture>
                 <source srcSet='./brand/logo-368.webp 1x, ./brand/logo-552.webp 2x' type='image/webp' />
-                <img src='./brand/logo-368.png' alt='Open Lecturer' width='368' height='123' />
+                <img src='./brand/logo-368.png' alt='Open Lecturer' width='368' height='87' />
               </picture>
             </a>
           </div>
