@@ -680,3 +680,23 @@
     max-width: 100px;
   }
 }
+
+.brandLogo {
+  display: block;
+  width: 280px;
+  max-width: 80%;
+  height: auto;
+  margin: 0 auto 16px;
+}
+
+.brandLogoDark {
+  display: none;
+}
+
+:global(html[data-theme='dark']) .brandLogoLight {
+  display: none;
+}
+
+:global(html[data-theme='dark']) .brandLogoDark {
+  display: block;
+}

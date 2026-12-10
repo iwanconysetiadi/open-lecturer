@@ -7,7 +7,8 @@
 
 import { appendPromptToDraft } from '@/renderer/hooks/chat/useSendBoxDraft';
 import { uploadFileRef } from '@/common/types/chatFile';
-import lecturerIcon from '@renderer/assets/logos/brand/app.png';
+import logoName from '@renderer/assets/logos/brand/logo-name.png';
+import logoNameDark from '@renderer/assets/logos/brand/logo-name-dark.png';
 import { useInputFocusRing } from '@/renderer/hooks/chat/useInputFocusRing';
 import AssistantSelectionArea from './components/AssistantSelectionArea';
 import GuidComposer from './components/GuidComposer';
@@ -143,7 +144,13 @@ const GuidPage: React.FC = () => {
       <div ref={guidContainerRef} className={styles.guidContainer}>
         <div className={styles.guidLayout}>
           <div className={styles.heroHeader}>
-            <img src={lecturerIcon} alt='' className='w-88px h-88px object-contain mx-auto mb-16px' />
+            <img src={logoName} alt='Open Lecturer' className={`${styles.brandLogo} ${styles.brandLogoLight}`} />
+            <img
+              src={logoNameDark}
+              alt=''
+              aria-hidden='true'
+              className={`${styles.brandLogo} ${styles.brandLogoDark}`}
+            />
             <p className='text-2xl font-semibold mb-0 text-t-primary text-center'>{t('conversation.welcome.title')}</p>
           </div>
 

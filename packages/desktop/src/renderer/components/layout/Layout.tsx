@@ -6,7 +6,8 @@
  */
 
 import { ipcBridge } from '@/common';
-import lecturerIcon from '@renderer/assets/logos/brand/app.png';
+import lecturerTile from '@renderer/assets/logos/brand/app-tile.png';
+import lecturerTileDark from '@renderer/assets/logos/brand/app-tile-dark.png';
 import lecturerDarkWordmark from '@renderer/assets/logos/brand/wordmark-dark.svg';
 import { useThemeContext } from '@renderer/hooks/context/ThemeContext';
 import { TEAM_MODE_ENABLED } from '@/common/config/constants';
@@ -416,7 +417,13 @@ const Layout: React.FC<{
                   >
                     <img
                       src={
-                        collapsed ? lecturerIcon : theme === 'dark' ? lecturerDarkWordmark : './open-lecturer-logo.png'
+                        collapsed
+                          ? theme === 'dark'
+                            ? lecturerTileDark
+                            : lecturerTile
+                          : theme === 'dark'
+                            ? lecturerDarkWordmark
+                            : './open-lecturer-logo.png'
                       }
                       alt='Open Lecturer'
                       className={classNames(
