@@ -13,7 +13,7 @@ import {
   Tag,
 } from '@arco-design/web-react';
 import { Delete, Edit, FolderOpen, Plus } from '@icon-park/react';
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import useSWR from 'swr';
 import { ipcBridge } from '@/common';
@@ -23,7 +23,7 @@ import SettingsPageHeader from '../../components/SettingsPageHeader';
 import { useAuth } from '@renderer/hooks/context/AuthContext';
 import {
   DEFAULT_TEMPLATE_PREFERENCES,
-  mergeExampleTemplates,
+  migrateTemplatePreferences,
   saveTemplate,
   setDefaultTemplate,
 } from './templatePreferences';
@@ -37,19 +37,7 @@ export default function TemplateSettings() {
   const { data, error, isLoading, mutate } = useSWR(user?.id ? ['authoring/templates', user.id] : null, () =>
     ipcBridge.authoring.getTemplates.invoke()
   );
-  const preferences = useMemo(() => (data ? mergeExampleTemplates(data) : DEFAULT_TEMPLATE_PREFERENCES), [data]);
-  const seedingExamples = useRef(false);
-  useEffect(() => {
-    if (!data || data.examplesSeeded || seedingExamples.current) return;
-    seedingExamples.current = true;
-    const merged = mergeExampleTemplates(data);
-    ipcBridge.authoring.setTemplates
-      .invoke(merged)
-      .then(() => mutate(merged, false))
-      .catch(() => {
-        seedingExamples.current = false;
-      });
-  }, [data, mutate]);
+  const preferences = useMemo(() => (data ? migrateTemplatePreferences(data) : DEFAULT_TEMPLATE_PREFERENCES), [data]);
   const [editing, setEditing] = useState<AuthoringTemplate | null>(null);
   const [saving, setSaving] = useState(false);
   const [category, setCategory] = useState<string>('all');

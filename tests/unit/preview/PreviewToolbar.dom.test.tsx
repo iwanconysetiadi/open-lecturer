@@ -15,7 +15,8 @@ vi.mock('react-i18next', () => ({
   }),
 }));
 
-vi.mock('@icon-park/react', () => ({
+vi.mock('@icon-park/react', async () => ({
+  ...(await vi.importActual<typeof import('@icon-park/react')>('@icon-park/react')),
   Close: () => <span aria-hidden='true'>×</span>,
 }));
 
@@ -59,7 +60,7 @@ describe('PreviewToolbar save button', () => {
 
     const save = screen.getByTestId('preview-save');
     expect(save).toBeInTheDocument();
-    expect(save.className).toContain('cursor-not-allowed');
+    expect(save).toBeDisabled();
 
     fireEvent.click(save);
     expect(onSave).not.toHaveBeenCalled();

@@ -25,9 +25,10 @@ vi.mock('@arco-design/web-react', async (importOriginal) => {
   return { ...actual, Message: { success: vi.fn(), error: vi.fn() } };
 });
 
-import AssetNavigator from '@/renderer/pages/latex/AssetNavigator';
-import BuildDrawer from '@/renderer/pages/latex/BuildDrawer';
+import AssetNavigator from '@renderer/components/studio/AssetNavigator';
+import BuildDrawer from '@renderer/components/studio/BuildDrawer';
 import TemplateSettings from '@/renderer/pages/settings/ToolsSettings/templates';
+import { DEFAULT_TEMPLATE_PREFERENCES } from '@/renderer/pages/settings/ToolsSettings/templates/templatePreferences';
 
 afterEach(() => {
   cleanup();
@@ -141,13 +142,14 @@ describe('template settings', () => {
       ],
     };
     render(<TemplateSettings />);
-    fireEvent.click(screen.getByRole('button', { name: 'settings.templates.useDefault' }));
+    // Non-default rows are Paper B first, then the bundled slides templates.
+    fireEvent.click(screen.getAllByRole('button', { name: 'settings.templates.useDefault' })[0]);
     await waitFor(() => expect(mocks.save).toHaveBeenCalled());
     expect(
       mocks.save.mock.calls[0][0].templates
         .filter((template: { isDefault: boolean }) => template.isDefault)
         .map((template: { id: string }) => template.id)
-    ).toEqual(['b']);
+    ).toEqual(['b', 'open-lecturer-slides-latex-lecture']);
   });
 
   it('removing a registration updates metadata without deleting any files', async () => {
@@ -168,6 +170,11 @@ describe('template settings', () => {
     };
     render(<TemplateSettings />);
     fireEvent.click(screen.getByRole('button', { name: 'settings.templates.remove' }));
-    await waitFor(() => expect(mocks.save).toHaveBeenCalledWith({ version: 1, examplesSeeded: true, templates: [] }));
+    await waitFor(() =>
+      expect(mocks.save).toHaveBeenCalledWith({
+        version: 1,
+        templates: DEFAULT_TEMPLATE_PREFERENCES.templates,
+      })
+    );
   });
 });

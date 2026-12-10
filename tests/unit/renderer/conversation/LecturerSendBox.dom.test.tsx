@@ -255,7 +255,8 @@ vi.mock('@/renderer/utils/file/messageFiles', () => ({
   collectChatFileRefs: () => [],
   splitChatFileRefs: () => ({ uploadFiles: [], atPath: [] }),
 }));
-vi.mock('@arco-design/web-react', () => ({
+vi.mock('@arco-design/web-react', async () => ({
+  ...(await vi.importActual<typeof import('@arco-design/web-react')>('@arco-design/web-react')),
   Message: {
     warning: vi.fn(),
     error: vi.fn(),
@@ -276,7 +277,8 @@ vi.mock('@arco-design/web-react', () => ({
     </button>
   ),
 }));
-vi.mock('@icon-park/react', () => ({
+vi.mock('@icon-park/react', async () => ({
+  ...(await vi.importActual<typeof import('@icon-park/react')>('@icon-park/react')),
   Brain: () => null,
   MagicHat: () => null,
   Shield: () => null,

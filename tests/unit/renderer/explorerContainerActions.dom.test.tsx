@@ -200,7 +200,8 @@ afterEach(() => {
 
 const clickAdd = async () => {
   await screen.findByTestId('roots');
-  fireEvent.click(screen.getByLabelText('conversation.explorer.addFolder'));
+  fireEvent.click(screen.getByRole('button', { name: 'common.more' }));
+  fireEvent.click(await screen.findByRole('button', { name: 'conversation.explorer.addFolder' }));
 };
 
 describe('ExplorerContainer attach/remove', () => {

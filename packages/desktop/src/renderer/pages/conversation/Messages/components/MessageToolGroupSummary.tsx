@@ -8,7 +8,7 @@ import { ipcBridge } from '@/common';
 import { getAcpImageFileName } from '@/common/chat/acpToolCallOutput';
 import type { NormalizedToolCall, ToolMessage } from '@/common/chat/normalizeToolCall';
 import { normalizeToolMessages } from '@/common/chat/normalizeToolCall';
-import { collectSkillUsage, type SkillUsage } from '@/common/chat/skillUsage';
+import { collectSkillUsage, mergeSkillUsage, type SkillUsage } from '@/common/chat/skillUsage';
 import LocalImageView from '@/renderer/components/media/LocalImageView';
 import { downloadFileFromPath } from '@/renderer/utils/file/download';
 import type {
@@ -248,12 +248,13 @@ const MessageToolGroupSummary: React.FC<{
   agentName?: string;
   userTask?: string;
   onOpen?: () => void;
-}> = ({ messages, active = false, agentName, userTask, onOpen }) => {
+  extraSkills?: SkillUsage[];
+}> = ({ messages, active = false, agentName, userTask, onOpen, extraSkills }) => {
   const { t } = useTranslation();
   const [localView, setLocalView] = useState<'activity' | 'review' | null>(null);
   const toolMessages = messages.filter(isToolMessage);
   const tools = useMemo(() => normalizeToolMessages(toolMessages), [toolMessages]);
-  const skills = useMemo(() => collectSkillUsage(tools), [tools]);
+  const skills = useMemo(() => mergeSkillUsage(collectSkillUsage(tools), extraSkills ?? []), [extraSkills, tools]);
   const steps = useMemo(() => deriveActivitySteps(tools, { agentName, userTask }), [tools, agentName, userTask]);
   const hasError = steps.some((step) => step.status === 'error');
   const hasCanceled = steps.some((step) => step.status === 'canceled');
@@ -284,6 +285,7 @@ const MessageToolGroupSummary: React.FC<{
             view={localView}
             onViewChange={setLocalView}
             onClose={() => setLocalView(null)}
+            extraSkills={extraSkills}
           />
         )}
         <div
@@ -365,14 +367,15 @@ export const WorkspaceActivityDrawer: React.FC<{
   view: 'activity' | 'review' | null;
   onViewChange: (view: 'activity' | 'review') => void;
   onClose: () => void;
-}> = ({ messages, progressContext, view, onViewChange, onClose }) => {
+  extraSkills?: SkillUsage[];
+}> = ({ messages, progressContext, view, onViewChange, onClose, extraSkills }) => {
   const { t } = useTranslation();
   const [technicalExpanded, setTechnicalExpanded] = useState(false);
   useEffect(() => {
     if (!view) setTechnicalExpanded(false);
   }, [view]);
   const activityMessages = messages.filter(isToolMessage);
-  const skillUsages = collectSkillUsage(normalizeToolMessages(activityMessages));
+  const skillUsages = mergeSkillUsage(collectSkillUsage(normalizeToolMessages(activityMessages)), extraSkills ?? []);
   const technicalMessages = messages.filter((message) => !isToolMessage(message));
   const reviewMessages = messages.filter(
     (message) =>

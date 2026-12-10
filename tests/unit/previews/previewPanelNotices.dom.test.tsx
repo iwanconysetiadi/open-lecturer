@@ -218,7 +218,7 @@ describe('preview download behavior', () => {
       openExcelTab();
       act(() => rerender(<Harness showPanel />));
 
-      const downloadButton = await screen.findByTitle('preview.downloadFile');
+      const downloadButton = await screen.findByRole('button', { name: 'preview.downloadFile' });
       fireEvent.click(downloadButton);
 
       await waitFor(() => {
@@ -244,7 +244,7 @@ describe('preview download behavior', () => {
       openOversizedTab();
       act(() => rerender(<Harness showPanel />));
 
-      const downloadButton = await screen.findByTitle('preview.downloadFile');
+      const downloadButton = await screen.findByRole('button', { name: 'preview.downloadFile' });
       fireEvent.click(downloadButton);
 
       await waitFor(() => expect(screen.getByText('preview.oversized.downloadUnavailable')).toBeInTheDocument());
@@ -261,7 +261,7 @@ describe('preview download behavior', () => {
       openUnsupportedTab();
       act(() => rerender(<Harness showPanel />));
 
-      const downloadButton = await screen.findByTitle('preview.downloadFile');
+      const downloadButton = await screen.findByRole('button', { name: 'preview.downloadFile' });
       fireEvent.click(downloadButton);
 
       await waitFor(() => expect(screen.getByText('preview.unsupported.downloadUnavailable')).toBeInTheDocument());
@@ -280,7 +280,7 @@ describe('preview download behavior', () => {
       openExcelTab();
       act(() => rerender(<Harness showPanel />));
 
-      fireEvent.click(await screen.findByTitle('preview.downloadFile'));
+      fireEvent.click(await screen.findByRole('button', { name: 'preview.downloadFile' }));
 
       await waitFor(() => expect(screen.getByText('Failed to download')).toBeInTheDocument());
       expect(downloadedBlobs).toHaveLength(0);
@@ -302,7 +302,7 @@ describe('preview download behavior', () => {
       openExcelTab();
       act(() => rerender(<Harness showPanel />));
 
-      const downloadButton = await screen.findByTitle('preview.downloadFile');
+      const downloadButton = await screen.findByRole('button', { name: 'preview.downloadFile' });
       fireEvent.click(downloadButton);
       await Promise.resolve();
       await Promise.resolve();
@@ -332,7 +332,7 @@ describe('preview download behavior', () => {
       });
       act(() => rerender(<Harness showPanel />));
 
-      const downloadButton = await screen.findByTitle('preview.downloadFile');
+      const downloadButton = await screen.findByRole('button', { name: 'preview.downloadFile' });
       fireEvent.click(downloadButton);
 
       expect(messageError).toHaveBeenCalledWith('Failed to download');
@@ -350,7 +350,7 @@ describe('preview download behavior', () => {
       openExcelTab();
       act(() => rerender(<Harness showPanel />));
 
-      fireEvent.click(await screen.findByTitle('preview.downloadFile'));
+      fireEvent.click(await screen.findByRole('button', { name: 'preview.downloadFile' }));
 
       await waitFor(() => expect(screen.getByText('Failed to download')).toBeInTheDocument());
       expect(downloadedBlobs).toHaveLength(0);
@@ -373,7 +373,7 @@ describe('preview download behavior', () => {
       });
       act(() => rerender(<Harness showPanel />));
 
-      fireEvent.click(await screen.findByTitle('preview.downloadFile'));
+      fireEvent.click(await screen.findByRole('button', { name: 'preview.downloadFile' }));
 
       await waitFor(() => expect(downloadedBlobs).toHaveLength(1));
       expect(mocks.fetch).not.toHaveBeenCalled();
@@ -485,7 +485,7 @@ describe('the refresh control reflects what it can promise', () => {
       openOversizedTab();
       act(() => rerender(<Harness showPanel />));
 
-      await screen.findByTitle('preview.downloadFile'); // toolbar is up
+      await screen.findByRole('button', { name: 'preview.downloadFile' }); // toolbar is up
       expect(screen.queryByTestId('preview-refresh')).not.toBeInTheDocument();
     },
     TIMEOUT_MS
@@ -498,7 +498,7 @@ describe('the refresh control reflects what it can promise', () => {
       openUnsupportedTab();
       act(() => rerender(<Harness showPanel />));
 
-      await screen.findByTitle('preview.downloadFile');
+      await screen.findByRole('button', { name: 'preview.downloadFile' });
       expect(screen.queryByTestId('preview-refresh')).not.toBeInTheDocument();
     },
     TIMEOUT_MS

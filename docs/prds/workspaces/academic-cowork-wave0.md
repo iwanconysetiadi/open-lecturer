@@ -9,7 +9,7 @@ Parent plan: [academic-cowork-ui-plan.md](./academic-cowork-ui-plan.md).
 | Repo                    | Branch               | Commit    | Notes                                                                                               |
 | ----------------------- | -------------------- | --------- | --------------------------------------------------------------------------------------------------- |
 | `Open-Lecturer` (root)  | `main`               | `f3a1dcf` | Baseline commit. `core/` is ignored here.                                                           |
-| `core/` (AionCore fork) | `open-lecturer-core` | `ce3ee8e` | Working tree committed here. This is the backend in use; `AionCore` is only the upstream reference. |
+| `core/` (own backend) | `open-lecturer-core` | `ce3ee8e` | Working tree committed here. This is the backend in use. |
 
 `core/` is a separate git repository. The root repo does not track it as a
 submodule, so root worktrees do not contain `core/`. Frontend work (Waves 0–2)
@@ -65,7 +65,7 @@ Verified in this repo:
 - PDF preview exists (`Preview/components/viewers/PDFViewer.tsx`).
 - CodeMirror + `tex()` language mode available (`@uiw/codemirror-extensions-langs`).
 - KaTeX + `remark-math` available.
-- Beamer Academic theme vendored at `templates/beamer-academic/beamerthemeAcademic.sty` (XeLaTeX).
+- Open Lecturer slides template (16:9 Beamer canvas, XeLaTeX) at `core/crates/open-lecturer-app/assets/builtin-skills/beamer-presentation/assets/templates/open-lecturer-slides/`.
 - Presentation export can start without TeX via `pptx2json.toPPTX`; Beamer PDF needs the LaTeX engine.
 
 Engine plan:

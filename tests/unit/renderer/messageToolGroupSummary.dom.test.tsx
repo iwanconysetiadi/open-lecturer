@@ -64,7 +64,7 @@ describe('MessageToolGroupSummary', () => {
       />
     );
 
-    fireEvent.click(screen.getByText('View steps'));
+    fireEvent.click(screen.getByTestId('activity-summary-toggle'));
     fireEvent.click(screen.getByText('"needle" in .'));
 
     await waitFor(() => {

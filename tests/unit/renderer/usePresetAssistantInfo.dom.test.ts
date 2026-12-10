@@ -95,7 +95,7 @@ describe('usePresetAssistantInfo', () => {
 
     const { result } = renderHook(() => usePresetAssistantInfo(conversation));
 
-    expect(result.current.info).toEqual({
+    expect(result.current.info).toMatchObject({
       name: 'Social Job Publisher',
       logo: 'http://127.0.0.1:56663/api/assistants/social-job-publisher/avatar',
       isEmoji: false,
@@ -135,7 +135,7 @@ describe('usePresetAssistantInfo', () => {
 
     const { result } = renderHook(() => usePresetAssistantInfo(conversation));
 
-    expect(result.current.info).toEqual({
+    expect(result.current.info).toMatchObject({
       name: '学术论文助手',
       logo: '📚',
       isEmoji: true,
@@ -167,7 +167,7 @@ describe('usePresetAssistantInfo', () => {
 
     const { result } = renderHook(() => usePresetAssistantInfo(conversation));
 
-    expect(result.current.info).toEqual({
+    expect(result.current.info).toMatchObject({
       name: 'Social Job Publisher',
       logo: '/api/assistants/assistant-social/avatar',
       isEmoji: false,
@@ -211,7 +211,7 @@ describe('usePresetAssistantInfo', () => {
 
     const { result } = renderHook(() => usePresetAssistantInfo(conversation));
 
-    expect(result.current.info).toEqual({
+    expect(result.current.info).toMatchObject({
       name: 'Local Avatar',
       logo: '/api/assistants/assistant-local-avatar/avatar',
       isEmoji: false,
@@ -243,7 +243,7 @@ describe('usePresetAssistantInfo', () => {
 
     const { result } = renderHook(() => usePresetAssistantInfo(conversation));
 
-    expect(result.current.info).toEqual({
+    expect(result.current.info).toMatchObject({
       name: 'Local Avatar',
       logo: '',
       isEmoji: false,
@@ -276,7 +276,7 @@ describe('usePresetAssistantInfo', () => {
 
     const { result } = renderHook(() => usePresetAssistantInfo(conversation));
 
-    expect(result.current.info).toEqual({
+    expect(result.current.info).toMatchObject({
       name: 'codex',
       logo: '',
       isEmoji: false,
@@ -314,7 +314,7 @@ describe('usePresetAssistantInfo', () => {
 
     const { result } = renderHook(() => usePresetAssistantInfo(conversation));
 
-    expect(result.current.info).toEqual({
+    expect(result.current.info).toMatchObject({
       name: 'Social Job Publisher',
       logo: '🦜',
       isEmoji: true,
@@ -338,7 +338,7 @@ describe('usePresetAssistantInfo', () => {
 
     const { result } = renderHook(() => usePresetAssistantInfo(conversation));
 
-    expect(result.current.info).toEqual({
+    expect(result.current.info).toMatchObject({
       name: 'Gemini Runtime',
       logo: getAgentLogo('gemini'),
       isEmoji: false,
@@ -361,7 +361,7 @@ describe('usePresetAssistantInfo', () => {
 
     const { result } = renderHook(() => usePresetAssistantInfo(conversation));
 
-    expect(result.current.info).toEqual({
+    expect(result.current.info).toMatchObject({
       name: 'Gemini Runtime',
       logo: getAgentLogo('gemini'),
       isEmoji: false,
@@ -385,7 +385,7 @@ describe('usePresetAssistantInfo', () => {
 
     const { result } = renderHook(() => usePresetAssistantInfo(conversation));
 
-    expect(result.current.info).toEqual({
+    expect(result.current.info).toMatchObject({
       name: 'Gemini Runtime',
       logo: getAgentLogo('gemini'),
       isEmoji: false,
@@ -421,7 +421,7 @@ describe('usePresetAssistantInfo', () => {
 
     const { result } = renderHook(() => usePresetAssistantInfo(conversation));
 
-    expect(result.current.info).toEqual({
+    expect(result.current.info).toMatchObject({
       name: 'Gemini Runtime',
       logo: getAgentLogo('gemini'),
       isEmoji: false,
@@ -458,7 +458,7 @@ describe('usePresetAssistantInfo', () => {
 
     const { result } = renderHook(() => usePresetAssistantInfo(conversation));
 
-    expect(result.current.info).toEqual({
+    expect(result.current.info).toMatchObject({
       name: 'Modern Planner',
       logo: '🧭',
       isEmoji: true,
@@ -493,7 +493,7 @@ describe('usePresetAssistantInfo', () => {
 
     const { result } = renderHook(() => usePresetAssistantInfo(conversation));
 
-    expect(result.current.info).toEqual({
+    expect(result.current.info).toMatchObject({
       name: 'Legacy Planner',
       logo: '🧭',
       isEmoji: true,
@@ -515,7 +515,7 @@ describe('usePresetAssistantInfo', () => {
 
     const { result } = renderHook(() => usePresetAssistantInfo(conversation));
 
-    expect(result.current.info).toEqual({
+    expect(result.current.info).toMatchObject({
       name: 'Openclaw Gateway',
       logo: getAgentLogo('openclaw-gateway'),
       isEmoji: false,

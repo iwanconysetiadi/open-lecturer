@@ -78,7 +78,7 @@ describe('About panel check-update in discontinued build', () => {
     window.addEventListener(OPEN_MIGRATION_DIALOG_EVENT, listener);
 
     render(<AboutModalContent />);
-    fireEvent.click(screen.getByText('settings.checkForUpdates'));
+    fireEvent.click(screen.getByRole('button', { name: 'settings.checkForUpdates' }));
 
     expect(listener).toHaveBeenCalledTimes(1);
     expect(mocks.runUpdateCheck).not.toHaveBeenCalled();

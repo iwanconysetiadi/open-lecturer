@@ -30,26 +30,26 @@ describe('PreviewTabs maximize button', () => {
 
   it('hides the maximize button when no toggle handler is provided (mobile)', () => {
     render(<PreviewTabs {...baseProps()} />);
-    expect(screen.queryByTitle('preview.maximizePanel')).toBeNull();
-    expect(screen.queryByTitle('preview.restorePanel')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'preview.maximizePanel' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'preview.restorePanel' })).toBeNull();
   });
 
   it('shows the maximize tooltip when not maximized', () => {
     render(<PreviewTabs {...baseProps()} isMaximized={false} onToggleMaximize={vi.fn()} />);
-    expect(screen.getByTitle('preview.maximizePanel')).toBeTruthy();
-    expect(screen.queryByTitle('preview.restorePanel')).toBeNull();
+    expect(screen.getByRole('button', { name: 'preview.maximizePanel' })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'preview.restorePanel' })).toBeNull();
   });
 
   it('shows the restore tooltip when maximized', () => {
     render(<PreviewTabs {...baseProps()} isMaximized={true} onToggleMaximize={vi.fn()} />);
-    expect(screen.getByTitle('preview.restorePanel')).toBeTruthy();
-    expect(screen.queryByTitle('preview.maximizePanel')).toBeNull();
+    expect(screen.getByRole('button', { name: 'preview.restorePanel' })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'preview.maximizePanel' })).toBeNull();
   });
 
   it('invokes the toggle handler on click', () => {
     const onToggleMaximize = vi.fn();
     render(<PreviewTabs {...baseProps()} isMaximized={false} onToggleMaximize={onToggleMaximize} />);
-    fireEvent.click(screen.getByTitle('preview.maximizePanel'));
+    fireEvent.click(screen.getByRole('button', { name: 'preview.maximizePanel' }));
     expect(onToggleMaximize).toHaveBeenCalledTimes(1);
   });
 });

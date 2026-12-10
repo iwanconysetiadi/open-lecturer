@@ -7,6 +7,7 @@
 import type { IConversationArtifact } from '@/common/adapter/ipcBridge';
 import { createTwoFilesPatch } from 'diff';
 import type { TMessage } from '@/common/chat/chatLib';
+import { collectRequestedSkillUsage, type SkillUsage } from '@/common/chat/skillUsage';
 import { useConversationContextSafe } from '@/renderer/hooks/context/ConversationContext';
 import { useConversationRuntimeView } from '@/renderer/pages/conversation/runtime/useConversationRuntimeView';
 import { getChatSurfaceWidthClass } from '@/renderer/pages/conversation/utils/chatSurfaceWidth';
@@ -523,6 +524,26 @@ const MessageList: React.FC<{ className?: string; emptySlot?: React.ReactNode }>
   // by tool blocks. While the conversation is still streaming, the final turn's
   // row is withheld (it would otherwise appear then shift down as more text
   // streams in); earlier, already-finished turns always keep their row.
+  const extraSkillsBySummary = useMemo(() => {
+    const bySummary = new Map<string, SkillUsage[]>();
+    const indexById = new Map(list.map((message, index) => [message.id, index] as const));
+    for (const item of processedList) {
+      if (item.type !== 'tool_summary') continue;
+      const anchor = indexById.get(item.sourceMessageIds[0]);
+      if (anchor === undefined) continue;
+      let start = anchor;
+      while (start > 0 && list[start - 1].position !== 'right') start -= 1;
+      let end = anchor;
+      while (end + 1 < list.length && list[end + 1].position !== 'right') end += 1;
+      const texts = list.slice(start, end + 1).flatMap((message) => {
+        if (message.hidden) return [];
+        return message.type === 'text' || message.type === 'thinking' ? [message.content.content] : [];
+      });
+      bySummary.set(item.id, collectRequestedSkillUsage(texts));
+    }
+    return bySummary;
+  }, [list, processedList]);
+
   const { copyRowIds: aiCopyRowTextIds, turnTextsById: aiTurnTextsById } = useMemo(
     () => collectAiCopyRows(processedList as TurnCopyItem[], isProcessing),
     [processedList, isProcessing]
@@ -783,6 +804,7 @@ const MessageList: React.FC<{ className?: string; emptySlot?: React.ReactNode }>
           {item.type === 'tool_summary' && (
             <MessageToolGroupSummary
               messages={item.messages}
+              extraSkills={extraSkillsBySummary.get(item.id)}
               active={
                 isProcessing &&
                 !list

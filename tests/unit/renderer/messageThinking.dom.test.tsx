@@ -46,13 +46,13 @@ describe('MessageThinking', () => {
 
     const { unmount } = render(<MessageThinking message={createThinkingMessage(createdAt)} />);
 
-    expect(screen.getByText('Thinking... · 5s')).toBeInTheDocument();
+    expect(screen.getByText('analyzing · 5s')).toBeInTheDocument();
 
     unmount();
 
     vi.setSystemTime(new Date('2026-05-26T09:00:12.000Z'));
     render(<MessageThinking message={createThinkingMessage(createdAt)} />);
 
-    expect(screen.getByText('Thinking... · 7s')).toBeInTheDocument();
+    expect(screen.getByText('analyzing · 7s')).toBeInTheDocument();
   });
 });

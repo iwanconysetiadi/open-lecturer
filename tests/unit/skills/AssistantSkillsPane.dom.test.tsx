@@ -45,6 +45,7 @@ const assistant = (id: string, name: string, overrides: Partial<Assistant> = {})
 describe('academic activity map', () => {
   const props = () => ({
     assistants: [
+      assistant('open-lecturer-assistant', 'Nora'),
       assistant('excel-creator', 'Dita', { enabled_skills: ['data-inspection'] }),
       assistant('statistical-analysis', 'Sita'),
       assistant('learning-design', 'Kira'),
@@ -57,11 +58,13 @@ describe('academic activity map', () => {
     onOpenAssistant: vi.fn(),
   });
 
-  it('shows a planning diagram with approval gates and opens actual skill details', () => {
+  it('opens the selected activity stage and its available skill details', async () => {
     const callbacks = props();
     render(<ActivityMapPane {...callbacks} />);
     expect(screen.getByText(/Planning guide, not execution status/)).toBeInTheDocument();
-    expect(screen.getByText('Human checkpoint before the next stage')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('combobox'));
+    fireEvent.click(await screen.findByText('Clean & Prepare Data'));
+    fireEvent.click(screen.getByRole('button', { name: /Dita/ }));
     fireEvent.click(screen.getByRole('button', { name: 'data-inspection' }));
     expect(callbacks.onOpenSkill).toHaveBeenCalledWith('data-inspection');
   });
@@ -69,7 +72,8 @@ describe('academic activity map', () => {
   it('switches to teaching and explicitly identifies missing skills', async () => {
     render(<ActivityMapPane {...props()} />);
     fireEvent.click(screen.getByRole('combobox'));
-    fireEvent.click(await screen.findByText('Teaching'));
+    fireEvent.click(await screen.findByText('Design Course / RPS'));
+    fireEvent.click(screen.getByRole('button', { name: /Kira/ }));
     expect(screen.getAllByText('Kira').length).toBeGreaterThan(0);
     expect(screen.getByText('learning-objectives · Unavailable')).toBeInTheDocument();
   });

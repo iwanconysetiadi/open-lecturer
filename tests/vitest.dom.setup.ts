@@ -5,6 +5,26 @@
 
 import '@testing-library/jest-dom/vitest';
 
+// App initialization reads browser-relative settings without a real backend.
+// Tests can replace fetch for their own request/response assertions.
+const nativeFetch = globalThis.fetch;
+globalThis.fetch = (input, init) => {
+  const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
+  const method = init?.method ?? (input instanceof Request ? input.method : 'GET');
+  if (url === '/api/settings/client' && method.toUpperCase() === 'GET') {
+    return Promise.resolve(Response.json({ success: true, data: {} }));
+  }
+  return nativeFetch(input, init);
+};
+
+// jsdom does not measure text ranges used by CodeMirror's layout pass.
+if (!Range.prototype.getClientRects) {
+  Range.prototype.getClientRects = () => Object.assign([], { item: () => null });
+}
+if (!Range.prototype.getBoundingClientRect) {
+  Range.prototype.getBoundingClientRect = () => new DOMRect();
+}
+
 // Make this a module
 
 // Extend global types for testing

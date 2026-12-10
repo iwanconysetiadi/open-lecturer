@@ -3,7 +3,13 @@ import { createInstance } from 'i18next';
 import enConversation from '@/renderer/services/i18n/locales/en-US/conversation.json';
 import idConversation from '@/renderer/services/i18n/locales/id-ID/conversation.json';
 import type { NormalizedToolCall } from '@/common/chat/normalizeToolCall';
-import { collectSkillUsage, readSkillName } from '@/common/chat/skillUsage';
+import {
+  collectRequestedSkillUsage,
+  collectSkillUsage,
+  mergeSkillUsage,
+  readSkillName,
+  stripLoadSkillTags,
+} from '@/common/chat/skillUsage';
 import {
   classifyActivityStep,
   deriveActivitySteps,
@@ -143,6 +149,62 @@ describe('skill usage', () => {
       'scientific-validation'
     );
     expect(readSkillName(tool({ name: 'skill', input: '{}', output: skillContent('i18n') }))).toBe('i18n');
+  });
+
+  it('names a skill loaded through the CLI helper fallback', () => {
+    const command = 'echo \'{"name":"academic-writing"}\' | & $env:OPEN_LECTURER_HELPER_BIN skills show';
+    const item = tool({
+      name: command,
+      status: 'completed',
+      input: JSON.stringify({ command, cwd: 'D:\\Data' }),
+      output: JSON.stringify({ success: true, data: { name: 'academic-writing', body: 'rules' } }),
+    });
+
+    expect(readSkillName(item)).toBe('academic-writing');
+    expect(collectSkillUsage([item])).toEqual([{ name: 'academic-writing', status: 'completed' }]);
+    expect(deriveActivitySteps([item])[0].skill).toBe('academic-writing');
+  });
+
+  it('does not report a failed CLI helper attempt as a loaded skill', () => {
+    const command = 'printf \'%s\' \'{"name":"academic-writing"}\' | skills show';
+    const item = tool({
+      name: command,
+      status: 'completed',
+      input: JSON.stringify({ command }),
+      output: 'printf : The term is not recognized. Exit code: 1',
+    });
+
+    expect(readSkillName(item)).toBeUndefined();
+    expect(collectSkillUsage([item])).toEqual([]);
+  });
+
+  it('collects [LOAD_SKILL] requests from assistant text and thinking', () => {
+    const usage = collectRequestedSkillUsage([
+      'I will use [LOAD_SKILL: academic-writing].',
+      'Need [load_skill: pdf] and [LOAD_SKILL: academic-writing] again.',
+    ]);
+
+    expect(usage).toEqual([
+      { name: 'academic-writing', status: 'completed' },
+      { name: 'pdf', status: 'completed' },
+    ]);
+  });
+
+  it('lets a successful app load override an earlier native skill failure', () => {
+    const nativeFailure = collectSkillUsage([
+      tool({ name: 'skill', status: 'error', input: JSON.stringify({ id: 'academic-writing' }) }),
+    ]);
+    const requested = collectRequestedSkillUsage(['[LOAD_SKILL: academic-writing]']);
+
+    expect(mergeSkillUsage(nativeFailure, requested)).toEqual([{ name: 'academic-writing', status: 'completed' }]);
+  });
+
+  it('strips [LOAD_SKILL] tags from user-visible text', () => {
+    const text = 'Before [LOAD_SKILL: academic-writing] after';
+
+    expect(stripLoadSkillTags(text)).not.toContain('LOAD_SKILL');
+    expect(stripLoadSkillTags(text)).toContain('Before');
+    expect(stripLoadSkillTags(text)).toContain('after');
   });
 
   it('shows skill progress labels instead of generic preparation text', () => {

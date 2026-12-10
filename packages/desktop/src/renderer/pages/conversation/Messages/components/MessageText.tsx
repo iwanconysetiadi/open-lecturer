@@ -25,6 +25,7 @@ import MarkdownView from '@renderer/components/Markdown';
 import { stripThinkTags, hasThinkTags } from '@renderer/utils/chat/thinkTagFilter';
 import { buildTurnClipboardText } from '@renderer/utils/chat/turnCopy';
 import { stripSkillSuggest, hasSkillSuggest } from '@renderer/utils/chat/skillSuggestParser';
+import { stripLoadSkillTags } from '@/common/chat/skillUsage';
 import { isForkEnabled } from '@/common/chat/forkConversation';
 import { useForkConversation } from '@/renderer/hooks/chat/useForkConversation';
 import ForkBranchIcon from '@renderer/components/base/ForkBranchIcon';
@@ -118,6 +119,8 @@ const MessageText: React.FC<{
       if (hasSkillSuggest(content)) {
         content = stripSkillSuggest(content);
       }
+      // [LOAD_SKILL] is a protocol request handled by the backend; never show it raw.
+      content = stripLoadSkillTags(content);
       return content;
     }
     return content;
@@ -133,9 +136,7 @@ const MessageText: React.FC<{
   // yet" — an IM delivered/read style badge, never a ghost/dashed bubble.
   const isPendingDelivery = isUserMessage && message.status === 'pending';
   const assistantName =
-    message.content.senderName ||
-    conversationContext?.agentName ||
-    t('messages.memory.defaultAssistant');
+    message.content.senderName || conversationContext?.agentName || t('messages.memory.defaultAssistant');
   const memoryScopeKey =
     savedMemory?.scope === 'assistant'
       ? 'messages.memory.scope.assistant'
@@ -156,9 +157,7 @@ const MessageText: React.FC<{
       : t(memoryScopeKey)
     : '';
   const memoryTooltipScope =
-    savedMemory?.scope === 'project'
-      ? t('messages.memory.projectNamed', { name: memoryScope })
-      : memoryScope;
+    savedMemory?.scope === 'project' ? t('messages.memory.projectNamed', { name: memoryScope }) : memoryScope;
   const memoryFileName = savedMemory?.path.split('/').pop() ?? '';
   const isTeammateMessage = message.position === 'left' && message.content.teammateMessage === true;
   const senderName = message.content.senderName;

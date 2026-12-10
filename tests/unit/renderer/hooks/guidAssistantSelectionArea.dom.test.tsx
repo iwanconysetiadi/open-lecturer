@@ -33,14 +33,25 @@ vi.mock('@arco-design/web-react', async () => {
   };
 });
 
-describe('AssistantSelectionArea', () => {
-  it('maps available width to 4, 3, 2, then 1 visible assistant slots', () => {
-    expect(resolveAssistantVisibleLimit(800)).toBe(4);
-    expect(resolveAssistantVisibleLimit(680)).toBe(3);
-    expect(resolveAssistantVisibleLimit(520)).toBe(2);
-    expect(resolveAssistantVisibleLimit(390)).toBe(1);
-  });
+vi.mock('@/renderer/hooks/agent/useManagedAgents', () => ({ useManagedAgentRuntimeCatalog: () => [] }));
+vi.mock('@/renderer/hooks/assistant/useAssistantOrder', () => ({ useAssistantOrder: () => ({ assistantOrder: [] }) }));
 
+const renderArea = (overrides: Partial<React.ComponentProps<typeof AssistantSelectionArea>> = {}) =>
+  render(
+    <AssistantSelectionArea
+      group='assistants'
+      selectedAssistantId='user-research'
+      assistants={manyAssistants()}
+      localeKey='en-US'
+      onSelectAssistant={vi.fn()}
+      {...overrides}
+    />
+  );
+
+describe('AssistantSelectionArea', () => {
+  it('maps available width to four, three, two and one visible slots', () => {
+    expect([800, 680, 520, 390].map(resolveAssistantVisibleLimit)).toEqual([4, 3, 2, 1]);
+  });
   it('detects labels that are visually truncated', () => {
     const root = document.createElement('div');
     const label = document.createElement('span');
@@ -48,253 +59,95 @@ describe('AssistantSelectionArea', () => {
     Object.defineProperty(label, 'clientWidth', { configurable: true, value: 80 });
     Object.defineProperty(label, 'scrollWidth', { configurable: true, value: 120 });
     root.appendChild(label);
-
     expect(hasTruncatedAssistantLabels(root)).toBe(true);
-
     Object.defineProperty(label, 'scrollWidth', { configurable: true, value: 80 });
-
     expect(hasTruncatedAssistantLabels(root)).toBe(false);
   });
-
-  it('keeps the assistant picker visible after an assistant is selected', () => {
-    render(
-      <AssistantSelectionArea
-        selectedAssistantId='bare-lecturer'
-        assistants={assistants()}
-        localeKey='en-US'
-        onSelectAssistant={vi.fn()}
-      />
-    );
-
+  it('shows runtime providers only in the providers group', () => {
+    renderArea({ group: 'providers', selectedAssistantId: 'bare-lecturer' });
     expect(screen.getByTestId('preset-pill-bare-lecturer')).toBeInTheDocument();
-    expect(screen.queryByTestId('btn-add-preset')).not.toBeInTheDocument();
-    expect(screen.queryByText('Select an assistant to start a task')).not.toBeInTheDocument();
-    expect(screen.queryByText('Try these example prompts:')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('preset-pill-user-research')).not.toBeInTheDocument();
     expect(screen.queryByText('Summarize today')).not.toBeInTheDocument();
   });
-
-  it('moves overflow assistants into a more dropdown', async () => {
-    render(
-      <AssistantSelectionArea
-        selectedAssistantId='bare-lecturer'
-        assistants={manyAssistants()}
-        localeKey='en-US'
-        onSelectAssistant={vi.fn()}
-      />
-    );
-
-    // Selection lists group by source: CLI (generated) → user → official
-    // (builtin). So the top row is [bare-lecturer, user-research, user-review,
-    // user-translate] and the official Writer + trailing user-finance overflow.
-    expect(screen.getByTestId('preset-pill-bare-lecturer')).toBeInTheDocument();
-    expect(screen.getByTestId('preset-pill-user-research')).toBeInTheDocument();
-    expect(screen.getByTestId('preset-pill-user-review')).toBeInTheDocument();
-    expect(screen.getByTestId('preset-pill-user-translate')).toBeInTheDocument();
-    expect(screen.queryByTestId('preset-pill-builtin-writer')).not.toBeInTheDocument();
-
+  it('shows users in order and places builtin overflow in the dropdown', async () => {
+    renderArea();
+    expect(screen.getAllByTestId(/^preset-pill-/).map((node) => node.getAttribute('data-assistant-id'))).toEqual([
+      'user-research',
+      'user-review',
+      'user-translate',
+      'user-finance',
+    ]);
     fireEvent.click(screen.getByTestId('assistant-more-btn'));
-
-    expect(await screen.findByTestId('assistant-overflow-user-finance')).toBeInTheDocument();
-    expect(screen.getByTestId('assistant-overflow-builtin-writer')).toBeInTheDocument();
+    expect(await screen.findByTestId('assistant-overflow-builtin-writer')).toBeInTheDocument();
     expect(screen.queryByTestId('assistant-overflow-bare-lecturer')).not.toBeInTheDocument();
-    expect(screen.queryByTestId('assistant-overflow-user-research')).not.toBeInTheDocument();
   });
-
-  it('lays out the overflow dropdown as a grid matching the visible pill count', async () => {
-    render(
-      <AssistantSelectionArea
-        selectedAssistantId='bare-lecturer'
-        assistants={manyAssistants()}
-        localeKey='en-US'
-        onSelectAssistant={vi.fn()}
-      />
-    );
-
+  it.each([4, 2])('lays out overflow using %i visible columns', async (count) => {
+    renderArea({ maxVisibleAssistants: count });
     fireEvent.click(screen.getByTestId('assistant-more-btn'));
-
     const panel = await screen.findByTestId('assistant-overflow-panel');
-    // jsdom reports a wide window, so the width limit resolves to 4 columns.
-    expect(panel.getAttribute('data-overflow-columns')).toBe('4');
-    const grid = panel.querySelector<HTMLElement>('.grid');
-    expect(grid?.style.gridTemplateColumns).toBe('repeat(4, minmax(0, 1fr))');
-  });
-
-  it('narrows the overflow grid together with the visible pill count', async () => {
-    render(
-      <AssistantSelectionArea
-        selectedAssistantId='bare-lecturer'
-        assistants={manyAssistants()}
-        localeKey='en-US'
-        maxVisibleAssistants={2}
-        onSelectAssistant={vi.fn()}
-      />
+    expect(panel.getAttribute('data-overflow-columns')).toBe(String(count));
+    expect(panel.querySelector<HTMLElement>('.grid')?.style.gridTemplateColumns).toBe(
+      'repeat(' + count + ', minmax(0, 1fr))'
     );
-
-    fireEvent.click(screen.getByTestId('assistant-more-btn'));
-
-    const panel = await screen.findByTestId('assistant-overflow-panel');
-    expect(panel.getAttribute('data-overflow-columns')).toBe('2');
-    const grid = panel.querySelector<HTMLElement>('.grid');
-    expect(grid?.style.gridTemplateColumns).toBe('repeat(2, minmax(0, 1fr))');
   });
-
-  it('hides the overflow search until the list exceeds five rows', async () => {
-    render(
-      <AssistantSelectionArea
-        selectedAssistantId='bare-lecturer'
-        assistants={manyAssistants()}
-        localeKey='en-US'
-        onSelectAssistant={vi.fn()}
-      />
-    );
-
+  it('hides overflow search for a short list', async () => {
+    renderArea();
     fireEvent.click(screen.getByTestId('assistant-more-btn'));
-
     await screen.findByTestId('assistant-overflow-panel');
-    // 2 overflow assistants in 4 columns → 1 row, far below the 5-row threshold.
     expect(screen.queryByPlaceholderText('Search')).not.toBeInTheDocument();
   });
-
-  it('shows the overflow search once the list exceeds five rows', async () => {
-    const bulk = Array.from({ length: 25 }, (_, index) =>
-      mkAssistant(`user-bulk-${index}`, `Bulk ${index}`, 'user', 'claude', 100 + index)
-    );
-
-    render(
-      <AssistantSelectionArea
-        selectedAssistantId='bare-lecturer'
-        assistants={[...manyAssistants(), ...bulk]}
-        localeKey='en-US'
-        maxVisibleAssistants={1}
-        onSelectAssistant={vi.fn()}
-      />
-    );
-
+  it('shows overflow search for more than five rows', async () => {
+    const bulk = Array.from({ length: 25 }, (_, i) => mkAssistant('bulk-' + i, 'Bulk ' + i, 'user', 'claude', 100 + i));
+    renderArea({ assistants: [...manyAssistants(), ...bulk], maxVisibleAssistants: 1 });
     fireEvent.click(screen.getByTestId('assistant-more-btn'));
-
-    await screen.findByTestId('assistant-overflow-panel');
-    // 30 overflow assistants in 1 column → 30 rows, search becomes necessary.
-    expect(screen.getByPlaceholderText('Search')).toBeInTheDocument();
+    expect(await screen.findByPlaceholderText('Search')).toBeInTheDocument();
   });
-
-  it('limits the top assistant row when a smaller visible count is provided', async () => {
-    render(
-      <AssistantSelectionArea
-        selectedAssistantId='bare-lecturer'
-        assistants={manyAssistants()}
-        localeKey='en-US'
-        maxVisibleAssistants={1}
-        onSelectAssistant={vi.fn()}
-      />
-    );
-
-    expect(screen.getByTestId('preset-pill-bare-lecturer')).toBeInTheDocument();
-    expect(screen.queryByTestId('preset-pill-user-research')).not.toBeInTheDocument();
-    expect(screen.queryByTestId('preset-pill-user-review')).not.toBeInTheDocument();
-
+  it('limits the top row and keeps other assistants in overflow', async () => {
+    renderArea({ maxVisibleAssistants: 1 });
+    expect(screen.getAllByTestId(/^preset-pill-/)).toHaveLength(1);
     fireEvent.click(screen.getByTestId('assistant-more-btn'));
-
-    expect(await screen.findByTestId('assistant-overflow-user-research')).toBeInTheDocument();
-    expect(screen.getByTestId('assistant-overflow-user-review')).toBeInTheDocument();
+    expect(await screen.findByTestId('assistant-overflow-user-review')).toBeInTheDocument();
   });
-
-  it('reports the real assistant id when a pill is selected', () => {
+  it('reports the real selected assistant id', () => {
     const onSelectAssistant = vi.fn();
-
-    render(
+    renderArea({ assistants: assistants(), selectedAssistantId: null, onSelectAssistant });
+    fireEvent.click(screen.getByTestId('preset-pill-builtin-writer'));
+    expect(onSelectAssistant).toHaveBeenCalledWith('builtin-writer');
+  });
+  it('sorts user assistants before builtin assistants within the assistants group', () => {
+    renderArea({
+      assistants: [
+        mkAssistant('late', 'Late', 'user', 'claude', 90),
+        mkAssistant('early', 'Early', 'user', 'claude', 5),
+        ...assistants(),
+        mkAssistant('mid', 'Mid', 'user', 'claude', 15),
+      ],
+      selectedAssistantId: 'early',
+    });
+    expect(screen.getAllByTestId(/^preset-pill-/).map((node) => node.textContent?.trim())).toEqual([
+      'Early',
+      'Mid',
+      'Late',
+      'Writer',
+    ]);
+  });
+  it.each([4, 2])('pulls the selected overflow assistant into the last of %i slots', (count) => {
+    renderArea({ maxVisibleAssistants: count, selectedAssistantId: 'builtin-writer' });
+    const pills = screen.getAllByTestId(/^preset-pill-/);
+    expect(pills).toHaveLength(count);
+    expect(pills.at(-1)).toHaveAttribute('data-assistant-id', 'builtin-writer');
+  });
+  it('can populate an empty provider group without changing hook order', () => {
+    const { rerender } = renderArea({ group: 'providers', assistants: [], selectedAssistantId: null });
+    rerender(
       <AssistantSelectionArea
+        group='providers'
         selectedAssistantId='bare-lecturer'
         assistants={assistants()}
         localeKey='en-US'
-        onSelectAssistant={onSelectAssistant}
-      />
-    );
-
-    fireEvent.click(screen.getByTestId('preset-pill-builtin-writer'));
-
-    expect(onSelectAssistant).toHaveBeenCalledWith('builtin-writer');
-  });
-
-  it('orders assistant pills by group then sort_order before applying overflow', () => {
-    render(
-      <AssistantSelectionArea
-        selectedAssistantId='bare-lecturer'
-        assistants={[
-          mkAssistant('late', 'Late', 'user', 'claude', 90),
-          mkAssistant('early', 'Early', 'user', 'claude', 5),
-          ...assistants(),
-          mkAssistant('mid', 'Mid', 'user', 'claude', 15),
-        ]}
-        localeKey='en-US'
         onSelectAssistant={vi.fn()}
       />
     );
-
-    // CLI (generated) first, then user-created by sort_order (Early 5, Mid 15,
-    // Late 90); the official Writer sinks to the bottom group and overflows.
-    expect(
-      screen
-        .getAllByRole('button')
-        .slice(0, 4)
-        .map((node) => node.textContent?.trim())
-    ).toEqual(['Open Lecturer Agent', 'Early', 'Mid', 'Late']);
-  });
-
-  it('keeps a selected overflow assistant visible in the top pill row', () => {
-    render(
-      <AssistantSelectionArea
-        selectedAssistantId='user-finance'
-        assistants={manyAssistants()}
-        localeKey='en-US'
-        onSelectAssistant={vi.fn()}
-      />
-    );
-
-    // The selected overflow assistant (finance) is pulled into the top row;
-    // translate (the last of the visible-4 before pull-in) drops to overflow.
-    expect(screen.getByTestId('preset-pill-user-finance')).toBeInTheDocument();
-    expect(screen.queryByTestId('preset-pill-user-translate')).not.toBeInTheDocument();
-  });
-
-  it('uses the last visible slot for an overflow selection at smaller visible counts', () => {
-    render(
-      <AssistantSelectionArea
-        selectedAssistantId='user-finance'
-        assistants={manyAssistants()}
-        localeKey='en-US'
-        maxVisibleAssistants={2}
-        onSelectAssistant={vi.fn()}
-      />
-    );
-
-    expect(screen.getAllByTestId(/^preset-pill-/).map((node) => node.getAttribute('data-assistant-id'))).toEqual([
-      'bare-lecturer',
-      'user-finance',
-    ]);
-    expect(screen.queryByTestId('preset-pill-user-research')).not.toBeInTheDocument();
-  });
-
-  it('can re-render from an empty assistant catalog without breaking hook order', () => {
-    const { rerender } = render(
-      <AssistantSelectionArea
-        selectedAssistantId={null}
-        assistants={[]}
-        localeKey='en-US'
-        onSelectAssistant={vi.fn()}
-      />
-    );
-
-    expect(() =>
-      rerender(
-        <AssistantSelectionArea
-          selectedAssistantId='bare-lecturer'
-          assistants={assistants()}
-          localeKey='en-US'
-          onSelectAssistant={vi.fn()}
-        />
-      )
-    ).not.toThrow();
-
     expect(screen.getByTestId('preset-pill-bare-lecturer')).toBeInTheDocument();
   });
 });

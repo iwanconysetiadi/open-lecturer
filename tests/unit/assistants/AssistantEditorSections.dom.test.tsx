@@ -785,7 +785,7 @@ describe('AssistantEditorSections', () => {
     });
   });
 
-  it('keeps builtin default model and permission editable while showing prompts as read-only content', () => {
+  it('keeps builtin default model, permission and skills editable while prompts and MCPs remain read-only', () => {
     const { container } = renderWithProviders(
       <AssistantEditorSections
         editor={createEditor({
@@ -851,9 +851,10 @@ describe('AssistantEditorSections', () => {
     const permissionSelect = container.querySelector('[data-testid="select-assistant-default-permission"]');
     expect(modelSelect?.className).not.toContain('arco-select-disabled');
     expect(permissionSelect?.className).not.toContain('arco-select-disabled');
-    expect(screen.queryByTestId('select-assistant-default-skills')).not.toBeInTheDocument();
+    expect(screen.getByTestId('select-assistant-default-skills')).not.toHaveClass('arco-select-disabled');
     expect(screen.queryByTestId('select-assistant-default-mcp')).not.toBeInTheDocument();
-    expect(screen.getByText('browse')).toBeInTheDocument();
+    fireEvent.click(screen.getByTestId('select-assistant-default-skills'));
+    expect(screen.getAllByText('browse').length).toBeGreaterThan(0);
     expect(screen.getByText('Server A')).toBeInTheDocument();
 
     const promptCard = screen.getByTestId('assistant-card-prompts');

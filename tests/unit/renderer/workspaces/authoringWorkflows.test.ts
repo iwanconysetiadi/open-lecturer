@@ -6,11 +6,11 @@ import {
   buildFileTree,
   diagnosticFile,
   documentStructure,
-} from '@/renderer/pages/latex/documentModel';
+} from '@renderer/components/studio/documentModel';
 import { buildPaperOrchestraBrief } from '@/renderer/pages/team/workflows/paperOrchestra';
 import {
   DEFAULT_TEMPLATE_PREFERENCES,
-  mergeExampleTemplates,
+  migrateTemplatePreferences,
   saveTemplate,
   setDefaultTemplate,
 } from '@/renderer/pages/settings/ToolsSettings/templates/templatePreferences';
@@ -135,8 +135,8 @@ describe('template preferences', () => {
         name: 'Slides',
         category: 'slides',
         source: 'builtin',
-        location: 'beamer-presentation/assets/templates',
-        entrypoint: 'beamerthemeAcademic.sty',
+        location: 'beamer-presentation/assets/templates/open-lecturer-slides',
+        entrypoint: 'lecture.tex',
         isDefault: true,
       },
     ],
@@ -166,32 +166,65 @@ describe('template preferences', () => {
   });
 });
 
-describe('Example template registry', () => {
-  it('covers every category with at most one default per category', () => {
-    const categories = new Set(DEFAULT_TEMPLATE_PREFERENCES.templates.map((template) => template.category));
-    expect(categories).toEqual(new Set(['book', 'paper', 'slides', 'report', 'others']));
-    for (const category of ['book', 'paper', 'slides', 'report'] as const) {
+describe('Bundled template registry', () => {
+  const slidesDefaults = (preferences: AuthoringTemplatePreferences) =>
+    preferences.templates.filter((template) => template.category === 'slides' && template.isDefault);
+
+  it('ships both slide formats and both palettes, with one slides default', () => {
+    const templates = DEFAULT_TEMPLATE_PREFERENCES.templates.filter((template) => template.category === 'slides');
+    expect(templates.map((template) => template.entrypoint).sort()).toEqual([
+      'academic-seminar.pptx',
+      'academic-seminar.tex',
+      'lecture.pptx',
+      'lecture.tex',
+    ]);
+    expect(slidesDefaults(DEFAULT_TEMPLATE_PREFERENCES)).toHaveLength(1);
+    expect(slidesDefaults(DEFAULT_TEMPLATE_PREFERENCES)[0].entrypoint).toBe('lecture.tex');
+    expect(templates.every((template) => template.source === 'builtin')).toBe(true);
+  });
+
+  it('ships one LaTeX and one Word journal template per venue style, with a paper default', () => {
+    const papers = DEFAULT_TEMPLATE_PREFERENCES.templates.filter((template) => template.category === 'paper');
+    const latex = papers.filter((template) => template.entrypoint.endsWith('.tex'));
+    const word = papers.filter((template) => template.entrypoint.endsWith('.docx'));
+    expect(latex.map((template) => template.entrypoint).sort()).toEqual([
+      'artikel.tex',
+      'cas-dc.tex',
+      'main.tex',
+      'main.tex',
+      'main.tex',
+      'main.tex',
+      'main.tex',
+      'main.tex',
+      'main.tex',
+    ]);
+    expect(word).toHaveLength(8);
+    const defaults = papers.filter((template) => template.isDefault);
+    expect(defaults).toHaveLength(1);
+    expect(defaults[0].id).toBe('open-lecturer-journal-latex-umum');
+    expect(latex.every((template) => template.location.startsWith('document-export/assets/templates/journal/'))).toBe(
+      true
+    );
+    expect(word.every((template) => template.location === 'officecli-academic-paper/assets/templates/journal')).toBe(
+      true
+    );
+  });
+
+  it('references bundled asset locations only, never a machine-local folder', () => {
+    for (const template of DEFAULT_TEMPLATE_PREFERENCES.templates) {
+      expect(/^[A-Za-z]:[\\/]/.test(template.location)).toBe(false);
       expect(
-        DEFAULT_TEMPLATE_PREFERENCES.templates.filter(
-          (template) => template.category === category && template.isDefault
+        ['beamer-presentation/', 'officecli-pptx/', 'document-export/', 'officecli-academic-paper/'].some((prefix) =>
+          template.location.startsWith(prefix)
         )
-      ).toHaveLength(1);
+      ).toBe(true);
     }
   });
 
-  it('registers the local example collection by file entrypoint', () => {
-    const examples = DEFAULT_TEMPLATE_PREFERENCES.templates.filter((template) =>
-      template.id.startsWith('latex-example-')
-    );
-    expect(examples).toHaveLength(27);
-    expect(new Set(examples.map((template) => template.id)).size).toBe(27);
-    expect(new Set(examples.map((template) => template.entrypoint)).size).toBe(27);
-    expect(examples.every((template) => template.location === 'C:/Users/User/Downloads/templates')).toBe(true);
-  });
-
-  it('merges examples into saved preferences once without duplicating defaults', () => {
+  it('drops retired templates from saved preferences and keeps user defaults', () => {
     const saved: AuthoringTemplatePreferences = {
       version: 1,
+      examplesSeeded: true,
       templates: [
         {
           id: 'my-paper',
@@ -202,13 +235,56 @@ describe('Example template registry', () => {
           entrypoint: 'main.tex',
           isDefault: true,
         },
+        {
+          id: 'latex-example-book',
+          name: 'Book',
+          category: 'book',
+          source: 'folder',
+          location: 'C:/Users/User/Downloads/templates',
+          entrypoint: 'book.tex',
+          isDefault: true,
+        },
+        {
+          id: 'beamer-academic',
+          name: 'Academic Beamer',
+          category: 'slides',
+          source: 'builtin',
+          location: 'beamer-presentation/assets/templates',
+          entrypoint: 'beamerthemeAcademic.sty',
+          isDefault: false,
+        },
       ],
     };
-    const merged = mergeExampleTemplates(saved);
-    expect(merged.examplesSeeded).toBe(true);
-    expect(merged.templates.find((template) => template.id === 'my-paper')?.isDefault).toBe(true);
-    expect(merged.templates.find((template) => template.id === 'latex-example-academic-paper')?.isDefault).toBe(false);
-    expect(merged.templates.find((template) => template.id === 'latex-example-book')?.isDefault).toBe(true);
-    expect(mergeExampleTemplates(merged)).toBe(merged);
+    const migrated = migrateTemplatePreferences(saved);
+    expect(migrated.templates.find((template) => template.id === 'my-paper')?.isDefault).toBe(true);
+    expect(migrated.templates.some((template) => template.id === 'latex-example-book')).toBe(false);
+    expect(migrated.templates.some((template) => template.id === 'beamer-academic')).toBe(false);
+    expect(slidesDefaults(migrated)).toHaveLength(1);
+    expect(slidesDefaults(migrated)[0].entrypoint).toBe('lecture.tex');
+  });
+
+  it('keeps an existing user slides default instead of forcing the bundled one', () => {
+    const saved: AuthoringTemplatePreferences = {
+      version: 1,
+      templates: [
+        {
+          id: 'my-deck',
+          name: 'My deck',
+          category: 'slides',
+          source: 'folder',
+          location: 'D:/Templates/Deck',
+          entrypoint: 'deck.tex',
+          isDefault: true,
+        },
+      ],
+    };
+    const migrated = migrateTemplatePreferences(saved);
+    expect(slidesDefaults(migrated)).toHaveLength(1);
+    expect(slidesDefaults(migrated)[0].id).toBe('my-deck');
+  });
+
+  it('is idempotent', () => {
+    const once = migrateTemplatePreferences({ version: 1, templates: [] });
+    expect(migrateTemplatePreferences(once)).toEqual(once);
   });
 });

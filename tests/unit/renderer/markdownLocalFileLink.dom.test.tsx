@@ -75,7 +75,7 @@ describe('MarkdownView local file links', () => {
 
     render(
       <MarkdownView onLocalFileLink={onLocalFileLink}>
-        {'[report.xlsx](/C:/Users/Administrator/AppData/Roaming/Open Lecturer/report.xlsx)'}
+        {'[report.xlsx](</C:/Users/Administrator/AppData/Roaming/Open Lecturer/report.xlsx>)'}
       </MarkdownView>
     );
 
@@ -98,7 +98,7 @@ describe('MarkdownView local file links', () => {
 
     render(
       <MarkdownView onLocalFileLink={onLocalFileLink}>
-        {'[2026-06-19.log](C:/Users/Administrator/AppData/Roaming/Open Lecturer/logs/2026-06-19.log:1421)'}
+        {'[2026-06-19.log](<C:/Users/Administrator/AppData/Roaming/Open Lecturer/logs/2026-06-19.log:1421>)'}
       </MarkdownView>
     );
 
@@ -125,7 +125,7 @@ describe('MarkdownView local file links', () => {
 
     render(
       <MarkdownView onLocalFileLink={onLocalFileLink}>
-        {'[app.log](C:/Users/Administrator/AppData/Roaming/Open Lecturer/logs/app.log:1421:7)'}
+        {'[app.log](<C:/Users/Administrator/AppData/Roaming/Open Lecturer/logs/app.log:1421:7>)'}
       </MarkdownView>
     );
 
@@ -178,7 +178,9 @@ describe('MarkdownView local file links', () => {
 
   it('does not render a no-op open button when no local file handler is provided', () => {
     render(
-      <MarkdownView>{'[report.xlsx](/C:/Users/Administrator/AppData/Roaming/Open Lecturer/report.xlsx)'}</MarkdownView>
+      <MarkdownView>
+        {'[report.xlsx](</C:/Users/Administrator/AppData/Roaming/Open Lecturer/report.xlsx>)'}
+      </MarkdownView>
     );
 
     expect(screen.queryByRole('link')).not.toBeInTheDocument();

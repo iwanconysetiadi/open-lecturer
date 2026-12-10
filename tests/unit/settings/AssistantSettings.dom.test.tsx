@@ -298,7 +298,7 @@ describe('AssistantSettings', () => {
     expect(onOpenDetail).not.toHaveBeenCalled();
   });
 
-  it('uses the homepage avatar treatment without cropping runtime logos', async () => {
+  it('uses the large circular avatar treatment consistently', async () => {
     vi.stubGlobal(
       'fetch',
       vi.fn(() => Promise.resolve({ ok: true, text: () => Promise.resolve('<svg></svg>') }))
@@ -336,10 +336,10 @@ describe('AssistantSettings', () => {
     });
 
     const row = screen.getByTestId('enabled-assistant-row-claude');
-    expect(row.querySelector('.arco-avatar-circle')).toHaveStyle({ height: '20px', width: '20px' });
+    expect(row.querySelector('.arco-avatar-circle')).toHaveStyle({ height: '52px', width: '52px' });
     const logo = row.querySelector('img, span[role="img"]');
     expect(logo).not.toBeNull();
-    expect(logo).toHaveClass('object-contain');
+    expect(logo).toHaveClass('object-cover');
     vi.unstubAllGlobals();
   });
 });

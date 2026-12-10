@@ -5,6 +5,7 @@
  */
 
 import type { IMessageThinking } from '@/common/chat/chatLib';
+import { stripLoadSkillTags } from '@/common/chat/skillUsage';
 import { Spin } from '@arco-design/web-react';
 import { Brain, Right } from '@icon-park/react';
 import React, { useEffect, useRef, useState } from 'react';
@@ -35,7 +36,8 @@ const MessageThinking: React.FC<{ message: IMessageThinking }> = ({ message }) =
     return `${minutes}${mUnit} ${remaining}${sUnit}`;
   };
 
-  const { content: text, status, subject } = message.content;
+  const { content: rawText, status, subject } = message.content;
+  const text = stripLoadSkillTags(rawText);
   const duration = message.content.duration ?? (message.content as { duration_ms?: number }).duration_ms;
   const isDone = status === 'done';
   const [expanded, setExpanded] = useState(!isDone);
