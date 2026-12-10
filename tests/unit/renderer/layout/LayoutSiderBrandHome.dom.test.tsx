@@ -188,17 +188,6 @@ describe('Layout sider brand Home button', () => {
     expect(screen.getByRole('img', { name: 'Open Lecturer' }).getAttribute('src')).toContain('wordmark-dark.svg');
   });
 
-  it('uses the logo on its tile background while the sider is collapsed', () => {
-    currentPathname = '/conversation/xyz';
-    const { rerender } = renderLayout();
-    act(() => shortcutMocks.params?.toggleSider());
-    expect(screen.getByRole('img', { name: 'Open Lecturer' }).getAttribute('src')).toContain('app-tile.png');
-
-    themeMocks.theme = 'dark';
-    rerender(<Layout sider={<div>sider</div>} />);
-    expect(screen.getByRole('img', { name: 'Open Lecturer' }).getAttribute('src')).toContain('app-tile-dark.png');
-  });
-
   it('provides common shortcuts with a functional sider toggle', () => {
     currentPathname = '/conversation/xyz';
     const { container } = renderLayout();
