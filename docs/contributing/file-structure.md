@@ -258,7 +258,7 @@ overlap, and `pet/` exists only because the pet windows render separately.
 
 ```
 packages/desktop/src/renderer/components/
-├── base/           # UI primitives — AionModal, AionSelect, FlexFullContainer, etc.
+├── base/           # UI primitives — OlModal, OlSelect, FlexFullContainer, etc.
 ├── chat/           # Conversation/message domain (example, not exhaustive)
 ├── agent/          # Agent selection/configuration domain
 ├── settings/       # Settings domain

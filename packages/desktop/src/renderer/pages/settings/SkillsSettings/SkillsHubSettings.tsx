@@ -11,7 +11,7 @@ import SkillUsedByStack, { getAssistantsUsingSkill } from './SkillUsedByStack';
 import SettingsPageWrapper from '../components/SettingsPageWrapper';
 import SettingsPageHeader from '../components/SettingsPageHeader';
 import TalkToButlerButton from '@/renderer/components/base/TalkToButlerButton';
-import { AionSearchInput } from '@/renderer/components/base';
+import { OlSearchInput } from '@/renderer/components/base';
 import { formatDateTime } from '@/renderer/services/i18n/format';
 import { useSkillImport } from './useSkillImport';
 import AssistantSkillsPane from './AssistantSkillsPane';
@@ -661,7 +661,7 @@ const SkillsHubSettings: React.FC<SkillsHubSettingsProps> = ({ withWrapper = tru
   };
 
   const searchBox = (testId: string, mobile = false) => (
-    <AionSearchInput
+    <OlSearchInput
       className={mobile ? 'w-full' : 'shrink-0 w-[200px] hidden md:flex'}
       data-testid={testId}
       placeholder={t('settings.skillsHub.searchPlaceholder', { defaultValue: 'Search skills...' })}

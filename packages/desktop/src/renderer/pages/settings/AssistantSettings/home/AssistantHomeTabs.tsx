@@ -10,7 +10,7 @@ import MyAssistantsList from './MyAssistantsList';
 import OfficialAssistantsGrid from './OfficialAssistantsGrid';
 import { useLayoutContext } from '@/renderer/hooks/context/LayoutContext';
 import TalkToButlerButton from '@/renderer/components/base/TalkToButlerButton';
-import { AionSearchInput } from '@/renderer/components/base';
+import { OlSearchInput } from '@/renderer/components/base';
 import { Robot } from '@icon-park/react';
 import SettingsPageHeader from '../../components/SettingsPageHeader';
 import { useSkillImport } from '@renderer/pages/settings/SkillsSettings/useSkillImport';
@@ -104,7 +104,7 @@ const AssistantHomeTabs: React.FC<AssistantHomeTabsProps> = ({
         actions={
           <>
             {!isMobile && (
-              <AionSearchInput
+              <OlSearchInput
                 className='shrink-0 w-[200px] hidden md:flex'
                 data-testid='input-search-assistants'
                 placeholder={t('settings.searchAssistants', {

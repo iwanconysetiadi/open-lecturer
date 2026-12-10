@@ -1,4 +1,4 @@
-import AionSelect from '@/renderer/components/base/AionSelect';
+import OlSelect from '@/renderer/components/base/OlSelect';
 import type { SelectHandle } from '@arco-design/web-react/es/Select/interface';
 import React, { useCallback, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -29,22 +29,22 @@ const LanguageSwitcher: React.FC = () => {
 
   return (
     <div className='flex items-center gap-8px'>
-      <AionSelect ref={selectRef} className='w-160px' value={i18n.language} onChange={handleLanguageChange}>
-        <AionSelect.Option value='zh-CN'>简体中文</AionSelect.Option>
-        <AionSelect.Option value='zh-TW'>繁體中文</AionSelect.Option>
-        <AionSelect.Option value='ja-JP'>日本語</AionSelect.Option>
-        <AionSelect.Option value='ko-KR'>한국어</AionSelect.Option>
-        <AionSelect.Option value='tr-TR'>Türkçe</AionSelect.Option>
-        <AionSelect.Option value='ru-RU'>Русский</AionSelect.Option>
-        <AionSelect.Option value='uk-UA'>Українська</AionSelect.Option>
-        <AionSelect.Option value='pt-BR'>Português (BR)</AionSelect.Option>
-        <AionSelect.Option value='de-DE'>Deutsch</AionSelect.Option>
-        <AionSelect.Option value='es-ES'>Español</AionSelect.Option>
-        <AionSelect.Option value='fr-FR'>Français</AionSelect.Option>
-        <AionSelect.Option value='fa-IR'>فارسی</AionSelect.Option>
-        <AionSelect.Option value='id-ID'>Bahasa Indonesia</AionSelect.Option>
-        <AionSelect.Option value='en-US'>English</AionSelect.Option>
-      </AionSelect>
+      <OlSelect ref={selectRef} className='w-160px' value={i18n.language} onChange={handleLanguageChange}>
+        <OlSelect.Option value='zh-CN'>简体中文</OlSelect.Option>
+        <OlSelect.Option value='zh-TW'>繁體中文</OlSelect.Option>
+        <OlSelect.Option value='ja-JP'>日本語</OlSelect.Option>
+        <OlSelect.Option value='ko-KR'>한국어</OlSelect.Option>
+        <OlSelect.Option value='tr-TR'>Türkçe</OlSelect.Option>
+        <OlSelect.Option value='ru-RU'>Русский</OlSelect.Option>
+        <OlSelect.Option value='uk-UA'>Українська</OlSelect.Option>
+        <OlSelect.Option value='pt-BR'>Português (BR)</OlSelect.Option>
+        <OlSelect.Option value='de-DE'>Deutsch</OlSelect.Option>
+        <OlSelect.Option value='es-ES'>Español</OlSelect.Option>
+        <OlSelect.Option value='fr-FR'>Français</OlSelect.Option>
+        <OlSelect.Option value='fa-IR'>فارسی</OlSelect.Option>
+        <OlSelect.Option value='id-ID'>Bahasa Indonesia</OlSelect.Option>
+        <OlSelect.Option value='en-US'>English</OlSelect.Option>
+      </OlSelect>
     </div>
   );
 };

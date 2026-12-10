@@ -5,7 +5,7 @@
  */
 
 import type { SpeechToTextConfig } from '@/common/types/provider/speech';
-import AionSelect from '@/renderer/components/base/AionSelect';
+import OlSelect from '@/renderer/components/base/OlSelect';
 import { SPEECH_TO_TEXT_CONFIG_CHANGED_EVENT } from '@/renderer/services/SpeechToTextService';
 import { getClientBusinessSetting, setClientBusinessSetting } from '@/renderer/services/clientBusinessSettings';
 import { getModelStreamCapability } from '@/renderer/services/speech/speechStreamPolicy';
@@ -208,11 +208,11 @@ const VoiceInputSection: React.FC = () => {
 
           <Form layout='horizontal' labelAlign='left' className='space-y-12px'>
             <Form.Item label={t('settings.speechToTextSource')}>
-              <AionSelect value={source} onChange={handleSourceChange}>
-                <AionSelect.Option value='openai'>{t('settings.speechToTextSourceOpenAI')}</AionSelect.Option>
-                <AionSelect.Option value='deepgram'>{t('settings.speechToTextSourceDeepgram')}</AionSelect.Option>
-                <AionSelect.Option value='custom'>{t('settings.speechToTextSourceCustom')}</AionSelect.Option>
-              </AionSelect>
+              <OlSelect value={source} onChange={handleSourceChange}>
+                <OlSelect.Option value='openai'>{t('settings.speechToTextSourceOpenAI')}</OlSelect.Option>
+                <OlSelect.Option value='deepgram'>{t('settings.speechToTextSourceDeepgram')}</OlSelect.Option>
+                <OlSelect.Option value='custom'>{t('settings.speechToTextSourceCustom')}</OlSelect.Option>
+              </OlSelect>
             </Form.Item>
 
             {isCustom && (
@@ -238,7 +238,7 @@ const VoiceInputSection: React.FC = () => {
             </Form.Item>
 
             <Form.Item label={t('settings.speechToTextModel')}>
-              <AionSelect
+              <OlSelect
                 value={activeModel || undefined}
                 onChange={handleModelChange}
                 allowCreate={isCustom}
@@ -254,23 +254,23 @@ const VoiceInputSection: React.FC = () => {
                         ? t('settings.speechToTextWholeBadge')
                         : null;
                   return (
-                    <AionSelect.Option key={model} value={model}>
+                    <OlSelect.Option key={model} value={model}>
                       {model}
                       {badgeText !== null && <span className='text-12px text-t-tertiary ms-8px'>{badgeText}</span>}
-                    </AionSelect.Option>
+                    </OlSelect.Option>
                   );
                 })}
-              </AionSelect>
+              </OlSelect>
             </Form.Item>
 
             <Form.Item label={t('settings.speechToTextLanguage')}>
-              <AionSelect value={activeLanguage} onChange={handleLanguageChange}>
+              <OlSelect value={activeLanguage} onChange={handleLanguageChange}>
                 {SPEECH_LANGUAGE_OPTIONS.map((option) => (
-                  <AionSelect.Option key={option.value || 'auto'} value={option.value}>
+                  <OlSelect.Option key={option.value || 'auto'} value={option.value}>
                     {option.label ?? t('settings.speechToTextLanguageAuto')}
-                  </AionSelect.Option>
+                  </OlSelect.Option>
                 ))}
-              </AionSelect>
+              </OlSelect>
             </Form.Item>
           </Form>
           <SpeechTestPanel config={config} source={source} />
