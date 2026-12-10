@@ -22,11 +22,11 @@ const LEGACY_CHANNEL_KEYS = [
   'assistant.dingtalk.agent',
   'assistant.weixin.defaultModel',
   'assistant.weixin.agent',
-  'assistant.wecom.defaultModel',
-  'assistant.wecom.agent',
 ] as const;
 
-const LEGACY_CHANNEL_PLATFORMS = ['telegram', 'lark', 'dingtalk', 'weixin', 'wecom'] as const;
+// Only platforms the core serves under /api/channel/settings/:platform. WeCom is not one of them yet,
+// so migrating it would 400 on every startup.
+const LEGACY_CHANNEL_PLATFORMS = ['telegram', 'lark', 'dingtalk', 'weixin'] as const;
 
 type LegacyChannelConfigKey = (typeof LEGACY_CHANNEL_KEYS)[number];
 type LegacyChannelPlatform = (typeof LEGACY_CHANNEL_PLATFORMS)[number];
