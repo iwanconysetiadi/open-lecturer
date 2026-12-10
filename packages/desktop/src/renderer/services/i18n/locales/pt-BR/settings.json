@@ -154,6 +154,9 @@
       "sharedSkills": "Habilidades autom?ticas compartilhadas"
     },
     "activityMap": {
+      "outputExamples": "Exemplos de entregas: {{outputs}}",
+      "outputHint": "Nora primeiro aprofunda o briefing com você, incluindo documentos, formato e modelo. As escolhas existentes são mantidas.",
+      "outputBrief": "Comece com uma entrevista aprofundada em rodadas curtas de três a cinco perguntas relevantes. Use {{outputs}} como exemplos de entregas, não formatos fixos. Reutilize informações fornecidas. Esclareça propósito/público, documentos/seções, formato, arquivo de modelo ou norma, idioma/extensão, fontes/dados, citações, restrições e critérios de aceite ainda indefinidos. Aprofunde respostas vagas. Sem modelo, ofereça uma estrutura padrão e verifique as ferramentas de exportação. Se pedirem para seguir com padrões, explicite as suposições. Registre o briefing acordado e envie aos especialistas antes da produção; preserve aprovações humanas obrigatórias e nunca invente evidências.",
       "tab": "Mapa de atividades",
       "description": "Choose an academic activity, then select a stage to explore the suggested assistant and skills. No command is required.",
       "planningOnly": "Planning guide, not execution status. Use only the stages and outputs needed for your request. Review, teaching, and analysis paths may branch by task.",

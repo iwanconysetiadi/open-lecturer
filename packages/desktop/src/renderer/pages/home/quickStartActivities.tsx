@@ -34,6 +34,7 @@ export type QuickStartItem = {
   id: string;
   titleKey: string;
   descKey: string;
+  outputs: string[];
   icon: React.ReactNode;
   /** Distinct activity assistants; Nora is added as the team leader. */
   assistantIds?: string[];
@@ -97,6 +98,7 @@ const itemsFor = (category: QuickStartCategoryId): QuickStartItem[] =>
         id: activity.id,
         titleKey: `settings.skillsHub.activityMap.activities.${activity.id}`,
         descKey: `settings.skillsHub.activityMap.examples.${activity.id}`,
+        outputs: activity.outputs,
         assistantIds,
         icon: iconFor(activity.id, category),
       };

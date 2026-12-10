@@ -10,12 +10,14 @@ import { resolveLocaleKey } from '@/common/utils';
 import ThemedLogo from '@renderer/components/agent/ThemedLogo';
 import { WorkspaceHeader, WorkspaceShell } from '@renderer/components/workspace/WorkspaceShell';
 import { useAuth } from '@renderer/hooks/context/AuthContext';
+import { requestConversationSendBoxPrefill } from '@renderer/hooks/chat/useSendBoxDraft';
 import { useRecentConversations } from '@renderer/hooks/workspace/useRecentConversations';
 import { useSidebarProjects, type SidebarProject } from '@renderer/hooks/workspace/useSidebarProjects';
 import ConversationSearchPopover from '@renderer/pages/conversation/GroupedHistory/ConversationSearchPopover';
 import { getConversationCreateErrorMessage } from '@renderer/pages/conversation/utils/conversationCreateError';
 import GuidComposer from '@renderer/pages/guid/components/GuidComposer';
 import { useGuidComposer } from '@renderer/pages/guid/hooks/useGuidComposer';
+import { academicActivities, buildActivityBrief } from '@renderer/pages/settings/SkillsSettings/academicActivities';
 import {
   getSelectedStudioProjectId,
   setSelectedStudioProjectId,
@@ -246,25 +248,24 @@ const QuickStartRow: React.FC<QuickStartRowProps> = ({ item, assistants, tone, c
     .filter((assistant): assistant is Assistant => Boolean(assistant));
 
   return (
-    <div
-      role='button'
-      tabIndex={0}
+    <Button
+      type='text'
       className={classNames(styles.quickStartRow, { [styles.quickStartRowBusy]: disabled })}
       aria-busy={creating || undefined}
-      aria-disabled={disabled || undefined}
+      disabled={disabled || creating}
       title={t(item.descKey)}
       onClick={activate}
-      onKeyDown={(event) => {
-        if (event.key === 'Enter' || event.key === ' ') {
-          event.preventDefault();
-          activate();
-        }
-      }}
     >
       <span className={classNames(styles.quickStartIcon, tone)}>{creating ? <Spin size={16} /> : item.icon}</span>
       <span className={styles.quickStartCopy}>
         <span className={styles.quickStartTitle}>{t(item.titleKey)}</span>
         <span className={styles.quickStartDesc}>{t(item.descKey)}</span>
+        <span
+          className={styles.quickStartDesc}
+          title={t('settings.skillsHub.activityMap.outputExamples', { outputs: item.outputs.join(', ') })}
+        >
+          {t('settings.skillsHub.activityMap.outputExamples', { outputs: item.outputs.join(', ') })}
+        </span>
       </span>
       {involvedAssistants.length > 0 ? (
         <span className={styles.quickStartAvatars} aria-hidden='true'>
@@ -280,7 +281,7 @@ const QuickStartRow: React.FC<QuickStartRowProps> = ({ item, assistants, tone, c
         </span>
       ) : null}
       <Right theme='outline' size='13' className={styles.quickStartChevron} aria-hidden='true' />
-    </div>
+    </Button>
   );
 };
 
@@ -328,6 +329,8 @@ const HomePage: React.FC = () => {
 
   const runQuickStart = async (item: QuickStartItem) => {
     if (creatingActivityId) return;
+    const activity = academicActivities.find((candidate) => candidate.id === item.id);
+    if (!activity) return;
 
     setCreatingActivityId(item.id);
     try {
@@ -343,6 +346,8 @@ const HomePage: React.FC = () => {
         Message.error(t('team.create.error'));
         return;
       }
+      const leader = team.assistants.find((member) => member.role === 'leader');
+      if (leader) requestConversationSendBoxPrefill(leader.conversation_id, buildActivityBrief(activity, t));
       navigate(`/team/${team.id}`);
     } catch (error) {
       Message.error(getConversationCreateErrorMessage(error, t));

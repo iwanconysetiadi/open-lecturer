@@ -27,7 +27,7 @@ import { useAuth } from '@renderer/hooks/context/AuthContext';
 import { useSidebarProjects } from '@renderer/hooks/workspace/useSidebarProjects';
 import { createActivityTeam, NORA_ASSISTANT_ID } from '@renderer/pages/home/createActivityTeam';
 import AssistantAvatar from '@renderer/pages/settings/AssistantSettings/AssistantAvatar';
-import { academicActivities } from '@renderer/pages/settings/SkillsSettings/academicActivities';
+import { academicActivities, buildActivityBrief } from '@renderer/pages/settings/SkillsSettings/academicActivities';
 import chipStyles from '@renderer/components/studio/StudioTopBar.module.css';
 import { getConversationCreateErrorMessage } from '@renderer/pages/conversation/utils/conversationCreateError';
 import styles from './AcademicRoom.module.css';
@@ -218,7 +218,7 @@ const AcademicRoom: React.FC<AcademicRoomProps> = ({ kind, actions }) => {
         await ipcBridge.team.ensureSession.invoke({ team_id: team.id });
         const ack = await ipcBridge.team.sendMessage.invoke({
           team_id: team.id,
-          input: `${activityTitle}\n\n${brief.trim()}`,
+          input: buildActivityBrief(activity, t, brief),
         });
         await monitor.acceptRun(ack, team);
         const sentAt = Date.now();
@@ -234,7 +234,7 @@ const AcademicRoom: React.FC<AcademicRoomProps> = ({ kind, actions }) => {
         Message.success(t('workspace.room.briefSent'));
       } else {
         const leader = team.assistants.find((member) => member.role === 'leader');
-        if (leader) requestConversationSendBoxPrefill(leader.conversation_id, `${activityTitle}\n\n${brief.trim()}`);
+        if (leader) requestConversationSendBoxPrefill(leader.conversation_id, buildActivityBrief(activity, t, brief));
         navigate(`/team/${team.id}`);
       }
     } catch (cause) {
@@ -494,7 +494,7 @@ const AcademicRoom: React.FC<AcademicRoomProps> = ({ kind, actions }) => {
                 <section className={styles.outputs}>
                   <div>
                     <h2>{t('workspace.room.expectedOutputs')}</h2>
-                    <p>{t('workspace.room.outputsHint')}</p>
+                    <p>{t('settings.skillsHub.activityMap.outputHint')}</p>
                   </div>
                   <div className={styles.outputItems}>
                     {activity.outputs.map((output) => (

@@ -154,6 +154,9 @@
       "sharedSkills": "Habilidades autom?ticas compartidas"
     },
     "activityMap": {
+      "outputExamples": "Ejemplos de entregables: {{outputs}}",
+      "outputHint": "Nora primero profundiza contigo en los requisitos, incluidos documentos, formato y plantilla. Reutiliza las decisiones existentes.",
+      "outputBrief": "Empieza con una entrevista detallada en rondas cortas de tres a cinco preguntas relevantes. Usa {{outputs}} como ejemplos de entregables, no como formatos fijos. Reutiliza la información dada. Aclara lo pendiente sobre propósito/público, documentos/secciones, formato, archivo de plantilla o norma, idioma/extensión, fuentes/datos, citas, restricciones y criterios de aceptación. Profundiza en respuestas ambiguas. Sin plantilla, ofrece una estructura estándar y comprueba las herramientas de exportación. Si se pide seguir con valores predeterminados, declara los supuestos. Registra el acuerdo y pásalo a los especialistas antes de producir; respeta las aprobaciones humanas obligatorias y no inventes pruebas.",
       "tab": "Mapa de actividades",
       "description": "Choose an academic activity, then select a stage to explore the suggested assistant and skills. No command is required.",
       "planningOnly": "Planning guide, not execution status. Use only the stages and outputs needed for your request. Review, teaching, and analysis paths may branch by task.",

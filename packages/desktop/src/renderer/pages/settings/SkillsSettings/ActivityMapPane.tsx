@@ -217,6 +217,9 @@ const ActivityMapPane: React.FC<ActivityMapPaneProps> = ({
               </span>
             ))}
           </div>
+          <p className='m-0 mt-10px text-12px leading-relaxed text-t-secondary'>
+            {t('settings.skillsHub.activityMap.outputHint')}
+          </p>
         </section>
       </div>
     </div>

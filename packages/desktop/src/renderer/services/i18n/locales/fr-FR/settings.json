@@ -154,6 +154,9 @@
       "sharedSkills": "Comp?tences automatiques partag?es"
     },
     "activityMap": {
+      "outputExamples": "Exemples de livrables : {{outputs}}",
+      "outputHint": "Nora approfondit d’abord vos besoins, notamment les documents, le format et le modèle. Les choix déjà faits sont conservés.",
+      "outputBrief": "Commence par un entretien approfondi en courtes séries de trois à cinq questions pertinentes. Utilise {{outputs}} comme exemples de livrables, pas comme formats imposés. Réutilise les informations fournies. Précise les éléments manquants : objectif/public, documents/sections, format, fichier modèle ou norme, langue/longueur, sources/données, citations, contraintes et critères de validation. Approfondis les réponses floues. Sans modèle, propose une structure standard et vérifie les outils d’export. Si l’utilisateur demande les valeurs par défaut, indique les hypothèses. Consigne l’accord et transmets-le aux spécialistes avant la production ; respecte les validations humaines obligatoires et n’invente aucune preuve.",
       "tab": "Carte des activit?s",
       "description": "Choose an academic activity, then select a stage to explore the suggested assistant and skills. No command is required.",
       "planningOnly": "Planning guide, not execution status. Use only the stages and outputs needed for your request. Review, teaching, and analysis paths may branch by task.",

@@ -154,6 +154,9 @@
       "sharedSkills": "??????"
     },
     "activityMap": {
+      "outputExamples": "輸出範例：{{outputs}}",
+      "outputHint": "Nora 會先與您深入釐清需求，包括文件、格式和範本，並沿用已有選擇。",
+      "outputBrief": "先進行深入的需求訪談，每輪提出三到五個相關問題。將 {{outputs}} 作為交付物範例，而非固定格式。沿用已提供的資訊，釐清尚不明確的目的和讀者、文件和必要章節、格式、範本檔案或指定標準、語言和篇幅、資料和數據、引用、限制及驗收檢查。追問含糊的回答。沒有範本時提供標準結構，並確認匯出工具。使用者要求按預設值繼續時說明假設。製作前記錄約定需求並傳給各專家；保留必要的人工核准，不編造證據。",
       "tab": "?????",
       "description": "Choose an academic activity, then select a stage to explore the suggested assistant and skills. No command is required.",
       "planningOnly": "Planning guide, not execution status. Use only the stages and outputs needed for your request. Review, teaching, and analysis paths may branch by task.",

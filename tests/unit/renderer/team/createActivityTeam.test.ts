@@ -6,6 +6,10 @@
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Assistant } from '@/common/types/agent/assistantTypes';
+import { createInstance } from 'i18next';
+import { academicActivities, buildActivityBrief } from '@/renderer/pages/settings/SkillsSettings/academicActivities';
+import enSettings from '@/renderer/services/i18n/locales/en-US/settings.json';
+import idSettings from '@/renderer/services/i18n/locales/id-ID/settings.json';
 
 const createTeamInvokeMock = vi.fn();
 const resolveDefaultTeamAgentModelMock = vi.fn();
@@ -31,6 +35,29 @@ const assistant = (id: string, name: string, backend = 'open-lecturer') =>
     name_i18n: { 'en-US': name },
     agent: { type: backend },
   }) as unknown as Assistant;
+
+describe('activity output discovery', () => {
+  it('preserves explicit format and template choices alongside suggested outputs', async () => {
+    const i18n = createInstance();
+    await i18n.init({ lng: 'en-US', resources: { 'en-US': { translation: { settings: enSettings } } } });
+    const activity = academicActivities.find((item) => item.id === 'literatureReview')!;
+    const request = 'Write a 2,000-word English review in DOCX using the attached journal-template.docx.';
+    const brief = buildActivityBrief(activity, i18n.t, request);
+    expect(brief).toContain(request);
+    expect(brief).toContain('literature-map.md, synthesis.md');
+    expect(brief).toContain('not fixed formats');
+  });
+
+  it('uses the selected language for a Quick Start without a user brief', async () => {
+    const i18n = createInstance();
+    await i18n.init({ lng: 'id-ID', resources: { 'id-ID': { translation: { settings: idSettings } } } });
+    const activity = academicActivities.find((item) => item.id === 'literatureReview')!;
+    const brief = buildActivityBrief(activity, i18n.t);
+    expect(brief).toContain('wawancara brief');
+    expect(brief).toContain('literature-map.md, synthesis.md');
+    expect(brief).not.toMatch(/\{\{outputs\}\}|undefined/);
+  });
+});
 
 describe('createActivityTeam', () => {
   beforeEach(() => {

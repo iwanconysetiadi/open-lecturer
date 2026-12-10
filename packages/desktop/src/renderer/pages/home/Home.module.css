@@ -481,6 +481,8 @@
 
 .quickStartRow {
   display: flex;
+  height: auto;
+  white-space: normal;
   min-width: 0;
   min-height: 48px;
   align-items: center;

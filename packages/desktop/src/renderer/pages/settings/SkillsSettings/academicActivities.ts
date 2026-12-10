@@ -4,7 +4,20 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import type { TFunction } from 'i18next';
+
 export type AcademicActivityCategory = 'research' | 'teaching' | 'analysis' | 'writing' | 'others';
+
+/** Prepare the same output discovery brief for Quick Start and academic rooms. */
+export function buildActivityBrief(activity: AcademicActivity, t: TFunction, brief = ''): string {
+  return [
+    t(`settings.skillsHub.activityMap.activities.${activity.id}`),
+    t('settings.skillsHub.activityMap.outputBrief', { outputs: activity.outputs.join(', ') }),
+    brief.trim(),
+  ]
+    .filter(Boolean)
+    .join('\n\n');
+}
 
 export type ActivityStep = {
   assistantId: string;

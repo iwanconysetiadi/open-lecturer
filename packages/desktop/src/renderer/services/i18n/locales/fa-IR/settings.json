@@ -154,6 +154,9 @@
       "sharedSkills": "????????? ?????? ?????"
     },
     "activityMap": {
+      "outputExamples": "نمونه خروجی‌ها: {{outputs}}",
+      "outputHint": "نورا ابتدا نیازها، از جمله سند، قالب فایل و الگوی سند را با شما دقیق روشن می‌کند. انتخاب‌های قبلی حفظ می‌شوند.",
+      "outputBrief": "با گفت‌وگویی دقیق در دورهای کوتاه سه تا پنج پرسش مرتبط آغاز کن. {{outputs}} نمونه خروجی است، نه قالب اجباری. اطلاعات داده‌شده را دوباره استفاده کن. هدف و مخاطب، سند و بخش‌های لازم، قالب فایل، فایل الگو یا استاندارد مشخص، زبان و حجم، منابع و داده‌ها، ارجاع‌ها، محدودیت‌ها و معیارهای پذیرش نامشخص را روشن کن. پاسخ‌های مبهم را پیگیری کن. اگر الگویی نیست ساختار استاندارد پیشنهاد بده و ابزارهای خروجی را بررسی کن. اگر کاربر ادامه با پیش‌فرض‌ها را خواست، فرض‌ها را بیان کن. پیش از تولید، توافق را ثبت و به متخصصان منتقل کن؛ تأییدهای انسانی الزامی را حفظ کن و شواهد نساز.",
       "tab": "???? ??????",
       "description": "Choose an academic activity, then select a stage to explore the suggested assistant and skills. No command is required.",
       "planningOnly": "Planning guide, not execution status. Use only the stages and outputs needed for your request. Review, teaching, and analysis paths may branch by task.",

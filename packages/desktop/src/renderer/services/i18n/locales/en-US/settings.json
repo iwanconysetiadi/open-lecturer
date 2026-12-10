@@ -154,6 +154,9 @@
       "sharedSkills": "Shared automatic skills"
     },
     "activityMap": {
+      "outputExamples": "Output examples: {{outputs}}",
+      "outputHint": "Nora first explores the brief with you, including documents, format and template. Existing choices are reused.",
+      "outputBrief": "Begin with a probing discovery interview in short rounds of three to five relevant questions. Use {{outputs}} as deliverable examples, not fixed formats. Reuse details already given. Clarify missing purpose/audience, documents/sections, format, template file or named standard, language/length, sources/data, citations, constraints and acceptance checks. Follow up on unclear answers. Offer a standard structure if no template exists and verify export tools. If asked to proceed with defaults, state assumptions. Record the agreed brief and pass it to specialists before production; preserve required human approvals and never invent evidence.",
       "tab": "Activity Map",
       "description": "Choose an academic activity, then select a stage to explore the suggested assistant and skills. No command is required.",
       "planningOnly": "Planning guide, not execution status. Use only the stages and outputs needed for your request. Review, teaching, and analysis paths may branch by task.",

@@ -154,6 +154,9 @@
       "sharedSkills": "????????"
     },
     "activityMap": {
+      "outputExamples": "成果物の例：{{outputs}}",
+      "outputHint": "Nora が最初に文書、形式、テンプレートを含む要件を詳しく確認します。既存の選択は引き継ぎます。",
+      "outputBrief": "最初に要件を掘り下げ、一度に関連する質問を3〜5件行ってください。{{outputs}} は成果物の例であり、固定の形式ではありません。既存の情報を活用し、未確定の目的・読者、文書・必須項目、形式、テンプレートファイルや指定基準、言語・長さ、資料・データ、引用、制約、完了条件を確認します。曖昧な回答は掘り下げます。テンプレートがなければ標準構成を提案し、書き出しツールを確認します。既定値で進めるよう求められたら仮定を明示します。制作前に合意した要件を記録して専門担当者に渡し、必要な人の承認を維持し、根拠を捏造しないでください。",
       "tab": "?????",
       "description": "Choose an academic activity, then select a stage to explore the suggested assistant and skills. No command is required.",
       "planningOnly": "Planning guide, not execution status. Use only the stages and outputs needed for your request. Review, teaching, and analysis paths may branch by task.",

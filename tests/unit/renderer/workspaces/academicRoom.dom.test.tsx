@@ -47,6 +47,21 @@ vi.mock('swr', () => ({
   }),
 }));
 vi.mock('@renderer/components/workspace/WorkspaceShell', () => ({
+  WorkspaceHeader: ({
+    title,
+    context,
+    actions,
+  }: {
+    title: string;
+    context?: React.ReactNode;
+    actions?: React.ReactNode;
+  }) => (
+    <header>
+      {title}
+      {context}
+      {actions}
+    </header>
+  ),
   WorkspaceShell: ({ children, header }: { children: React.ReactNode; header?: React.ReactNode }) => (
     <div>
       {header}
@@ -160,6 +175,7 @@ describe('academic rooms', () => {
     expect(mocks.navigate).not.toHaveBeenCalled();
     expect(mocks.create).toHaveBeenCalledTimes(1);
     expect(mocks.send).toHaveBeenCalledTimes(1);
+    expect(mocks.send.mock.calls[0][0].input).toContain('settings.skillsHub.activityMap.outputBrief');
   });
 
   it('runs through the existing team when the Run brief button is pressed', async () => {
@@ -196,7 +212,7 @@ describe('academic rooms', () => {
     );
     render(<AcademicRoom kind='research' />);
     expect(screen.getAllByText('Extract evidence from supplied papers')).toHaveLength(2);
-    expect(screen.getAllByText('workspace.room.status.active').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('workspace.room.status.running').length).toBeGreaterThan(0);
     fireEvent.click(screen.getByRole('button', { name: 'workspace.room.openSession' }));
     expect(mocks.navigate).toHaveBeenCalledWith('/team/existing-team');
     expect(mocks.create).not.toHaveBeenCalled();
@@ -227,6 +243,7 @@ describe('academic rooms', () => {
       'nora-conversation',
       expect.stringContaining('Review fiber sensing evidence')
     );
+    expect(mocks.prefill.mock.calls[0][1]).toContain('settings.skillsHub.activityMap.outputBrief');
   });
 
   it('restores teaching drafts and includes invited assistants in the created team', async () => {

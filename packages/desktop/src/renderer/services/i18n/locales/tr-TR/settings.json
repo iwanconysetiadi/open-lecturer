@@ -154,6 +154,9 @@
       "sharedSkills": "Payla??lan otomatik beceriler"
     },
     "activityMap": {
+      "outputExamples": "Çıktı örnekleri: {{outputs}}",
+      "outputHint": "Nora önce belge, biçim ve şablon dahil ihtiyaçları sizinle ayrıntılı netleştirir. Mevcut seçimleri korur.",
+      "outputBrief": "Önce her turda üç ila beş ilgili soruyla ihtiyaçları derinlemesine netleştir. {{outputs}} sabit biçimler değil, çıktı örnekleridir. Verilen bilgileri kullan; belirsiz amaç/hedef kitle, belgeler/bölümler, biçim, şablon dosyası veya standart, dil/uzunluk, kaynaklar/veriler, atıflar, kısıtlar ve kabul kontrollerini sor. Belirsiz yanıtları aç. Şablon yoksa standart yapı öner ve dışa aktarma araçlarını doğrula. Varsayılanlarla ilerlenmesi istenirse varsayımları belirt. Üretimden önce uzlaşılan özeti kaydet ve uzmanlara ilet; gerekli insan onaylarını koru, kanıt uydurma.",
       "tab": "Etkinlik haritas?",
       "description": "Choose an academic activity, then select a stage to explore the suggested assistant and skills. No command is required.",
       "planningOnly": "Planning guide, not execution status. Use only the stages and outputs needed for your request. Review, teaching, and analysis paths may branch by task.",
