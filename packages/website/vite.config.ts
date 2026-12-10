@@ -1,9 +1,12 @@
 import { defineConfig } from 'vite';
 import { fileURLToPath } from 'node:url';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import release from './release.json';
 
-const appPackage = JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8')) as {
+// Prefer the desktop app's version when built inside the monorepo; fall back to this package.
+const appPackageUrl = new URL('../../package.json', import.meta.url);
+const versionSource = existsSync(appPackageUrl) ? appPackageUrl : new URL('./package.json', import.meta.url);
+const appPackage = JSON.parse(readFileSync(versionSource, 'utf8')) as {
   version: string;
 };
 

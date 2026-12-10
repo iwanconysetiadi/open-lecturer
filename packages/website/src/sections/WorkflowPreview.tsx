@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { academicActivities } from '../../../desktop/src/renderer/pages/settings/SkillsSettings/academicActivities';
+import { academicActivities } from '../data/academicActivities';
 import type { Copy } from '../copy';
 import { BookOpen, Check, EditName, Lightning } from '../icons';
 import { ASSISTANTS } from './assistantData';
