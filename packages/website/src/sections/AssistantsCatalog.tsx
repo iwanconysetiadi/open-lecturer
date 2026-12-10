@@ -33,11 +33,20 @@ export default function AssistantsCatalog({ copy, language }: { copy: Copy; lang
       </header>
       <figure className={styles.cardPortrait}>
         <span aria-hidden='true' />
-        <img src={assistant.avatar} alt='' width='176' height='176' />
+        <img
+          src={`${assistant.avatar}-384.webp`}
+          srcSet={`${assistant.avatar}-128.webp 128w, ${assistant.avatar}-384.webp 384w`}
+          sizes='172px'
+          alt=''
+          width='384'
+          height='384'
+          loading='lazy'
+          decoding='async'
+        />
         <figcaption>{assistant.name}</figcaption>
       </figure>
       <div className={styles.cardBody}>
-        <h3>{copy.assistantCardTypes[assistant.group - 1]}</h3>
+        <h3>{assistant.role[language]}</h3>
         <p>{assistant.summary[language]}</p>
         <dl className={styles.cardFacts}>
           <div>
@@ -72,7 +81,16 @@ export default function AssistantsCatalog({ copy, language }: { copy: Copy; lang
             aria-pressed={selected === index}
             onClick={() => setSelected(index)}
           >
-            <img src={assistant.avatar} alt='' width='72' height='72' loading='lazy' />
+            <img
+              src={`${assistant.avatar}-128.webp`}
+              srcSet={`${assistant.avatar}-64.webp 64w, ${assistant.avatar}-128.webp 128w, ${assistant.avatar}-384.webp 384w`}
+              sizes='72px'
+              alt=''
+              width='128'
+              height='128'
+              loading='lazy'
+              decoding='async'
+            />
             <span className={styles.selectorName}>{assistant.name}</span>
           </Button>
         ))}

@@ -63,7 +63,7 @@ export default function WorkspacePreview({
       <div className='workspace-shell'>
         <aside className='demo-sidebar'>
           <div className='demo-brand'>
-            <img src='./brand.png' alt='' />
+            <img src='./brand/brand-84.webp' alt='' />
             <span>Open Lecturer</span>
           </div>
           <span className='demo-group'>{copy.previewSections[0]}</span>
@@ -217,7 +217,7 @@ export default function WorkspacePreview({
               <div className='assistant-header'>
                 <img
                   className='assistant-avatar'
-                  src='./assistants/research/zotero-references.webp'
+                  src='./assistants/research/zotero-references-128.webp'
                   alt=''
                   width='30'
                   height='30'

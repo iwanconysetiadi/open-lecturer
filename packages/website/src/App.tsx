@@ -1,12 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { Button } from '@arco-design/web-react';
-import { BookOpen, Check, Close, Code, FolderOpen, Lightning, MenuUnfold } from './icons';
+import { ArrowRight, BookOpen, Check, Close, Code, FolderOpen, Lightning, MenuUnfold } from './icons';
 import { EN, ID, type Language } from './copy';
 import ResearchScene from './ResearchScene';
 import { useExperience } from './useExperience';
 import ProductGallery from './sections/ProductGallery';
 import DesktopPet from './sections/DesktopPet';
 import DownloadsSection from './sections/DownloadsSection';
+import GetStarted from './sections/GetStarted';
 import AssistantsCatalog from './sections/AssistantsCatalog';
 import sectionStyles from './sections/sections.module.css';
 
@@ -61,7 +62,10 @@ export default function App(): React.ReactElement {
       <header className='site-header'>
         <div className='container header-inner'>
           <a href='#top' className='brand' aria-label='Open Lecturer'>
-            <img src='./logo.png' alt='Open Lecturer' width='2172' height='724' />
+            <picture>
+              <source srcSet='./brand/logo-368.webp 1x, ./brand/logo-552.webp 2x' type='image/webp' />
+              <img src='./brand/logo-368.png' alt='Open Lecturer' width='368' height='123' />
+            </picture>
           </a>
           <nav className='desktop-nav' aria-label={copy.nav[0]}>
             {copy.nav.map((label, i) => (
@@ -143,6 +147,7 @@ export default function App(): React.ReactElement {
               </Button>
               <a className='secondary-link' href='#assistants'>
                 {copy.meetTeam}
+                <ArrowRight size={15} aria-hidden='true' />
               </a>
             </div>
             <p className='hero-footnote'>
@@ -186,6 +191,10 @@ export default function App(): React.ReactElement {
                       ['openai', 'OpenAI'],
                       ['anthropic', 'Anthropic'],
                       ['googlegemini', 'Gemini'],
+                      ['deepseek', 'DeepSeek'],
+                      ['xai', 'xAI'],
+                      ['mistral', 'Mistral'],
+                      ['qwen', 'Qwen'],
                     ].map(([logo, name]) => (
                       <span key={logo}>
                         <img src={`./integrations/${logo}.svg`} alt='' width='28' height='28' />
@@ -211,7 +220,7 @@ export default function App(): React.ReactElement {
                 {index === 2 && (
                   <div className={sectionStyles.connectionMap} role='img' aria-label={copy.platformConnectionLabel}>
                     <div className={sectionStyles.connectionHub}>
-                      <img src='./brand.png' alt='' width='42' height='42' />
+                      <img src='./brand/brand-84.webp' alt='' width='42' height='42' />
                     </div>
                     <div className={sectionStyles.connectionNodes}>
                       <span>
@@ -236,6 +245,8 @@ export default function App(): React.ReactElement {
           </div>
         </section>
 
+        <GetStarted copy={copy} />
+
         <DownloadsSection copy={copy} />
       </main>
 
@@ -243,7 +254,10 @@ export default function App(): React.ReactElement {
         <div className='footer-top'>
           <div>
             <a href='#top' className='brand'>
-              <img src='./logo.png' alt='Open Lecturer' width='2172' height='724' />
+              <picture>
+                <source srcSet='./brand/logo-368.webp 1x, ./brand/logo-552.webp 2x' type='image/webp' />
+                <img src='./brand/logo-368.png' alt='Open Lecturer' width='368' height='123' />
+              </picture>
             </a>
           </div>
           <nav aria-label={copy.nav[0]}>
@@ -255,9 +269,15 @@ export default function App(): React.ReactElement {
           </nav>
         </div>
         <div className='footer-bottom'>
-          <span>© {new Date().getFullYear()} Open Lecturer</span>
           <span>{copy.footerCredit}</span>
           <a href='#top'>{copy.footerTop}</a>
+        </div>
+        <div className='footer-signature'>
+          <span className='footer-signature-mark'>ICS</span>
+          <span className='footer-signature-divider' aria-hidden='true'>
+            |
+          </span>
+          <span>© 2026 Open Lecturer</span>
         </div>
       </footer>
     </>

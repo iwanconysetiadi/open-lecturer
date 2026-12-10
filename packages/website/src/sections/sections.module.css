@@ -10,7 +10,7 @@
   height: auto;
   min-height: 40px;
   border: 1px solid var(--line);
-  border-radius: 6px;
+  border-radius: 999px;
   color: var(--body);
   font: 500 13px/1.4 var(--sans);
   padding: 11px 17px;
@@ -747,8 +747,8 @@
 }
 .skillTags span {
   border: 1px solid var(--line);
-  border-radius: 4px;
-  padding: 4px 8px;
+  border-radius: 999px;
+  padding: 5px 10px;
   font-size: 10px;
   color: var(--body);
 }
@@ -1117,11 +1117,12 @@
   color: var(--night-body);
 }
 .platformSection > :global(.section-heading) {
-  text-align: left;
+  text-align: center;
   margin-inline: 0;
 }
 .platformSection > :global(.section-heading) h2 {
   max-width: 680px;
+  margin-inline: auto;
   font: 600 clamp(30px, 3.5vw, 46px)/1.12 var(--sans);
   letter-spacing: -1.7px;
 }
@@ -1166,34 +1167,34 @@
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   align-content: center;
-  gap: 20px 6px;
-  padding: 12px 0;
+  gap: 8px 6px;
+  padding: 10px 0;
 }
 .providerLogos > span {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 7px;
-  font-size: 9px;
+  gap: 6px;
+  font-size: 8.5px;
   color: var(--body);
   justify-content: center;
-  min-height: 82px;
-  padding: 10px 2px;
+  min-height: 66px;
+  padding: 8px 2px;
   border: 1px solid var(--line);
-  border-radius: 13px;
+  border-radius: 12px;
   background: var(--canvas);
 }
 .providerMore strong {
   display: grid;
   place-items: center;
-  height: 29px;
+  height: 24px;
   color: var(--ink);
-  font: 600 24px/1 var(--sans);
-  letter-spacing: -1px;
+  font: 600 20px/1 var(--sans);
+  letter-spacing: -0.8px;
 }
 .providerLogos img {
-  width: 29px;
-  height: 29px;
+  width: 24px;
+  height: 24px;
   object-fit: contain;
 }
 .platformGrid .skillTags {
@@ -1697,9 +1698,9 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 7px 10px;
+  padding: 7px 12px;
   border: 1px solid var(--line);
-  border-radius: 6px;
+  border-radius: 999px;
   background: var(--canvas);
   font-size: 11px;
   color: var(--body);
@@ -2095,10 +2096,10 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 4px 6px;
+  padding: 4px 9px;
   background: var(--canvas);
   border: 1px solid var(--line);
-  border-radius: 5px;
+  border-radius: 999px;
   font-size: 10px;
 }
 .cardSkills :global(.i-icon) {
@@ -2112,12 +2113,12 @@
 }
 .inlineBriefChoices :global(.arco-btn) {
   height: auto;
-  padding: 5px 8px;
+  padding: 5px 11px;
   font: 400 11px/1.5 var(--sans);
   color: var(--body);
   background: var(--canvas);
   border: 1px solid var(--line);
-  border-radius: 7px;
+  border-radius: 999px;
   white-space: normal;
 }
 .topicCount {
@@ -2271,5 +2272,711 @@
   .petCompanion {
     padding-right: 16px;
     gap: 12px;
+  }
+}
+
+:global(.container).stepsSection {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 78px 64px 70px;
+  border-radius: 30px;
+  background:
+    radial-gradient(120% 85% at 50% -30%, var(--night-glow), transparent 62%),
+    linear-gradient(180deg, var(--night-panel) 0%, var(--night) 64%);
+  box-shadow: inset 0 0 0 1px var(--night-line);
+  color: var(--canvas);
+}
+.stepsSection > :global(.section-heading) {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  margin-inline: 0;
+}
+.stepsSection > :global(.section-heading) :global(.eyebrow) {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 22px;
+  padding: 6px 14px;
+  border: 1px solid var(--night-line);
+  border-radius: 999px;
+  background: var(--night-panel);
+  color: var(--night-accent);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+}
+.stepsSection > :global(.section-heading) h2 {
+  max-width: 780px;
+  margin-inline: auto;
+  color: var(--canvas);
+  font: 600 clamp(30px, 3.5vw, 46px)/1.12 var(--sans);
+  letter-spacing: -1.7px;
+}
+.stepsSection > :global(.section-heading) :global(.section-description) {
+  max-width: 620px;
+  margin-top: 18px;
+  color: var(--night-body);
+  font-size: 15px;
+  line-height: 1.75;
+}
+.stepsGrid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 58px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.stepCard {
+  position: relative;
+  padding: 0 36px 0 0;
+  border-top: 1px solid var(--night-line);
+  transition: border-color 0.3s;
+}
+.stepCard + .stepCard {
+  padding-left: 36px;
+}
+.stepCard:last-child {
+  padding-right: 0;
+  border-top-color: transparent;
+  background: linear-gradient(90deg, var(--night-line), transparent 86%) left top / 100% 1px no-repeat;
+}
+.stepCard:hover {
+  border-top-color: var(--night-accent);
+}
+.stepTop {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: -25px 0 26px;
+}
+.stepIcon {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 16px;
+  border: 1px solid var(--night-line);
+  background: var(--night-panel);
+  color: var(--night-accent);
+  transition:
+    background 0.3s,
+    border-color 0.3s,
+    color 0.3s,
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.stepCard:hover .stepIcon {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: var(--canvas);
+  transform: translateY(-2px);
+}
+.stepIndex {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  height: 24px;
+  padding: 0 10px;
+  border: 1px solid var(--night-line);
+  border-radius: 999px;
+  background: var(--night-panel);
+  color: var(--night-accent);
+  font: 600 11px/1 var(--sans);
+  letter-spacing: 0.12em;
+  transition:
+    background 0.3s,
+    border-color 0.3s,
+    color 0.3s;
+}
+.stepCard:hover .stepIndex {
+  background: var(--canvas);
+  border-color: var(--canvas);
+  color: var(--ink);
+}
+.stepCard h3 {
+  color: var(--canvas);
+  font: 600 20px/1.25 var(--sans);
+  letter-spacing: -0.4px;
+}
+.stepCard p {
+  max-width: 300px;
+  margin-top: 12px;
+  color: var(--night-body);
+  font-size: 14px;
+  line-height: 1.7;
+}
+.stepCard:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: -5px;
+  right: 8px;
+  width: 7px;
+  height: 7px;
+  border-top: 1px solid var(--night-accent);
+  border-right: 1px solid var(--night-accent);
+  opacity: 0.75;
+  transform: rotate(45deg);
+}
+.stepsCta {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  margin-top: 54px;
+}
+.stepsSection :global(.arco-btn.site-button) {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: var(--canvas);
+  border-color: var(--canvas);
+  color: var(--ink);
+}
+.stepsSection :global(.arco-btn.site-button:hover) {
+  background: var(--blue-soft);
+  border-color: var(--blue-soft);
+  color: var(--ink);
+}
+@media (max-width: 900px) {
+  :global(.container).stepsSection {
+    padding: 52px 28px 48px;
+    border-radius: 24px;
+  }
+  .stepsGrid {
+    grid-template-columns: 1fr;
+    margin-top: 38px;
+  }
+  .stepCard {
+    padding: 0;
+    border-top-color: transparent;
+    background: linear-gradient(90deg, var(--night-line), transparent 86%) left top / 100% 1px no-repeat;
+  }
+  .stepCard + .stepCard {
+    padding-left: 0;
+    margin-top: 48px;
+  }
+  .stepCard p {
+    max-width: none;
+  }
+  .stepCard:not(:last-child)::after {
+    display: none;
+  }
+  .stepsCta {
+    margin-top: 34px;
+  }
+}
+@media (max-width: 520px) {
+  :global(.container).stepsSection {
+    padding: 42px 20px 40px;
+    border-radius: 20px;
+  }
+  .stepsSection > :global(.section-heading) h2 {
+    letter-spacing: -1px;
+  }
+}
+
+/* Illustrative Activity Map stories share the screenshot carousel's frame. */
+.workflowCarousel {
+  width: 100%;
+  min-height: 360px;
+}
+.workflowPreview {
+  display: grid;
+  grid-template-rows: 24px 52px minmax(0, 1fr) 26px;
+  gap: 12px;
+  height: 100%;
+  width: 100%;
+  min-width: 0;
+  min-height: 360px;
+  padding: 22px;
+  background: radial-gradient(ellipse at top right, var(--blue-soft), var(--panel) 65%);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--ink);
+  container-type: inline-size;
+}
+.workflowHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 10px;
+  color: var(--muted);
+  font: 500 10px/1.3 var(--sans);
+}
+.workflowHeader > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.workflowHeader small {
+  margin-left: 8px;
+  font-size: 9px;
+}
+.workflowLeader {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  font-size: 10px;
+  color: var(--body);
+}
+.workflowLeader > :last-child {
+  font-weight: 500;
+  color: var(--ink);
+}
+.workflowLeader .assistantMention,
+.workflowAssignments .assistantMention {
+  font-size: 12px;
+  padding: 4px 10px 4px 4px;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.workflowLeader .assistantMention img,
+.workflowAssignments .assistantMention img {
+  width: 28px;
+  height: 28px;
+}
+.workflowScene {
+  display: grid;
+  min-height: 0;
+  align-items: center;
+  animation: workflow-scene-in 0.25s ease both;
+}
+.workflowScene .micro {
+  font-size: 9px;
+  letter-spacing: 1.6px;
+  color: var(--muted);
+}
+.workflowBrief {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--canvas);
+  box-shadow: 0 12px 24px var(--shadow-light);
+}
+.workflowBrief h3 {
+  font: 400 clamp(20px, 4cqw, 32px)/1.2 var(--serif);
+  letter-spacing: -0.5px;
+  margin: 12px 0;
+}
+.workflowBrief p {
+  max-width: 520px;
+  font: 400 clamp(12px, 2.1cqw, 16px)/1.75 var(--sans);
+  color: var(--body);
+}
+.workflowCaret {
+  display: inline-block;
+  height: 1em;
+  margin-left: 3px;
+  border-right: 2px solid var(--blue);
+  vertical-align: text-bottom;
+  animation: workflow-caret 0.25s step-end 4;
+}
+.workflowInput {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 20px;
+  font-size: 10px;
+  color: var(--muted);
+}
+.workflowAssignments {
+  display: grid;
+  gap: 10px;
+}
+.workflowAssignments > .micro {
+  margin-bottom: 5px;
+}
+.workflowAssignments > div {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 46px;
+  padding: 7px 12px;
+  background: var(--canvas);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  animation: workflow-scene-in 0.25s ease both;
+}
+.workflowAssignments > div > span:nth-child(2) {
+  font-size: 12px;
+  color: var(--body);
+}
+.workflowAssignments > div > :last-child {
+  flex-shrink: 0;
+  margin-left: auto;
+  color: var(--green);
+}
+.workflowWorking {
+  width: 20px;
+  height: 5px;
+  background: var(--blue-soft);
+  border-radius: 99px;
+  overflow: hidden;
+}
+.workflowWorking::after {
+  content: '';
+  display: block;
+  width: 10px;
+  height: 100%;
+  background: var(--blue);
+  border-radius: inherit;
+  animation: workflow-working 0.25s ease-in-out 4 alternate;
+}
+.workflowResult {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 20px;
+  min-height: 0;
+}
+.workflowDocument {
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 8px 18px 8px 8px;
+  background: var(--canvas);
+  box-shadow:
+    5px 6px 0 var(--blue-soft),
+    0 12px 28px var(--shadow-light);
+}
+.workflowDocument h3 {
+  margin: 12px 0 16px;
+  font: 400 clamp(17px, 3.1cqw, 24px)/1.3 var(--serif);
+  letter-spacing: -0.3px;
+}
+.workflowDocument ol {
+  display: grid;
+  gap: 10px;
+  padding-left: 16px;
+  color: var(--body);
+  font: 400 11px/1.6 var(--sans);
+}
+.workflowDocument img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 150px;
+  object-fit: contain;
+}
+.workflowFiles {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.workflowFiles > span:not(.micro) {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 10px;
+  overflow-wrap: anywhere;
+  color: var(--body);
+}
+.workflowFiles :global(.i-icon) {
+  color: var(--blue);
+  flex-shrink: 0;
+}
+.workflowProgress {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.workflowProgress > span {
+  padding-top: 8px;
+  border-top: 2px solid var(--line);
+  font: 400 9px/1 var(--sans);
+  color: var(--muted);
+}
+.workflowProgress > span[data-active='true'] {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+@keyframes workflow-scene-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes workflow-caret {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes workflow-working {
+  to {
+    transform: translateX(10px);
+  }
+}
+@container (max-width: 470px) {
+  .workflowBrief {
+    padding: 16px;
+  }
+  .workflowInput {
+    margin-top: 12px;
+    font-size: 9px;
+  }
+  .workflowLeader > :last-child {
+    display: none;
+  }
+  .workflowAssignments {
+    gap: 6px;
+  }
+  .workflowAssignments > div {
+    gap: 8px;
+    padding: 5px 7px;
+    min-height: 38px;
+  }
+  .workflowAssignments > div > span:nth-child(2) {
+    font-size: 10px;
+  }
+  .workflowAssignments .assistantMention {
+    font-size: 10px;
+    padding-right: 6px;
+  }
+  .workflowAssignments .assistantMention img {
+    width: 22px;
+    height: 22px;
+  }
+  .workflowResult {
+    gap: 12px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .workflowDocument {
+    padding: 14px;
+  }
+  .workflowDocument h3 {
+    margin-block: 8px;
+  }
+  .workflowDocument ol {
+    gap: 5px;
+    font-size: 10px;
+  }
+  .workflowFiles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .workflowFiles > .micro {
+    display: none;
+  }
+  .workflowFiles > span:not(.micro) {
+    font-size: 9px;
+  }
+}
+@media (max-width: 600px) {
+  .workflowPreview {
+    padding: 14px;
+    gap: 8px;
+    grid-template-rows: 24px 44px minmax(0, 1fr) 26px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .workflowScene,
+  .workflowAssignments > div,
+  .workflowCaret,
+  .workflowWorking::after {
+    animation: none;
+  }
+}
+
+/* Official product assets replace the generic research-desk paper illustration. */
+.heroProductScene {
+  container-type: inline-size;
+}
+.heroApplicationAsset {
+  position: absolute;
+  z-index: 1;
+  top: 19%;
+  left: 6%;
+  width: 90%;
+  margin: 0;
+  overflow: hidden;
+  background: var(--canvas);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow:
+    0 22px 50px var(--shadow),
+    5px 5px 0 var(--panel),
+    6px 6px 0 var(--line);
+  transform: rotate(5deg);
+  transition: transform 0.3s ease;
+}
+.heroApplicationAsset > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 8 / 5;
+  object-fit: contain;
+}
+.heroApplicationAsset > figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: clamp(7px, 1.6cqw, 10px);
+}
+.heroApplicationAsset > figcaption img {
+  width: 100px;
+  height: auto;
+}
+.heroLeaderAsset {
+  position: absolute;
+  z-index: 3;
+  top: 7%;
+  left: 3%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 16px 9px 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--canvas);
+  box-shadow: 0 8px 24px var(--shadow-light);
+  transform: rotate(-4deg);
+}
+.heroLeaderAsset > span:last-child {
+  font-size: clamp(8px, 1.7cqw, 11px);
+  color: var(--body);
+}
+.heroProductScene .assistantMention {
+  font: 500 clamp(10px, 2.2cqw, 13px)/1.2 var(--sans);
+  padding: 4px 11px 4px 4px;
+  gap: 6px;
+}
+.heroProductScene .assistantMention img {
+  width: clamp(24px, 6cqw, 34px);
+  height: clamp(24px, 6cqw, 34px);
+}
+.heroFigureAsset {
+  position: absolute;
+  z-index: 2;
+  bottom: 1%;
+  left: 0;
+  width: 53%;
+  margin: 0;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--canvas);
+  box-shadow: 0 14px 35px var(--shadow);
+  transform: rotate(-7deg);
+  transition: transform 0.3s ease;
+}
+.heroFigureAsset > figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  margin-bottom: 7px;
+  color: var(--body);
+  font-size: clamp(7px, 1.5cqw, 10px);
+}
+.heroFigureAsset > img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.heroSpecialistAssets {
+  position: absolute;
+  z-index: 3;
+  right: 0;
+  bottom: 3%;
+  display: grid;
+  gap: 9px;
+  width: 39%;
+  transform: rotate(3deg);
+}
+.heroSpecialistAssets > div {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--canvas);
+  box-shadow: 0 7px 18px var(--shadow-light);
+}
+.heroSpecialistAssets > div > span:last-child {
+  font-size: clamp(7px, 1.4cqw, 9px);
+  color: var(--body);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .heroProductScene:hover .heroApplicationAsset {
+    transform: rotate(3deg) translateY(-3px);
+  }
+  .heroProductScene:hover .heroFigureAsset {
+    transform: rotate(-4deg) translateY(2px);
+  }
+}
+@media (max-width: 600px) {
+  .heroLeaderAsset {
+    padding: 6px 10px 6px 6px;
+    gap: 8px;
+  }
+  .heroApplicationAsset > figcaption {
+    padding: 7px 10px;
+  }
+  .heroApplicationAsset > figcaption img {
+    width: 78px;
+  }
+  .heroFigureAsset {
+    padding: 7px;
+  }
+  .heroSpecialistAssets {
+    gap: 6px;
+    width: 42%;
+  }
+  .heroSpecialistAssets > div {
+    padding: 5px;
+    gap: 4px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .heroApplicationAsset,
+  .heroFigureAsset {
+    transition: none;
+  }
+}
+
+/* Workflow slides are self-contained: the preview already shows the brief,
+   team, tasks, and outputs, so the contextual column would repeat them. */
+.galleryStage.workflowStage {
+  grid-template-columns: minmax(0, 1fr);
+}
+.galleryStage.workflowStage > .galleryContext {
+  display: none;
+}
+.galleryStage.workflowStage > .sliderControls {
+  grid-column: 1;
+}
+.workflowStage .galleryCarousel {
+  aspect-ratio: 16 / 7;
+}
+@media (min-width: 851px) {
+  .workflowStage .galleryMedia {
+    width: 100%;
+    max-width: 1040px;
+    margin-inline: auto;
+  }
+  .workflowStage .galleryCarousel {
+    aspect-ratio: 16 / 8;
+  }
+  .workflowStage .workflowBrief,
+  .workflowStage .workflowAssignments {
+    width: 100%;
+    max-width: 720px;
+    margin-inline: auto;
   }
 }

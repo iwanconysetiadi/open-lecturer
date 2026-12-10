@@ -12,7 +12,14 @@ export default function AssistantText({ text }: { text: string }): React.ReactEl
         const assistant = ASSISTANTS.find((entry) => entry.name === part);
         return assistant ? (
           <span className={styles.assistantMention} key={`${part}-${index}`}>
-            <img src={assistant.avatar} alt='' width='22' height='22' loading='lazy' />
+            <img
+              src={`${assistant.avatar}-64.webp`}
+              alt=''
+              width='64'
+              height='64'
+              loading='lazy'
+              decoding='async'
+            />
             {part}
           </span>
         ) : (

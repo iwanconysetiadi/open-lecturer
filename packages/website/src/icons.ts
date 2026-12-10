@@ -1,8 +1,10 @@
+export { default as ArrowRight } from '@icon-park/react/es/icons/ArrowRight';
 export { default as BookOpen } from '@icon-park/react/es/icons/BookOpen';
 export { default as ChartLine } from '@icon-park/react/es/icons/ChartLine';
 export { default as Check } from '@icon-park/react/es/icons/Check';
 export { default as Close } from '@icon-park/react/es/icons/Close';
 export { default as Code } from '@icon-park/react/es/icons/Code';
+export { default as Connection } from '@icon-park/react/es/icons/Connection';
 export { default as Down } from '@icon-park/react/es/icons/Down';
 export { default as EditName } from '@icon-park/react/es/icons/EditName';
 export { default as Experiment } from '@icon-park/react/es/icons/Experiment';

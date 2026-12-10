@@ -107,6 +107,18 @@ const descriptions = {
     'Aku bantu memberi arah pada ide riset lewat tahapan yang bisa dikerjakan satu per satu.',
   ],
 };
+// The role is the canonical description headline, e.g. "Academic Writing: ...".
+const roleFromDescription = (assistant) => {
+  const headline = (value) => {
+    const text = String(value ?? '').trim();
+    const index = text.indexOf(':');
+    return (index === -1 ? text : text.slice(0, index)).trim();
+  };
+  return {
+    en: headline(assistant.description_i18n?.['en-US'] ?? assistant.description),
+    id: headline(assistant.description_i18n?.['id-ID'] ?? assistant.description),
+  };
+};
 const cardDetails = {
   'open-lecturer-assistant': {
     whenToUse: {
@@ -341,15 +353,18 @@ const assistants = catalog
     const record = descriptions[assistant.id];
     if (!record) throw new Error('Missing bilingual summary: ' + assistant.id);
     const [group, en, id] = record;
+    const role = roleFromDescription(assistant);
+    if (!role.en || !role.id) throw new Error('Missing bilingual role: ' + assistant.id);
     const relative = `assistants/${groupNames[group]}/${assistant.id}.webp`;
-    const destination = path.join(site, 'public', relative);
+    const destination = path.join(site, 'assets-src', relative);
     fs.mkdirSync(path.dirname(destination), { recursive: true });
     fs.copyFileSync(path.join(source, assistant.avatar), destination);
     return {
       id: assistant.id,
       name: assistant.name,
       group,
-      avatar: './' + relative,
+      avatar: './' + relative.replace(/\.webp$/, ''),
+      role,
       summary: { en, id },
       ...cardDetails[assistant.id],
     };

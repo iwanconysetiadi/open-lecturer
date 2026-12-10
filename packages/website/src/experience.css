@@ -5,6 +5,8 @@
   --night-body: #b9c9da;
   --night-line: #31495f;
   --night-panel: #1c364f;
+  --night-accent: #9cc0ff;
+  --night-glow: rgb(36 91 237 / 30%);
 }
 ::view-transition-group(workflow-input),
 ::view-transition-group(workflow-process),
@@ -104,7 +106,8 @@
 }
 .hero-actions {
   justify-content: flex-start;
-  gap: 24px;
+  flex-wrap: wrap;
+  gap: 12px;
   margin-top: 30px;
 }
 .hero .hero-footnote {
@@ -112,10 +115,10 @@
   font-size: 11px;
 }
 .arco-btn.site-button {
-  border-radius: 6px;
+  border-radius: 999px;
 }
 .arco-btn.site-button--large {
-  height: 52px;
+  height: 54px;
 }
 .research-scene {
   position: relative;
@@ -661,9 +664,12 @@ h2 {
   .hero-actions .site-button {
     font-size: 13px;
     padding-inline: 20px;
+    height: 48px;
   }
   .secondary-link {
     font-size: 12px;
+    height: 48px;
+    padding-inline: 18px;
   }
   .scene-paper {
     padding: 20px 20px 16px;
@@ -941,6 +947,8 @@ h2 {
   }
   .secondary-link {
     font-size: 12px;
+    height: 48px;
+    padding-inline: 16px;
   }
   .hero .hero-footnote {
     font-size: 10px;
@@ -1120,9 +1128,12 @@ h2 {
   .hero-actions .site-button {
     font-size: 12px;
     padding-inline: 14px;
+    height: 46px;
   }
   .secondary-link {
     font-size: 11px;
+    height: 46px;
+    padding-inline: 14px;
   }
   .scene-paper h3 {
     font-size: 21px;
@@ -1195,6 +1206,43 @@ h2 {
 }
 .footer-bottom {
   padding-block: 20px;
+}
+.footer-signature {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-bottom: 20px;
+  font: 400 11px/1.4 var(--sans);
+  color: var(--body);
+  text-align: center;
+}
+.footer-signature-mark {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 4px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--canvas);
+  color: var(--ink);
+  font: 600 11px/1 var(--sans);
+  letter-spacing: 0.08em;
+}
+.footer-signature-divider {
+  color: var(--line);
+}
+@media (max-width: 520px) {
+  .footer-signature {
+    justify-content: center;
+    font-size: 10px;
+  }
+  .footer-signature-mark {
+    min-height: 24px;
+    padding: 3px 10px;
+    font-size: 10px;
+  }
 }
 @media (max-width: 600px) {
   .hero {

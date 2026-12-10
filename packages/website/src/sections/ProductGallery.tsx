@@ -5,6 +5,7 @@ import styles from './sections.module.css';
 import AssistantText from './AssistantText';
 import { Lightning } from '../icons';
 import TeachingShowcase, { BRIEF_TEAMS } from './TeachingShowcase';
+import WorkflowPreview, { WORKFLOW_TEAMS } from './WorkflowPreview';
 
 const SCREENS = [
   'home',
@@ -18,12 +19,24 @@ const SCREENS = [
   'presentation',
 ];
 const FIGURES = ['spectra', 'regression', 'correlation', 'distributions'];
-const SOURCES = [
-  ...SCREENS.map((name) => `./screenshots/${name}.png`),
-  ...FIGURES.map((name) => `./plots/${name}.svg`),
+type MediaSource = {
+  src: string;
+  srcSet?: string;
+  width: number;
+  height: number;
+};
+
+const SOURCES: MediaSource[] = [
+  ...SCREENS.map((name) => ({
+    src: `./screenshots/${name}-1600.webp`,
+    srcSet: `./screenshots/${name}-800.webp 800w, ./screenshots/${name}-1600.webp 1600w`,
+    width: 1600,
+    height: 1000,
+  })),
+  ...FIGURES.map((name) => ({ src: `./plots/${name}.svg`, width: 960, height: 530 })),
 ];
-const SLIDES = [0, 1, 2, 2, 2, 2, 2, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
-const GROUPS = [[0], [1, 2, 3], [4, 5, 6], [7, 8], [9, 10, 11, 12]];
+const SLIDES = [13, 14, 0, 1, 2, 2, 2, 2, 2, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+const GROUPS = [[13, 14], [0], [1, 2, 3], [4, 5, 6], [7, 8], [9, 10, 11, 12]];
 const TEAMS = [
   'Nora',
   'Rita / Lita / Cita',
@@ -45,12 +58,13 @@ export default function ProductGallery({ copy }: { copy: Copy }): React.ReactEle
   const [enlarged, setEnlarged] = useState(false);
   const [paused, setPaused] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const screen = SLIDES[selected];
-  const teachingBrief = screen === 2 ? selected - 2 : 0;
+  const workflow = screen >= SOURCES.length ? screen - SOURCES.length : null;
+  const teachingBrief = screen === 2 ? selected - 4 : 0;
   const group = GROUPS.findIndex((items) => items.includes(screen));
   const [briefExpanded, setBriefExpanded] = useState(false);
-  const titles = [...copy.galleryNames, ...copy.plotTabs];
-  const captions = [...copy.galleryCaptions, ...copy.plotCaptions];
-  const groups = [...copy.galleryGroups, copy.galleryFigures];
+  const titles = [...copy.galleryNames, ...copy.plotTabs, ...copy.workflowStoryTitles];
+  const captions = [...copy.galleryCaptions, ...copy.plotCaptions, ...copy.workflowStoryTitles];
+  const groups = [copy.workflowGroup, ...copy.galleryGroups, copy.galleryFigures];
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const change = (index: number): void => setSelected((index + SLIDES.length) % SLIDES.length);
   return (
@@ -72,7 +86,7 @@ export default function ProductGallery({ copy }: { copy: Copy }): React.ReactEle
           </Button>
         ))}
       </div>
-      <div className={styles.galleryStage}>
+      <div className={`${styles.galleryStage} ${workflow !== null ? styles.workflowStage : ''}`}>
         <div className={styles.galleryContext} key={selected}>
           <span className={styles.micro}>{copy.galleryBriefLabel}</span>
           <h3>{titles[screen]}</h3>
@@ -80,26 +94,35 @@ export default function ProductGallery({ copy }: { copy: Copy }): React.ReactEle
             <TeachingShowcase
               copy={copy}
               selected={teachingBrief}
-              onSelect={(index) => change(index + 2)}
+              onSelect={(index) => change(index + 6)}
               onExpand={setBriefExpanded}
             />
           ) : (
-            <p className={styles.galleryBriefText}>{copy.galleryBriefs[screen]}</p>
+            <p className={styles.galleryBriefText}>
+              {workflow === null ? copy.galleryBriefs[screen] : copy.workflowBriefs[workflow]}
+            </p>
           )}
           <div className={styles.galleryTeam} role='group' aria-label={copy.galleryTeamLabel}>
-            {(screen === 2 ? BRIEF_TEAMS[teachingBrief] : TEAMS[screen].split(' / ')).map((name) => (
+            {(workflow !== null
+              ? WORKFLOW_TEAMS[workflow].map((assistant) => assistant.name)
+              : screen === 2
+                ? BRIEF_TEAMS[teachingBrief]
+                : TEAMS[screen].split(' / ')
+            ).map((name) => (
               <AssistantText key={name} text={name} />
             ))}
           </div>
           <div className={styles.gallerySkills}>
             <span className={styles.micro}>{copy.gallerySkillLabel}</span>
             <div>
-              {copy.gallerySkillNames[screen].split(' / ').map((skill) => (
-                <span className={styles.exampleSkill} key={skill}>
-                  <Lightning size={14} aria-hidden='true' />
-                  {skill}
-                </span>
-              ))}
+              {(workflow === null ? copy.gallerySkillNames[screen] : copy.workflowSkillNames[workflow])
+                .split(' / ')
+                .map((skill) => (
+                  <span className={styles.exampleSkill} key={skill}>
+                    <Lightning size={14} aria-hidden='true' />
+                    {skill}
+                  </span>
+                ))}
             </div>
           </div>
         </div>
@@ -107,33 +130,50 @@ export default function ProductGallery({ copy }: { copy: Copy }): React.ReactEle
           <Carousel
             currentIndex={selected}
             onChange={change}
-            autoPlay={paused || enlarged || briefExpanded ? false : { interval: 3000, hoverToPause: true }}
+            autoPlay={
+              paused || enlarged || briefExpanded
+                ? false
+                : { interval: workflow === null ? 2600 : 4500, hoverToPause: true }
+            }
             animation='slide'
-            moveSpeed={reducedMotion ? 0 : 250}
+            moveSpeed={reducedMotion ? 0 : 200}
             showArrow='never'
             indicatorType='never'
-            className={styles.galleryCarousel}
+            className={`${styles.galleryCarousel} ${workflow === null ? '' : styles.workflowCarousel}`}
           >
             {SLIDES.map((sourceIndex, index) => (
               <div key={index}>
-                <Button
-                  type='text'
-                  className={styles.screenshotButton}
-                  onClick={() => {
-                    change(index);
-                    setEnlarged(true);
-                  }}
-                  aria-label={`${copy.enlargeScreenshot}: ${titles[sourceIndex]}`}
-                  tabIndex={selected === index ? 0 : -1}
-                >
-                  <img
-                    src={SOURCES[sourceIndex]}
-                    width='1600'
-                    height='1000'
-                    loading={index === 0 ? 'eager' : 'lazy'}
-                    alt={captions[sourceIndex]}
+                {sourceIndex >= SOURCES.length ? (
+                  <WorkflowPreview
+                    copy={copy}
+                    index={sourceIndex - SOURCES.length}
+                    active={selected === index}
+                    paused={paused || enlarged || briefExpanded}
                   />
-                </Button>
+                ) : (
+                  <Button
+                    type='text'
+                    className={styles.screenshotButton}
+                    onClick={() => {
+                      change(index);
+                      setEnlarged(true);
+                    }}
+                    aria-label={`${copy.enlargeScreenshot}: ${titles[sourceIndex]}`}
+                    tabIndex={selected === index ? 0 : -1}
+                  >
+                    <img
+                      src={SOURCES[sourceIndex].src}
+                      srcSet={SOURCES[sourceIndex].srcSet}
+                      sizes='(max-width: 700px) 92vw, (max-width: 1100px) 70vw, 760px'
+                      width={SOURCES[sourceIndex].width}
+                      height={SOURCES[sourceIndex].height}
+                      loading={index === 0 ? 'eager' : 'lazy'}
+                      decoding='async'
+                      fetchPriority={index === 0 ? 'high' : 'auto'}
+                      alt={captions[sourceIndex]}
+                    />
+                  </Button>
+                )}
               </div>
             ))}
           </Carousel>
@@ -167,7 +207,18 @@ export default function ProductGallery({ copy }: { copy: Copy }): React.ReactEle
         focusLock
         autoFocus
       >
-        <img className={styles.fullScreenshot} src={SOURCES[screen]} alt={captions[screen]} />
+        {workflow === null && (
+          <img
+            className={styles.fullScreenshot}
+            src={SOURCES[screen].src}
+            srcSet={SOURCES[screen].srcSet}
+            sizes='96vw'
+            width={SOURCES[screen].width}
+            height={SOURCES[screen].height}
+            decoding='async'
+            alt={captions[screen]}
+          />
+        )}
       </Modal>
     </section>
   );

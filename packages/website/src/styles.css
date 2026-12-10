@@ -9,6 +9,7 @@
   --blue: #245bed;
   --blue-hover: #1849cd;
   --blue-soft: #edf2ff;
+  --blue-shadow: rgb(36 91 237 / 28%);
   --line: #e6eaee;
   --panel: #f7f9fb;
   --green: #368170;
@@ -144,13 +145,16 @@ em {
   color: var(--canvas);
   background: var(--blue);
   border: 1px solid var(--blue);
-  border-radius: 7px;
+  border-radius: 999px;
   font: 500 14px/1.2 var(--sans);
-  height: 42px;
-  padding-inline: 20px;
-  box-shadow: 0 3px 5px var(--shadow-light);
+  height: 44px;
+  padding-inline: 24px;
+  box-shadow:
+    0 1px 2px var(--shadow-light),
+    0 8px 20px -10px var(--blue-shadow);
   transition:
     background 0.2s,
+    border-color 0.2s,
     transform 0.2s,
     box-shadow 0.2s;
 }
@@ -158,12 +162,17 @@ em {
   background: var(--blue-hover);
   border-color: var(--blue-hover);
   color: var(--canvas);
-  box-shadow: 0 5px 12px var(--shadow);
+  box-shadow:
+    0 2px 4px var(--shadow-light),
+    0 12px 26px -10px var(--blue-shadow);
   transform: translateY(-1px);
 }
+.arco-btn.site-button:active {
+  transform: translateY(0) scale(0.98);
+}
 .arco-btn.site-button--large {
-  height: 49px;
-  padding-inline: 25px;
+  height: 54px;
+  padding-inline: 30px;
   font-size: 15px;
 }
 .arco-btn.language-button {
@@ -219,20 +228,44 @@ em {
 }
 .hero-actions {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   align-items: center;
-  gap: 25px;
+  gap: 12px;
   margin-top: 29px;
 }
 .secondary-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 54px;
+  padding-inline: 24px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--canvas);
+  color: var(--ink);
   font-size: 14px;
-  border-bottom: 1px solid var(--line);
-  padding-block: 8px;
-  transition: border-color 0.2s;
+  font-weight: 500;
+  transition:
+    border-color 0.2s,
+    color 0.2s,
+    background 0.2s,
+    transform 0.2s;
 }
 .secondary-link:hover {
-  border-color: var(--blue);
-  color: var(--blue);
+  border-color: var(--ink);
+  color: var(--ink);
+  background: var(--panel);
+  transform: translateY(-1px);
+}
+.secondary-link:active {
+  transform: translateY(0) scale(0.98);
+}
+.secondary-link .i-icon {
+  transition: transform 0.2s;
+}
+.secondary-link:hover .i-icon {
+  transform: translateX(2px);
 }
 .hero-footnote {
   display: flex;
