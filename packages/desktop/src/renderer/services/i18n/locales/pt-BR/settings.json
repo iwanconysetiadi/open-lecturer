@@ -156,7 +156,7 @@
     "activityMap": {
       "outputExamples": "Exemplos de entregas: {{outputs}}",
       "outputHint": "Nora primeiro aprofunda o briefing com você, incluindo documentos, formato e modelo. As escolhas existentes são mantidas.",
-      "outputBrief": "Comece com uma entrevista aprofundada em rodadas curtas de três a cinco perguntas relevantes. Use {{outputs}} como exemplos de entregas, não formatos fixos. Reutilize informações fornecidas. Esclareça propósito/público, documentos/seções, formato, arquivo de modelo ou norma, idioma/extensão, fontes/dados, citações, restrições e critérios de aceite ainda indefinidos. Aprofunde respostas vagas. Sem modelo, ofereça uma estrutura padrão e verifique as ferramentas de exportação. Se pedirem para seguir com padrões, explicite as suposições. Registre o briefing acordado e envie aos especialistas antes da produção; preserve aprovações humanas obrigatórias e nunca invente evidências.",
+      "outputBrief": "Use {{outputs}} as deliverable examples, not fixed formats. Run your discovery interview before production.",
       "stepsBrief": "Suggested specialists, order and skills (adapt to the actual roster): {{steps}}.",
       "approvalBrief": "Before a step marked {{marker}}, ask the user to approve the previous output, create that step's task without an owner, and assign it only after approval.",
       "tab": "Mapa de atividades",

@@ -62,6 +62,19 @@ describe('activity output discovery', () => {
     expect(brief).not.toMatch(/\{\{outputs\}\}|undefined/);
   });
 
+  it('keeps the interview rules in the leader prompt instead of repeating them in the message', async () => {
+    const i18n = createInstance();
+    await i18n.init({ lng: 'en-US', resources: { 'en-US': { translation: { settings: enSettings } } } });
+    const activity = academicActivities.find((item) => item.id === 'literatureReview')!;
+    const outputBrief = i18n.t('settings.skillsHub.activityMap.outputBrief', { outputs: 'a.md, b.md' });
+    expect(outputBrief).toContain('a.md, b.md');
+    expect(outputBrief).toContain('discovery interview');
+    // The detailed interview rules live in the leader prompt; repeating them here costs tokens on every start.
+    expect(outputBrief).not.toContain('three to five');
+    expect(outputBrief.length).toBeLessThan(200);
+    expect(buildActivityBrief(activity, i18n.t)).not.toContain('three to five');
+  });
+
   it('lists the suggested specialists in order, without repeating the lead', async () => {
     const i18n = createInstance();
     await i18n.init({ lng: 'en-US', resources: { 'en-US': { translation: { settings: enSettings } } } });

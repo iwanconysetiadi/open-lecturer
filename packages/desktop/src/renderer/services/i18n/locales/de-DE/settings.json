@@ -156,7 +156,7 @@
     "activityMap": {
       "outputExamples": "Beispiele für Ergebnisse: {{outputs}}",
       "outputHint": "Nora klärt zuerst mit Ihnen die Anforderungen, einschließlich Dokumenten, Format und Vorlage. Vorhandene Entscheidungen werden übernommen.",
-      "outputBrief": "Beginne mit einem vertiefenden Gespräch in kurzen Runden mit drei bis fünf relevanten Fragen. Nutze {{outputs}} als Beispiele, nicht als feste Formate. Verwende vorhandene Angaben. Kläre offene Fragen zu Zweck/Zielgruppe, Dokumenten/Abschnitten, Format, Vorlagendatei oder Standard, Sprache/Umfang, Quellen/Daten, Zitierstil, Grenzen und Abnahmekriterien. Frage bei unklaren Antworten nach. Ohne Vorlage biete eine Standardstruktur an und prüfe Exportwerkzeuge. Bei gewünschtem Vorgehen mit Standardwerten benenne Annahmen. Halte die vereinbarten Anforderungen fest und gib sie vor der Erstellung an Fachmitglieder weiter; wahre erforderliche menschliche Freigaben und erfinde keine Belege.",
+      "outputBrief": "Use {{outputs}} as deliverable examples, not fixed formats. Run your discovery interview before production.",
       "stepsBrief": "Suggested specialists, order and skills (adapt to the actual roster): {{steps}}.",
       "approvalBrief": "Before a step marked {{marker}}, ask the user to approve the previous output, create that step's task without an owner, and assign it only after approval.",
       "tab": "Aktivit?ts?bersicht",

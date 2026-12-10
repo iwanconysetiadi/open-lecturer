@@ -164,7 +164,7 @@
     "activityMap": {
       "outputExamples": "Примеры результатов: {{outputs}}",
       "outputHint": "Сначала Nora подробно уточнит задачу, включая документы, формат и шаблон. Уже сделанный выбор сохраняется.",
-      "outputBrief": "Начни с подробного обсуждения задачи, задавая по три–пять уместных вопросов за раз. {{outputs}} — примеры результатов, а не фиксированные форматы. Используй уже полученные сведения; уточни неясные цель/аудиторию, документы/разделы, формат, файл шаблона или стандарт, язык/объём, источники/данные, цитирование, ограничения и критерии приёмки. Уточняй расплывчатые ответы. При отсутствии шаблона предложи стандартную структуру и проверь средства экспорта. Если пользователь просит применить значения по умолчанию, укажи допущения. До подготовки результатов запиши согласованное задание и передай специалистам; сохраняй обязательные согласования с человеком и не выдумывай доказательства.",
+      "outputBrief": "Use {{outputs}} as deliverable examples, not fixed formats. Run your discovery interview before production.",
       "stepsBrief": "Suggested specialists, order and skills (adapt to the actual roster): {{steps}}.",
       "approvalBrief": "Before a step marked {{marker}}, ask the user to approve the previous output, create that step's task without an owner, and assign it only after approval.",
       "tab": "????? ????????",

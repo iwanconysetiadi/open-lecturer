@@ -156,7 +156,7 @@
     "activityMap": {
       "outputExamples": "Ejemplos de entregables: {{outputs}}",
       "outputHint": "Nora primero profundiza contigo en los requisitos, incluidos documentos, formato y plantilla. Reutiliza las decisiones existentes.",
-      "outputBrief": "Empieza con una entrevista detallada en rondas cortas de tres a cinco preguntas relevantes. Usa {{outputs}} como ejemplos de entregables, no como formatos fijos. Reutiliza la información dada. Aclara lo pendiente sobre propósito/público, documentos/secciones, formato, archivo de plantilla o norma, idioma/extensión, fuentes/datos, citas, restricciones y criterios de aceptación. Profundiza en respuestas ambiguas. Sin plantilla, ofrece una estructura estándar y comprueba las herramientas de exportación. Si se pide seguir con valores predeterminados, declara los supuestos. Registra el acuerdo y pásalo a los especialistas antes de producir; respeta las aprobaciones humanas obligatorias y no inventes pruebas.",
+      "outputBrief": "Use {{outputs}} as deliverable examples, not fixed formats. Run your discovery interview before production.",
       "stepsBrief": "Suggested specialists, order and skills (adapt to the actual roster): {{steps}}.",
       "approvalBrief": "Before a step marked {{marker}}, ask the user to approve the previous output, create that step's task without an owner, and assign it only after approval.",
       "tab": "Mapa de actividades",

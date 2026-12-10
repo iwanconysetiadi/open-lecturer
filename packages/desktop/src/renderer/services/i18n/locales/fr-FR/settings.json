@@ -156,7 +156,7 @@
     "activityMap": {
       "outputExamples": "Exemples de livrables : {{outputs}}",
       "outputHint": "Nora approfondit d’abord vos besoins, notamment les documents, le format et le modèle. Les choix déjà faits sont conservés.",
-      "outputBrief": "Commence par un entretien approfondi en courtes séries de trois à cinq questions pertinentes. Utilise {{outputs}} comme exemples de livrables, pas comme formats imposés. Réutilise les informations fournies. Précise les éléments manquants : objectif/public, documents/sections, format, fichier modèle ou norme, langue/longueur, sources/données, citations, contraintes et critères de validation. Approfondis les réponses floues. Sans modèle, propose une structure standard et vérifie les outils d’export. Si l’utilisateur demande les valeurs par défaut, indique les hypothèses. Consigne l’accord et transmets-le aux spécialistes avant la production ; respecte les validations humaines obligatoires et n’invente aucune preuve.",
+      "outputBrief": "Use {{outputs}} as deliverable examples, not fixed formats. Run your discovery interview before production.",
       "stepsBrief": "Suggested specialists, order and skills (adapt to the actual roster): {{steps}}.",
       "approvalBrief": "Before a step marked {{marker}}, ask the user to approve the previous output, create that step's task without an owner, and assign it only after approval.",
       "tab": "Carte des activit?s",

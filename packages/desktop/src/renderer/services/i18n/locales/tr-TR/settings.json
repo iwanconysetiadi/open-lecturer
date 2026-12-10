@@ -156,7 +156,7 @@
     "activityMap": {
       "outputExamples": "Çıktı örnekleri: {{outputs}}",
       "outputHint": "Nora önce belge, biçim ve şablon dahil ihtiyaçları sizinle ayrıntılı netleştirir. Mevcut seçimleri korur.",
-      "outputBrief": "Önce her turda üç ila beş ilgili soruyla ihtiyaçları derinlemesine netleştir. {{outputs}} sabit biçimler değil, çıktı örnekleridir. Verilen bilgileri kullan; belirsiz amaç/hedef kitle, belgeler/bölümler, biçim, şablon dosyası veya standart, dil/uzunluk, kaynaklar/veriler, atıflar, kısıtlar ve kabul kontrollerini sor. Belirsiz yanıtları aç. Şablon yoksa standart yapı öner ve dışa aktarma araçlarını doğrula. Varsayılanlarla ilerlenmesi istenirse varsayımları belirt. Üretimden önce uzlaşılan özeti kaydet ve uzmanlara ilet; gerekli insan onaylarını koru, kanıt uydurma.",
+      "outputBrief": "Use {{outputs}} as deliverable examples, not fixed formats. Run your discovery interview before production.",
       "stepsBrief": "Suggested specialists, order and skills (adapt to the actual roster): {{steps}}.",
       "approvalBrief": "Before a step marked {{marker}}, ask the user to approve the previous output, create that step's task without an owner, and assign it only after approval.",
       "tab": "Etkinlik haritas?",

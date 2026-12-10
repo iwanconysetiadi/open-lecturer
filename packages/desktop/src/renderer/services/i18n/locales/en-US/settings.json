@@ -156,7 +156,7 @@
     "activityMap": {
       "outputExamples": "Output examples: {{outputs}}",
       "outputHint": "Nora first explores the brief with you, including documents, format and template. Existing choices are reused.",
-      "outputBrief": "Begin with a probing discovery interview in short rounds of three to five relevant questions. Use {{outputs}} as deliverable examples, not fixed formats. Reuse details already given. Clarify missing purpose/audience, documents/sections, format, template file or named standard, language/length, sources/data, citations, constraints and acceptance checks. Follow up on unclear answers. Offer a standard structure if no template exists and verify export tools. If asked to proceed with defaults, state assumptions. Record the agreed brief and pass it to specialists before production; preserve required human approvals and never invent evidence.",
+      "outputBrief": "Use {{outputs}} as deliverable examples, not fixed formats. Run your discovery interview before production.",
       "stepsBrief": "Suggested specialists, order and skills (adapt to the actual roster): {{steps}}.",
       "approvalBrief": "Before a step marked {{marker}}, ask the user to approve the previous output, create that step's task without an owner, and assign it only after approval.",
       "tab": "Activity Map",
