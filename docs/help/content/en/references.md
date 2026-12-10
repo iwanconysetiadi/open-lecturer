@@ -22,7 +22,7 @@ keywords:
 References connects to your local Zotero library. In Zotero, enable Allow other applications on this computer to communicate with Zotero under Settings, then Advanced.
 
 - Library searches references, filters by collection, shows metadata, and copies BibTeX.
-- Ask answers a question about selected papers. PDF text retrieval runs locally, and you can send the evidence to Cita.
+- Ask answers a question about selected papers. PDF text retrieval runs locally, and you can send the evidence to Cita or hand it to Rita for synthesis.
 - Compare selects papers, asks research questions, and builds an evidence matrix from indexed attachment text.
 - Discover searches scholarly providers. Access labels such as metadata or open access are shown, but access is not verified.
 
@@ -39,6 +39,8 @@ Library searches references, filters by collection, shows metadata, and copies B
 ## Ask
 
 Ask answers a question about up to eight selected papers. Local keyword retrieval finds matching passages in indexed attachment text first; the question and those passages are then sent to Cita in the same panel. Page numbers are not inferred, and citations use character offsets. If no passage matches, narrow the question or select other papers. Without selected papers, Cita can still use the library search tools available to it.
+
+Once evidence is available, **Synthesize with Rita** creates a separate Research Reader conversation with the same question and evidence bundle. Rita verifies claims against the quotes and, when available, reads the attached original PDFs for page numbers, figures, and tables. Use **Back to Cita** to return to the evidence and the Cita conversation without losing Rita's result.
 
 ## Compare
 
@@ -57,7 +59,7 @@ PDF preview is read-only. Page navigation and highlighting are not available yet
 | Panel    | Use it for                  | Output                            |
 | -------- | --------------------------- | --------------------------------- |
 | Library  | Browse, search, copy BibTeX | Citation keys and metadata        |
-| Ask      | Ask about selected papers   | Local retrieval, then a Cita chat |
+| Ask      | Ask about selected papers   | Local retrieval, then a Cita or Rita chat |
 | Compare  | Ask questions across papers | Evidence matrix with quotes       |
 | Discover | Find new records            | Candidate papers to add to Zotero |
 

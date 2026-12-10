@@ -22,7 +22,7 @@ keywords:
 References terhubung ke pustaka Zotero lokal Anda. Di Zotero, aktifkan Allow other applications on this computer to communicate with Zotero di Settings, lalu Advanced.
 
 - Library mencari referensi, memfilter berdasarkan collection, menampilkan metadata, dan menyalin BibTeX.
-- Ask menjawab pertanyaan tentang paper terpilih. Pengambilan teks PDF berjalan lokal, dan Anda bisa mengirim buktinya ke Cita.
+- Ask menjawab pertanyaan tentang paper terpilih. Pengambilan teks PDF berjalan lokal, dan Anda bisa mengirim buktinya ke Cita atau menyerahkannya ke Rita untuk sintesis.
 - Compare memilih paper, mengajukan pertanyaan riset, dan membangun matriks bukti dari teks lampiran yang terindeks.
 - Discover mencari di provider ilmiah. Label akses seperti metadata atau open access ditampilkan, tetapi aksesnya belum diverifikasi.
 
@@ -39,6 +39,8 @@ Library mencari referensi, memfilter berdasarkan collection, menampilkan metadat
 ## Ask
 
 Ask menjawab pertanyaan tentang maksimal delapan paper terpilih. Pencarian kata kunci lokal menemukan kutipan yang cocok di teks lampiran terindeks lebih dulu; pertanyaan dan kutipan itu lalu dikirim ke Cita di panel yang sama. Nomor halaman tidak disimpulkan, dan sitasi memakai offset karakter. Jika tidak ada kutipan yang cocok, persempit pertanyaan atau pilih paper lain. Tanpa paper terpilih, Cita tetap bisa memakai tool pencarian pustaka yang tersedia.
+
+Setelah bukti ditemukan, **Sintesis dengan Rita** membuat percakapan Research Reader terpisah yang menerima pertanyaan dan evidence bundle yang sama. Rita memverifikasi klaim terhadap kutipan dan, bila tersedia, membaca PDF asli yang dilampirkan untuk nomor halaman, gambar, dan tabel. Gunakan **Kembali ke Cita** untuk melihat bukti dan percakapan Cita tanpa kehilangan hasil Rita.
 
 ## Compare
 
@@ -57,7 +59,7 @@ Pratinjau PDF bersifat read-only. Navigasi halaman dan highlighting belum tersed
 | Panel    | Untuk                                | Output                                 |
 | -------- | ------------------------------------ | -------------------------------------- |
 | Library  | Menjelajah, mencari, menyalin BibTeX | Citation key dan metadata              |
-| Ask      | Bertanya tentang paper terpilih      | Pencarian lokal, lalu chat dengan Cita |
+| Ask      | Bertanya tentang paper terpilih      | Pencarian lokal, lalu chat dengan Cita atau Rita |
 | Compare  | Mengajukan pertanyaan lintas paper   | Matriks bukti dengan kutipan           |
 | Discover | Menemukan catatan baru               | Kandidat paper untuk ditambahkan       |
 

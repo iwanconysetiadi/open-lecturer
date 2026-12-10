@@ -1,5 +1,6 @@
 import { ipcBridge } from '@/common';
 import type { TChatConversation } from '@/common/config/storage';
+import type { ChatFileRef } from '@/common/types/chatFile';
 import { resolveLocaleKey } from '@/common/utils';
 import { useLecturerModelSelection } from '@renderer/pages/conversation/platforms/lecturer/useLecturerModelSelection';
 import { getConversationOrNull } from '@renderer/pages/conversation/utils/conversationCache';
@@ -11,11 +12,11 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import useSWR, { mutate } from 'swr';
 
-const ASSISTANT_ID = 'zotero-references';
+const CITA_ASSISTANT_ID = 'zotero-references';
 const STORAGE_KEY = 'references.ask.cita.conversation.v1';
 
-const isCitaConversation = (conversation: TChatConversation): boolean =>
-  (conversation.assistant?.id || resolveAssistantConfigId(conversation))?.replace(/^builtin-/u, '') === ASSISTANT_ID;
+const isAssistantConversation = (conversation: TChatConversation, assistantId: string): boolean =>
+  (conversation.assistant?.id || resolveAssistantConfigId(conversation))?.replace(/^builtin-/u, '') === assistantId;
 
 const rememberConversation = (id: string | null, storageKey: string): void => {
   try {
@@ -26,9 +27,15 @@ const rememberConversation = (id: string | null, storageKey: string): void => {
   }
 };
 
-/** Reuse Cita's assistant defaults and the normal persisted conversation runtime. */
-export const useCitaConversation = (scope: 'ask' | 'compare' = 'ask') => {
-  const storageKey = `${STORAGE_KEY}.${scope}`;
+type CreateOptions = { replace?: boolean };
+
+/** Reuse an assistant's defaults and the normal persisted conversation runtime. */
+export const useReferencesConversation = (
+  scope: 'ask' | 'compare' | 'ask-rita' = 'ask',
+  assistantId = CITA_ASSISTANT_ID
+) => {
+  const storageKey =
+    assistantId === CITA_ASSISTANT_ID ? `${STORAGE_KEY}.${scope}` : `${STORAGE_KEY}.${scope}.${assistantId}`;
   const { i18n } = useTranslation();
   const locale = resolveLocaleKey(i18n.language);
   const [conversationId, setConversationId] = useState<string | null>(() => {
@@ -46,8 +53,8 @@ export const useCitaConversation = (scope: 'ask' | 'compare' = 'ask') => {
     error: assistantError,
     isLoading: loadingAssistant,
     mutate: refreshAssistant,
-  } = useSWR(`guid.assistant.detail.${ASSISTANT_ID}.${locale}`, () =>
-    ipcBridge.assistants.get.invoke({ id: ASSISTANT_ID, locale })
+  } = useSWR(`guid.assistant.detail.${assistantId}.${locale}`, () =>
+    ipcBridge.assistants.get.invoke({ id: assistantId, locale })
   );
   const {
     data: conversation,
@@ -82,11 +89,11 @@ export const useCitaConversation = (scope: 'ask' | 'compare' = 'ask') => {
 
   useEffect(() => {
     if (!conversationId) return;
-    if (conversation === null || (conversation && !isCitaConversation(conversation))) {
+    if (conversation === null || (conversation && !isAssistantConversation(conversation, assistantId))) {
       rememberConversation(null, storageKey);
       setConversationId(null);
     }
-  }, [conversationId, conversation, storageKey]);
+  }, [assistantId, conversationId, conversation, storageKey]);
 
   useEffect(() => {
     if (!conversationId) return;
@@ -95,10 +102,22 @@ export const useCitaConversation = (scope: 'ask' | 'compare' = 'ask') => {
     });
   }, [conversationId, refresh]);
 
-  const create = async (input: string, name: string): Promise<void> => {
-    if (creatingRef.current || conversationId) return;
-    if (!assistant || !assistant.state.enabled || !backend) throw new Error('Cita is unavailable.');
-    if (backend === 'open-lecturer' && !modelSelection.current_model) throw new Error('No model configured.');
+  const create = async (
+    input: string,
+    name: string,
+    files: ChatFileRef[] = [],
+    options: CreateOptions = {}
+  ): Promise<boolean> => {
+    if (creatingRef.current) return false;
+    if (conversationId && !options.replace) return false;
+    const activeAssistant = assistant?.state.enabled
+      ? assistant
+      : await ipcBridge.assistants.get.invoke({ id: assistantId, locale });
+    if (!activeAssistant || !activeAssistant.state.enabled) throw new Error(`${assistantId} is unavailable.`);
+    const activeDefaults = resolveGuidAssistantDefaults(activeAssistant);
+    const activeBackend = activeAssistant.engine.agent?.acp_backend || activeAssistant.engine.agent?.type;
+    if (!activeBackend) throw new Error(`${assistantId} has no conversation runtime.`);
+    if (activeBackend === 'open-lecturer' && !modelSelection.current_model) throw new Error('No model configured.');
     creatingRef.current = true;
     setCreating(true);
     try {
@@ -106,42 +125,49 @@ export const useCitaConversation = (scope: 'ask' | 'compare' = 'ask') => {
       const zoteroServer = catalog.allServers.find(
         (server) => server.name === 'open-lecturer-zotero' && server.enabled && server.builtin === true
       );
-      const mcpIds = [...new Set([...defaults.mcpIds, ...(zoteroServer ? [zoteroServer.id] : [])])];
+      const mcpIds = [
+        ...new Set([
+          ...activeDefaults.mcpIds,
+          ...(assistantId === CITA_ASSISTANT_ID && zoteroServer ? [zoteroServer.id] : []),
+        ]),
+      ];
       const servers = catalog.allServers.filter((server) => mcpIds.includes(server.id));
       const overrides = {
-        model: backend === 'open-lecturer' ? modelSelection.current_model?.use_model : defaults.modelId,
-        permission: defaults.permissionMode,
-        thought_level: defaults.thoughtLevel,
-        skill_ids: defaults.skillIds,
-        disabled_builtin_skill_ids: defaults.disabledBuiltinSkillIds,
+        model: activeBackend === 'open-lecturer' ? modelSelection.current_model?.use_model : activeDefaults.modelId,
+        permission: activeDefaults.permissionMode,
+        thought_level: activeDefaults.thoughtLevel,
+        skill_ids: activeDefaults.skillIds,
+        disabled_builtin_skill_ids: activeDefaults.disabledBuiltinSkillIds,
         mcp_ids: mcpIds,
       };
       const created = await ipcBridge.conversation.create.invoke({
         name,
-        ...(backend === 'open-lecturer' ? { model: modelSelection.current_model } : {}),
+        ...(activeBackend === 'open-lecturer' ? { model: modelSelection.current_model } : {}),
         assistant: {
-          id: ASSISTANT_ID,
+          id: assistantId,
           locale,
           conversation_overrides: overrides,
         },
         extra: {
           workspace: '',
           custom_workspace: false,
-          thought_level: defaults.thoughtLevel,
+          thought_level: activeDefaults.thoughtLevel,
           selected_mcp_server_ids: servers.filter((server) => !server.builtin).map((server) => server.id),
           selected_session_mcp_servers: servers.map(toSessionMcpServer),
         },
       });
-      if (!created?.id) throw new Error('Could not create Cita conversation.');
+      if (!created?.id) throw new Error('Could not create the assistant conversation.');
       if (created.type !== 'open-lecturer' && created.type !== 'acp' && created.type !== 'antigravity') {
-        throw new Error('Cita uses an unsupported conversation runtime.');
+        throw new Error('The assistant uses an unsupported conversation runtime.');
       }
       const prefix = created.type === 'open-lecturer' ? 'lecturer' : 'acp';
-      sessionStorage.setItem(`${prefix}_initial_message_${created.id}`, JSON.stringify({ input }));
+      const initialMessage = files.length ? { input, files } : { input };
+      sessionStorage.setItem(`${prefix}_initial_message_${created.id}`, JSON.stringify(initialMessage));
       await mutate<TChatConversation>(`conversation/${created.id}`, created, false);
       rememberConversation(created.id, storageKey);
       setConversationId(created.id);
       emitter.emit('chat.history.refresh');
+      return true;
     } finally {
       creatingRef.current = false;
       setCreating(false);
@@ -153,11 +179,11 @@ export const useCitaConversation = (scope: 'ask' | 'compare' = 'ask') => {
     setConversationId(null);
   };
   const enable = async (): Promise<void> => {
-    await ipcBridge.assistants.setState.invoke({ id: ASSISTANT_ID, enabled: true });
+    await ipcBridge.assistants.setState.invoke({ id: assistantId, enabled: true });
     await Promise.all([refreshAssistant(), mutate('assistants.list')]);
   };
   return {
-    conversation: conversation && isCitaConversation(conversation) ? conversation : null,
+    conversation: conversation && isAssistantConversation(conversation, assistantId) ? conversation : null,
     conversationId,
     creating,
     restoring,
@@ -167,6 +193,7 @@ export const useCitaConversation = (scope: 'ask' | 'compare' = 'ask') => {
     modelSelection,
     assistant,
     backend,
+    assistantId,
     loadingAssistant,
     error: assistantError || conversationError,
   };

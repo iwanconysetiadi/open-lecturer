@@ -68,7 +68,7 @@
   "askQuestionPlaceholder": "What evidence do these papers provide about…?",
   "askLocalOnly": "PDF text retrieval runs locally. No page numbers are inferred.",
   "askCita": "Ask Cita with evidence",
-  "askNoEvidence": "No matching indexed passages were found. Narrow or rephrase the question, or select other papers.",
+  "askNoEvidence": "No matching indexed passages were found. Try English keywords or synonyms, rephrase the question, or select other papers.",
   "askFailed": "Could not search selected Zotero attachments.",
   "unknownAuthors": "Author not listed",
   "compareAiHint": "Continue in Cita to create an evidence-grounded extraction using these quotes.",

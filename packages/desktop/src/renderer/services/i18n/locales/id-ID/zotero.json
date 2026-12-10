@@ -68,7 +68,7 @@
   "askQuestionPlaceholder": "Bukti apa yang diberikan paper ini tentang…?",
   "askLocalOnly": "Pencarian teks PDF berjalan lokal. Nomor halaman tidak ditebak.",
   "askCita": "Tanya Cita dengan bukti",
-  "askNoEvidence": "Tidak ditemukan bagian terindeks yang cocok. Perjelas pertanyaan atau pilih paper lain.",
+  "askNoEvidence": "Tidak ditemukan bagian terindeks yang cocok. Coba kata kunci Inggris atau sinonim, perjelas pertanyaan, atau pilih paper lain.",
   "askFailed": "Tidak dapat mencari lampiran Zotero yang dipilih.",
   "unknownAuthors": "Penulis tidak tercantum",
   "compareAiHint": "Lanjutkan ke Cita untuk membuat ekstraksi berbasis bukti dari kutipan ini.",

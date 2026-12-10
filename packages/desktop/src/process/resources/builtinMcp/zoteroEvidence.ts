@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import { z } from 'zod';
+import { findPassages } from '@/common/utils/textRetrieval';
 
 export const zoteroItemSchema = z
   .object({
@@ -29,6 +30,28 @@ export const zoteroItemSchema = z
 
 export type ZoteroResearchItem = z.infer<typeof zoteroItemSchema>;
 export type ZoteroReader = (path: string, params?: Record<string, string>) => Promise<Response>;
+export type SelectedResearchItems = { items: ZoteroResearchItem[]; missing: string[] };
+
+/**
+ * Resolve an explicit paper scope without trusting a list page that may not
+ * contain the selected keys. Duplicate keys are collapsed and unavailable
+ * items are reported so the caller can disclose a partial scope.
+ */
+export async function readResearchItems(request: ZoteroReader, keys: string[]): Promise<SelectedResearchItems> {
+  const unique = [...new Set(keys)];
+  const resolved = await Promise.all(
+    unique.map(async (key) => {
+      const response = await request(`users/0/items/${encodeURIComponent(key)}`, { format: 'json' });
+      if (!response.ok) return null;
+      const parsed = zoteroItemSchema.safeParse(await response.json());
+      return parsed.success ? parsed.data : null;
+    })
+  );
+  return {
+    items: resolved.filter((item): item is ZoteroResearchItem => item !== null),
+    missing: unique.filter((_, index) => resolved[index] === null),
+  };
+}
 
 export function summarizeResearchItem(item: ZoteroResearchItem) {
   return {
@@ -91,18 +114,12 @@ export async function readAttachmentSnapshot(request: ZoteroReader, itemKey: str
   };
 }
 
-/** Rank exact sentence slices without rewriting source text or inferring PDF pages. */
+/** Rank exact sentence windows without rewriting source text or inferring PDF pages. */
 export function searchSnapshot(content: string, query: string, limit: number) {
-  const terms = [...new Set(query.toLocaleLowerCase().match(/[\p{L}\p{N}]{2,}/gu) ?? [])].slice(0, 24);
-  const matches: Array<{ start: number; end: number; quote: string; score: number }> = [];
-  for (const match of content.matchAll(/[^.!?\n]+(?:[.!?]+|$)/gu)) {
-    const raw = match[0];
-    const trimmed = raw.trim();
-    const score = terms.reduce((sum, term) => sum + Number(trimmed.toLocaleLowerCase().includes(term)), 0);
-    if (!score || !trimmed) continue;
-    const start = (match.index ?? 0) + raw.length - raw.trimStart().length;
-    const quote = trimmed.slice(0, 1200);
-    matches.push({ start, end: start + quote.length, quote, score });
-  }
-  return matches.toSorted((left, right) => right.score - left.score || left.start - right.start).slice(0, limit);
+  return findPassages(content, query, {
+    maxPassages: limit,
+    maxChars: Math.max(limit, 1) * 1600,
+    maxQuoteChars: 1600,
+    contextSentences: 1,
+  });
 }

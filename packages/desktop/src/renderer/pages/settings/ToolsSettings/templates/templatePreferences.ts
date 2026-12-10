@@ -1,128 +1,137 @@
 import type { AuthoringTemplate, AuthoringTemplatePreferences } from '@/common/adapter/ipcBridge';
 
-/** Local example template set registered out of the box. Change this path to point at another collection. */
-const EXAMPLE_TEMPLATE_LOCATION = 'C:/Users/User/Downloads/templates';
+/**
+ * Templates that ship with the app. They resolve inside the bundled skill
+ * asset folders, so they exist on every installation.
+ */
 
-type ExampleTemplateSeed = {
-  slug: string;
-  name: string;
-  category: AuthoringTemplate['category'];
-  entrypoint: string;
-  isDefault?: boolean;
-};
+type JournalStyle = { slug: string; name: string; folder: string; entrypoint: string };
 
-const EXAMPLE_TEMPLATES: ExampleTemplateSeed[] = [
-  { slug: 'book', name: 'Book', category: 'book', entrypoint: 'book.tex', isDefault: true },
-  { slug: 'thesis', name: 'Thesis / Dissertation', category: 'book', entrypoint: 'thesis.tex' },
-  {
-    slug: 'academic-paper',
-    name: 'Academic Paper',
-    category: 'paper',
-    entrypoint: 'academic-paper.tex',
-    isDefault: true,
-  },
-  {
-    slug: 'presentation',
-    name: 'Beamer Presentation',
-    category: 'slides',
-    entrypoint: 'presentation.tex',
-    isDefault: true,
-  },
-  { slug: 'poster', name: 'Scientific Poster (Portrait)', category: 'slides', entrypoint: 'poster.tex' },
-  {
-    slug: 'poster-landscape',
-    name: 'Scientific Poster (Landscape)',
-    category: 'slides',
-    entrypoint: 'poster-landscape.tex',
-  },
-  { slug: 'report', name: 'Business Report', category: 'report', entrypoint: 'report.tex', isDefault: true },
-  { slug: 'lab-report', name: 'Lab Report', category: 'report', entrypoint: 'lab-report.tex' },
-  { slug: 'lecture-notes', name: 'Lecture Notes', category: 'report', entrypoint: 'lecture-notes.tex' },
-  { slug: 'academic-cv', name: 'Academic CV', category: 'others', entrypoint: 'academic-cv.tex' },
-  {
-    slug: 'conditional-document',
-    name: 'Conditional Document',
-    category: 'others',
-    entrypoint: 'conditional-document.tex',
-  },
-  { slug: 'cover-letter', name: 'Cover Letter', category: 'others', entrypoint: 'cover-letter.tex' },
-  { slug: 'exam', name: 'Exam / Quiz', category: 'others', entrypoint: 'exam.tex' },
-  { slug: 'fillable-form', name: 'Fillable PDF Form', category: 'others', entrypoint: 'fillable-form.tex' },
-  { slug: 'homework', name: 'Homework / Assignment', category: 'others', entrypoint: 'homework.tex' },
-  { slug: 'invoice', name: 'Invoice', category: 'others', entrypoint: 'invoice.tex' },
-  { slug: 'letter', name: 'Business Letter', category: 'others', entrypoint: 'letter.tex' },
-  { slug: 'mail-merge-letter', name: 'Mail Merge Letter', category: 'others', entrypoint: 'mail-merge-letter.tex' },
-  { slug: 'resume', name: 'Resume (Legacy)', category: 'others', entrypoint: 'resume.tex' },
-  {
-    slug: 'resume-classic-ats',
-    name: 'Resume — Classic ATS',
-    category: 'others',
-    entrypoint: 'resume-classic-ats.tex',
-  },
-  {
-    slug: 'resume-entry-level',
-    name: 'Resume — Entry Level',
-    category: 'others',
-    entrypoint: 'resume-entry-level.tex',
-  },
-  { slug: 'resume-executive', name: 'Resume — Executive', category: 'others', entrypoint: 'resume-executive.tex' },
-  {
-    slug: 'resume-modern-professional',
-    name: 'Resume — Modern Professional',
-    category: 'others',
-    entrypoint: 'resume-modern-professional.tex',
-  },
-  { slug: 'resume-technical', name: 'Resume — Technical', category: 'others', entrypoint: 'resume-technical.tex' },
-  { slug: 'cheatsheet', name: 'Cheat Sheet', category: 'others', entrypoint: 'cheatsheet.tex' },
-  { slug: 'cheatsheet-code', name: 'Cheat Sheet — Code', category: 'others', entrypoint: 'cheatsheet-code.tex' },
-  { slug: 'cheatsheet-exam', name: 'Cheat Sheet — Exam', category: 'others', entrypoint: 'cheatsheet-exam.tex' },
+const JOURNAL_LATEX_STYLES: JournalStyle[] = [
+  { slug: 'umum', name: 'General', folder: 'umum', entrypoint: 'artikel.tex' },
+  { slug: 'ieee', name: 'IEEE', folder: 'ieee', entrypoint: 'main.tex' },
+  { slug: 'elsevier', name: 'Elsevier', folder: 'elsevier', entrypoint: 'main.tex' },
+  { slug: 'elsevier-cas', name: 'Elsevier CAS', folder: 'elsevier/cas', entrypoint: 'cas-dc.tex' },
+  { slug: 'springer', name: 'Springer LNCS', folder: 'springer', entrypoint: 'main.tex' },
+  { slug: 'acm', name: 'ACM', folder: 'acm', entrypoint: 'main.tex' },
+  { slug: 'apa7', name: 'APA 7', folder: 'apa7', entrypoint: 'main.tex' },
+  { slug: 'aps-aip', name: 'APS / AIP', folder: 'aps-aip', entrypoint: 'main.tex' },
+  { slug: 'acs', name: 'ACS', folder: 'acs', entrypoint: 'main.tex' },
 ];
 
-const exampleTemplate = (seed: ExampleTemplateSeed): AuthoringTemplate => ({
-  id: `latex-example-${seed.slug}`,
-  name: seed.name,
-  category: seed.category,
-  source: 'folder',
-  location: EXAMPLE_TEMPLATE_LOCATION,
-  entrypoint: seed.entrypoint,
-  isDefault: seed.isDefault ?? false,
-});
+const JOURNAL_WORD_STYLES: JournalStyle[] = [
+  { slug: 'umum', name: 'General', folder: '', entrypoint: 'umum.docx' },
+  { slug: 'ieee', name: 'IEEE', folder: '', entrypoint: 'ieee.docx' },
+  { slug: 'elsevier', name: 'Elsevier', folder: '', entrypoint: 'elsevier.docx' },
+  { slug: 'springer-lncs', name: 'Springer LNCS', folder: '', entrypoint: 'springer-lncs.docx' },
+  { slug: 'acm', name: 'ACM', folder: '', entrypoint: 'acm.docx' },
+  { slug: 'apa7', name: 'APA 7', folder: '', entrypoint: 'apa7.docx' },
+  { slug: 'aps-aip', name: 'APS / AIP', folder: '', entrypoint: 'aps-aip.docx' },
+  { slug: 'acs', name: 'ACS', folder: '', entrypoint: 'acs.docx' },
+];
+
+const JOURNAL_LATEX_LOCATION = 'document-export/assets/templates/journal';
+const JOURNAL_WORD_LOCATION = 'officecli-academic-paper/assets/templates/journal';
+
+export const BUILTIN_TEMPLATES: AuthoringTemplate[] = [
+  {
+    id: 'open-lecturer-slides-latex-lecture',
+    name: 'Open Lecturer Slides — Lecture (LaTeX)',
+    category: 'slides',
+    source: 'builtin',
+    location: 'beamer-presentation/assets/templates/open-lecturer-slides',
+    entrypoint: 'lecture.tex',
+    isDefault: true,
+  },
+  {
+    id: 'open-lecturer-slides-latex-seminar',
+    name: 'Open Lecturer Slides — Seminar (LaTeX)',
+    category: 'slides',
+    source: 'builtin',
+    location: 'beamer-presentation/assets/templates/open-lecturer-slides',
+    entrypoint: 'academic-seminar.tex',
+    isDefault: false,
+  },
+  {
+    id: 'open-lecturer-slides-ppt-lecture',
+    name: 'Open Lecturer Slides — Lecture (PPTX)',
+    category: 'slides',
+    source: 'builtin',
+    location: 'officecli-pptx/assets/templates/open-lecturer-slides',
+    entrypoint: 'lecture.pptx',
+    isDefault: false,
+  },
+  {
+    id: 'open-lecturer-slides-ppt-seminar',
+    name: 'Open Lecturer Slides — Seminar (PPTX)',
+    category: 'slides',
+    source: 'builtin',
+    location: 'officecli-pptx/assets/templates/open-lecturer-slides',
+    entrypoint: 'academic-seminar.pptx',
+    isDefault: false,
+  },
+  ...JOURNAL_LATEX_STYLES.map((style) => ({
+    id: `open-lecturer-journal-latex-${style.slug}`,
+    name: `Open Lecturer Journal — ${style.name} (LaTeX)`,
+    category: 'paper' as const,
+    source: 'builtin' as const,
+    location: `${JOURNAL_LATEX_LOCATION}/${style.folder}`,
+    entrypoint: style.entrypoint,
+    isDefault: style.slug === 'umum',
+  })),
+  ...JOURNAL_WORD_STYLES.map((style) => ({
+    id: `open-lecturer-journal-word-${style.slug}`,
+    name: `Open Lecturer Journal — ${style.name} (Word)`,
+    category: 'paper' as const,
+    source: 'builtin' as const,
+    location: JOURNAL_WORD_LOCATION,
+    entrypoint: style.entrypoint,
+    isDefault: false,
+  })),
+];
+
+/** Template ids that older versions registered and this version no longer offers. */
+const RETIRED_TEMPLATE_IDS = new Set(['beamer-academic']);
+
+/** Example registrations seeded by older versions pointed at a machine-local folder. */
+const RETIRED_TEMPLATE_PREFIX = 'latex-example-';
 
 export const DEFAULT_TEMPLATE_PREFERENCES: AuthoringTemplatePreferences = {
   version: 1,
-  examplesSeeded: true,
-  templates: [
-    {
-      id: 'beamer-academic',
-      name: 'Academic Beamer',
-      category: 'slides',
-      source: 'builtin',
-      location: 'beamer-presentation/assets/templates',
-      entrypoint: 'beamerthemeAcademic.sty',
-      isDefault: false,
-    },
-    ...EXAMPLE_TEMPLATES.map(exampleTemplate),
-  ],
+  templates: BUILTIN_TEMPLATES,
 };
 
-/** Add the bundled example templates once, without replacing saved registrations. */
-export function mergeExampleTemplates(preferences: AuthoringTemplatePreferences): AuthoringTemplatePreferences {
-  if (preferences.examplesSeeded) return preferences;
-  const existing = new Set(preferences.templates.map((template) => template.id));
-  const defaultCategories = new Set(
-    preferences.templates.filter((template) => template.isDefault).map((template) => template.category)
-  );
-  const additions = EXAMPLE_TEMPLATES.filter((seed) => !existing.has(`latex-example-${seed.slug}`)).map((seed) => {
-    const template = exampleTemplate(seed);
+function isRetired(template: AuthoringTemplate): boolean {
+  return RETIRED_TEMPLATE_IDS.has(template.id) || template.id.startsWith(RETIRED_TEMPLATE_PREFIX);
+}
+
+function withOneDefaultPerCategory(templates: AuthoringTemplate[]): AuthoringTemplate[] {
+  const seen = new Set<string>();
+  return templates.map((template) => {
     if (!template.isDefault) return template;
-    if (defaultCategories.has(template.category)) return Object.assign({}, template, { isDefault: false });
-    defaultCategories.add(template.category);
+    if (seen.has(template.category)) return { ...template, isDefault: false };
+    seen.add(template.category);
     return template;
   });
+}
+
+/**
+ * Drop retired registrations, add bundled templates that are missing, and keep
+ * at most one default per output category. Saved user templates are preserved.
+ */
+export function migrateTemplatePreferences(preferences: AuthoringTemplatePreferences): AuthoringTemplatePreferences {
+  const kept = preferences.templates.filter((template) => !isRetired(template));
+  const existing = new Set(kept.map((template) => template.id));
+  const merged = [...kept, ...BUILTIN_TEMPLATES.filter((template) => !existing.has(template.id))];
+  const withDefaults = withOneDefaultPerCategory(merged);
+  const hasSlidesDefault = withDefaults.some((template) => template.category === 'slides' && template.isDefault);
   return {
-    ...preferences,
-    examplesSeeded: true,
-    templates: [...preferences.templates, ...additions],
+    version: 1,
+    templates: hasSlidesDefault
+      ? withDefaults
+      : withDefaults.map((template) =>
+          template.id === 'open-lecturer-slides-latex-lecture' ? { ...template, isDefault: true } : template
+        ),
   };
 }
 
