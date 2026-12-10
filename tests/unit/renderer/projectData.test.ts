@@ -1,7 +1,7 @@
 /**
  * @vitest-environment jsdom
  * @license
- * Copyright 2025 AionUi (aionui.com)
+ * Copyright 2026 Open Lecturer
  * SPDX-License-Identifier: Apache-2.0
  */
 
