@@ -1,0 +1,26 @@
+{
+  "name": "@open-lecturer/website",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "optimize": "node scripts/optimize-images.mjs",
+    "prepare:assistants": "node scripts/prepare-assistants.cjs"
+  },
+  "dependencies": {
+    "@arco-design/web-react": "^2.66.1",
+    "@icon-park/react": "^1.4.2",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.3.1",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.1.6",
+    "typescript": "^5.8.3",
+    "vite": "^6.4.1"
+  }
+}

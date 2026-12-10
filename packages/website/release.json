@@ -1,0 +1,6 @@
+{
+  "published": false,
+  "windows": { "url": null, "format": ".exe (NSIS)" },
+  "macos": { "url": null, "format": ".dmg / .zip" },
+  "linux": { "url": null, "format": ".deb" }
+}
