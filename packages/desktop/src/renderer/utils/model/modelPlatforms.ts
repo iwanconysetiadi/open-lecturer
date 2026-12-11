@@ -186,6 +186,27 @@ export const MODEL_PLATFORMS: PlatformConfig[] = [
     base_url: 'https://open.bigmodel.cn/api/paas/v4',
   },
   {
+    name: 'Z.Ai',
+    value: 'Z.Ai',
+    logo: buildLogoAssetUrl('ai-china/zhipu.svg'),
+    platform: 'custom',
+    base_url: 'https://api.z.ai/api/paas/v4',
+  },
+  {
+    name: 'OpenCode Go',
+    value: 'OpenCode Go',
+    logo: null,
+    platform: 'custom',
+    base_url: 'https://opencode.ai/inference/go/v1',
+  },
+  {
+    name: 'ZenMux',
+    value: 'ZenMux',
+    logo: null,
+    platform: 'custom',
+    base_url: 'https://zenmux.ai/api/v1',
+  },
+  {
     name: 'xAI',
     value: 'xAI',
     logo: buildLogoAssetUrl('ai-major/xai.svg'),

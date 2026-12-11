@@ -215,6 +215,8 @@ export const PROTOCOL_SIGNATURES: ProtocolSignature[] = [
       /aip\.baidubce\.com/, // 百度千帆
       /ark\.cn-beijing\.volces\.com/, // 火山引擎
       /open\.bigmodel\.cn/, // 智谱 AI
+      /api\.z\.ai/, // Z.Ai
+      /zenmux\.ai/, // ZenMux
       /api\.siliconflow\.cn/, // SiliconFlow
       /api\.siliconflow\.com/, // SiliconFlow (.com)
       /api\.lingyiwanwu\.com/, // 零一万物
