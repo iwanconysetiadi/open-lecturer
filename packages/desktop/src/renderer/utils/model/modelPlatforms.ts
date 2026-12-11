@@ -195,16 +195,30 @@ export const MODEL_PLATFORMS: PlatformConfig[] = [
   {
     name: 'OpenCode Go',
     value: 'OpenCode Go',
-    logo: null,
+    logo: buildLogoAssetUrl('ai-cloud/opencode.svg'),
     platform: 'custom',
     base_url: 'https://opencode.ai/inference/go/v1',
   },
   {
     name: 'ZenMux',
     value: 'ZenMux',
-    logo: null,
+    logo: buildLogoAssetUrl('ai-cloud/zenmux.svg'),
     platform: 'custom',
     base_url: 'https://zenmux.ai/api/v1',
+  },
+  {
+    name: 'Groq',
+    value: 'Groq',
+    logo: buildLogoAssetUrl('ai-major/groq.svg'),
+    platform: 'custom',
+    base_url: 'https://api.groq.com/openai/v1',
+  },
+  {
+    name: 'Nvidia',
+    value: 'Nvidia',
+    logo: buildLogoAssetUrl('ai-major/nvidia.svg'),
+    platform: 'custom',
+    base_url: 'https://integrate.api.nvidia.com/v1',
   },
   {
     name: 'xAI',
