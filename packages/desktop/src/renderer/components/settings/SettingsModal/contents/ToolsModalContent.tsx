@@ -12,7 +12,7 @@ import { type IMcpServer, BUILTIN_IMAGE_GEN_ID, BUILTIN_IMAGE_GEN_NAME } from '@
 import { isImageGenSupported } from '@/common/utils/imageModelAllowlist';
 import { Divider, Form, Tooltip, Message, Modal, Switch } from '@arco-design/web-react';
 import { Help } from '@icon-park/react';
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import useConfigModelListWithImage from '@/renderer/hooks/agent/useConfigModelListWithImage';
 import OlScrollArea from '@/renderer/components/base/OlScrollArea';
@@ -271,6 +271,8 @@ const ToolsModalContent: React.FC = () => {
   // component unmounts don't hit a null Arco context holder (null.addInstance crash).
   const mcpMessage = useMountedMessage(rawMcpMessage);
   const [imageGenerationModel, setImageGenerationModel] = useState<ImageGenerationModelSetting | undefined>();
+  const [imageConfigLoaded, setImageConfigLoaded] = useState(false);
+  const autoPickedImageModelRef = useRef(false);
   const [isUpdatingImageGeneration, setIsUpdatingImageGeneration] = useState(false);
   const { modelListWithImage: data } = useConfigModelListWithImage();
   const { mcpServers, extensionMcpServers, saveMcpServers, setMcpServers, isMcpServersLoading } = useMcpServers();
@@ -296,6 +298,8 @@ const ToolsModalContent: React.FC = () => {
         }
       } catch (error) {
         console.error('Failed to load tools config:', error);
+      } finally {
+        setImageConfigLoaded(true);
       }
     };
 
@@ -435,6 +439,26 @@ const ToolsModalContent: React.FC = () => {
     [mcpMessage, syncMcpServerEnv, t]
   );
 
+  // A saved selection only counts while its provider still offers that model for the image tool.
+  const isImageSelectionValid = Boolean(
+    imageGenerationModel?.id &&
+    imageGenerationModel.use_model &&
+    imageGenerationModelList.some(
+      (provider) => provider.id === imageGenerationModel.id && provider.models.includes(imageGenerationModel.use_model)
+    )
+  );
+
+  // First visit, or the saved model is gone: pick the first supported model so the user only
+  // has to flip the switch. Runs once, and only after the stored setting has been read.
+  useEffect(() => {
+    if (!imageConfigLoaded || autoPickedImageModelRef.current || isImageSelectionValid) return;
+    const provider = imageGenerationModelList[0];
+    if (!provider) return;
+    autoPickedImageModelRef.current = true;
+    const { models, ...platform } = provider;
+    handleImageGenerationModelChange({ ...platform, use_model: models[0] });
+  }, [handleImageGenerationModelChange, imageConfigLoaded, imageGenerationModelList, isImageSelectionValid]);
+
   const handleImageGenerationToggle = useCallback(
     async (checked: boolean) => {
       if (!builtinImageGenServer) return;
@@ -479,7 +503,7 @@ const ToolsModalContent: React.FC = () => {
   const viewMode = useSettingsViewMode();
   const isPageMode = viewMode === 'page';
   const navigateToSettingsTab = useSettingsTabNavigate();
-  const isImageGenerationModelUnavailable = !imageGenerationModelList.length || !imageGenerationModel?.use_model;
+  const isImageGenerationModelUnavailable = !imageGenerationModelList.length || !isImageSelectionValid;
 
   return (
     <div className='flex flex-col h-full w-full'>
@@ -543,8 +567,8 @@ const ToolsModalContent: React.FC = () => {
                 {imageGenerationModelList.length > 0 ? (
                   <OlSelect
                     value={
-                      imageGenerationModel?.id && imageGenerationModel?.use_model
-                        ? `${imageGenerationModel.id}|${imageGenerationModel.use_model}`
+                      isImageSelectionValid
+                        ? `${imageGenerationModel?.id}|${imageGenerationModel?.use_model}`
                         : undefined
                     }
                     onChange={(value) => {
