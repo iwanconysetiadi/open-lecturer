@@ -20,6 +20,8 @@ import { beginConversationTurn, endConversationTurn } from '@/renderer/pages/con
 import { ensureConversationRuntime } from '@/renderer/pages/conversation/utils/ensureConversationRuntime';
 import type { ThoughtData } from '@/renderer/components/chat/ThoughtDisplay';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { setConversationStreaming } from '@/renderer/pages/conversation/utils/streamingState';
+import { probeChunk, probeFlush } from '@/renderer/utils/ui/streamProbe';
 
 export type UseAcpMessageReturn = {
   thought: ThoughtData;
@@ -358,6 +360,7 @@ export const useAcpMessage = (
           break;
         case 'finish':
           {
+            probeFlush();
             logStreamTerminalObserved(conversation_id, message.turn_id, 'acp', message.type);
             // Mark turn as finished to prevent auto-recover from late messages
             turnFinishedRef.current = true;
@@ -386,6 +389,7 @@ export const useAcpMessage = (
           break;
         case 'text':
         case 'content': {
+          probeChunk('acp', message.msg_id, message.data);
           // First content token — AI has started responding, clear processing indicator
           if (!hasContentInTurnRef.current) {
             hasContentInTurnRef.current = true;
@@ -748,6 +752,12 @@ export const useAcpMessage = (
     if (!options?.skipWarmup || options?.prepareRuntime) return;
     fetchSlashCommands();
   }, [fetchSlashCommands, options?.prepareRuntime, options?.skipWarmup]);
+
+  // Publish the running state so message rows can show live-only affordances (typing caret).
+  useEffect(() => {
+    setConversationStreaming(conversation_id, running);
+    return () => setConversationStreaming(conversation_id, false);
+  }, [conversation_id, running]);
 
   return {
     thought,

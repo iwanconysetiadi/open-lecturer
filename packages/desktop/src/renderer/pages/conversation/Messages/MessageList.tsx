@@ -625,6 +625,15 @@ const MessageList: React.FC<{ className?: string; emptySlot?: React.ReactNode }>
     itemCount: processedList.length,
   });
 
+  // While the user is scrolled away, flag that more text arrived below.
+  const [hasNewBelow, setHasNewBelow] = useState(false);
+  useEffect(() => {
+    if (showScrollButton) setHasNewBelow(true);
+  }, [list]);
+  useEffect(() => {
+    if (!showScrollButton) setHasNewBelow(false);
+  }, [showScrollButton]);
+
   const setScrollerRef = useCallback(
     (element: HTMLDivElement | null) => {
       scrollerElementRef.current = element;
@@ -974,12 +983,18 @@ const MessageList: React.FC<{ className?: string; emptySlot?: React.ReactNode }>
           {/* Scroll button */}
           <div className='absolute bottom-20px left-50% transform -translate-x-50% z-100'>
             <div
-              className='flex items-center justify-center w-40px h-40px rd-full bg-base shadow-lg cursor-pointer hover:bg-1 transition-all hover:scale-110 border-1 border-solid border-3'
+              className='relative flex items-center justify-center w-40px h-40px rd-full bg-base shadow-lg cursor-pointer hover:bg-1 transition-all hover:scale-110 border-1 border-solid border-3'
               onClick={handleScrollButtonClick}
               title={t('messages.scrollToBottom')}
               style={{ lineHeight: 0 }}
             >
               <Down theme='filled' size='20' fill={iconColors.secondary} style={{ display: 'block' }} />
+              {hasNewBelow && (
+                <span
+                  data-testid='scroll-new-content-dot'
+                  className='absolute top-6px right-6px w-8px h-8px rd-full bg-primary'
+                />
+              )}
             </div>
           </div>
         </>

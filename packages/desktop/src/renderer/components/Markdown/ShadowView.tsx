@@ -54,6 +54,22 @@ export const createInitStyle = (
     color: var(--text-primary);
     max-width: 100%;
   }
+  .stream-caret {
+    display: inline-block;
+    width: 2px;
+    height: 1.05em;
+    margin-inline-start: 2px;
+    vertical-align: text-bottom;
+    background: currentColor;
+    opacity: 0.7;
+    animation: stream-caret-blink 1s steps(1) infinite;
+  }
+  @keyframes stream-caret-blink {
+    50% { opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .stream-caret { animation: none; }
+  }
   .markdown-shadow-body>p:first-child
   {
     margin-top:0px;

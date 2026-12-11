@@ -418,10 +418,29 @@ export function composeMessageWithIndex(
   return newList;
 }
 
+type FlushHandle = { kind: 'raf'; id: number } | { kind: 'timeout'; id: ReturnType<typeof setTimeout> };
+
+/**
+ * Align live-message flushes with the display frame so a burst of stream chunks becomes
+ * one render per frame. Hidden windows do not run animation frames, so fall back to a
+ * timer there to keep state (and notifications) moving.
+ */
+const scheduleFlush = (run: () => void): FlushHandle => {
+  if (typeof requestAnimationFrame === 'function' && typeof document !== 'undefined' && !document.hidden) {
+    return { kind: 'raf', id: requestAnimationFrame(run) };
+  }
+  return { kind: 'timeout', id: setTimeout(run, 16) };
+};
+
+const cancelFlush = (handle: FlushHandle): void => {
+  if (handle.kind === 'raf') cancelAnimationFrame(handle.id);
+  else clearTimeout(handle.id);
+};
+
 export const useMergeLiveMessage = () => {
   const update = useUpdateMessageList();
   const pendingRef = useRef<Array<{ message: TMessage; add: boolean }>>([]);
-  const rafRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const rafRef = useRef<FlushHandle | null>(null);
 
   const flush = useCallback(() => {
     rafRef.current = null;
@@ -477,13 +496,13 @@ export const useMergeLiveMessage = () => {
       return newList;
     });
 
-    rafRef.current = setTimeout(flush);
+    rafRef.current = scheduleFlush(flush);
   }, []);
 
   useEffect(() => {
     return () => {
       if (rafRef.current !== null) {
-        clearTimeout(rafRef.current);
+        cancelFlush(rafRef.current);
       }
     };
   }, []);
@@ -495,7 +514,7 @@ export const useMergeLiveMessage = () => {
       }
       pendingRef.current.push({ message, add });
       if (rafRef.current === null) {
-        rafRef.current = setTimeout(flush);
+        rafRef.current = scheduleFlush(flush);
       }
     },
     [flush]

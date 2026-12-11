@@ -17,6 +17,8 @@ import { getConversationOrNull } from '@/renderer/pages/conversation/utils/conve
 import { isConversationProcessing } from '@/renderer/pages/conversation/utils/conversationRuntime';
 import { beginConversationTurn, endConversationTurn } from '@/renderer/pages/conversation/utils/conversationTurnClock';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { setConversationStreaming } from '@/renderer/pages/conversation/utils/streamingState';
+import { probeChunk, probeFlush } from '@/renderer/utils/ui/streamProbe';
 import { processLocalCronResponse } from './localCronCommands';
 
 type TokenUsage = {
@@ -127,6 +129,12 @@ export const useLecturerMessage = (
   // Combined running state: waiting for response OR stream is running OR tools are active
   const running = waitingResponse || streamRunning || hasActiveTools;
 
+  // Publish the running state so message rows can show live-only affordances (typing caret).
+  useEffect(() => {
+    setConversationStreaming(conversation_id, running);
+    return () => setConversationStreaming(conversation_id, false);
+  }, [conversation_id, running]);
+
   // Keep the persisted turn origin in sync with the running state so the
   // elapsed indicator does not restart from zero after a conversation switch.
   useEffect(() => {
@@ -235,6 +243,7 @@ export const useLecturerMessage = (
 
       if ((message.type === 'content' || message.type === 'text') && message.msg_id) {
         const payload = message.data;
+        probeChunk('lecturer', message.msg_id, payload);
         const chunk =
           typeof payload === 'string'
             ? payload
@@ -266,6 +275,7 @@ export const useLecturerMessage = (
           // Don't reset waitingResponse here - let tool completion flow handle it
           break;
         case 'finish':
+          probeFlush();
           {
             logStreamTerminalObserved(conversation_id, message.turn_id, 'open-lecturer', message.type);
             // lecturer stream_end carries usage in data field
