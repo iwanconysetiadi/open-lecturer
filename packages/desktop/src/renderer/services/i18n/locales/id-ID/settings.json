@@ -281,5 +281,6 @@
   },
   "agentManagement": {
     "setUp": "Siapkan"
-  }
+  },
+  "popularPlatforms": "Populer"
 }

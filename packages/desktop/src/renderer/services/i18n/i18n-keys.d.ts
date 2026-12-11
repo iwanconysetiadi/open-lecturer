@@ -3000,6 +3000,7 @@ export type I18nKey =
   | 'settings.pleaseEnterBaseUrlAndApiKey'
   | 'settings.pleaseSelectProvider'
   | 'settings.pleaseSelectSkillPath'
+  | 'settings.popularPlatforms'
   | 'settings.preset'
   | 'settings.preset_agents'
   | 'settings.previewTextSizeLimit'

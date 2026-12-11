@@ -10,9 +10,9 @@ import { ipcBridge } from '@/common';
 import { uuid } from '@/common/utils';
 import { isGoogleApisHost } from '@/common/utils/urlValidation';
 import ModalHOC from '@/renderer/utils/ui/ModalHOC';
-import { Form, Input, Message, Select, Switch } from '@arco-design/web-react';
+import { Button, Form, Input, Message, Select, Switch } from '@arco-design/web-react';
 import { Loading, PreviewOpen, Refresh, Search } from '@icon-park/react';
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import useModeModeList from '@renderer/hooks/agent/useModeModeList';
 import useProtocolDetection from '@renderer/hooks/system/useProtocolDetection';
@@ -29,6 +29,7 @@ import {
   type PlatformConfig,
 } from '@/renderer/utils/model/modelPlatforms';
 import { ProviderLogo } from '@/renderer/components/agent/ThemedLogo';
+import { pickPopularModels, POPULAR_PLATFORM_VALUES } from '@/renderer/utils/model/popularModels';
 import type { DeepLinkAddProviderDetail } from '@/renderer/hooks/system/useDeepLink';
 
 /**
@@ -329,6 +330,38 @@ const AddPlatformModal = ModalHOC<{
     }
   }, [platform]);
 
+  // When a platform's model list arrives and nothing is chosen yet, tick a few popular models so
+  // a new user can just save. Runs once per platform+key, so clearing the field later sticks.
+  const autoPickedForRef = useRef('');
+  useEffect(() => {
+    const options = modelListState.data?.models;
+    if (!options?.length || !platformValue) return;
+    const key = `${platformValue}|${api_key ?? ''}`;
+    if (autoPickedForRef.current === key) return;
+    const current = form.getFieldValue('model');
+    if (Array.isArray(current) ? current.length > 0 : Boolean(current)) return;
+    const names = options.map((option: { value: string }) => option.value);
+    const picked = pickPopularModels(platformValue, names);
+    if (picked.length === 0) return;
+    autoPickedForRef.current = key;
+    form.setFieldValue('model', picked);
+  }, [modelListState.data?.models, platformValue, api_key, form]);
+
+  const applyPlatform = useCallback(
+    (value: string) => {
+      const plat = MODEL_PLATFORMS.find((p) => p.value === value);
+      if (!plat) return;
+      form.setFieldValue('platform', value);
+      // model is a multi-select field — reset to an empty array, not '' (which would surface
+      // as a stray empty tag).
+      form.setFieldValue('model', []);
+      // Prefill the platform's default Base URL so users can see and edit it. Custom / New API
+      // have no preset — clear the field so it doesn't carry over the previous platform's URL.
+      form.setFieldValue('base_url', plat.base_url ?? '');
+    },
+    [form]
+  );
+
   // 处理自动修复的 base_url / Handle auto-fixed base_url
   useEffect(() => {
     if (modelListState.data?.fix_base_url) {
@@ -416,6 +449,28 @@ const AddPlatformModal = ModalHOC<{
       {messageContext}
       <div>
         <Form form={form} layout='vertical' className='[&_.arco-form-item]:mb-12px [&_.arco-form-item:last-child]:mb-0'>
+          {/* Popular providers: one click instead of scrolling a long list. */}
+          <div className='mb-12px' data-testid='popular-platforms'>
+            <div className='mb-6px text-12px text-t-secondary'>{t('settings.popularPlatforms')}</div>
+            <div className='flex flex-wrap gap-8px'>
+              {POPULAR_PLATFORM_VALUES.map((value) => {
+                const plat = getPlatformByValue(value);
+                if (!plat) return null;
+                return (
+                  <Button
+                    key={value}
+                    size='small'
+                    shape='round'
+                    type={platformValue === value ? 'primary' : 'outline'}
+                    onClick={() => applyPlatform(value)}
+                  >
+                    {plat.name}
+                  </Button>
+                );
+              })}
+            </div>
+          </div>
+
           {/* 模型平台选择（第一层）/ Model Platform Selection (first level) */}
           <Form.Item
             initialValue={DEFAULT_PLATFORM_VALUE}
@@ -431,18 +486,7 @@ const AddPlatformModal = ModalHOC<{
                 const plat = MODEL_PLATFORMS.find((p) => p.value === optionValue);
                 return plat?.name.toLowerCase().includes(inputValue.toLowerCase()) ?? false;
               }}
-              onChange={(value) => {
-                const plat = MODEL_PLATFORMS.find((p) => p.value === value);
-                if (plat) {
-                  // model is a multi-select field — reset to an empty array, not
-                  // '' (which would surface as a stray empty tag).
-                  form.setFieldValue('model', []);
-                  // Prefill the platform's default Base URL so users can see and
-                  // edit it. Custom / New API have no preset — clear the field so
-                  // it doesn't carry over the previously selected platform's URL.
-                  form.setFieldValue('base_url', plat.base_url ?? '');
-                }
-              }}
+              onChange={(value) => applyPlatform(value)}
               renderFormat={(option) => {
                 const optionValue = (option as { value?: string })?.value;
                 const plat = MODEL_PLATFORMS.find((p) => p.value === optionValue);
