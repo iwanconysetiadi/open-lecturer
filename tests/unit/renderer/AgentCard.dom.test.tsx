@@ -238,13 +238,13 @@ describe('AgentCard (set-up action)', () => {
     expect(onConfigure).toHaveBeenCalled();
   });
 
-  it('hides Set up once the agent is online or has no plain API key', () => {
+  it('hides Set up once the agent is online', () => {
     renderOfficial('claude', 'online');
     expect(screen.queryByTestId('agent-row-setup-agent-1')).toBeNull();
   });
 
-  it('does not offer Set up for agents without a plain API key field', () => {
+  it('offers Set up on every official agent that is not ready, whatever its sign-in method', () => {
     renderOfficial('kilo', 'unchecked');
-    expect(screen.queryByTestId('agent-row-setup-agent-1')).toBeNull();
+    expect(screen.getByTestId('agent-row-setup-agent-1')).toBeTruthy();
   });
 });

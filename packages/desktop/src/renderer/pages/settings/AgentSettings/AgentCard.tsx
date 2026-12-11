@@ -18,7 +18,6 @@ import {
   formatManagedAgentDiagnosticMessage,
 } from '@/renderer/utils/model/agentTypes';
 import { BoundAssistantStack } from './BoundAssistants';
-import { getAgentApiKeyEnv } from './agentApiKey';
 
 type AgentCardProps =
   | {
@@ -112,8 +111,9 @@ const AgentCard: React.FC<AgentCardProps> = (props) => {
   const isDisabled = isCustom && agent.enabled === false;
   const diagnostics = formatManagedAgentDiagnosticMessage(t, agent);
   const displayStatus = resolveDisplayStatus(agent.status, agent.last_check_error_code);
-  // Agents that take a plain API key and are not ready yet get one obvious next step.
-  const needsSetup = !isCustom && displayStatus !== 'online' && Boolean(getAgentApiKeyEnv(agent));
+  // Every official agent that is not ready yet gets the same obvious next step,
+  // so rows look consistent regardless of how the agent authenticates.
+  const needsSetup = !isCustom && displayStatus !== 'online';
 
   const avatar = resolveAgentAvatar(logos, {
     icon: agent.avatar || agent.icon,
