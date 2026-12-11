@@ -298,5 +298,9 @@
   "connectionHintRateLimit": "Dibatasi oleh penyedia (rate limit). Tunggu sebentar lalu coba lagi.",
   "connectionHintBalance": "Penyedia ini memerlukan saldo akun. Isi saldo lalu coba lagi.",
   "recheckProvider": "Cek ulang",
-  "recheckProviderTip": "Uji ulang beberapa model penyedia ini dan segarkan statusnya"
+  "recheckProviderTip": "Uji ulang beberapa model penyedia ini dan segarkan statusnya",
+  "statProviders": "Penyedia",
+  "statModels": "Model di chat",
+  "statHealthy": "Model sehat",
+  "statFailing": "Model bermasalah"
 }

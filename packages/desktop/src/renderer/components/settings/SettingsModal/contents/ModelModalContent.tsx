@@ -138,6 +138,24 @@ const ModelModalContent: React.FC = () => {
   const [recheckingId, setRecheckingId] = useState<string | null>(null);
   const [healthCheckLoading, setHealthCheckLoading] = useState<Record<string, boolean>>({});
   const { data, mutate } = useProvidersQuery();
+  const providerStats = React.useMemo(() => {
+    const list = data || [];
+    let healthy = 0;
+    let failing = 0;
+    for (const p of list) {
+      if (!getProviderState(p).checked) continue;
+      for (const h of Object.values(p.model_health ?? {})) {
+        if (h?.status === 'healthy') healthy += 1;
+        else if (h?.status === 'unhealthy') failing += 1;
+      }
+    }
+    return {
+      providers: list.length,
+      chatModels: list.reduce((sum, p) => sum + (getProviderState(p).checked ? getAvailableModels(p).length : 0), 0),
+      healthy,
+      failing,
+    };
+  }, [data, getAvailableModels]);
   const [message, messageContext] = Message.useMessage();
 
   /**
@@ -435,15 +453,25 @@ const ModelModalContent: React.FC = () => {
             </div>
           </div>
         ) : (
-          <div className='space-y-16px'>
-            <div className='text-13px text-t-secondary' data-testid='model-summary'>
-              {t('settings.providerSummary', {
-                providers: (data || []).length,
-                models: (data || []).reduce(
-                  (sum: number, p: IProvider) => sum + (getProviderState(p).checked ? getAvailableModels(p).length : 0),
-                  0
-                ),
-              })}
+          <div className='space-y-12px'>
+            <div className='grid grid-cols-3 gap-12px' data-testid='model-summary'>
+              {[
+                { label: t('settings.statProviders'), value: providerStats.providers, tone: 'text-t-primary' },
+                { label: t('settings.statModels'), value: providerStats.chatModels, tone: 'text-t-primary' },
+                {
+                  label: providerStats.failing > 0 ? t('settings.statFailing') : t('settings.statHealthy'),
+                  value: providerStats.failing > 0 ? providerStats.failing : providerStats.healthy,
+                  tone: providerStats.failing > 0 ? 'text-[rgb(var(--danger-6))]' : 'text-[rgb(var(--success-6))]',
+                },
+              ].map((tile) => (
+                <div
+                  key={tile.label}
+                  className='rd-16px border border-solid border-[var(--color-border-2)] bg-[var(--color-bg-2)] px-16px py-12px'
+                >
+                  <div className={`text-24px font-600 leading-30px ${tile.tone}`}>{tile.value}</div>
+                  <div className='text-12px text-t-secondary'>{tile.label}</div>
+                </div>
+              ))}
             </div>
             {(data || []).map((platform: IProvider) => {
               const key = platform.id;
@@ -458,11 +486,7 @@ const ModelModalContent: React.FC = () => {
                   key={key}
                   bordered
                   expandIconPosition='left'
-                  className={`[&_.arco-collapse-item]:!border-0 [&_.arco-collapse-item]:!rounded-12px [&_.arco-collapse-item]:!overflow-hidden [&_.arco-collapse-item]:!bg-[var(--color-bg-2)] [&_.arco-collapse-item-header]:!bg-[var(--fill-0)] [&_.arco-collapse-item-header]:!ps-36px [&_.arco-collapse-item-header]:!pe-12px [&_.arco-collapse-item-header]:!py-8px [&_.arco-collapse-item-header]:transition-colors [&_.arco-collapse-item-header]:hover:!bg-[var(--color-bg-2)] [&_.arco-collapse-item-header]:!gap-8px [&_.arco-collapse-item-header-title]:!min-w-0 [&_.arco-collapse-item-header-icon]:!text-2 [&_.arco-collapse-item-header:hover_.arco-collapse-item-header-icon]:!text-1 [&_.arco-collapse-item-content]:!bg-fill-1 [&_.arco-collapse-item-content-box]:!px-10px [&_.arco-collapse-item-content-box]:!py-8px [&_.arco-collapse-item-content]:!border-t [&_.arco-collapse-item-content]:!border-[var(--color-border-2)] ${
-                    isExpanded
-                      ? '[&_.arco-collapse-item-header]:!rounded-t-12px [&_.arco-collapse-item-header]:!rounded-b-0 [&_.arco-collapse-item-content]:!rounded-b-12px'
-                      : '[&_.arco-collapse-item-header]:!rounded-12px'
-                  }`}
+                  className={`[&_.arco-collapse-item]:!border [&_.arco-collapse-item]:!border-[var(--color-border-2)] [&_.arco-collapse-item]:!rounded-16px [&_.arco-collapse-item]:!overflow-hidden [&_.arco-collapse-item]:!bg-[var(--color-bg-2)] [&_.arco-collapse-item]:!shadow-sm [&_.arco-collapse-item]:transition-shadow [&_.arco-collapse-item:hover]:!shadow-md [&_.arco-collapse-item-header]:!bg-transparent [&_.arco-collapse-item-header]:!ps-40px [&_.arco-collapse-item-header]:!pe-14px [&_.arco-collapse-item-header]:!py-12px [&_.arco-collapse-item-header]:!border-0 [&_.arco-collapse-item-header]:!gap-8px [&_.arco-collapse-item-header-title]:!min-w-0 [&_.arco-collapse-item-header-icon]:!text-2 [&_.arco-collapse-item-header:hover_.arco-collapse-item-header-icon]:!text-1 [&_.arco-collapse-item-content]:!bg-fill-1 [&_.arco-collapse-item-content-box]:!px-12px [&_.arco-collapse-item-content-box]:!py-8px [&_.arco-collapse-item-content]:!border-t [&_.arco-collapse-item-content]:!border-[var(--color-border-2)] ${''}`}
                 >
                   <Collapse.Item
                     name='image-generation'
@@ -472,9 +496,9 @@ const ModelModalContent: React.FC = () => {
                         <div
                           className={`flex items-center gap-10px min-w-0 flex-1 ${getProviderState(platform).checked ? '' : 'opacity-60'}`}
                         >
-                          <div className='size-32px shrink-0 rd-8px bg-fill-2 flex-center overflow-hidden text-14px font-600 text-t-secondary'>
+                          <div className='size-40px shrink-0 rd-12px border border-solid border-[var(--color-border-2)] bg-[var(--color-bg-1)] flex-center overflow-hidden text-16px font-600 text-t-secondary'>
                             {findPlatformLogo(platform) ? (
-                              <img src={findPlatformLogo(platform) ?? ''} alt='' className='size-20px object-contain' />
+                              <img src={findPlatformLogo(platform) ?? ''} alt='' className='size-24px object-contain' />
                             ) : (
                               platform.name.charAt(0).toUpperCase()
                             )}
@@ -526,19 +550,39 @@ const ModelModalContent: React.FC = () => {
                             e.stopPropagation();
                           }}
                         >
-                          <span className='text-12px text-t-secondary whitespace-nowrap hidden md:inline-flex items-center'>
+                          <span className='text-12px text-t-secondary whitespace-nowrap hidden md:inline-flex items-center gap-6px'>
+                            {(() => {
+                              const health = Object.values(platform.model_health ?? {});
+                              const ok = health.filter((h) => h?.status === 'healthy').length;
+                              const bad = health.filter((h) => h?.status === 'unhealthy').length;
+                              return (
+                                <>
+                                  {ok > 0 && (
+                                    <span className='inline-flex items-center gap-4px'>
+                                      <span className='size-6px rd-full bg-[rgb(var(--success-6))]' />
+                                      {ok}
+                                    </span>
+                                  )}
+                                  {bad > 0 && (
+                                    <span className='inline-flex items-center gap-4px'>
+                                      <span className='size-6px rd-full bg-[rgb(var(--danger-6))]' />
+                                      {bad}
+                                    </span>
+                                  )}
+                                </>
+                              );
+                            })()}
                             <span
-                              className='cursor-pointer hover:text-t-primary transition-colors'
+                              className='cursor-pointer rd-full bg-fill-2 px-10px py-2px hover:text-t-primary transition-colors'
                               onClick={() => setCollapseKey((prev) => ({ ...prev, [platform.id]: !isExpanded }))}
                             >
-                              {t('settings.modelCount')}（{(platform.models ?? []).length}）
+                              {t('settings.modelCount')} {(platform.models ?? []).length}
                             </span>
-                            <span className='mx-6px'>|</span>
                             <span
-                              className='cursor-pointer hover:text-t-primary transition-colors'
+                              className='cursor-pointer rd-full bg-fill-2 px-10px py-2px hover:text-t-primary transition-colors'
                               onClick={() => editModalCtrl.open({ data: platform })}
                             >
-                              {t('settings.apiKeyCount')}（{getApiKeyCount(platform.api_key)}）
+                              {t('settings.apiKeyCount')} {getApiKeyCount(platform.api_key)}
                             </span>
                           </span>
                           <span className='text-12px text-t-secondary whitespace-nowrap md:hidden'>

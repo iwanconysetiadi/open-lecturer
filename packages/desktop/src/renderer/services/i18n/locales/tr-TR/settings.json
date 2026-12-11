@@ -1696,5 +1696,9 @@
   "connectionHintRateLimit": "Sağlayıcı istekleri sınırladı. Biraz bekleyip tekrar deneyin.",
   "connectionHintBalance": "Bu sağlayıcı hesap bakiyesi gerektiriyor. Bakiye yükleyip tekrar deneyin.",
   "recheckProvider": "Yeniden kontrol et",
-  "recheckProviderTip": "Bu sağlayıcının birkaç modelini yeniden test edip durumu yenile"
+  "recheckProviderTip": "Bu sağlayıcının birkaç modelini yeniden test edip durumu yenile",
+  "statProviders": "Sağlayıcılar",
+  "statModels": "Sohbetteki modeller",
+  "statHealthy": "Sağlıklı modeller",
+  "statFailing": "Hatalı modeller"
 }

@@ -1699,5 +1699,9 @@
   "connectionHintRateLimit": "Limite de requisições do provedor. Aguarde um momento e tente novamente.",
   "connectionHintBalance": "Este provedor exige saldo na conta. Recarregue e tente novamente.",
   "recheckProvider": "Verificar de novo",
-  "recheckProviderTip": "Testar de novo alguns modelos deste provedor e atualizar o status"
+  "recheckProviderTip": "Testar de novo alguns modelos deste provedor e atualizar o status",
+  "statProviders": "Provedores",
+  "statModels": "Modelos no chat",
+  "statHealthy": "Modelos saudáveis",
+  "statFailing": "Modelos com falha"
 }

@@ -1698,5 +1698,9 @@
   "connectionHintRateLimit": "プロバイダーのレート制限に達しました。しばらく待ってからお試しください。",
   "connectionHintBalance": "このプロバイダーはアカウント残高が必要です。チャージしてからお試しください。",
   "recheckProvider": "再確認",
-  "recheckProviderTip": "このプロバイダーのモデルをいくつか再テストして状態を更新"
+  "recheckProviderTip": "このプロバイダーのモデルをいくつか再テストして状態を更新",
+  "statProviders": "プロバイダー",
+  "statModels": "チャットのモデル",
+  "statHealthy": "正常なモデル",
+  "statFailing": "エラーのモデル"
 }

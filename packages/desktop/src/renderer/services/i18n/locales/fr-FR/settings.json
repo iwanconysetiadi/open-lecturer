@@ -1696,5 +1696,9 @@
   "connectionHintRateLimit": "Limite de débit atteinte chez le fournisseur. Patientez un instant puis réessayez.",
   "connectionHintBalance": "Ce fournisseur nécessite un solde. Rechargez puis réessayez.",
   "recheckProvider": "Revérifier",
-  "recheckProviderTip": "Retester quelques modèles de ce fournisseur et actualiser leur statut"
+  "recheckProviderTip": "Retester quelques modèles de ce fournisseur et actualiser leur statut",
+  "statProviders": "Fournisseurs",
+  "statModels": "Modèles dans le chat",
+  "statHealthy": "Modèles opérationnels",
+  "statFailing": "Modèles en échec"
 }

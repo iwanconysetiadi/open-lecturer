@@ -1698,5 +1698,9 @@
   "connectionHintRateLimit": "공급자의 요청 제한에 걸렸습니다. 잠시 후 다시 시도하세요.",
   "connectionHintBalance": "이 공급자는 계정 잔액이 필요합니다. 충전 후 다시 시도하세요.",
   "recheckProvider": "다시 확인",
-  "recheckProviderTip": "이 공급자의 모델 몇 개를 다시 테스트하고 상태를 새로고침"
+  "recheckProviderTip": "이 공급자의 모델 몇 개를 다시 테스트하고 상태를 새로고침",
+  "statProviders": "공급자",
+  "statModels": "채팅 모델",
+  "statHealthy": "정상 모델",
+  "statFailing": "오류 모델"
 }

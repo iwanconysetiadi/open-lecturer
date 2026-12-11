@@ -1704,5 +1704,9 @@
   "connectionHintRateLimit": "Rate limited by the provider. Wait a moment and try again.",
   "connectionHintBalance": "This provider needs account balance. Top up and try again.",
   "recheckProvider": "Re-check",
-  "recheckProviderTip": "Re-test a few of this provider's models and refresh their status"
+  "recheckProviderTip": "Re-test a few of this provider's models and refresh their status",
+  "statProviders": "Providers",
+  "statModels": "Models in chat",
+  "statHealthy": "Healthy models",
+  "statFailing": "Failing models"
 }

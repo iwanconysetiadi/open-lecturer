@@ -1698,5 +1698,9 @@
   "connectionHintRateLimit": "服務供應商限流，請稍候片刻後重試。",
   "connectionHintBalance": "此服務供應商需要帳戶餘額，請儲值後重試。",
   "recheckProvider": "重新檢查",
-  "recheckProviderTip": "重新測試此服務供應商的幾個模型並更新狀態"
+  "recheckProviderTip": "重新測試此服務供應商的幾個模型並更新狀態",
+  "statProviders": "服務供應商",
+  "statModels": "聊天可用模型",
+  "statHealthy": "正常模型",
+  "statFailing": "異常模型"
 }

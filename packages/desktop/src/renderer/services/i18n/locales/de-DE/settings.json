@@ -1696,5 +1696,9 @@
   "connectionHintRateLimit": "Vom Anbieter gedrosselt. Kurz warten und erneut versuchen.",
   "connectionHintBalance": "Dieser Anbieter benötigt Guthaben. Aufladen und erneut versuchen.",
   "recheckProvider": "Erneut prüfen",
-  "recheckProviderTip": "Einige Modelle dieses Anbieters erneut testen und Status aktualisieren"
+  "recheckProviderTip": "Einige Modelle dieses Anbieters erneut testen und Status aktualisieren",
+  "statProviders": "Anbieter",
+  "statModels": "Modelle im Chat",
+  "statHealthy": "Funktionierende Modelle",
+  "statFailing": "Fehlerhafte Modelle"
 }
