@@ -1413,7 +1413,8 @@
     "boundAssistantsTooltip_one": "{{count}} assistant: {{names}}",
     "boundAssistantsTooltip_other": "{{count}} assistants: {{names}}",
     "boundAssistantsEmpty": "No assistants are bound to this agent yet.",
-    "viewAssistant": "View"
+    "viewAssistant": "View",
+    "setUp": "Set up"
   },
   "repair": {
     "pathLabel": "Launch Path",

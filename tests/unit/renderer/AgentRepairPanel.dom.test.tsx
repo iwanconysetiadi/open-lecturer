@@ -265,4 +265,16 @@ describe('AgentRepairPanel', () => {
     await screen.findByText('settings.repair.envLabel');
     expect(screen.queryByTestId('agent-api-key-field')).toBeNull();
   });
+
+  it('shows the API key field right away for a built-in agent that was never checked', async () => {
+    vi.mocked(acpConversation.getAgentOverrides.invoke).mockResolvedValue({ env_override: [] });
+    const unchecked: ManagedAgent = {
+      ...mockAgent,
+      agent_source: 'builtin',
+      backend: 'codex',
+      status: 'unchecked',
+    };
+    render(<AgentRepairPanel agent={unchecked} onSaved={vi.fn()} />);
+    expect(await screen.findByTestId('agent-api-key-field')).toBeInTheDocument();
+  });
 });

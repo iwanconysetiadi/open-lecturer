@@ -1405,7 +1405,8 @@
     "boundAssistantsEmpty": "С этим агентом пока не связан ни один ассистент.",
     "viewAssistant": "Открыть",
     "searchPlaceholder": "Поиск агентов...",
-    "noSearchResults": "Нет подходящих агентов."
+    "noSearchResults": "Нет подходящих агентов.",
+    "setUp": "Настроить"
   },
   "repair": {
     "pathLabel": "Путь запуска",

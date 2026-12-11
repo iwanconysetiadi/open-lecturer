@@ -2159,6 +2159,7 @@ export type I18nKey =
   | 'settings.agentManagement.remoteAgents'
   | 'settings.agentManagement.remoteAgentsDescription'
   | 'settings.agentManagement.searchPlaceholder'
+  | 'settings.agentManagement.setUp'
   | 'settings.agentManagement.statusMissing'
   | 'settings.agentManagement.statusNeedsAuth'
   | 'settings.agentManagement.statusOffline'

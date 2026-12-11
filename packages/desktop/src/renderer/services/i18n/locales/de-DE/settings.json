@@ -1401,7 +1401,8 @@
       "version_drift_newer": "Die installierte CLI ist neuer als die von Open Lecturer verifizierte Version. Sie sollte weiterhin funktionieren; melden Sie ungewöhnliches Verhalten."
     },
     "searchPlaceholder": "Agenten suchen...",
-    "noSearchResults": "Keine passenden Agenten."
+    "noSearchResults": "Keine passenden Agenten.",
+    "setUp": "Einrichten"
   },
   "remoteAgent": {
     "title": "Remote-Agenten",

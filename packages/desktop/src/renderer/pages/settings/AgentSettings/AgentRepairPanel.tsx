@@ -201,7 +201,10 @@ const AgentRepairPanel: React.FC<AgentRepairPanelProps> = ({ agent, onSaved }) =
   // correct, and env-var editing is only a last-resort fallback (we'd rather the
   // user resolve login in their terminal). Anything other than a known
   // online/offline/missing status is treated as not-yet-actionable.
-  const isActionable = agent.status === 'online' || agent.status === 'offline' || agent.status === 'missing';
+  // Agents with a plain API key field are actionable from the start so a first-time user
+  // can paste a key right away instead of having to run a connection test first.
+  const isActionable =
+    agent.status === 'online' || agent.status === 'offline' || agent.status === 'missing' || Boolean(apiKeyEnv);
 
   // The launch-path override is only the right lever once a check has actually
   // failed: `missing` (command not found on the default path) or `offline`

@@ -211,3 +211,40 @@ describe('AgentCard (official variant)', () => {
     expect(onConfigure).toHaveBeenCalled();
   });
 });
+
+describe('AgentCard (set-up action)', () => {
+  const renderOfficial = (backend: string, status: 'online' | 'unchecked', onConfigure = vi.fn()) =>
+    render(
+      <AgentCard
+        type='official'
+        agent={{
+          ...baseAgent,
+          agent_type: 'acp',
+          agent_source: 'builtin',
+          backend,
+          installed: true,
+          status,
+        }}
+        boundAssistants={[]}
+        onTestConnection={vi.fn()}
+        onConfigure={onConfigure}
+      />
+    );
+
+  it('offers one primary Set up action for an agent with an API key that is not ready yet', () => {
+    const onConfigure = vi.fn();
+    renderOfficial('claude', 'unchecked', onConfigure);
+    fireEvent.click(screen.getByTestId('agent-row-setup-agent-1'));
+    expect(onConfigure).toHaveBeenCalled();
+  });
+
+  it('hides Set up once the agent is online or has no plain API key', () => {
+    renderOfficial('claude', 'online');
+    expect(screen.queryByTestId('agent-row-setup-agent-1')).toBeNull();
+  });
+
+  it('does not offer Set up for agents without a plain API key field', () => {
+    renderOfficial('kilo', 'unchecked');
+    expect(screen.queryByTestId('agent-row-setup-agent-1')).toBeNull();
+  });
+});

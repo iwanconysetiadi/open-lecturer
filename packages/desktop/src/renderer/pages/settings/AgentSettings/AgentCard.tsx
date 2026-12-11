@@ -18,6 +18,7 @@ import {
   formatManagedAgentDiagnosticMessage,
 } from '@/renderer/utils/model/agentTypes';
 import { BoundAssistantStack } from './BoundAssistants';
+import { getAgentApiKeyEnv } from './agentApiKey';
 
 type AgentCardProps =
   | {
@@ -111,6 +112,8 @@ const AgentCard: React.FC<AgentCardProps> = (props) => {
   const isDisabled = isCustom && agent.enabled === false;
   const diagnostics = formatManagedAgentDiagnosticMessage(t, agent);
   const displayStatus = resolveDisplayStatus(agent.status, agent.last_check_error_code);
+  // Agents that take a plain API key and are not ready yet get one obvious next step.
+  const needsSetup = !isCustom && displayStatus !== 'online' && Boolean(getAgentApiKeyEnv(agent));
 
   const avatar = resolveAgentAvatar(logos, {
     icon: agent.avatar || agent.icon,
@@ -169,6 +172,17 @@ const AgentCard: React.FC<AgentCardProps> = (props) => {
 
       <div className='ms-12px flex flex-shrink-0 items-center gap-8px' onClick={stop}>
         <BoundAssistantStack assistants={boundAssistants} />
+        {needsSetup ? (
+          <Button
+            data-testid={`agent-row-setup-${agent.id}`}
+            size='small'
+            type='primary'
+            onClick={onConfigure}
+            className='!h-30px !rounded-8px !px-12px !text-12px !font-500'
+          >
+            {t('settings.agentManagement.setUp')}
+          </Button>
+        ) : null}
         <Button
           data-testid={`agent-row-test-${agent.id}`}
           size='small'

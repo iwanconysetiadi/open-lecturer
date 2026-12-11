@@ -1399,7 +1399,8 @@
     "boundAssistantsEmpty": "No assistants are bound to this agent yet.",
     "viewAssistant": "View",
     "searchPlaceholder": "Buscar agentes...",
-    "noSearchResults": "No hay agentes coincidentes."
+    "noSearchResults": "No hay agentes coincidentes.",
+    "setUp": "Configurar"
   },
   "remoteAgent": {
     "title": "Agentes remotos",

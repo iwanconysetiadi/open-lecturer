@@ -1325,7 +1325,8 @@
     "boundAssistantsEmpty": "До цього агента ще не приєднано жодного асистента.",
     "viewAssistant": "Переглянути",
     "searchPlaceholder": "Пошук агентів...",
-    "noSearchResults": "Немає агентів, що збігаються."
+    "noSearchResults": "Немає агентів, що збігаються.",
+    "setUp": "Налаштувати"
   },
   "repair": {
     "pathLabel": "Шлях запуску",

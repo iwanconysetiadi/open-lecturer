@@ -1412,7 +1412,8 @@
     "boundAssistantsTooltip_one": "{{count}} 个助手：{{names}}",
     "boundAssistantsTooltip_other": "{{count}} 个助手：{{names}}",
     "boundAssistantsEmpty": "暂无助手绑定此 Agent。",
-    "viewAssistant": "查看详情"
+    "viewAssistant": "查看详情",
+    "setUp": "去设置"
   },
   "repair": {
     "pathLabel": "启动路径",

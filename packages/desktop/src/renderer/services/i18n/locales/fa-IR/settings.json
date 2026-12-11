@@ -1411,7 +1411,8 @@
     "boundAssistantsEmpty": "هنوز دستیاری به این ایجنت متصل نیست.",
     "viewAssistant": "مشاهده",
     "searchPlaceholder": "جستجوی ایجنت‌ها...",
-    "noSearchResults": "هیچ ایجنت منطبقی وجود ندارد."
+    "noSearchResults": "هیچ ایجنت منطبقی وجود ندارد.",
+    "setUp": "راه‌اندازی"
   },
   "repair": {
     "pathLabel": "مسیر راه‌اندازی",

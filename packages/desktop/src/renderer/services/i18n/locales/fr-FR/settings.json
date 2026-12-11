@@ -1411,7 +1411,8 @@
     "boundAssistantsEmpty": "Aucun assistant n'est encore lié à cet agent.",
     "viewAssistant": "Voir",
     "searchPlaceholder": "Rechercher des agents...",
-    "noSearchResults": "Aucun agent correspondant."
+    "noSearchResults": "Aucun agent correspondant.",
+    "setUp": "Configurer"
   },
   "repair": {
     "pathLabel": "Chemin de lancement",
