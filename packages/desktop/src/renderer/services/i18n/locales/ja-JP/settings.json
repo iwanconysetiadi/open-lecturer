@@ -1682,5 +1682,11 @@
       "warning": "警告"
     }
   },
-  "popularPlatforms": "人気"
+  "popularPlatforms": "人気",
+  "noChatModelsBadge": "チャット用モデルなし",
+  "noChatModelsHint": "このプロバイダーのモデルはチャットに使えないため、モデル選択には表示されません。画像モデルは「設定 > ツール」で利用できます。",
+  "emptyModelsHint": "下からプロバイダーを選び、APIキーを貼り付けると、人気のモデルが自動で追加されます。",
+  "providerActive": "有効",
+  "providerDisabled": "無効",
+  "providerSummary": "{{providers}} 件のプロバイダー · チャットで利用可能なモデル {{models}} 件"
 }

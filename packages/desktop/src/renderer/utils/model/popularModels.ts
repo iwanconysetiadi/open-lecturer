@@ -5,7 +5,7 @@
  */
 
 /** Providers offered as one-click choices when adding a model provider. Values match MODEL_PLATFORMS. */
-export const POPULAR_PLATFORM_VALUES = ['OpenAI', 'Anthropic', 'gemini', 'DeepSeek', 'OpenRouter'] as const;
+export const POPULAR_PLATFORM_VALUES = ['OpenAI', 'Anthropic', 'gemini', 'DeepSeek', 'OpenRouter', 'OpenCode Go'] as const;
 
 /** Model families to prefer per platform, in display order. One model (the newest) is picked per family. */
 const POPULAR_FAMILIES: Record<string, string[]> = {

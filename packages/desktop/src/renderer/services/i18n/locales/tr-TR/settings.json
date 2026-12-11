@@ -1680,5 +1680,11 @@
       "warning": "Uyarı"
     }
   },
-  "popularPlatforms": "Popüler"
+  "popularPlatforms": "Popüler",
+  "noChatModelsBadge": "Sohbet modeli yok",
+  "noChatModelsHint": "Bu sağlayıcının hiçbir modeli sohbet için kullanılamaz, bu yüzden model seçicide görünmez. Görsel modeller Ayarlar > Araçlar içinde kullanılabilir.",
+  "emptyModelsHint": "Aşağıdan bir sağlayıcı seçin, API anahtarınızı yapıştırın; popüler modelleri sizin için eklenir.",
+  "providerActive": "Etkin",
+  "providerDisabled": "Devre dışı",
+  "providerSummary": "{{providers}} sağlayıcı · sohbette {{models}} model kullanılabilir"
 }

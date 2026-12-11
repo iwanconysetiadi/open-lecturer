@@ -117,6 +117,7 @@ vi.mock('@renderer/hooks/agent/useModeModeList', () => ({
 
 vi.mock('@/renderer/hooks/agent/useModelProviderList', () => ({
   useProvidersQuery: () => ({ data: mocks.providers, mutate: mocks.providerMutate }),
+  useModelProviderList: () => ({ getAvailableModels: (p: { models?: string[] }) => p.models ?? [] }),
 }));
 
 vi.mock('@/renderer/components/settings/SettingsModal/settingsViewContext', () => ({

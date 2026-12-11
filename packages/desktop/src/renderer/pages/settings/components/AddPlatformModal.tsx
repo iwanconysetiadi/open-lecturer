@@ -205,7 +205,9 @@ const renderPlatformOption = (platform: PlatformConfig, t?: (key: string) => str
 const AddPlatformModal = ModalHOC<{
   onSubmit: (platform: IProvider) => void;
   deepLinkData?: DeepLinkAddProviderDetail;
-}>(({ modalProps, onSubmit, modalCtrl, deepLinkData }) => {
+  /** Platform value to preselect (e.g. 'OpenAI') when the dialog opens. */
+  initialPlatform?: string;
+}>(({ modalProps, onSubmit, modalCtrl, deepLinkData, initialPlatform }) => {
   const [message, messageContext] = Message.useMessage();
   const { t } = useTranslation();
   const [form] = Form.useForm();
@@ -319,10 +321,12 @@ const AddPlatformModal = ModalHOC<{
         if (deepLinkData.base_url) form.setFieldValue('base_url', deepLinkData.base_url);
         if (deepLinkData.api_key) form.setFieldValue('api_key', deepLinkData.api_key);
       } else {
-        form.setFieldValue('platform', DEFAULT_PLATFORM_VALUE);
+        const preset = initialPlatform ? getPlatformByValue(initialPlatform) : undefined;
+        form.setFieldValue('platform', preset?.value ?? DEFAULT_PLATFORM_VALUE);
+        if (preset?.base_url) form.setFieldValue('base_url', preset.base_url);
       }
     }
-  }, [modalProps.visible, deepLinkData]);
+  }, [modalProps.visible, deepLinkData, initialPlatform]);
 
   useEffect(() => {
     if (platform?.includes('gemini')) {

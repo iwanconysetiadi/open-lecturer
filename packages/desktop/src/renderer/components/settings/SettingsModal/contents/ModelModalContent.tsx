@@ -25,11 +25,17 @@ import { useTranslation } from 'react-i18next';
 import { formatDateTime } from '@/renderer/services/i18n/format';
 import AddModelModal from '@/renderer/pages/settings/components/AddModelModal';
 import AddPlatformModal from '@/renderer/pages/settings/components/AddPlatformModal';
-import { isNewApiPlatform, NEW_API_PROTOCOL_OPTIONS } from '@/renderer/utils/model/modelPlatforms';
+import {
+  getPlatformByValue,
+  isNewApiPlatform,
+  MODEL_PLATFORMS,
+  NEW_API_PROTOCOL_OPTIONS,
+} from '@/renderer/utils/model/modelPlatforms';
+import { POPULAR_PLATFORM_VALUES } from '@/renderer/utils/model/popularModels';
 import EditModeModal from '@/renderer/pages/settings/components/EditModeModal';
 import OlScrollArea from '@/renderer/components/base/OlScrollArea';
 import TalkToButlerButton from '@/renderer/components/base/TalkToButlerButton';
-import { useProvidersQuery } from '@/renderer/hooks/agent/useModelProviderList';
+import { useModelProviderList, useProvidersQuery } from '@/renderer/hooks/agent/useModelProviderList';
 import { useSettingsViewMode } from '../settingsViewContext';
 import SettingsPageHeader from '@/renderer/pages/settings/components/SettingsPageHeader';
 import { consumePendingDeepLink } from '@/renderer/hooks/system/useDeepLink';
@@ -79,6 +85,21 @@ const getApiKeyCount = (api_key: string): number => {
  * 获取供应商的启用状态（全选/半选/全不选）
  * Get provider enable state (all/partial/none)
  */
+const hostOf = (url?: string): string => {
+  if (!url) return '';
+  try {
+    return new URL(url).host;
+  } catch {
+    return url;
+  }
+};
+
+const findPlatformLogo = (platform: IProvider): string | null => {
+  const needle = platform.name.trim().toLowerCase();
+  const hit = MODEL_PLATFORMS.find((p) => p.value.toLowerCase() === needle || p.name.toLowerCase() === needle);
+  return hit?.logo ?? null;
+};
+
 const getProviderState = (platform: IProvider): { checked: boolean; indeterminate: boolean } => {
   if (!platform.model_enabled) {
     // 没有 model_enabled 记录，默认全部启用
@@ -112,6 +133,7 @@ const ModelModalContent: React.FC = () => {
   const viewMode = useSettingsViewMode();
   const isPageMode = viewMode === 'page';
   const [collapseKey, setCollapseKey] = useState<Record<string, boolean>>({});
+  const { getAvailableModels } = useModelProviderList();
   const [healthCheckLoading, setHealthCheckLoading] = useState<Record<string, boolean>>({});
   const { data, mutate } = useProvidersQuery();
   const [message, messageContext] = Message.useMessage();
@@ -346,7 +368,7 @@ const ModelModalContent: React.FC = () => {
       <TalkToButlerButton
         label={t('settings.addModel')}
         chatLabel={t('settings.talkToButler.addViaChat', { defaultValue: 'Add via chat' })}
-        onManual={() => addPlatformModalCtrl.open()}
+        onManual={() => addPlatformModalCtrl.open({ initialPlatform: undefined, deepLinkData: undefined })}
         manualLabel={t('settings.talkToButler.addManually', { defaultValue: 'Add manually' })}
         prompt={t('settings.talkToButler.prompt.addModel', {
           defaultValue: 'Help me add a new LLM provider and API key, then set it as the default model.',
@@ -404,12 +426,36 @@ const ModelModalContent: React.FC = () => {
       {/* Content Area */}
       <OlScrollArea className='flex-1 min-h-0' disableOverflow={isPageMode}>
         {!data || data.length === 0 ? (
-          <div className='flex flex-col items-center justify-center py-40px'>
+          <div className='flex flex-col items-center justify-center py-40px' data-testid='model-empty-state'>
             <Info theme='outline' size='48' className='text-t-secondary mb-16px' />
             <h3 className='text-16px font-500 text-t-primary mb-8px'>{t('settings.noConfiguredModels')}</h3>
+            <p className='mb-16px max-w-420px text-center text-13px text-t-secondary'>
+              {t('settings.emptyModelsHint')}
+            </p>
+            <div className='flex flex-wrap justify-center gap-8px'>
+              {POPULAR_PLATFORM_VALUES.map((value) => (
+                <Button
+                  key={value}
+                  shape='round'
+                  type='outline'
+                  onClick={() => addPlatformModalCtrl.open({ initialPlatform: value, deepLinkData: undefined })}
+                >
+                  {getPlatformByValue(value)?.name ?? value}
+                </Button>
+              ))}
+            </div>
           </div>
         ) : (
           <div className='space-y-16px'>
+            <div className='text-13px text-t-secondary' data-testid='model-summary'>
+              {t('settings.providerSummary', {
+                providers: (data || []).length,
+                models: (data || []).reduce(
+                  (sum: number, p: IProvider) => sum + (getProviderState(p).checked ? getAvailableModels(p).length : 0),
+                  0
+                ),
+              })}
+            </div>
             {(data || []).map((platform: IProvider) => {
               const key = platform.id;
               const isExpanded = collapseKey[platform.id] ?? false;
@@ -434,11 +480,54 @@ const ModelModalContent: React.FC = () => {
                     className='[&_.arco-collapse-item-header-title]:flex-1 group'
                     header={
                       <div className='group flex items-center justify-between w-full min-h-32px gap-8px min-w-0'>
-                        <span
-                          className={`text-14px font-500 truncate min-w-0 transition-colors ${isExpanded ? 'text-t-primary' : 'text-2 group-hover:text-1'}`}
+                        <div
+                          className={`flex items-center gap-10px min-w-0 flex-1 ${getProviderState(platform).checked ? '' : 'opacity-60'}`}
                         >
-                          {platform.name}
-                        </span>
+                          <div className='size-32px shrink-0 rd-8px bg-fill-2 flex-center overflow-hidden text-14px font-600 text-t-secondary'>
+                            {findPlatformLogo(platform) ? (
+                              <img src={findPlatformLogo(platform) ?? ''} alt='' className='size-20px object-contain' />
+                            ) : (
+                              platform.name.charAt(0).toUpperCase()
+                            )}
+                          </div>
+                          <div className='min-w-0 flex flex-col'>
+                            <div className='flex items-center gap-6px min-w-0'>
+                              <span
+                                className={`text-14px font-500 truncate ${isExpanded ? 'text-t-primary' : 'text-2 group-hover:text-1'}`}
+                              >
+                                {platform.name}
+                              </span>
+                              {!getProviderState(platform).checked ? (
+                                <Tag size='small' className='shrink-0'>
+                                  {t('settings.providerDisabled')}
+                                </Tag>
+                              ) : (platform.models ?? []).length > 0 && getAvailableModels(platform).length === 0 ? (
+                                <Tooltip content={t('settings.noChatModelsHint')}>
+                                  <Tag size='small' color='orange' className='shrink-0'>
+                                    {t('settings.noChatModelsBadge')}
+                                  </Tag>
+                                </Tooltip>
+                              ) : (
+                                <Tag size='small' color='green' className='shrink-0'>
+                                  {t('settings.providerActive')}
+                                </Tag>
+                              )}
+                            </div>
+                            <span className='text-12px text-t-secondary truncate'>
+                              {[
+                                hostOf(platform.base_url),
+                                (platform.models ?? [])
+                                  .slice(0, 3)
+                                  .join(', ')
+                                  .concat(
+                                    (platform.models ?? []).length > 3 ? ` +${(platform.models ?? []).length - 3}` : ''
+                                  ),
+                              ]
+                                .filter(Boolean)
+                                .join(' · ')}
+                            </span>
+                          </div>
+                        </div>
                         <div
                           className='flex items-center gap-8px shrink-0'
                           onClick={(e) => {
@@ -448,7 +537,7 @@ const ModelModalContent: React.FC = () => {
                             e.stopPropagation();
                           }}
                         >
-                          <span className='text-12px text-t-secondary whitespace-nowrap hidden md:inline-flex items-center overflow-hidden max-w-0 opacity-0 group-hover:max-w-320px group-hover:opacity-100 transition-all duration-180'>
+                          <span className='text-12px text-t-secondary whitespace-nowrap hidden md:inline-flex items-center'>
                             <span
                               className='cursor-pointer hover:text-t-primary transition-colors'
                               onClick={() => setCollapseKey((prev) => ({ ...prev, [platform.id]: !isExpanded }))}

@@ -1680,5 +1680,11 @@
       "warning": "Warnung"
     }
   },
-  "popularPlatforms": "Beliebt"
+  "popularPlatforms": "Beliebt",
+  "noChatModelsBadge": "Keine Chat-Modelle",
+  "noChatModelsHint": "Keines der Modelle dieses Anbieters eignet sich für den Chat, daher erscheint er nicht in der Modellauswahl. Bildmodelle können weiterhin unter Einstellungen > Tools verwendet werden.",
+  "emptyModelsHint": "Wählen Sie unten einen Anbieter, fügen Sie Ihren API-Schlüssel ein, und die beliebten Modelle werden automatisch hinzugefügt.",
+  "providerActive": "Aktiv",
+  "providerDisabled": "Deaktiviert",
+  "providerSummary": "{{providers}} Anbieter · {{models}} Modelle im Chat verfügbar"
 }

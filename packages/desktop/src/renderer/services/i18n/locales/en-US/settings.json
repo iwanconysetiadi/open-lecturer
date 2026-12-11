@@ -1688,5 +1688,11 @@
       "warning": "Warning"
     }
   },
-  "popularPlatforms": "Popular"
+  "popularPlatforms": "Popular",
+  "noChatModelsBadge": "No chat models",
+  "noChatModelsHint": "None of this provider's models can be used for chat, so it is not shown in the chat model picker. Image models can still be used in Settings > Tools.",
+  "emptyModelsHint": "Pick a provider below, paste your API key, and its popular models are added for you.",
+  "providerActive": "Active",
+  "providerDisabled": "Disabled",
+  "providerSummary": "{{providers}} providers · {{models}} models available in chat"
 }

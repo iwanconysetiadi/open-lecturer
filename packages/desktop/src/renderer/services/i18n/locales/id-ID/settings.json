@@ -282,5 +282,11 @@
   "agentManagement": {
     "setUp": "Siapkan"
   },
-  "popularPlatforms": "Populer"
+  "popularPlatforms": "Populer",
+  "noChatModelsBadge": "Tanpa model chat",
+  "noChatModelsHint": "Tidak ada model penyedia ini yang bisa dipakai untuk chat, jadi penyedia ini tidak muncul di pemilih model chat. Model gambar tetap bisa dipakai di Settings > Tools.",
+  "emptyModelsHint": "Pilih penyedia di bawah, tempel API key Anda, dan model populernya ditambahkan otomatis.",
+  "providerActive": "Aktif",
+  "providerDisabled": "Nonaktif",
+  "providerSummary": "{{providers}} penyedia · {{models}} model tersedia di chat"
 }

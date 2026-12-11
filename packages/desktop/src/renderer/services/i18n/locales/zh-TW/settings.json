@@ -1682,5 +1682,11 @@
       "warning": "警告"
     }
   },
-  "popularPlatforms": "熱門"
+  "popularPlatforms": "熱門",
+  "noChatModelsBadge": "無聊天模型",
+  "noChatModelsHint": "此服務供應商沒有可用於聊天的模型，因此不會出現在聊天模型選擇器中。圖像模型仍可在「設定 > 工具」中使用。",
+  "emptyModelsHint": "在下方選擇服務供應商並貼上 API 金鑰，熱門模型會自動加入。",
+  "providerActive": "已啟用",
+  "providerDisabled": "已停用",
+  "providerSummary": "{{providers}} 個服務供應商 · 聊天中可用 {{models}} 個模型"
 }
