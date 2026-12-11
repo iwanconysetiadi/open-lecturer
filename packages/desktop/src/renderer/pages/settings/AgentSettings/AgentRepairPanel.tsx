@@ -6,11 +6,12 @@
  */
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Alert, Button, Input, Message, Typography } from '@arco-design/web-react';
+import { Alert, Button, Collapse, Input, Message, Typography } from '@arco-design/web-react';
 import { useTranslation } from 'react-i18next';
 import { acpConversation } from '@/common/adapter/ipcBridge';
 import { formatManagedAgentDiagnosticMessage, type ManagedAgent } from '@/renderer/utils/model/agentTypes';
 import EnvVarEditor, { type EnvVarRow } from './EnvVarEditor';
+import { getAgentApiKeyEnv } from './agentApiKey';
 import { uuid } from '@/common/utils';
 
 type AgentRepairPanelProps = {
@@ -171,6 +172,21 @@ const AgentRepairPanel: React.FC<AgentRepairPanelProps> = ({ agent, onSaved }) =
 
   const banner = resolveDiagnosticBanner(t, agent);
 
+  // Agents with a documented key variable get a plain "API key" field; the raw
+  // launch-path / env-var editors move under "Advanced settings" for them.
+  const apiKeyEnv = getAgentApiKeyEnv(agent);
+  const apiKeyValue = apiKeyEnv ? (envRows.find((row) => row.key.trim() === apiKeyEnv)?.value ?? '') : '';
+  const handleApiKeyChange = useCallback(
+    (value: string) => {
+      if (!apiKeyEnv) return;
+      setEnvRows((rows) => {
+        const others = rows.filter((row) => row.key.trim() !== apiKeyEnv);
+        return value ? [...others, { id: uuid(), key: apiKeyEnv, value }] : others;
+      });
+    },
+    [apiKeyEnv]
+  );
+
   // A launch-path override only makes sense for direct-CLI agents. Bridge-launched
   // rows (e.g. `npx`) keep the bridge's own arguments (`-y <package> …`) in `args`;
   // pointing the launch path at a resolved binary would forward those bridge args to
@@ -243,14 +259,49 @@ const AgentRepairPanel: React.FC<AgentRepairPanelProps> = ({ agent, onSaved }) =
     </div>
   );
 
+  const apiKeyBlock = apiKeyEnv ? (
+    <div data-testid='agent-api-key-field'>
+      <Typography.Text className='mb-6px block text-13px font-medium text-t-primary'>
+        {t('settings.repair.apiKeyLabel')}
+      </Typography.Text>
+      <Input.Password
+        size='large'
+        value={apiKeyValue}
+        onChange={handleApiKeyChange}
+        placeholder={t('settings.repair.apiKeyPlaceholder')}
+        autoComplete='off'
+      />
+      <Typography.Text type='secondary' className='mt-4px block text-11px leading-16px text-t-tertiary'>
+        {t('settings.repair.apiKeyHelp')}
+      </Typography.Text>
+    </div>
+  ) : null;
+
+  const advancedBlocks = (
+    <>
+      {showPath ? pathBlock : null}
+      {envBlock}
+    </>
+  );
+
   return (
     <div className='mt-10px flex flex-col gap-12px rounded-10px bg-aou-1 px-12px py-12px'>
       {/* Status-aware diagnostic banner: explains where the agent stands and
           which field below to use. */}
       <Alert type={banner.type} title={banner.title} content={banner.content} className='!rounded-8px' />
 
-      {!isInternalLecturerAgent && isActionable && showPath ? pathBlock : null}
-      {!isInternalLecturerAgent && isActionable ? envBlock : null}
+      {!isInternalLecturerAgent && isActionable && apiKeyBlock}
+      {!isInternalLecturerAgent && isActionable ? (
+        apiKeyBlock ? (
+          <Collapse bordered={false} data-testid='agent-advanced-settings'>
+            <Collapse.Item name='advanced' header={t('settings.repair.advancedToggle')}>
+              <div className='flex flex-col gap-12px'>{advancedBlocks}</div>
+            </Collapse.Item>
+          </Collapse>
+        ) : (
+          advancedBlocks
+        )
+      ) : null}
 
       {/* Error Alert */}
       {error && <Alert type='error' content={error} closable onClose={() => setError('')} className='!rounded-8px' />}

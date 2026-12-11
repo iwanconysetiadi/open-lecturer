@@ -272,5 +272,11 @@
       "important": "Penting",
       "warning": "Peringatan"
     }
+  },
+  "repair": {
+    "apiKeyLabel": "Kunci API",
+    "apiKeyPlaceholder": "Tempel kunci API Anda",
+    "apiKeyHelp": "Dapatkan dari situs penyedia. Kunci disimpan di komputer ini dan hanya dipakai untuk menjalankan agent ini.",
+    "advancedToggle": "Pengaturan lanjutan"
   }
 }

@@ -235,4 +235,34 @@ describe('AgentRepairPanel', () => {
     expect(screen.queryByText('settings.repair.envLabel')).toBeNull();
     expect(screen.queryByRole('button', { name: /repair\.saveAndTest/ })).toBeNull();
   });
+
+  it('offers a plain API key field for a built-in agent and saves it under the right variable', async () => {
+    const user = userEvent.setup();
+    const getMock = vi.mocked(acpConversation.getAgentOverrides.invoke);
+    const setMock = vi.mocked(acpConversation.setAgentOverrides.invoke);
+    getMock.mockResolvedValue({ command_override: undefined, env_override: [] });
+    setMock.mockResolvedValue({ ...mockAgent, status: 'online' });
+    const claude: ManagedAgent = { ...mockAgent, id: 'claude-1', agent_source: 'builtin', backend: 'claude' };
+
+    render(<AgentRepairPanel agent={claude} onSaved={vi.fn()} />);
+
+    const field = await screen.findByPlaceholderText('settings.repair.apiKeyPlaceholder');
+    await user.type(field, 'sk-test-123');
+    await user.click(screen.getByRole('button', { name: 'settings.repair.saveAndTest' }));
+
+    await waitFor(() => {
+      expect(setMock).toHaveBeenCalledWith({
+        id: 'claude-1',
+        command_override: undefined,
+        env_override: [{ name: 'ANTHROPIC_API_KEY', value: 'sk-test-123' }],
+      });
+    });
+  });
+
+  it('does not show the API key field for agents without a known key variable', async () => {
+    vi.mocked(acpConversation.getAgentOverrides.invoke).mockResolvedValue({ env_override: [] });
+    render(<AgentRepairPanel agent={mockAgent} onSaved={vi.fn()} />);
+    await screen.findByText('settings.repair.envLabel');
+    expect(screen.queryByTestId('agent-api-key-field')).toBeNull();
+  });
 });

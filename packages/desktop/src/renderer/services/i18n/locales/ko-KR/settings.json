@@ -1425,7 +1425,11 @@
     "envScenarioBaseUrl": "사용자 지정 API 엔드포인트 또는 게이트웨이(ANTHROPIC_BASE_URL, OPENAI_BASE_URL 등). 자체 호스팅 또는 프록시 서비스용",
     "envScenarioProxy": "네트워크 프록시 설정(HTTPS_PROXY, HTTP_PROXY 등). 에이전트가 인터넷에 직접 연결할 수 없을 때",
     "envOauthNote": "참고: CLI 내의 계정 로그인(예: Google 계정으로 Gemini 로그인)을 대체할 수 없습니다. OAuth 로그인은 터미널에서 CLI로 진행하세요.",
-    "emptyOverridesError": "저장하기 전에 시작 경로 또는 환경 변수 하나 이상을 입력하세요."
+    "emptyOverridesError": "저장하기 전에 시작 경로 또는 환경 변수 하나 이상을 입력하세요.",
+    "apiKeyLabel": "API 키",
+    "apiKeyPlaceholder": "API 키를 붙여넣으세요",
+    "apiKeyHelp": "공급자 웹사이트에서 발급받으세요. 이 컴퓨터에 저장되며 이 에이전트를 시작하는 데만 사용됩니다.",
+    "advancedToggle": "고급 설정"
   },
   "remoteAgent": {
     "title": "원격 에이전트",

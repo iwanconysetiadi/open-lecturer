@@ -1435,7 +1435,11 @@
     "envScenarioBaseUrl": "Point de terminaison ou passerelle d'API personnalisée (par exemple ANTHROPIC_BASE_URL, OPENAI_BASE_URL) pour les services auto-hébergés ou proxy",
     "envScenarioProxy": "Paramètres du proxy réseau (par exemple HTTPS_PROXY, HTTP_PROXY) lorsque l'agent ne peut pas accéder directement à Internet",
     "envOauthNote": "Remarque : cela ne peut pas remplacer une connexion à un compte dans la CLI (par exemple, se connecter à Gemini avec un compte Google). Pour une connexion basée sur OAuth, connectez-vous via la CLI dans un terminal.",
-    "emptyOverridesError": "Entrez un chemin de lancement ou au moins une variable d'environnement avant d'enregistrer."
+    "emptyOverridesError": "Entrez un chemin de lancement ou au moins une variable d'environnement avant d'enregistrer.",
+    "apiKeyLabel": "Clé API",
+    "apiKeyPlaceholder": "Collez votre clé API",
+    "apiKeyHelp": "Obtenez-la sur le site du fournisseur. Elle est stockée sur cet ordinateur et sert uniquement à démarrer cet agent.",
+    "advancedToggle": "Paramètres avancés"
   },
   "remoteAgent": {
     "title": "Agents distants",

@@ -1425,7 +1425,11 @@
     "envScenarioBaseUrl": "カスタム API エンドポイントまたはゲートウェイ（ANTHROPIC_BASE_URL、OPENAI_BASE_URL など）。自己ホストまたはプロキシ経由のサービス向け",
     "envScenarioProxy": "ネットワークプロキシ設定（HTTPS_PROXY、HTTP_PROXY など）。エージェントが直接インターネットに接続できない場合",
     "envOauthNote": "注意：CLI 内でのアカウントログイン（例：Google アカウントで Gemini にサインイン）の代わりにはなりません。OAuth ログインはターミナルで CLI から行ってください。",
-    "emptyOverridesError": "保存する前に、起動パスまたは少なくとも 1 つの環境変数を入力してください。"
+    "emptyOverridesError": "保存する前に、起動パスまたは少なくとも 1 つの環境変数を入力してください。",
+    "apiKeyLabel": "APIキー",
+    "apiKeyPlaceholder": "APIキーを貼り付け",
+    "apiKeyHelp": "プロバイダーのサイトで取得してください。このコンピューターに保存され、このエージェントの起動にのみ使われます。",
+    "advancedToggle": "詳細設定"
   },
   "remoteAgent": {
     "title": "リモートエージェント",
