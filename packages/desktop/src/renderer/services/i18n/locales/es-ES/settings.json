@@ -1686,5 +1686,15 @@
   "emptyModelsHint": "Elige un proveedor abajo, pega tu clave de API y se añadirán sus modelos más populares.",
   "providerActive": "Activo",
   "providerDisabled": "Desactivado",
-  "providerSummary": "{{providers}} proveedores · {{models}} modelos disponibles en el chat"
+  "providerSummary": "{{providers}} proveedores · {{models}} modelos disponibles en el chat",
+  "checkConnection": "Comprobar conexión",
+  "connectionChecking": "Comprobando…",
+  "connectionEnterKey": "Introduce una clave de API para comprobar la conexión.",
+  "connectionOk": "Conectado — {{count}} modelos encontrados.",
+  "connectionNoModels": "Conectado, pero no se listaron modelos. Añade un nombre de modelo manualmente.",
+  "connectionHintAuth": "La clave de API parece incorrecta o sin acceso. Revísala e inténtalo de nuevo.",
+  "connectionHintRateLimit": "El proveedor limitó las solicitudes. Espera un momento e inténtalo de nuevo.",
+  "connectionHintBalance": "Este proveedor requiere saldo en la cuenta. Recarga e inténtalo de nuevo.",
+  "recheckProvider": "Volver a comprobar",
+  "recheckProviderTip": "Volver a probar algunos modelos de este proveedor y actualizar su estado"
 }

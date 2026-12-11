@@ -1688,5 +1688,15 @@
   "emptyModelsHint": "아래에서 공급자를 고르고 API 키를 붙여넣으면 인기 모델이 자동으로 추가됩니다.",
   "providerActive": "활성",
   "providerDisabled": "비활성",
-  "providerSummary": "공급자 {{providers}}개 · 채팅에서 사용 가능한 모델 {{models}}개"
+  "providerSummary": "공급자 {{providers}}개 · 채팅에서 사용 가능한 모델 {{models}}개",
+  "checkConnection": "연결 확인",
+  "connectionChecking": "확인 중…",
+  "connectionEnterKey": "연결을 확인하려면 API 키를 입력하세요.",
+  "connectionOk": "연결됨 — 모델 {{count}}개를 찾았습니다.",
+  "connectionNoModels": "연결되었지만 모델이 목록에 없습니다. 모델 이름을 직접 추가하세요.",
+  "connectionHintAuth": "API 키가 올바르지 않거나 접근 권한이 없습니다. 확인 후 다시 시도하세요.",
+  "connectionHintRateLimit": "공급자의 요청 제한에 걸렸습니다. 잠시 후 다시 시도하세요.",
+  "connectionHintBalance": "이 공급자는 계정 잔액이 필요합니다. 충전 후 다시 시도하세요.",
+  "recheckProvider": "다시 확인",
+  "recheckProviderTip": "이 공급자의 모델 몇 개를 다시 테스트하고 상태를 새로고침"
 }

@@ -1688,5 +1688,15 @@
   "emptyModelsHint": "下からプロバイダーを選び、APIキーを貼り付けると、人気のモデルが自動で追加されます。",
   "providerActive": "有効",
   "providerDisabled": "無効",
-  "providerSummary": "{{providers}} 件のプロバイダー · チャットで利用可能なモデル {{models}} 件"
+  "providerSummary": "{{providers}} 件のプロバイダー · チャットで利用可能なモデル {{models}} 件",
+  "checkConnection": "接続を確認",
+  "connectionChecking": "確認中…",
+  "connectionEnterKey": "接続を確認するにはAPIキーを入力してください。",
+  "connectionOk": "接続しました — {{count}} 件のモデルが見つかりました。",
+  "connectionNoModels": "接続しましたが、モデルが一覧にありません。モデル名を手動で追加してください。",
+  "connectionHintAuth": "APIキーが正しくないか、アクセス権がありません。確認してもう一度お試しください。",
+  "connectionHintRateLimit": "プロバイダーのレート制限に達しました。しばらく待ってからお試しください。",
+  "connectionHintBalance": "このプロバイダーはアカウント残高が必要です。チャージしてからお試しください。",
+  "recheckProvider": "再確認",
+  "recheckProviderTip": "このプロバイダーのモデルをいくつか再テストして状態を更新"
 }

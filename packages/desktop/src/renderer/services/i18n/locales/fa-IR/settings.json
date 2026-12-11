@@ -1686,5 +1686,15 @@
   "emptyModelsHint": "یک ارائه‌دهنده را در پایین انتخاب کنید، کلید API را جای‌گذاری کنید تا مدل‌های محبوب آن به‌صورت خودکار اضافه شوند.",
   "providerActive": "فعال",
   "providerDisabled": "غیرفعال",
-  "providerSummary": "{{providers}} ارائه‌دهنده · {{models}} مدل در گفتگو در دسترس"
+  "providerSummary": "{{providers}} ارائه‌دهنده · {{models}} مدل در گفتگو در دسترس",
+  "checkConnection": "بررسی اتصال",
+  "connectionChecking": "در حال بررسی…",
+  "connectionEnterKey": "برای بررسی اتصال، کلید API را وارد کنید.",
+  "connectionOk": "متصل شد — {{count}} مدل پیدا شد.",
+  "connectionNoModels": "متصل شد اما مدلی فهرست نشد. نام مدل را دستی اضافه کنید.",
+  "connectionHintAuth": "کلید API اشتباه به نظر می‌رسد یا دسترسی ندارد. بررسی کنید و دوباره تلاش کنید.",
+  "connectionHintRateLimit": "ارائه‌دهنده محدودیت نرخ اعمال کرد. کمی صبر کنید و دوباره تلاش کنید.",
+  "connectionHintBalance": "این ارائه‌دهنده به موجودی حساب نیاز دارد. شارژ کنید و دوباره تلاش کنید.",
+  "recheckProvider": "بررسی دوباره",
+  "recheckProviderTip": "چند مدل این ارائه‌دهنده را دوباره آزمایش و وضعیت را به‌روز کن"
 }

@@ -61,6 +61,8 @@ vi.mock('@/renderer/components/base/OlModal', () => ({
 }));
 
 vi.mock('@icon-park/react', () => ({
+  CheckOne: () => <span aria-hidden='true'>ok</span>,
+  CloseOne: () => <span aria-hidden='true'>fail</span>,
   DeleteFour: () => <span>delete</span>,
   Heartbeat: () => <span>health</span>,
   Info: () => <span>info</span>,

@@ -1694,5 +1694,15 @@
   "emptyModelsHint": "Pick a provider below, paste your API key, and its popular models are added for you.",
   "providerActive": "Active",
   "providerDisabled": "Disabled",
-  "providerSummary": "{{providers}} providers · {{models}} models available in chat"
+  "providerSummary": "{{providers}} providers · {{models}} models available in chat",
+  "checkConnection": "Check connection",
+  "connectionChecking": "Checking…",
+  "connectionEnterKey": "Enter an API key to check the connection.",
+  "connectionOk": "Connected — {{count}} models found.",
+  "connectionNoModels": "Connected, but no models were listed. Add a model name manually.",
+  "connectionHintAuth": "The API key looks wrong or has no access. Check it and try again.",
+  "connectionHintRateLimit": "Rate limited by the provider. Wait a moment and try again.",
+  "connectionHintBalance": "This provider needs account balance. Top up and try again.",
+  "recheckProvider": "Re-check",
+  "recheckProviderTip": "Re-test a few of this provider's models and refresh their status"
 }

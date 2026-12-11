@@ -1686,5 +1686,15 @@
   "emptyModelsHint": "Wählen Sie unten einen Anbieter, fügen Sie Ihren API-Schlüssel ein, und die beliebten Modelle werden automatisch hinzugefügt.",
   "providerActive": "Aktiv",
   "providerDisabled": "Deaktiviert",
-  "providerSummary": "{{providers}} Anbieter · {{models}} Modelle im Chat verfügbar"
+  "providerSummary": "{{providers}} Anbieter · {{models}} Modelle im Chat verfügbar",
+  "checkConnection": "Verbindung prüfen",
+  "connectionChecking": "Prüfe…",
+  "connectionEnterKey": "API-Schlüssel eingeben, um die Verbindung zu prüfen.",
+  "connectionOk": "Verbunden — {{count}} Modelle gefunden.",
+  "connectionNoModels": "Verbunden, aber keine Modelle aufgelistet. Modellnamen manuell hinzufügen.",
+  "connectionHintAuth": "Der API-Schlüssel scheint falsch zu sein oder hat keinen Zugriff. Prüfen und erneut versuchen.",
+  "connectionHintRateLimit": "Vom Anbieter gedrosselt. Kurz warten und erneut versuchen.",
+  "connectionHintBalance": "Dieser Anbieter benötigt Guthaben. Aufladen und erneut versuchen.",
+  "recheckProvider": "Erneut prüfen",
+  "recheckProviderTip": "Einige Modelle dieses Anbieters erneut testen und Status aktualisieren"
 }

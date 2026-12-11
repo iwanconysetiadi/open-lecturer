@@ -1688,5 +1688,15 @@
   "emptyModelsHint": "在下方選擇服務供應商並貼上 API 金鑰，熱門模型會自動加入。",
   "providerActive": "已啟用",
   "providerDisabled": "已停用",
-  "providerSummary": "{{providers}} 個服務供應商 · 聊天中可用 {{models}} 個模型"
+  "providerSummary": "{{providers}} 個服務供應商 · 聊天中可用 {{models}} 個模型",
+  "checkConnection": "檢查連線",
+  "connectionChecking": "檢查中…",
+  "connectionEnterKey": "請輸入 API 金鑰以檢查連線。",
+  "connectionOk": "已連線 — 找到 {{count}} 個模型。",
+  "connectionNoModels": "已連線，但未列出任何模型。請手動新增模型名稱。",
+  "connectionHintAuth": "API 金鑰似乎有誤或無存取權限。請檢查後重試。",
+  "connectionHintRateLimit": "服務供應商限流，請稍候片刻後重試。",
+  "connectionHintBalance": "此服務供應商需要帳戶餘額，請儲值後重試。",
+  "recheckProvider": "重新檢查",
+  "recheckProviderTip": "重新測試此服務供應商的幾個模型並更新狀態"
 }

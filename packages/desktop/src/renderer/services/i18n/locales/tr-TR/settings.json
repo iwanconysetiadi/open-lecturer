@@ -1686,5 +1686,15 @@
   "emptyModelsHint": "Aşağıdan bir sağlayıcı seçin, API anahtarınızı yapıştırın; popüler modelleri sizin için eklenir.",
   "providerActive": "Etkin",
   "providerDisabled": "Devre dışı",
-  "providerSummary": "{{providers}} sağlayıcı · sohbette {{models}} model kullanılabilir"
+  "providerSummary": "{{providers}} sağlayıcı · sohbette {{models}} model kullanılabilir",
+  "checkConnection": "Bağlantıyı kontrol et",
+  "connectionChecking": "Kontrol ediliyor…",
+  "connectionEnterKey": "Bağlantıyı kontrol etmek için bir API anahtarı girin.",
+  "connectionOk": "Bağlandı — {{count}} model bulundu.",
+  "connectionNoModels": "Bağlandı ancak model listelenmedi. Model adını elle ekleyin.",
+  "connectionHintAuth": "API anahtarı yanlış görünüyor ya da erişimi yok. Kontrol edip tekrar deneyin.",
+  "connectionHintRateLimit": "Sağlayıcı istekleri sınırladı. Biraz bekleyip tekrar deneyin.",
+  "connectionHintBalance": "Bu sağlayıcı hesap bakiyesi gerektiriyor. Bakiye yükleyip tekrar deneyin.",
+  "recheckProvider": "Yeniden kontrol et",
+  "recheckProviderTip": "Bu sağlayıcının birkaç modelini yeniden test edip durumu yenile"
 }

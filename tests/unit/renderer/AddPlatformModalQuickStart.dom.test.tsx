@@ -8,11 +8,14 @@ vi.mock('react-i18next', () => ({
 
 const models = ['gpt-5.2', 'gpt-5.2-mini', 'gpt-4o', 'text-embedding-3-large', 'dall-e-3', 'o3'];
 
+const listState = vi.hoisted(() => ({ error: undefined as Error | undefined }));
+
 vi.mock('@renderer/hooks/agent/useModeModeList', () => ({
   default: () => ({
-    data: { models: models.map((value) => ({ label: value, value })) },
+    data: listState.error ? undefined : { models: models.map((value) => ({ label: value, value })) },
     isLoading: false,
-    error: undefined,
+    isValidating: false,
+    error: listState.error,
     mutate: vi.fn(),
   }),
 }));
@@ -70,5 +73,30 @@ describe('AddPlatformModal quick start', () => {
       (el) => el.textContent
     );
     expect(selected.join(' ')).not.toContain('dall-e-3');
+  });
+
+  const typeApiKey = () => {
+    const input = document.querySelector<HTMLInputElement>('input#api_key, #api_key input');
+    expect(input).not.toBeNull();
+    fireEvent.change(input as HTMLInputElement, { target: { value: 'sk-test' } });
+  };
+
+  it('reports how many models were found after a successful connection check', async () => {
+    listState.error = undefined;
+    renderModal();
+    typeApiKey();
+    await waitFor(() => {
+      expect(screen.getByTestId('connection-check')).toHaveTextContent('settings.connectionOk');
+    });
+  });
+
+  it('explains a failed connection check in plain words', async () => {
+    listState.error = new Error('API error 401: invalid api key');
+    renderModal();
+    typeApiKey();
+    await waitFor(() => {
+      expect(screen.getByTestId('connection-check')).toHaveTextContent('settings.connectionHintAuth');
+    });
+    listState.error = undefined;
   });
 });

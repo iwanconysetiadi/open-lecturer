@@ -288,5 +288,15 @@
   "emptyModelsHint": "Pilih penyedia di bawah, tempel API key Anda, dan model populernya ditambahkan otomatis.",
   "providerActive": "Aktif",
   "providerDisabled": "Nonaktif",
-  "providerSummary": "{{providers}} penyedia · {{models}} model tersedia di chat"
+  "providerSummary": "{{providers}} penyedia · {{models}} model tersedia di chat",
+  "checkConnection": "Cek koneksi",
+  "connectionChecking": "Memeriksa…",
+  "connectionEnterKey": "Masukkan API key untuk mengecek koneksi.",
+  "connectionOk": "Terhubung — {{count}} model ditemukan.",
+  "connectionNoModels": "Terhubung, tetapi tidak ada model yang terdaftar. Tambahkan nama model secara manual.",
+  "connectionHintAuth": "API key tampaknya salah atau tidak punya akses. Periksa lalu coba lagi.",
+  "connectionHintRateLimit": "Dibatasi oleh penyedia (rate limit). Tunggu sebentar lalu coba lagi.",
+  "connectionHintBalance": "Penyedia ini memerlukan saldo akun. Isi saldo lalu coba lagi.",
+  "recheckProvider": "Cek ulang",
+  "recheckProviderTip": "Uji ulang beberapa model penyedia ini dan segarkan statusnya"
 }

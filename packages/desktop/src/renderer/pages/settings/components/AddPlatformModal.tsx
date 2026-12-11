@@ -11,7 +11,7 @@ import { uuid } from '@/common/utils';
 import { isGoogleApisHost } from '@/common/utils/urlValidation';
 import ModalHOC from '@/renderer/utils/ui/ModalHOC';
 import { Button, Form, Input, Message, Select, Switch } from '@arco-design/web-react';
-import { Loading, PreviewOpen, Refresh, Search } from '@icon-park/react';
+import { CheckOne, CloseOne, Loading, PreviewOpen, Refresh, Search } from '@icon-park/react';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import useModeModeList from '@renderer/hooks/agent/useModeModeList';
@@ -199,6 +199,44 @@ const renderPlatformOption = (platform: PlatformConfig, t?: (key: string) => str
       <ProviderLogo logo={platform.logo} name={display_name} size={18} />
       <span>{display_name}</span>
     </div>
+  );
+};
+
+/** Map a provider error message to a plain-language hint key. */
+const connectionHintKey = (message: string): string | undefined => {
+  if (/401|403|unauthori[sz]ed|invalid.*key|incorrect api key/i.test(message)) return 'settings.connectionHintAuth';
+  if (/429|rate.?limit/i.test(message)) return 'settings.connectionHintRateLimit';
+  if (/402|credit|balance|payment/i.test(message)) return 'settings.connectionHintBalance';
+  return undefined;
+};
+
+const ConnectionStatus: React.FC<{
+  t: (key: string, options?: Record<string, unknown>) => string;
+  checking: boolean;
+  hasKey: boolean;
+  error: unknown;
+  count?: number;
+}> = ({ t, checking, hasKey, error, count }) => {
+  if (!hasKey) return <span className='text-12px text-t-secondary'>{t('settings.connectionEnterKey')}</span>;
+  if (checking) return <span className='text-12px text-t-secondary'>{t('settings.connectionChecking')}</span>;
+  if (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    const hint = connectionHintKey(message);
+    return (
+      <span className='text-12px text-[rgb(var(--danger-6))] flex items-start gap-4px min-w-0'>
+        <CloseOne theme='filled' size='14' className='shrink-0 mt-1px' />
+        <span className='min-w-0 break-words'>{hint ? t(hint) : message}</span>
+      </span>
+    );
+  }
+  if (count === undefined) return null;
+  return count > 0 ? (
+    <span className='text-12px text-[rgb(var(--success-6))] flex items-center gap-4px'>
+      <CheckOne theme='filled' size='14' />
+      {t('settings.connectionOk', { count })}
+    </span>
+  ) : (
+    <span className='text-12px text-t-secondary'>{t('settings.connectionNoModels')}</span>
   );
 };
 
@@ -576,6 +614,25 @@ const AddPlatformModal = ModalHOC<{
             extra={
               <div className='space-y-2px'>
                 <div className='text-11px text-t-secondary mt-2 leading-4'>{t('settings.multiApiKeyTip')}</div>
+                {!isBedrock && (
+                  <div className='flex items-start gap-8px mt-6px' data-testid='connection-check'>
+                    <Button
+                      size='mini'
+                      loading={modelListState.isValidating}
+                      disabled={!api_key}
+                      onClick={() => void modelListState.mutate()}
+                    >
+                      {t('settings.checkConnection')}
+                    </Button>
+                    <ConnectionStatus
+                      t={t}
+                      checking={modelListState.isValidating}
+                      hasKey={!!api_key}
+                      error={modelListState.error}
+                      count={modelListState.data?.models.length}
+                    />
+                  </div>
+                )}
                 {/* 协议检测状态 / Protocol detection status */}
                 {shouldShowDetectionResult && (
                   <ProtocolDetectionStatus

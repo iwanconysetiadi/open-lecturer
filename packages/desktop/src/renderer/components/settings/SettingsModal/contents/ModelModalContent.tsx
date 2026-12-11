@@ -17,6 +17,7 @@ import {
   Plus,
   PreviewClose,
   PreviewOpen,
+  Refresh,
   SettingTwo,
   Write,
 } from '@icon-park/react';
@@ -134,6 +135,7 @@ const ModelModalContent: React.FC = () => {
   const isPageMode = viewMode === 'page';
   const [collapseKey, setCollapseKey] = useState<Record<string, boolean>>({});
   const { getAvailableModels } = useModelProviderList();
+  const [recheckingId, setRecheckingId] = useState<string | null>(null);
   const [healthCheckLoading, setHealthCheckLoading] = useState<Record<string, boolean>>({});
   const { data, mutate } = useProvidersQuery();
   const [message, messageContext] = Message.useMessage();
@@ -225,6 +227,21 @@ const ModelModalContent: React.FC = () => {
     updatePlatform(updated, () => {});
   };
 
+  // Re-check a provider: probe a few of its chat models so the status dots are fresh.
+  const recheckProvider = async (platform: IProvider) => {
+    const chat = getAvailableModels(platform);
+    const targets = (chat.length > 0 ? chat : (platform.models ?? [])).slice(0, 3);
+    if (targets.length === 0) return;
+    setRecheckingId(platform.id);
+    try {
+      for (const name of targets) {
+        await performHealthCheck(platform, name);
+      }
+    } finally {
+      setRecheckingId(null);
+    }
+  };
+
   // Execute provider/model health check without creating a conversation.
   const performHealthCheck = async (platform: IProvider, modelName: string) => {
     const loadingKey = `${platform.id}-${modelName}`;
@@ -303,31 +320,6 @@ const ModelModalContent: React.FC = () => {
     }
   };
 
-  const clearAllHealthData = () => {
-    if (!data) return;
-    const nextArray: IProvider[] = data.map((platform: IProvider) => ({
-      ...platform,
-      model_health: undefined as IProvider['model_health'],
-    }));
-    void mutate(nextArray, false);
-
-    Promise.all(
-      (data || []).map((platform) => ipcBridge.mode.updateProvider.invoke({ id: platform.id, model_health: {} }))
-    )
-      .then(() => {
-        void mutate();
-        Message.success({
-          content: t('settings.healthStatusCleared'),
-          duration: 2000,
-        });
-      })
-      .catch((error) => {
-        void mutate();
-        console.error('Failed to clear health status:', error);
-        message.error(t('settings.saveModelConfigFailed'));
-      });
-  };
-
   const [addPlatformModalCtrl, addPlatformModalContext] = AddPlatformModal.useModal({
     onSubmit(platform) {
       updatePlatform(platform, () => {
@@ -362,9 +354,6 @@ const ModelModalContent: React.FC = () => {
 
   const headerActions = (
     <>
-      <Button type='text' size='small' onClick={clearAllHealthData} className='!text-t-secondary hover:!text-t-primary'>
-        {t('settings.clearStatus')}
-      </Button>
       <TalkToButlerButton
         label={t('settings.addModel')}
         chatLabel={t('settings.talkToButler.addViaChat', { defaultValue: 'Add via chat' })}
@@ -562,6 +551,19 @@ const ModelModalContent: React.FC = () => {
                             onChange={() => toggleProviderEnabled(platform)}
                           />
                           <div className='flex items-center gap-4px'>
+                            <Tooltip content={t('settings.recheckProviderTip')}>
+                              <Button
+                                size='mini'
+                                data-testid={`provider-recheck-${platform.id}`}
+                                className='!h-28px'
+                                loading={recheckingId === platform.id}
+                                disabled={(platform.models ?? []).length === 0}
+                                icon={<Refresh size='14' />}
+                                onClick={() => void recheckProvider(platform)}
+                              >
+                                {t('settings.recheckProvider')}
+                              </Button>
+                            </Tooltip>
                             <Button
                               size='mini'
                               className='model-provider-action-btn !w-28px !h-28px !min-w-28px text-t-secondary hover:text-t-primary'
