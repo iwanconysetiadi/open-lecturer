@@ -5,7 +5,7 @@ import { readSkillName } from '@/common/chat/skillUsage';
 export type ActivityStepKind = 'read' | 'update' | 'search' | 'prepare' | 'check';
 export type ActivityTargetKind = 'file' | 'image';
 export type ActivityProgressContext = { agentName?: string; userTask?: string };
-type ProgressSubject = 'manuscript' | 'presentation' | 'dataset' | 'diagram' | 'researchPlan' | 'workspace';
+type ProgressSubject = 'manuscript' | 'presentation' | 'dataset' | 'diagram' | 'researchPlan';
 type ProgressLabel = { active?: string; done?: string };
 
 export type ActivityStep = {
@@ -133,7 +133,6 @@ const resolveSubject = (context: ActivityProgressContext): ProgressSubject | und
     sita: 'dataset',
     dira: 'diagram',
     rena: 'researchPlan',
-    nora: 'workspace',
   };
   return subjects[context.agentName?.trim().toLowerCase() ?? ''];
 };

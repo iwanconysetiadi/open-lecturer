@@ -74,9 +74,13 @@ describe('contextual progress labels', () => {
     ['Sita', 'dataset'],
     ['Dira', 'diagram'],
     ['Rena', 'research plan'],
-    ['Nora', 'workspace configuration'],
   ])('uses %s vocabulary without inventing quantities', (agentName, subject) => {
     expect(label(tool({ name: 'execute' }), { agentName })).toBe(`Prepared ${subject}`);
+  });
+
+  it('uses generic labels for Nora instead of a vague workspace subject', () => {
+    expect(label(tool({ name: 'execute' }), { agentName: 'Nora' })).toBe('Next step prepared');
+    expect(label(tool({ name: 'read' }), { agentName: 'Nora' })).toBe('Read source');
   });
 
   it('uses the requested artifact ahead of the assistant specialty', () => {
