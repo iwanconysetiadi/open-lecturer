@@ -41,7 +41,7 @@ const MessageThinking: React.FC<{ message: IMessageThinking }> = ({ message }) =
   const text = stripLoadSkillTags(rawText);
   const duration = message.content.duration ?? (message.content as { duration_ms?: number }).duration_ms;
   const isDone = status === 'done';
-  const [expanded, setExpanded] = useState(!isDone);
+  const [expanded, setExpanded] = useState(false);
   const [elapsedTime, setElapsedTime] = useState(() => {
     const initialStartedAt = message.created_at ?? Date.now();
     return isDone ? 0 : Math.max(0, Math.floor((Date.now() - initialStartedAt) / 1000));
@@ -64,7 +64,7 @@ const MessageThinking: React.FC<{ message: IMessageThinking }> = ({ message }) =
       : lastLine
     : subject || t('conversation.thinking.label', { defaultValue: 'Thinking...' });
 
-  // Auto-collapse when status changes to done
+  // Stay collapsed by default (the header already shows the live status line); collapse again once done
   useEffect(() => {
     if (isDone) {
       setExpanded(false);
