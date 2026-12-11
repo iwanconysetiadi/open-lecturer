@@ -484,6 +484,8 @@ export function listLogFilesSync(dir: string): LogFileMeta[] {
 
 class UnretryableError extends Error {}
 class RetryableError extends Error {}
+/** An expected, silent skip (nothing to report); logged by the caller as info, never as a failure. */
+class SkippedError extends UnretryableError {}
 
 async function runStartupLogReport(): Promise<void> {
   const now = Date.now();
@@ -499,7 +501,7 @@ async function runStartupLogReport(): Promise<void> {
   // Don't write state — the next launch with a DSN should still fire.
   if (!process.env.SENTRY_DSN) {
     console.info('[sentry] startup log report skipped (SENTRY_DSN not set)');
-    throw new UnretryableError('no DSN');
+    throw new SkippedError('no DSN');
   }
 
   const logsRoot = app.getPath('logs');
@@ -567,6 +569,7 @@ export function scheduleStartupLogReport(window: BrowserWindow): void {
   const trigger = () => {
     setTimeout(() => {
       runStartupLogReport().catch((err) => {
+        if (err instanceof SkippedError) return; // already logged as a skip
         console.error('[sentry] startup log report failed:', err);
       });
     }, STARTUP_DELAY_MS);
