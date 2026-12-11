@@ -5,10 +5,11 @@
  *  1. OPEN_LECTURER_CORE_BIN env override (path, resolved to absolute)
  *  2. OPEN_LECTURER_BACKEND_BIN compatibility alias
  *  3. Bundled with app (production)
- *  4. System PATH
+ *  4. Local development build (`bun run start` from a source checkout)
+ *  5. System PATH
  */
 
-import { existsSync, readdirSync } from 'node:fs';
+import { existsSync, readdirSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { execSync } from 'node:child_process';
 
@@ -28,6 +29,7 @@ type BackendBinaryResolveDiagnostics = {
   runtimeDirExists?: boolean;
   resourcesDirEntries?: string[];
   runtimeDirEntries?: string[];
+  localDevPath?: string;
   pathLookupCommand: string;
   pathLookupResult?: string;
   pathLookupError?: string;
@@ -83,6 +85,9 @@ export function resolveBinaryPath(): string {
 
   const bundled = bundledPath(runtimeKey, binaryName, diagnostics);
   if (bundled) return bundled;
+
+  const local = localDevPath(runtimeKey, binaryName, diagnostics);
+  if (local) return local;
 
   const fromPath = resolveFromSystemPATH(diagnostics);
   if (fromPath) return fromPath;
@@ -140,6 +145,43 @@ function bundledPath(
 
   if (existsSync(candidate)) return candidate;
   return null;
+}
+
+/**
+ * Development fallback for `bun run start`, where Electron's resourcesPath is Electron's own
+ * folder and holds no bundled core. Mirrors `bun run preview`: use the newest local build under
+ * the project root (cwd), either a cargo build or the fetched bundled copy.
+ */
+function localDevPath(
+  runtimeKey: string,
+  binaryName: string,
+  diagnostics: BackendBinaryResolveDiagnostics
+): string | null {
+  const root = process.cwd();
+  const runtimeDir = join(root, 'resources', 'bundled-open-lecturer-core', runtimeKey);
+  const candidates = [
+    join(root, 'core', 'target', 'debug', binaryName),
+    join(root, 'core', 'target', 'release', binaryName),
+    join(runtimeDir, binaryName),
+  ].filter((candidate) => existsSync(candidate));
+  if (candidates.length === 0) return null;
+
+  const mtime = (file: string): number => {
+    try {
+      return statSync(file).mtimeMs;
+    } catch {
+      return 0;
+    }
+  };
+  const best = candidates.toSorted((a, b) => mtime(b) - mtime(a))[0];
+  diagnostics.localDevPath = best;
+
+  // The core reads its managed resources from here; the bundled copy ships beside the binary.
+  const managedResources = join(runtimeDir, 'managed-resources');
+  if (!process.env.OPEN_LECTURER_BUNDLED_MANAGED_RESOURCES && existsSync(managedResources)) {
+    process.env.OPEN_LECTURER_BUNDLED_MANAGED_RESOURCES = managedResources;
+  }
+  return best;
 }
 
 /**

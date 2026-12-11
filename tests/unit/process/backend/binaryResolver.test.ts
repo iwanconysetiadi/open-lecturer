@@ -161,4 +161,14 @@ describe('resolveBinaryPath', () => {
       });
     }
   });
+
+  it('falls back to a local development build under the project root before PATH', () => {
+    setResourcesPath('/electron/resources'); // dev: Electron's own folder, no bundled core
+    const binaryName = process.platform === 'win32' ? 'open-lecturer-core.exe' : 'open-lecturer-core';
+    const local = join(process.cwd(), 'core', 'target', 'debug', binaryName);
+    vi.mocked(existsSync).mockImplementation((path) => path === local);
+
+    expect(resolveBinaryPath()).toBe(local);
+    expect(execSync).not.toHaveBeenCalled();
+  });
 });
