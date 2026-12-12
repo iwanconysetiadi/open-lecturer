@@ -10,14 +10,16 @@
 
 [![Website](https://img.shields.io/badge/website-open--lecturer-245bed?style=for-the-badge&logo=githubpages&logoColor=white)](https://iwanconysetiadi.github.io/open-lecturer/)
 [![License](https://img.shields.io/badge/license-Apache%202.0-172838?style=for-the-badge)](LICENSE)
-[![Desktop](https://img.shields.io/badge/desktop-Windows%20%C2%B7%20macOS%20%C2%B7%20Linux-6d5ef6?style=for-the-badge)](#download)
-[![Free](https://img.shields.io/badge/application-free-368170?style=for-the-badge)](#download)
-
-[**Visit the website**](https://iwanconysetiadi.github.io/open-lecturer/) · [Meet the team](#your-ai-team) · [What's inside](#whats-inside) · [Download](#download) · [Bahasa Indonesia](#bahasa-indonesia)
+[![Desktop](https://img.shields.io/badge/desktop-Windows%20%C2%B7%20macOS%20%C2%B7%20Linux-6d5ef6?style=for-the-badge)](#get-started)
+[![Free](https://img.shields.io/badge/application-free-368170?style=for-the-badge)](#get-started)
 
 <br />
 
 <img src="packages/website/public/screenshots/home-1600.webp" alt="Open Lecturer workspace" width="900" />
+
+<br />
+
+[Why Open Lecturer](#why-open-lecturer) · [Your AI team](#your-ai-team) · [Skills](#skills) · [Models](#bring-your-own-models) · [In action](#open-lecturer-in-action) · [Q&A](#quick-qa) · [Get started](#get-started) · [Bahasa Indonesia](#bahasa-indonesia)
 
 </div>
 
@@ -25,11 +27,16 @@
 
 ## Why Open Lecturer
 
-Research is scattered across a reference manager, a chat window, a plotting script, a word processor and a folder of PDFs. Open Lecturer brings them into one calm workspace, with specialist assistants that know the difference between reading a paper, drafting a section and building a lecture.
+Research is scattered across a reference manager, a chat window, a plotting script, a word processor and a folder of PDFs. Open Lecturer pulls them into one calm workspace, and gives you assistants that know the difference between reading a paper, drafting a section and preparing a lecture.
 
-|                                                                                                           |                                                                                                                            |                                                                                                                               |
-| --------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| **Choose your intelligence**<br />Bring your own API key. Pick a provider and a model for each assistant. | **Make expertise reusable**<br />Academic skills for research, teaching, data and writing, plus your own reusable methods. | **Keep your tools connected**<br />Zotero, files and MCP tools in one place, with control over what each assistant can reach. |
+| What you need                   | A general AI chat app            | **Open Lecturer**                                                |
+| :------------------------------ | :------------------------------- | :--------------------------------------------------------------- |
+| Work on your own files          | Paste text, upload one at a time | **Assistants work inside your project folder, with your review** |
+| Know who to ask                 | One assistant for everything     | **Twenty specialists, each with its own skills**                 |
+| Cite real sources               | Plausible-looking references     | **Zotero lookup and exact BibTeX from your own library**         |
+| Make figures, slides, documents | Describes them in text           | **Produces plots, decks, Word and Excel files you can open**     |
+| Choose the model                | Whatever the vendor offers       | **Your provider and your key, set per assistant**                |
+| Cost of the application         | Subscription                     | **Free to download**                                             |
 
 <br />
 
@@ -117,40 +124,18 @@ Assistants build on **93 built-in academic skills**, grouped by the area they se
 
 </details>
 
-## What's inside
-
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <img src="packages/website/public/screenshots/writing-800.webp" alt="Academic writing" />
-      <br /><b>Write</b><br />
-      Draft manuscripts, work on LaTeX and polish academic prose with an assistant that stays in context.
-    </td>
-    <td width="50%" valign="top">
-      <img src="packages/website/public/screenshots/scientific-data-800.webp" alt="Scientific data" />
-      <br /><b>Analyse</b><br />
-      Turn data into publication-ready figures and statistics without leaving the workspace.
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <img src="packages/website/public/screenshots/teaching-800.webp" alt="Teaching" />
-      <br /><b>Teach</b><br />
-      Start a lecture from a brief and shape it into notes, slides and a teaching plan.
-    </td>
-    <td width="50%" valign="top">
-      <img src="packages/website/public/screenshots/activity-map-800.webp" alt="Activity map" />
-      <br /><b>Stay oriented</b><br />
-      Follow what each assistant is reading, running and changing, then review before anything lands.
-    </td>
-  </tr>
-</table>
-
 <br />
 
 ## Bring your own models
 
-Use a supported provider or a local model. Add a key, check the connection, and pick the models you want. Open Lecturer lists what your key can reach and preselects popular choices so you can start quickly.
+Add a key, press **Check connection**, and Open Lecturer shows what that key can reach. Popular models are preselected so you can start in a minute.
+
+| You bring                              | You get                                 |
+| :------------------------------------- | :-------------------------------------- |
+| An OpenAI, Anthropic or Gemini key     | Assistants powered by that provider     |
+| A DeepSeek, xAI, Mistral or Qwen key   | Assistants powered by that provider     |
+| An OpenRouter, Groq or OpenCode Go key | One key, many hosted models             |
+| A local runtime such as Ollama         | Assistants that run on your own machine |
 
 <div align="center">
   <img src="packages/website/public/integrations/openai.svg" alt="OpenAI" height="30" />&nbsp;&nbsp;&nbsp;
@@ -167,19 +152,109 @@ Use a supported provider or a local model. Add a key, check the connection, and 
 
 <br />
 
-## Download
+## Open Lecturer in action
 
-Open Lecturer is a free desktop application for Windows, macOS and Linux.
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="packages/website/public/screenshots/research-800.webp" alt="Reading research papers" />
+      <br /><b>Read</b><br />
+      Ask questions about a paper and get answers tied to its text, figures, tables and page numbers.
+    </td>
+    <td width="50%" valign="top">
+      <img src="packages/website/public/screenshots/writing-800.webp" alt="Academic writing" />
+      <br /><b>Write</b><br />
+      Draft manuscripts, work in LaTeX and polish academic prose with an assistant that keeps the context.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="packages/website/public/screenshots/scientific-data-800.webp" alt="Scientific data" />
+      <br /><b>Analyse</b><br />
+      Turn data into publication-ready figures and statistics without leaving the workspace.
+    </td>
+    <td width="50%" valign="top">
+      <img src="packages/website/public/screenshots/teaching-800.webp" alt="Teaching" />
+      <br /><b>Teach</b><br />
+      Start a lecture from a brief and shape it into notes, slides and a teaching plan.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="packages/website/public/screenshots/presentation-800.webp" alt="Presentations" />
+      <br /><b>Present</b><br />
+      Build conference talks and thesis defenses around claims you can defend, with Q&A preparation.
+    </td>
+    <td width="50%" valign="top">
+      <img src="packages/website/public/screenshots/activity-map-800.webp" alt="Activity map" />
+      <br /><b>Stay oriented</b><br />
+      Follow what each assistant is reading, running and changing, and review before anything lands.
+    </td>
+  </tr>
+</table>
 
-> **Status:** installers are not published yet. The website shows the download buttons as soon as a release is available. Watch this repository to be notified.
+Also in the box: a **desktop companion** that keeps you company while you work, **MCP connections** for the tools and sources each assistant may use, and **image generation** through a model you choose.
 
 <br />
+
+## Quick Q&A
+
+<details>
+<summary><b>Is Open Lecturer free?</b></summary>
+
+<br />
+
+Yes, the application is free to download. You pay only for the model provider you connect, if that provider charges.
+
+</details>
+
+<details>
+<summary><b>Do I need to know how to code?</b></summary>
+
+<br />
+
+No. Add an API key, press Check connection and start a conversation. Nothing on the command line is needed to use the app.
+
+</details>
+
+<details>
+<summary><b>Where is my work stored?</b></summary>
+
+<br />
+
+Projects and conversations are kept on your computer. Text is sent only to the model provider you choose when an assistant needs it.
+
+</details>
+
+<details>
+<summary><b>Which assistant should I start with?</b></summary>
+
+<br />
+
+Start with **Nora**. She helps you plan the task, brings in the right specialists and keeps the next steps clear.
+
+</details>
+
+<details>
+<summary><b>Which systems are supported?</b></summary>
+
+<br />
+
+Windows, macOS and Linux. Installers are not published yet, see [Get started](#get-started).
+
+</details>
+
+<br />
+
+## Get started
+
+> **Status:** installers are not published yet. The website switches on the download buttons as soon as a release is available. Watch this repository to be notified.
 
 ## Bahasa Indonesia
 
 **Open Lecturer** adalah workspace akademik desktop yang menyatukan makalah, data, tulisan, dan asisten AI Anda. Aplikasinya gratis, Anda membawa kunci API sendiri, dan Anda memilih model untuk setiap asisten. Ada dua puluh asisten spesialis untuk riset, literatur, penulisan, data, dan pengajaran.
 
-Kunjungi [situs resminya](https://iwanconysetiadi.github.io/open-lecturer/) (tersedia dalam bahasa Indonesia). Installer belum dipublikasikan.
+Kunjungi [situs resminya](https://iwanconysetiadi.github.io/open-lecturer/), tersedia dalam bahasa Indonesia. Installer belum dipublikasikan.
 
 <br />
 
