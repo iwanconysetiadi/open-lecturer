@@ -13,6 +13,17 @@ import sectionStyles from './sections/sections.module.css';
 
 const SECTION_IDS = ['workspace', 'platform', 'assistants', 'downloads'];
 
+type Platform = 'windows' | 'macos' | 'linux';
+type Release = { published: boolean } & Record<Platform, { url: string | null }>;
+declare const __DESKTOP_RELEASE__: Release;
+const RELEASE = __DESKTOP_RELEASE__;
+const REPO_URL = 'https://github.com/iwanconysetiadi/open-lecturer';
+const PLATFORM_CHIPS: Array<{ key: Platform; label: string }> = [
+  { key: 'windows', label: 'Windows' },
+  { key: 'macos', label: 'macOS' },
+  { key: 'linux', label: 'Linux' },
+];
+
 function readLanguage(): Language {
   try {
     return window.localStorage.getItem('ol-website-language') === 'id' ? 'id' : 'en';
@@ -129,11 +140,32 @@ export default function App(): React.ReactElement {
       <main id='top'>
         <section className='hero container'>
           <div className='hero-copy'>
-            <div className='hero-badge'>
-              <span className='badge-mark'>
-                <BookOpen size={13} />
-              </span>
-              {copy.badge}
+            <div className='hero-badges'>
+              <div className='hero-badge'>
+                <span className='badge-mark'>
+                  <BookOpen size={13} />
+                </span>
+                {copy.badge}
+              </div>
+              <nav className='hero-chips' aria-label='Installers'>
+                {PLATFORM_CHIPS.map(({ key, label }) => {
+                  const url = RELEASE[key].url;
+                  const ready = RELEASE.published && !!url?.startsWith('https://');
+                  return (
+                    <a
+                      key={key}
+                      className={`hero-chip${ready ? ' is-ready' : ''}`}
+                      href={ready ? url! : '#downloads'}
+                      title={ready ? undefined : copy.releaseSoon}
+                    >
+                      {label}
+                    </a>
+                  );
+                })}
+                <a className='hero-chip is-ready' href={REPO_URL} target='_blank' rel='noreferrer'>
+                  GitHub
+                </a>
+              </nav>
             </div>
             <h1>
               {copy.heroTitle}

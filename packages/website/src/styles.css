@@ -199,6 +199,48 @@ em {
   color: var(--body);
   background: var(--canvas);
 }
+.hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.hero-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.hero-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  padding: 5px 12px;
+  font-size: 13px;
+  line-height: 1.2;
+  color: var(--body);
+  background: var(--canvas);
+  text-decoration: none;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+.hero-chip::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.35;
+}
+.hero-chip.is-ready::before {
+  background: #2f9e6f;
+  opacity: 1;
+}
+.hero-chip:hover {
+  border-color: rgba(36, 91, 237, 0.45);
+  color: var(--ink, #172838);
+}
 .badge-mark {
   display: grid;
   place-items: center;
