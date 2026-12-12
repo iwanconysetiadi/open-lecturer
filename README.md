@@ -1,76 +1,145 @@
-<div align="center">
-
+<h1 align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="packages/website/public/readme/hero-dark.svg" />
-  <img src="packages/website/public/readme/hero-light.svg" alt="Open Lecturer. Big ideas need a little more room." width="100%" />
+  <img src="packages/website/public/readme/hero-light.svg" alt="Open Lecturer. An open academic AI workspace for research, teaching, writing, and scientific work." width="100%" />
 </picture>
+</h1>
+
+<p align="center">
+Work with specialist academic assistants, real project files, references, scientific data and your preferred AI models, inside one open workspace.
+</p>
+
+<p align="center">
+<a href="https://iwanconysetiadi.github.io/open-lecturer/">Website</a> &nbsp;·&nbsp;
+<a href="#technical-brief">Technical Brief</a> &nbsp;·&nbsp;
+<a href="#get-started">Build from source</a> &nbsp;·&nbsp;
+<a href="#citation">Citation</a>
+</p>
+
+<p align="center">
+<sub><b>20</b> assistants &nbsp;·&nbsp; <b>93</b> academic skills &nbsp;·&nbsp; model agnostic &nbsp;·&nbsp; local projects &nbsp;·&nbsp; open source (Apache-2.0)</sub>
+</p>
 
 <br />
 
-[![Website](https://img.shields.io/badge/website-open--lecturer-245bed?style=for-the-badge&logo=githubpages&logoColor=white)](https://iwanconysetiadi.github.io/open-lecturer/)
-[![License](https://img.shields.io/badge/license-Apache%202.0-172838?style=for-the-badge)](LICENSE)
-[![Desktop](https://img.shields.io/badge/desktop-Windows%20%C2%B7%20macOS%20%C2%B7%20Linux-6d5ef6?style=for-the-badge)](#get-started)
-[![Free](https://img.shields.io/badge/application-free-368170?style=for-the-badge)](#get-started)
+## What is Open Lecturer?
 
-[Highlights](#highlights) · [Your AI team](#your-ai-team) · [Skills](#skills) · [Features](#features-in-plain-words) · [Models](#bring-your-own-models) · [Technical Brief](#technical-brief) · [Q&A](#quick-qa) · [Get started](#get-started) · [Bahasa Indonesia](#bahasa-indonesia)
+Open Lecturer is an open academic workspace that helps lecturers, researchers, educators and students manage AI-assisted academic work. The work happens around projects and artifacts, not only conversation: your folders, papers, datasets, drafts and the documents, figures and slides that come out of them.
+
+Each assistant has a specialised role, such as reading a paper, drafting a section, running a statistical analysis or preparing a lecture. Reusable skills carry the procedures behind those roles, and assistants work on real files in your project.
+
+AI supports the work. You remain in control of it: the changes are listed for your review, and the decisions stay with you.
+
+## What you can do
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <b>Research</b><br />
+      Literature review, evidence synthesis, research planning, references, manuscript development and scientific reasoning.
+    </td>
+    <td width="50%" valign="top">
+      <b>Teaching</b><br />
+      Lecture materials, assessments, diagrams, simulations, exercises and instructional artifacts.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <b>Writing</b><br />
+      Academic reports, manuscripts, long-form documents, LaTeX, technical writing and structured revision.
+    </td>
+    <td width="50%" valign="top">
+      <b>Scientific data</b><br />
+      Datasets, analysis, scientific plots, statistics, figures and reproducible workflows.
+    </td>
+  </tr>
+</table>
+
+## Open Lecturer in action
+
+<p align="center">
+  <img src="packages/website/public/readme/home.webp" alt="The Open Lecturer home screen with a task box, quick-start jobs and recent projects" width="100%" />
+</p>
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="packages/website/public/screenshots/research-800.webp" alt="Research workspace with a coordinating assistant and specialists" />
+      <br /><b>Research workspace</b><br />
+      A shared objective, a team of specialists and a planned set of outputs, in one room.
+    </td>
+    <td width="50%" valign="top">
+      <img src="packages/website/public/screenshots/teaching-800.webp" alt="Teaching workspace preparing a lecture" />
+      <br /><b>Teaching workspace</b><br />
+      Start a lecture from a brief and shape it into notes, slides and exercises.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="packages/website/public/screenshots/scientific-data-800.webp" alt="Scientific data studio composing a figure" />
+      <br /><b>Scientific work</b><br />
+      Compose and render figures from your own data without leaving the workspace.
+    </td>
+    <td width="50%" valign="top">
+      <img src="packages/website/public/screenshots/latex-800.webp" alt="LaTeX studio with an editor and PDF preview" />
+      <br /><b>Writing and artifacts</b><br />
+      Edit LaTeX with a project file tree and a compiled PDF preview beside the source.
+    </td>
+  </tr>
+</table>
+
+## Designed for academic work
+
+<table>
+  <tr>
+    <td width="33%" valign="top"><b>Workspace, not just chat</b><br />Work stays connected to projects, files, context and artifacts.</td>
+    <td width="33%" valign="top"><b>Specialist assistants</b><br />Focused assistants for focused academic tasks, rather than one generic chatbot.</td>
+    <td width="33%" valign="top"><b>Real artifacts</b><br />Documents, references, figures, datasets, presentations and LaTeX you can open.</td>
+  </tr>
+  <tr>
+    <td valign="top"><b>Human in control</b><br />The Review view gathers changed files so you can check them. Judgment stays with you.</td>
+    <td valign="top"><b>Model agnostic</b><br />Bring your own provider and key. Workflows do not depend on one vendor.</td>
+    <td valign="top"><b>Open and extensible</b><br />Assistants and skills can evolve with the needs of the academic community.</td>
+  </tr>
+</table>
+
+---
+
+## 20 specialist assistants
+
+A coordinated set of assistants for research, teaching, writing, scientific data, references and academic production. **Nora** coordinates; the others specialise.
+
+<table>
+  <tr>
+    <td width="22%" valign="top"><sub><b>COORDINATION</b></sub></td>
+    <td valign="top"><img src="packages/website/public/assistants/coordination/open-lecturer-assistant-64.webp" alt="" width="28" align="absmiddle" /> Nora</td>
+  </tr>
+  <tr>
+    <td width="22%" valign="top"><sub><b>RESEARCH & WRITING</b></sub></td>
+    <td valign="top"><img src="packages/website/public/assistants/research/academic-paper-64.webp" alt="" width="28" align="absmiddle" /> Risa &nbsp; <img src="packages/website/public/assistants/research/literature-review-64.webp" alt="" width="28" align="absmiddle" /> Lita &nbsp; <img src="packages/website/public/assistants/research/research-reader-64.webp" alt="" width="28" align="absmiddle" /> Rita &nbsp; <img src="packages/website/public/assistants/research/zotero-references-64.webp" alt="" width="28" align="absmiddle" /> Cita &nbsp; <img src="packages/website/public/assistants/research/latex-author-64.webp" alt="" width="28" align="absmiddle" /> Tera &nbsp; <img src="packages/website/public/assistants/research/research-methodology-64.webp" alt="" width="28" align="absmiddle" /> Meta &nbsp; <img src="packages/website/public/assistants/research/reviewer-response-64.webp" alt="" width="28" align="absmiddle" /> Reva &nbsp; <img src="packages/website/public/assistants/research/morph-ppt-64.webp" alt="" width="28" align="absmiddle" /> Sena &nbsp; <img src="packages/website/public/assistants/research/planning-with-files-64.webp" alt="" width="28" align="absmiddle" /> Rena</td>
+  </tr>
+  <tr>
+    <td width="22%" valign="top"><sub><b>TEACHING & DOCUMENTS</b></sub></td>
+    <td valign="top"><img src="packages/website/public/assistants/teaching/word-creator-64.webp" alt="" width="28" align="absmiddle" /> Nita &nbsp; <img src="packages/website/public/assistants/teaching/ppt-creator-64.webp" alt="" width="28" align="absmiddle" /> Lina &nbsp; <img src="packages/website/public/assistants/teaching/word-form-creator-64.webp" alt="" width="28" align="absmiddle" /> Vina &nbsp; <img src="packages/website/public/assistants/teaching/lab-manual-64.webp" alt="" width="28" align="absmiddle" /> Lana &nbsp; <img src="packages/website/public/assistants/teaching/learning-design-64.webp" alt="" width="28" align="absmiddle" /> Kira</td>
+  </tr>
+  <tr>
+    <td width="22%" valign="top"><sub><b>DATA & ANALYSIS</b></sub></td>
+    <td valign="top"><img src="packages/website/public/assistants/data/scientific-plotting-64.webp" alt="" width="28" align="absmiddle" /> Gita &nbsp; <img src="packages/website/public/assistants/data/statistical-analysis-64.webp" alt="" width="28" align="absmiddle" /> Sita &nbsp; <img src="packages/website/public/assistants/data/beautiful-mermaid-64.webp" alt="" width="28" align="absmiddle" /> Dira &nbsp; <img src="packages/website/public/assistants/data/excel-creator-64.webp" alt="" width="28" align="absmiddle" /> Dita &nbsp; <img src="packages/website/public/assistants/data/dashboard-creator-64.webp" alt="" width="28" align="absmiddle" /> Dina</td>
+  </tr>
+</table>
+
+<details>
+<summary><strong>Explore all 20 assistants</strong></summary>
 
 <br />
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="packages/website/public/readme/stats-dark.svg" />
-  <img src="packages/website/public/readme/stats-light.svg" alt="20 assistants, 93 skills, free to download" width="100%" />
-</picture>
-
-</div>
-
-<br />
-
-## Highlights
-
-The six things Open Lecturer is built to get right.
-
-|                                                                                                                                                                                   |                                                                                                                                                               |
-| :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **A team, not a single bot**<br />Nora reads your request, brings in the right specialists and keeps the steps in order. Twenty assistants, each with its own skills.             | **Real sources, never invented**<br />Cita searches your own Zotero library and returns exact BibTeX. Her rules forbid inventing a citation.                  |
-| **Real files you can open**<br />Plots, diagrams, lecture decks, Word handouts and Excel sheets, previewed right beside the chat so you can ask for changes and see them at once. | **You stay in control**<br />Assistants work inside your project folder. Every change is listed in the Review view, so nothing is rewritten behind your back. |
-| **Your models, your keys**<br />The application is free. Add a key, press Check connection, and choose the model for each assistant. Hosted or local, you decide.                 | **Made with Indonesian academics in mind**<br />A full Indonesian interface and a skill for formal academic Indonesian.                                       |
-
-<br />
-
-<img src="packages/website/public/readme/divider.svg" alt="" width="100%" />
-
-<br />
-
-## Why Open Lecturer
-
-Research is scattered across a reference manager, a chat window, a plotting script, a word processor and a folder of PDFs. Open Lecturer pulls them into one calm workspace, and gives you assistants that know the difference between reading a paper, drafting a section and preparing a lecture.
-
-| What you need                   | A general AI chat app            | **Open Lecturer**                                                |
-| :------------------------------ | :------------------------------- | :--------------------------------------------------------------- |
-| Work on your own files          | Paste text, upload one at a time | **Assistants work inside your project folder, with your review** |
-| Know who to ask                 | One assistant for everything     | **Twenty specialists, each with its own skills**                 |
-| Cite real sources               | Plausible-looking references     | **Zotero lookup and exact BibTeX from your own library**         |
-| Make figures, slides, documents | Describes them in text           | **Produces plots, decks, Word and Excel files you can open**     |
-| Choose the model                | Whatever the vendor offers       | **Your provider and your key, set per assistant**                |
-| Cost of the application         | Subscription                     | **Free to download**                                             |
-
-<br />
-
-<img src="packages/website/public/readme/divider.svg" alt="" width="100%" />
-
-<br />
-
-## Your AI team
-
-Twenty specialist assistants, each with a clear place in your workflow. You choose the model provider behind every conversation.
-
-### Coordination
+#### Coordination
 
 |                                                                                                                     | Assistant | What it does                                                                                                                                                                                      | Skills |
 | :-----------------------------------------------------------------------------------------------------------------: | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :----: |
 | <img src="packages/website/public/assistants/coordination/open-lecturer-assistant-64.webp" alt="Nora" width="40" /> | **Nora**  | Workspace Assistant & Team Leader: Help configure Open Lecturer and, when assigned as leader, coordinate specialists, track tasks, and synthesize evidence-backed results using shared artifacts. |   4    |
 
-### Research & writing
+#### Research & writing
 
 |                                                                                                              | Assistant | What it does                                                                                                                                                                                | Skills |
 | :----------------------------------------------------------------------------------------------------------: | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :----: |
@@ -84,7 +153,7 @@ Twenty specialist assistants, each with a clear place in your workflow. You choo
 |      <img src="packages/website/public/assistants/research/morph-ppt-64.webp" alt="Sena" width="40" />       | **Sena**  | Research Presentation & Scientific Defense: Build evidence-centered conference talks, seminars, thesis/proposal defenses, and technical reviews with defensible claims and Q&A preparation. |   9    |
 | <img src="packages/website/public/assistants/research/planning-with-files-64.webp" alt="Rena" width="40" />  | **Rena**  | Research Planning & Mini Proposal: Turn research ideas into rigorous mini proposals, objective-to-evidence plans, work packages, milestones, risk/decision logs, and living roadmaps.       |   12   |
 
-### Teaching & documents
+#### Teaching & documents
 
 |                                                                                                           | Assistant | What it does                                                                                                                                                                                        | Skills |
 | :-------------------------------------------------------------------------------------------------------: | --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :----: |
@@ -94,7 +163,7 @@ Twenty specialist assistants, each with a clear place in your workflow. You choo
 |    <img src="packages/website/public/assistants/teaching/lab-manual-64.webp" alt="Lana" width="40" />     | **Lana**  | Lab Manual: Prepare laboratory and practical-session manuals with objectives, prerequisites, equipment, procedures, data tables, analysis questions, and assessment criteria.                       |   9    |
 |  <img src="packages/website/public/assistants/teaching/learning-design-64.webp" alt="Kira" width="40" />  | **Kira**  | Learning Design: Develop course plans and learning activities aligned to outcomes, prerequisites, schedule, and assessment.                                                                         |   13   |
 
-### Data & analysis
+#### Data & analysis
 
 |                                                                                                          | Assistant | What it does                                                                                                                                                                   | Skills |
 | :------------------------------------------------------------------------------------------------------: | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | :----: |
@@ -104,12 +173,21 @@ Twenty specialist assistants, each with a clear place in your workflow. You choo
 |    <img src="packages/website/public/assistants/data/excel-creator-64.webp" alt="Dita" width="40" />     | **Dita**  | Dataset Workspace: Inspect CSV and spreadsheet datasets, create data dictionaries, check data quality, and prepare transparent cleaning steps.                                 |   8    |
 |  <img src="packages/website/public/assistants/data/dashboard-creator-64.webp" alt="Dina" width="40" />   | **Dina**  | Research Dashboard: Build dashboards that summarize research datasets and project indicators.                                                                                  |   8    |
 
-## Skills
+</details>
 
-Assistants build on **93 built-in academic skills**, grouped by the area they serve. You can also add your own reusable skills.
+## 93 academic skills
+
+Reusable capabilities for research, teaching, scientific work, writing, analysis and academic artifact production. You can also add your own.
+
+| Domain               | Skills |
+| :------------------- | -----: |
+| Research & writing   |     58 |
+| Teaching & documents |     22 |
+| Data & analysis      |     11 |
+| Coordination         |      2 |
 
 <details>
-<summary><b>Coordination</b> · 2 skills</summary>
+<summary><strong>Coordination</strong> · 2 skills</summary>
 
 <br />
 
@@ -118,7 +196,7 @@ Assistants build on **93 built-in academic skills**, grouped by the area they se
 </details>
 
 <details>
-<summary><b>Research & writing</b> · 58 skills</summary>
+<summary><strong>Research & writing</strong> · 58 skills</summary>
 
 <br />
 
@@ -127,7 +205,7 @@ Assistants build on **93 built-in academic skills**, grouped by the area they se
 </details>
 
 <details>
-<summary><b>Teaching & documents</b> · 22 skills</summary>
+<summary><strong>Teaching & documents</strong> · 22 skills</summary>
 
 <br />
 
@@ -136,7 +214,7 @@ Assistants build on **93 built-in academic skills**, grouped by the area they se
 </details>
 
 <details>
-<summary><b>Data & analysis</b> · 11 skills</summary>
+<summary><strong>Data & analysis</strong> · 11 skills</summary>
 
 <br />
 
@@ -144,272 +222,176 @@ Assistants build on **93 built-in academic skills**, grouped by the area they se
 
 </details>
 
-<br />
+## How Open Lecturer works
 
-<img src="packages/website/public/readme/divider.svg" alt="" width="100%" />
+A project gives an assistant its context. The assistant draws on skills, a model you choose and your sources, and produces academic artifacts. You review them, ask for revisions and decide what to keep.
 
-<br />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="packages/website/public/readme/how-it-works-dark.svg" />
+  <img src="packages/website/public/readme/how-it-works-light.svg" alt="Workflow: a project provides context to an assistant, which uses skills, models and sources to produce academic work that the user reviews." width="100%" />
+</picture>
 
-## Features, in plain words
+## Use the model that fits the work
 
-### Chat with a team, not a single bot
+Open Lecturer is built so that academic workflows do not depend permanently on one model provider. Add a key, press **Check connection**, and choose the model for each assistant. Local runtimes are supported as well.
 
-Open a conversation and describe what you need. **Nora** reads your request, decides which specialists to bring in and keeps track of the steps. You see who is doing what, and you approve the steps that matter before they start.
+<sub>Presets include OpenAI, Anthropic, Gemini, DeepSeek, xAI, Mistral, Qwen, OpenRouter, Groq, OpenCode Go and Ollama. Any OpenAI-compatible endpoint can be added as a custom provider.</sub>
 
-> _Try:_ "Help me turn these three papers into a literature review section."
-
-### Work directly on your files
-
-Assistants work inside your project folder. They can read your PDFs, spreadsheets and drafts, then create or edit documents, and every change is shown to you first. Nothing is rewritten behind your back.
-
-> _Try:_ "Read the methods in this PDF and list what I would need to replicate it."
-
-### Cite real papers from your own library
-
-Connect Zotero and **Cita** searches your library, checks the details of each reference and gives you exact BibTeX. It does not invent references to fill a gap.
-
-> _Try:_ "Find my papers about sampling bias and give me the BibTeX."
-
-### Make figures, slides and documents
-
-Ask for a plot, a diagram, a lecture deck, a Word handout or an Excel sheet and get a real file you can open. Open Lecturer previews it right next to the chat, so you can ask for changes and see them at once.
-
-> _Try:_ "Make a box plot of these two groups and label the axes in English."
-
-### Pick up where the activity map points
-
-Not sure how to begin? The activity map lists common academic jobs, such as reviewing a paper, planning a study or preparing a lecture. It shows which assistants join each job and in what order, and starts the conversation for you.
-
-### Follow what is happening
-
-The **Activity** view lists what each assistant is reading, running and changing. The **Review** view gathers the files that changed so you can check them one by one. You stay in charge of the final result.
-
-### Teach with it
-
-**Meta**, **Kira**, **Lina**, **Nita** and **Lana** help with learning objectives, lecture notes, slide decks, exercises and lab manuals. They keep the same example running through the whole lesson so the material stays consistent.
-
-> _Try:_ "Prepare a 90 minute class on research design for first-year postgraduates."
-
-### Bring tools in with MCP
-
-Connect extra tools and sources once, then choose which ones each assistant may use. An assistant only reaches what you allow.
-
-### Generate images
-
-Pick an image model in the tool settings and ask for an illustration or a cover image. The result appears in the conversation and can be saved to your project.
-
-### Bring your favourite coding agents too
-
-Already use another agent such as Claude Code, Codex or OpenCode? Open Lecturer can show them next to the built-in assistants. The **Set up** button guides you through connecting each one.
-
-### A little company while you work
-
-A small desktop companion rests, works and celebrates along with your session. It is optional and stays out of the way.
-
-<br />
-
-<img src="packages/website/public/readme/divider.svg" alt="" width="100%" />
-
-<br />
-
-## Bring your own models
-
-Add a key, press **Check connection**, and Open Lecturer shows what that key can reach. Popular models are preselected so you can start in a minute.
-
-| You bring                              | You get                                 |
-| :------------------------------------- | :-------------------------------------- |
-| An OpenAI, Anthropic or Gemini key     | Assistants powered by that provider     |
-| A DeepSeek, xAI, Mistral or Qwen key   | Assistants powered by that provider     |
-| An OpenRouter, Groq or OpenCode Go key | One key, many hosted models             |
-| A local runtime such as Ollama         | Assistants that run on your own machine |
-
-<div align="center">
-  <img src="packages/website/public/integrations/openai.svg" alt="OpenAI" height="30" />&nbsp;&nbsp;&nbsp;
-  <img src="packages/website/public/integrations/anthropic.svg" alt="Anthropic" height="30" />&nbsp;&nbsp;&nbsp;
-  <img src="packages/website/public/integrations/googlegemini.svg" alt="Gemini" height="30" />&nbsp;&nbsp;&nbsp;
-  <img src="packages/website/public/integrations/deepseek.svg" alt="DeepSeek" height="30" />&nbsp;&nbsp;&nbsp;
-  <img src="packages/website/public/integrations/xai.svg" alt="xAI" height="30" />&nbsp;&nbsp;&nbsp;
-  <img src="packages/website/public/integrations/mistral.svg" alt="Mistral" height="30" />&nbsp;&nbsp;&nbsp;
-  <img src="packages/website/public/integrations/qwen.svg" alt="Qwen" height="30" />&nbsp;&nbsp;&nbsp;
-  <img src="packages/website/public/integrations/openrouter.svg" alt="OpenRouter" height="30" />&nbsp;&nbsp;&nbsp;
-  <img src="packages/website/public/integrations/groq.svg" alt="Groq" height="30" />&nbsp;&nbsp;&nbsp;
-  <img src="packages/website/public/integrations/ollama.svg" alt="Ollama" height="30" />
-</div>
-
-<br />
-
-## Open Lecturer in action
-
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <img src="packages/website/public/screenshots/research-800.webp" alt="Reading research papers" />
-      <br /><b>Read</b><br />
-      Ask questions about a paper and get answers tied to its text, figures, tables and page numbers.
-    </td>
-    <td width="50%" valign="top">
-      <img src="packages/website/public/screenshots/writing-800.webp" alt="Academic writing" />
-      <br /><b>Write</b><br />
-      Draft manuscripts, work in LaTeX and polish academic prose with an assistant that keeps the context.
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <img src="packages/website/public/screenshots/scientific-data-800.webp" alt="Scientific data" />
-      <br /><b>Analyse</b><br />
-      Turn data into publication-ready figures and statistics without leaving the workspace.
-    </td>
-    <td width="50%" valign="top">
-      <img src="packages/website/public/screenshots/teaching-800.webp" alt="Teaching" />
-      <br /><b>Teach</b><br />
-      Start a lecture from a brief and shape it into notes, slides and a teaching plan.
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <img src="packages/website/public/screenshots/presentation-800.webp" alt="Presentations" />
-      <br /><b>Present</b><br />
-      Build conference talks and thesis defenses around claims you can defend, with Q&A preparation.
-    </td>
-    <td width="50%" valign="top">
-      <img src="packages/website/public/screenshots/skills-800.webp" alt="Skills" />
-      <br /><b>Extend</b><br />
-      Browse the built-in skills each assistant uses, and add your own.
-    </td>
-  </tr>
-</table>
-
-Also in the box: a **desktop companion** that keeps you company while you work, **MCP connections** for the tools and sources each assistant may use, and **image generation** through a model you choose.
-
-<br />
-
-<img src="packages/website/public/readme/divider.svg" alt="" width="100%" />
-
-<br />
+---
 
 ## Technical Brief
 
-A 114-page guide to how Open Lecturer works, written in Indonesian: what agentic AI is, how to set up your first model, how the assistants, agents and skills fit together, and how the frontend and backend are built.
+The Technical Brief is the companion publication to the software. It documents the design rationale, the academic workspace model, the assistant, agent and skill system, the frontend and backend architecture, and the limits of AI-assisted academic work. It is written in Indonesian.
 
 <table>
   <tr>
-    <td width="34%" valign="top">
+    <td width="30%" valign="top">
       <a href="docs/technical-brief/Open-Lecturer-Tech-Brief-v1.pdf"><img src="packages/website/public/readme/brief/cover.webp" alt="Cover of the Open Lecturer Technical Brief" /></a>
     </td>
-    <td width="66%" valign="top">
+    <td width="70%" valign="top">
       <b>Open Lecturer: Technical Brief, Release v.1</b><br />
-      <sub>Iwan C. Setiadi · 2026 · PDF, 114 pages, Bahasa Indonesia</sub>
+      <sub>Ruang kerja akademik untuk mengajar, meneliti, dan menulis</sub>
       <br /><br />
-      1. Why Open Lecturer<br />
-      2. Understanding agentic AI<br />
-      3. Start here: a hands-on first setup<br />
-      4. The academic workspace<br />
-      5. Studio and references<br />
-      6. Assistants, agents and skills<br />
-      7. Collaboration and automation<br />
-      8. Frontend and backend architecture<br />
-      9. Limits and reliability<br />
-      Glossary
-      <br /><br />
-      <a href="docs/technical-brief/Open-Lecturer-Tech-Brief-v1.pdf"><b>Read the PDF</b></a>
-    </td>
-  </tr>
-  <tr>
-    <td valign="top">
-      <img src="packages/website/public/readme/brief/assistants.webp" alt="Assistants, agents and skills compared" />
-    </td>
-    <td valign="top">
-      <img src="packages/website/public/readme/brief/architecture.webp" alt="Frontend and backend architecture diagram" />
+      <table>
+        <tr><td><sub>Author</sub></td><td>Iwan C. Setiadi</td></tr>
+        <tr><td><sub>Version</sub></td><td>Release v.1 (2026)</td></tr>
+        <tr><td><sub>Format</sub></td><td>PDF, 114 pages</td></tr>
+        <tr><td><sub>Language</sub></td><td>Bahasa Indonesia</td></tr>
+        <tr><td><sub>Source</sub></td><td><a href="docs/technical-brief/"><code>docs/technical-brief/</code></a></td></tr>
+      </table>
+      <br />
+      <a href="docs/technical-brief/Open-Lecturer-Tech-Brief-v1.pdf"><b>Read the Technical Brief (PDF)</b></a>
     </td>
   </tr>
 </table>
 
+<details>
+<summary><strong>Inside the Technical Brief</strong></summary>
+
 <br />
 
-<img src="packages/website/public/readme/divider.svg" alt="" width="100%" />
+| Chapter | Title (original)                | English gloss                     |
+| :-----: | :------------------------------ | :-------------------------------- |
+|    1    | Mengapa Open Lecturer           | Why Open Lecturer                 |
+|    2    | Memahami Agentic AI             | Understanding agentic AI          |
+|    3    | Mulai dari sini                 | Getting started, hands-on         |
+|    4    | Ruang kerja akademik            | The academic workspace            |
+|    5    | Studio dan referensi            | Studios and references            |
+|    6    | Assistant, agent, dan skill     | Assistants, agents and skills     |
+|    7    | Kolaborasi dan otomasi          | Collaboration and automation      |
+|    8    | Arsitektur frontend dan backend | Frontend and backend architecture |
+|    9    | Batas dan keandalan             | Limits and reliability            |
+|         | Glosarium                       | Glossary                          |
 
-<br />
+</details>
 
-## Quick Q&A
+<p align="center">
+  <img src="packages/website/public/readme/brief/architecture.webp" alt="Figure 55 of the Technical Brief: the React renderer, Electron main process, core backend, SQLite, agent runtime and project files, connected by IPC and HTTP/WebSocket." width="78%" />
+</p>
+
+<p align="center">
+  <sub><b>System overview (Technical Brief, Figure 55).</b> The React renderer talks to the Electron main process over IPC and to the core backend over HTTP and WebSocket. The core backend stores messages and settings in SQLite and runs the agent runtime, which works on local project files and, when used, calls a model provider or tool services.</sub>
+</p>
+
+For the full architecture and the reasoning behind it, see the Technical Brief. The README stays short on purpose.
+
+---
+
+## Citation
+
+If you use Open Lecturer in teaching, research, academic software development or scholarly work, please cite the project. GitHub shows a **Cite this repository** option on this page, generated from [`CITATION.cff`](CITATION.cff).
 
 <details>
-<summary><b>Is Open Lecturer free?</b></summary>
+<summary><strong>Cite the software: BibTeX</strong></summary>
 
-<br />
-
-Yes, the application is free to download. You pay only for the model provider you connect, if that provider charges.
+```bibtex
+@software{setiadi_open_lecturer,
+  author = {Setiadi, Iwan C.},
+  title  = {Open Lecturer},
+  year   = {2026},
+  url    = {https://github.com/iwanconysetiadi/open-lecturer},
+  note   = {Open academic AI workspace for research, teaching, writing and scientific work}
+}
+```
 
 </details>
 
 <details>
-<summary><b>Do I need to know how to code?</b></summary>
+<summary><strong>Cite the software: plain text</strong></summary>
 
 <br />
 
-No. Add an API key, press Check connection and start a conversation. Nothing on the command line is needed to use the app.
+Setiadi, I. C. (2026). _Open Lecturer_ [Computer software]. https://github.com/iwanconysetiadi/open-lecturer
 
 </details>
 
 <details>
-<summary><b>Where is my work stored?</b></summary>
+<summary><strong>Cite the Technical Brief</strong></summary>
 
 <br />
 
-Projects and conversations are kept on your computer. Text is sent only to the model provider you choose when an assistant needs it.
+The Technical Brief is a separate publication with its own metadata. It has no DOI.
+
+```bibtex
+@techreport{setiadi_open_lecturer_brief,
+  author = {Setiadi, Iwan C.},
+  title  = {Open Lecturer: Technical Brief, Release v.1},
+  year   = {2026},
+  type   = {Technical report},
+  note   = {Ruang kerja akademik untuk mengajar, meneliti, dan menulis. 114 pages, in Indonesian},
+  url    = {https://github.com/iwanconysetiadi/open-lecturer/blob/main/docs/technical-brief/Open-Lecturer-Tech-Brief-v1.pdf}
+}
+```
+
+Setiadi, I. C. (2026). _Open Lecturer: Technical brief, Release v.1_ [Technical report]. https://github.com/iwanconysetiadi/open-lecturer/blob/main/docs/technical-brief/Open-Lecturer-Tech-Brief-v1.pdf
 
 </details>
 
-<details>
-<summary><b>Which assistant should I start with?</b></summary>
+### Academic use
 
-<br />
+Open Lecturer may be used as infrastructure or tooling in teaching, research workflows, demonstrations and academic software studies. When you report work created with AI assistance, you remain responsible for meeting institutional, journal, funding, authorship, disclosure and research-integrity requirements.
 
-Start with **Nora**. She helps you plan the task, brings in the right specialists and keeps the next steps clear.
-
-</details>
-
-<details>
-<summary><b>Which systems are supported?</b></summary>
-
-<br />
-
-Windows, macOS and Linux. Installers are not published yet, see [Get started](#get-started).
-
-</details>
-
-<br />
+---
 
 ## Get started
 
-> **Status:** installers are not published yet. The website switches on the download buttons as soon as a release is available. Watch this repository to be notified.
+Packaged desktop installers are not published yet, so for now Open Lecturer runs from source. The [website](https://iwanconysetiadi.github.io/open-lecturer/) will offer downloads when a release is available. Watch this repository to be notified.
 
-## Bahasa Indonesia
-
-**Open Lecturer** adalah workspace akademik desktop yang menyatukan makalah, data, tulisan, dan asisten AI Anda. Aplikasinya gratis, Anda membawa kunci API sendiri, dan Anda memilih model untuk setiap asisten. Ada dua puluh asisten spesialis untuk riset, literatur, penulisan, data, dan pengajaran.
-
-Kunjungi [situs resminya](https://iwanconysetiadi.github.io/open-lecturer/), tersedia dalam bahasa Indonesia. Installer belum dipublikasikan.
+<details>
+<summary><strong>Run from source</strong></summary>
 
 <br />
 
-## Build from source
-
-Open Lecturer is an Electron + React + TypeScript desktop app (Arco Design, UnoCSS) with a Rust backend, **Open Lecturer Core**, that lives in its own repository: [open-lecturer-core](https://github.com/iwanconysetiadi/open-lecturer-core).
+You need [Bun](https://bun.sh) and a Rust toolchain.
 
 ```bash
-# 1. Get the app and its core
 git clone https://github.com/iwanconysetiadi/open-lecturer.git
 cd open-lecturer
 git clone https://github.com/iwanconysetiadi/open-lecturer-core.git core
 
-# 2. Build the core once (needs a Rust toolchain)
-cargo build -p open-lecturer-app --manifest-path core/Cargo.toml
-
-# 3. Install and run the desktop app (needs Bun)
+cargo build -p open-lecturer-app --manifest-path core/Cargo.toml   # once
 bun install
 bun run start
 ```
 
 `bun run start` finds the local core build in `core/target/debug` automatically.
+
+</details>
+
+## For developers
+
+Open Lecturer is an Electron, React and TypeScript desktop app (Arco Design, UnoCSS) with a Rust backend, **Open Lecturer Core**, kept in its own repository: [open-lecturer-core](https://github.com/iwanconysetiadi/open-lecturer-core).
+
+```text
+open-lecturer/
+├── packages/desktop/   Electron app: main process, preload, renderer
+├── packages/website/   public website and README assets
+├── docs/               architecture, contributing guides, Technical Brief
+├── resources/          installer and bundled-resource definitions
+├── scripts/            build and release scripts
+├── tests/              unit and integration tests
+└── core/               Open Lecturer Core (separate repository)
+```
 
 ```bash
 bun run test        # unit tests (Vitest)
@@ -417,36 +399,18 @@ bunx tsc --noEmit   # type check
 bun run lint        # Oxlint
 ```
 
-Conventions, architecture and contribution rules: [AGENTS.md](AGENTS.md), [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/architecture/overview.md](docs/architecture/overview.md). The public website lives on the [`site/landing`](https://github.com/iwanconysetiadi/open-lecturer/tree/site/landing) branch.
+Start with [CONTRIBUTING.md](CONTRIBUTING.md), [AGENTS.md](AGENTS.md) and [docs/architecture/overview.md](docs/architecture/overview.md). The Technical Brief explains the architecture; these documents cover implementation.
 
-## Cite this work
+## License and attribution
 
-If Open Lecturer or its Technical Brief helps your work, please cite it.
+Open Lecturer is released under the [Apache License 2.0](LICENSE).
 
-**APA**
+It is based on [AionUI by iOfficeAI](https://github.com/iofficeai/aionui). Upstream license terms and copyright notices are retained in [LICENSE](LICENSE) and in source headers.
 
-> Setiadi, I. C. (2026). _Open Lecturer: Technical brief, Release v.1. Ruang kerja akademik untuk mengajar, meneliti, dan menulis_ [Technical report]. https://github.com/iwanconysetiadi/open-lecturer
+---
 
-**BibTeX**
-
-```bibtex
-@techreport{setiadi2026openlecturer,
-  author      = {Setiadi, Iwan C.},
-  title       = {Open Lecturer: Technical Brief, Release v.1},
-  subtitle    = {Ruang kerja akademik untuk mengajar, meneliti, dan menulis},
-  year        = {2026},
-  type        = {Technical report},
-  url         = {https://github.com/iwanconysetiadi/open-lecturer},
-  note        = {PDF in docs/technical-brief/}
-}
-```
-
-<br />
-
-## Attribution
-
-Open Lecturer is based on [AionUI by iOfficeAI](https://github.com/iofficeai/aionui). Upstream license terms and copyright notices are retained in [LICENSE](LICENSE) and in source headers.
-
-## License
-
-Released under the [Apache License 2.0](LICENSE).
+<p align="center">
+<b>Open Lecturer</b><br />
+<sub>Open academic software for research and teaching.</sub><br />
+<sub><a href="https://iwanconysetiadi.github.io/open-lecturer/">Website</a> &nbsp;·&nbsp; <a href="#technical-brief">Technical Brief</a> &nbsp;·&nbsp; <a href="#citation">Citation</a> &nbsp;·&nbsp; <a href="LICENSE">License</a></sub>
+</p>

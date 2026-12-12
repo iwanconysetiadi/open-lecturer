@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use Open Lecturer in teaching, research or scholarly work, please cite it as below."
+title: "Open Lecturer"
+type: software
+abstract: >-
+  Open Lecturer is an open academic AI workspace for research, teaching,
+  writing and scientific work. It combines project files, references and
+  datasets with specialist assistants and reusable academic skills, and lets
+  users choose their own AI model provider. The human user keeps control of
+  the final result.
+authors:
+  - family-names: Setiadi
+    given-names: "Iwan C."
+repository-code: "https://github.com/iwanconysetiadi/open-lecturer"
+url: "https://iwanconysetiadi.github.io/open-lecturer/"
+license: Apache-2.0
+keywords:
+  - academic software
+  - research software
+  - AI assistants
+  - teaching
+  - scientific writing
+  - Electron
+references:
+  - type: report
+    authors:
+      - family-names: Setiadi
+        given-names: "Iwan C."
+    title: "Open Lecturer: Technical Brief, Release v.1"
+    year: 2026
+    edition: "v.1"
+    pages: 114
+    languages:
+      - ind
+    url: "https://github.com/iwanconysetiadi/open-lecturer/blob/main/docs/technical-brief/Open-Lecturer-Tech-Brief-v1.pdf"
+    notes: "PDF in Indonesian (Bahasa Indonesia), subtitle: Ruang kerja akademik untuk mengajar, meneliti, dan menulis."
