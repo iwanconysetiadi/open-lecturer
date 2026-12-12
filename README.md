@@ -53,7 +53,7 @@ AI supports the work. You remain in control of it: the changes are listed for yo
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="packages/website/public/readme/gallery-dark.svg" />
-  <img src="packages/website/public/readme/gallery-light.svg" alt="Screenshots of the research workspace, teaching workspace, scientific data studio and LaTeX studio." width="100%" />
+  <img src="packages/website/public/readme/gallery-light.svg" alt="Screenshots of the research workspace, teaching workspace, scientific data studio with a plotted dataset, and LaTeX studio." width="100%" />
 </picture>
 
 ## Designed for academic work
