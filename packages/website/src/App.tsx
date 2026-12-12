@@ -3,7 +3,7 @@ import { Button } from '@arco-design/web-react';
 import { ArrowRight, Apple, BookOpen, Check, Close, Code, FolderOpen, Github, Heart, Lightning, MenuUnfold } from './icons';
 import { LinuxIcon, WindowsIcon } from './PlatformIcons';
 import { EN, ID, type Language } from './copy';
-import { useLaunchRemaining } from './launch';
+import { splitRemaining, useLaunchRemaining } from './launch';
 import ResearchScene from './ResearchScene';
 import { useExperience } from './useExperience';
 import ProductGallery from './sections/ProductGallery';
@@ -52,6 +52,26 @@ function InstallerChips({ className, releaseSoon }: { className: string; release
         GitHub
       </a>
     </nav>
+  );
+}
+
+function HeroCountdown({ label, units }: { label: string; units: readonly string[] }): React.ReactElement | null {
+  const remaining = useLaunchRemaining();
+  if (remaining <= 0) return null;
+  const t = splitRemaining(remaining);
+  const cells = [t.d, t.h, t.m, t.s];
+  return (
+    <div className='hero-countdown' role='timer' aria-live='off'>
+      <span className='hero-countdown-label'>{label}</span>
+      <span className='hero-countdown-time'>
+        {cells.map((v, i) => (
+          <span key={i}>
+            <b>{String(v).padStart(2, '0')}</b>
+            {units[i]}
+          </span>
+        ))}
+      </span>
+    </div>
   );
 }
 
@@ -177,6 +197,7 @@ export default function App(): React.ReactElement {
       <main id='top'>
         <section className='hero container'>
           <InstallerChips className='hero-chips-corner' releaseSoon={copy.releaseSoon} />
+          <HeroCountdown label={copy.launchIn} units={copy.launchUnits} />
           <div className='hero-copy'>
             <div className='hero-badges'>
               <div className='hero-badge'>

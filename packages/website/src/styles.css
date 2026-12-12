@@ -304,7 +304,7 @@ em {
   border-color: #245bed;
   color: #fff;
 }
-@media (min-width: 900px) {
+@media (min-width: 1200px) {
   .hero {
     position: relative;
   }
@@ -318,7 +318,7 @@ em {
     z-index: 2;
   }
 }
-@media (max-width: 899px) {
+@media (max-width: 1199px) {
   .hero-chips-corner {
     display: none;
   }
@@ -2150,5 +2150,58 @@ h2 em {
   *::after {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+.hero-countdown {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: fit-content;
+  margin: 0 0 14px;
+  padding: 7px 20px;
+  border-radius: 30px;
+  background: linear-gradient(135deg, #ff9a3c, #ff6a3d);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 8px 22px rgba(255, 106, 61, 0.28);
+}
+.hero-countdown-time {
+  display: inline-flex;
+  gap: 9px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.85);
+}
+.hero-countdown-time b {
+  margin-right: 3px;
+  color: #fff;
+  font-weight: 800;
+}
+@media (min-width: 1200px) {
+  .hero-countdown {
+    position: absolute;
+    top: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0;
+    z-index: 2;
+  }
+}
+@media (max-width: 440px) {
+  .hero-countdown {
+    font-size: 12px;
+    padding: 6px 12px;
+  }
+}
+@media (max-width: 1199px) {
+  .hero-countdown {
+    grid-column: 1 / -1;
+    justify-self: start;
+    margin-bottom: 0;
   }
 }
