@@ -250,10 +250,25 @@ em {
   color: #fff;
 }
 @media (min-width: 900px) {
-  .hero-badges {
-    flex-wrap: nowrap;
+  .hero {
+    position: relative;
+  }
+  .hero-chips-inline {
+    display: none;
+  }
+  .hero-chips-corner {
+    position: absolute;
+    top: 49px;
+    right: 0;
+    z-index: 2;
   }
 }
+@media (max-width: 899px) {
+  .hero-chips-corner {
+    display: none;
+  }
+}
+
 .badge-mark {
   display: grid;
   place-items: center;

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Button } from '@arco-design/web-react';
-import { ArrowRight, BookOpen, Check, Close, Code, FolderOpen, Lightning, MenuUnfold } from './icons';
+import { ArrowRight, Apple, BookOpen, Check, Close, Code, FolderOpen, Github, Lightning, MenuUnfold } from './icons';
+import { LinuxIcon, WindowsIcon } from './PlatformIcons';
 import { EN, ID, type Language } from './copy';
 import ResearchScene from './ResearchScene';
 import { useExperience } from './useExperience';
@@ -18,11 +19,37 @@ type Release = { published: boolean } & Record<Platform, { url: string | null }>
 declare const __DESKTOP_RELEASE__: Release;
 const RELEASE = __DESKTOP_RELEASE__;
 const REPO_URL = 'https://github.com/iwanconysetiadi/open-lecturer';
-const PLATFORM_CHIPS: Array<{ key: Platform; label: string }> = [
-  { key: 'windows', label: 'Windows' },
-  { key: 'macos', label: 'macOS' },
-  { key: 'linux', label: 'Linux' },
+const PLATFORM_CHIPS: Array<{ key: Platform; label: string; Icon: typeof WindowsIcon }> = [
+  { key: 'windows', label: 'Windows', Icon: WindowsIcon },
+  { key: 'macos', label: 'macOS', Icon: Apple },
+  { key: 'linux', label: 'Linux', Icon: LinuxIcon },
 ];
+
+function InstallerChips({ className, releaseSoon }: { className: string; releaseSoon: string }): React.ReactElement {
+  return (
+    <nav className={`hero-chips ${className}`} aria-label='Installers'>
+      {PLATFORM_CHIPS.map(({ key, label, Icon }) => {
+        const url = RELEASE[key].url;
+        const ready = RELEASE.published && !!url?.startsWith('https://');
+        return (
+          <a
+            key={key}
+            className={`hero-chip${ready ? ' is-ready' : ''}`}
+            href={ready ? url! : '#downloads'}
+            title={ready ? undefined : releaseSoon}
+          >
+            <Icon size={14} />
+            {label}
+          </a>
+        );
+      })}
+      <a className='hero-chip is-ready' href={REPO_URL} target='_blank' rel='noreferrer'>
+        <Github size={14} />
+        GitHub
+      </a>
+    </nav>
+  );
+}
 
 function readLanguage(): Language {
   try {
@@ -139,6 +166,7 @@ export default function App(): React.ReactElement {
 
       <main id='top'>
         <section className='hero container'>
+          <InstallerChips className='hero-chips-corner' releaseSoon={copy.releaseSoon} />
           <div className='hero-copy'>
             <div className='hero-badges'>
               <div className='hero-badge'>
@@ -147,25 +175,7 @@ export default function App(): React.ReactElement {
                 </span>
                 {copy.badge}
               </div>
-              <nav className='hero-chips' aria-label='Installers'>
-                {PLATFORM_CHIPS.map(({ key, label }) => {
-                  const url = RELEASE[key].url;
-                  const ready = RELEASE.published && !!url?.startsWith('https://');
-                  return (
-                    <a
-                      key={key}
-                      className={`hero-chip${ready ? ' is-ready' : ''}`}
-                      href={ready ? url! : '#downloads'}
-                      title={ready ? undefined : copy.releaseSoon}
-                    >
-                      {label}
-                    </a>
-                  );
-                })}
-                <a className='hero-chip is-ready' href={REPO_URL} target='_blank' rel='noreferrer'>
-                  GitHub
-                </a>
-              </nav>
+              <InstallerChips className='hero-chips-inline' releaseSoon={copy.releaseSoon} />
             </div>
             <h1>
               {copy.heroTitle}
