@@ -25,17 +25,17 @@
 ; registry mutation, replacing the old .onVerifyInstDir placement which fired after customInit
 ; had already healed/cleared/repaired an existing install's registry. (Sentry ELECTRON-3BX)
 !macro OPEN_LECTURER_ASSERT_TARGET_ARCH
-  Var /GLOBAL Open LecturerActualArch
+  Var /GLOBAL OpenLecturerActualArch
   ${IfNot} ${IsNativeARM64}
-    !insertmacro OPEN_LECTURER_DETECT_NATIVE_ARCH $Open LecturerActualArch
+    !insertmacro OPEN_LECTURER_DETECT_NATIVE_ARCH $OpenLecturerActualArch
     !insertmacro OPEN_LECTURER_FAIL_UX \
       "${OPEN_LECTURER_E_ARCH_MISMATCH}" \
-      "target=arm64 actual=$Open LecturerActualArch" \
+      "target=arm64 actual=$OpenLecturerActualArch" \
       "${OPEN_LECTURER_MSG_ARCH_MISMATCH_ZH}" \
       "${OPEN_LECTURER_MSG_ARCH_MISMATCH_EN}" \
       "${OPEN_LECTURER_MSG_ARCH_MISMATCH_ACTION_ZH}" \
       "${OPEN_LECTURER_MSG_ARCH_MISMATCH_ACTION_EN}" \
-      "target=arm64 actual=$Open LecturerActualArch" \
-      "target=arm64 actual=$Open LecturerActualArch"
+      "target=arm64 actual=$OpenLecturerActualArch" \
+      "target=arm64 actual=$OpenLecturerActualArch"
   ${EndIf}
 !macroend

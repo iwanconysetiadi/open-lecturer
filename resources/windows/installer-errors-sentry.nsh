@@ -29,14 +29,14 @@
       ${_MSG_ZH}$\r$\n$\r$\n\
       ${OPEN_LECTURER_MSG_SUGGESTED_ACTION_ZH}:$\r$\n${_ACTION_ZH}$\r$\n$\r$\n\
       ${OPEN_LECTURER_MSG_DIAGNOSTICS_ZH}:$\r$\n${_DIAGNOSTICS_ZH}$\r$\n$\r$\n\
-      ${OPEN_LECTURER_MSG_INSTALLER_LOG_ZH}:$\r$\n$Open LecturerSessionLogPath$\r$\n$\r$\n\
+      ${OPEN_LECTURER_MSG_INSTALLER_LOG_ZH}:$\r$\n$OpenLecturerSessionLogPath$\r$\n$\r$\n\
       ${OPEN_LECTURER_MSG_SEND_REPORT_ZH}$\r$\n$\r$\n\
       ${OPEN_LECTURER_MSG_BLOCK_SEPARATOR}$\r$\n$\r$\n\
       ${OPEN_LECTURER_MSG_INSTALL_FAILED_EN} (${_CODE})$\r$\n$\r$\n\
       ${_MSG_EN}$\r$\n$\r$\n\
       ${OPEN_LECTURER_MSG_SUGGESTED_ACTION_EN}:$\r$\n${_ACTION_EN}$\r$\n$\r$\n\
       ${OPEN_LECTURER_MSG_DIAGNOSTICS_EN}:$\r$\n${_DIAGNOSTICS_EN}$\r$\n$\r$\n\
-      ${OPEN_LECTURER_MSG_INSTALLER_LOG_EN}:$\r$\n$Open LecturerSessionLogPath$\r$\n$\r$\n\
+      ${OPEN_LECTURER_MSG_INSTALLER_LOG_EN}:$\r$\n$OpenLecturerSessionLogPath$\r$\n$\r$\n\
       ${OPEN_LECTURER_MSG_SEND_REPORT_EN}" \
       /SD IDNO IDNO +2
     Goto +2
@@ -92,7 +92,7 @@
   Push $9
   InitPluginsDir
   File /oname=$PLUGINSDIR\open-lecturer-report-installer-failure.ps1 "${PROJECT_DIR}\resources\windows\support\report-installer-failure.ps1"
-  nsExec::Exec `"$SYSDIR\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -File "$PLUGINSDIR\open-lecturer-report-installer-failure.ps1" -Dsn "${OPEN_LECTURER_SENTRY_DSN}" -LogPath "$Open LecturerSessionLogPath" -Code "${_CODE}" -Detail "${_DETAIL}" -Release "${VERSION}" -Arch "${OPEN_LECTURER_TARGET_ARCH}" -Session "$Open LecturerSessionId" -Updated "$Open LecturerIsUpdated" ${_NO_UI}`
+  nsExec::Exec `"$SYSDIR\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -File "$PLUGINSDIR\open-lecturer-report-installer-failure.ps1" -Dsn "${OPEN_LECTURER_SENTRY_DSN}" -LogPath "$OpenLecturerSessionLogPath" -Code "${_CODE}" -Detail "${_DETAIL}" -Release "${VERSION}" -Arch "${OPEN_LECTURER_TARGET_ARCH}" -Session "$OpenLecturerSessionId" -Updated "$OpenLecturerIsUpdated" ${_NO_UI}`
   Pop $9
   Pop $9
 !macroend

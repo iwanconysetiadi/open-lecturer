@@ -104,26 +104,26 @@ SilentInstall silent
 !include LogicLib.nsh
 !include "${nsisQuote(processControlPath)}"
 
-Var Open LecturerSessionId
-Var Open LecturerIsUpdated
-Var Open LecturerSessionLogPath
+Var OpenLecturerSessionId
+Var OpenLecturerIsUpdated
+Var OpenLecturerSessionLogPath
 Var ResultFile
 
 Section
   StrCpy $INSTDIR "${nsisQuote(installDir)}"
-  StrCpy $Open LecturerSessionId "selflock"
-  StrCpy $Open LecturerIsUpdated "1"
-  StrCpy $Open LecturerSessionLogPath "${nsisQuote(logPath)}"
+  StrCpy $OpenLecturerSessionId "selflock"
+  StrCpy $OpenLecturerIsUpdated "1"
+  StrCpy $OpenLecturerSessionLogPath "${nsisQuote(logPath)}"
   StrCpy $ResultFile "${nsisQuote(resultPath)}"
   InitPluginsDir
   SetOutPath $INSTDIR
-  StrCpy $Open LecturerCurrentOutDir "$INSTDIR"
-  !insertmacro OPEN_LECTURER_QUERY_LOCKERS "$INSTDIR" $Open LecturerLockerResult
+  StrCpy $OpenLecturerCurrentOutDir "$INSTDIR"
+  !insertmacro OPEN_LECTURER_QUERY_LOCKERS "$INSTDIR" $OpenLecturerLockerResult
   FileOpen $0 "$ResultFile" w
-  FileWrite $0 "$Open LecturerLockerResult"
-  FileWrite $0 "|$Open LecturerCurrentOutDir|$Open LecturerSessionLogPath"
+  FileWrite $0 "$OpenLecturerLockerResult"
+  FileWrite $0 "|$OpenLecturerCurrentOutDir|$OpenLecturerSessionLogPath"
   FileClose $0
-  \${If} $Open LecturerLockerResult != 0
+  \${If} $OpenLecturerLockerResult != 0
     SetErrorLevel 10
     Quit
   \${EndIf}

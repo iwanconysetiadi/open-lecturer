@@ -1,12 +1,12 @@
 !ifndef OPEN_LECTURER_INSTALLER_UPDATE_VERIFY_NSH
 !define OPEN_LECTURER_INSTALLER_UPDATE_VERIFY_NSH
 
-Var /GLOBAL Open LecturerUninstallHadErrors
-Var /GLOBAL Open LecturerUninstallLogResult
-Var /GLOBAL Open LecturerVerifyResourceResult
-Var /GLOBAL Open LecturerUpdatedAppExitWaitResult
-Var /GLOBAL Open LecturerActiveMarkerExecResult
-Var /GLOBAL Open LecturerActiveMarkerResult
+Var /GLOBAL OpenLecturerUninstallHadErrors
+Var /GLOBAL OpenLecturerUninstallLogResult
+Var /GLOBAL OpenLecturerVerifyResourceResult
+Var /GLOBAL OpenLecturerUpdatedAppExitWaitResult
+Var /GLOBAL OpenLecturerActiveMarkerExecResult
+Var /GLOBAL OpenLecturerActiveMarkerResult
 
 !define OPEN_LECTURER_ACTIVE_INSTALLER_MARKER "open-lecturer-installer-active.marker"
 
@@ -20,7 +20,7 @@ Var /GLOBAL Open LecturerActiveMarkerResult
 !macro OPEN_LECTURER_WAIT_FOR_UPDATED_APP_EXIT
   ${If} ${isUpdated}
     !insertmacro OPEN_LECTURER_SLOG "event=updated-app-exit-wait phase=start"
-    StrCpy $Open LecturerUpdatedAppExitWaitResult "0"
+    StrCpy $OpenLecturerUpdatedAppExitWaitResult "0"
 
     nsExec::Exec `"$SYSDIR\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -Command "& { \
       $$ErrorActionPreference = 'SilentlyContinue'; \
@@ -38,14 +38,14 @@ Var /GLOBAL Open LecturerActiveMarkerResult
       } while ((Get-Date) -lt $$deadline); \
       exit 1 \
     }"`
-    Pop $Open LecturerUpdatedAppExitWaitResult
+    Pop $OpenLecturerUpdatedAppExitWaitResult
 
-    ${If} $Open LecturerUpdatedAppExitWaitResult != 0
+    ${If} $OpenLecturerUpdatedAppExitWaitResult != 0
       !insertmacro OPEN_LECTURER_SLOG "event=updated-app-exit-wait phase=timeout action=stop"
       !insertmacro OPEN_LECTURER_STOP_APP_PROCESSES
     ${EndIf}
 
-    !insertmacro OPEN_LECTURER_SLOG "event=updated-app-exit-wait phase=done result=$Open LecturerUpdatedAppExitWaitResult"
+    !insertmacro OPEN_LECTURER_SLOG "event=updated-app-exit-wait phase=done result=$OpenLecturerUpdatedAppExitWaitResult"
   ${EndIf}
 !macroend
 
@@ -58,11 +58,11 @@ Var /GLOBAL Open LecturerActiveMarkerResult
     if ($$item.LastWriteTime -lt (Get-Date).AddHours(-2)) { Write-Output 'stale'; exit 0 }; \
     Write-Output 'active' \
   }"`
-  Pop $Open LecturerActiveMarkerExecResult
-  Pop $Open LecturerActiveMarkerResult
-  ${If} $Open LecturerActiveMarkerResult == "active"
+  Pop $OpenLecturerActiveMarkerExecResult
+  Pop $OpenLecturerActiveMarkerResult
+  ${If} $OpenLecturerActiveMarkerResult == "active"
     !insertmacro OPEN_LECTURER_SLOG "event=installer-active-marker state=active"
-  ${ElseIf} $Open LecturerActiveMarkerResult == "stale"
+  ${ElseIf} $OpenLecturerActiveMarkerResult == "stale"
     !insertmacro OPEN_LECTURER_SLOG "event=installer-active-marker state=stale"
   ${Else}
     !insertmacro OPEN_LECTURER_SLOG "event=installer-active-marker state=missing"
@@ -73,9 +73,9 @@ Var /GLOBAL Open LecturerActiveMarkerResult
   nsExec::Exec `"$SYSDIR\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -Command "& { \
     $$ErrorActionPreference = 'SilentlyContinue'; \
     $$marker = Join-Path $$env:TEMP '${OPEN_LECTURER_ACTIVE_INSTALLER_MARKER}'; \
-    Set-Content -LiteralPath $$marker -Encoding UTF8 -Value ('pid=' + $$PID + ';session=$Open LecturerSessionId;started=' + (Get-Date -Format o)) \
+    Set-Content -LiteralPath $$marker -Encoding UTF8 -Value ('pid=' + $$PID + ';session=$OpenLecturerSessionId;started=' + (Get-Date -Format o)) \
   }"`
-  Pop $Open LecturerActiveMarkerResult
+  Pop $OpenLecturerActiveMarkerResult
 !macroend
 
 !macro OPEN_LECTURER_CLEAR_ACTIVE_INSTALLER_MARKER
@@ -84,7 +84,7 @@ Var /GLOBAL Open LecturerActiveMarkerResult
       $$ErrorActionPreference = 'SilentlyContinue'; \
       Remove-Item -LiteralPath (Join-Path $$env:TEMP '${OPEN_LECTURER_ACTIVE_INSTALLER_MARKER}') -Force \
     }"`
-    Pop $Open LecturerActiveMarkerResult
+    Pop $OpenLecturerActiveMarkerResult
   !endif
 !macroend
 
@@ -106,7 +106,7 @@ Var /GLOBAL Open LecturerActiveMarkerResult
 !macro OPEN_LECTURER_RELEASE_INSTALL_DIR_OUTDIR
   InitPluginsDir
   SetOutPath "$PLUGINSDIR"
-  StrCpy $Open LecturerCurrentOutDir "$PLUGINSDIR"
+  StrCpy $OpenLecturerCurrentOutDir "$PLUGINSDIR"
 !macroend
 
 ; Resolve the machine's real native architecture (arm64 / x64 / x86) for diagnostics.
@@ -124,23 +124,23 @@ Var /GLOBAL Open LecturerActiveMarkerResult
 
 !macro OPEN_LECTURER_INSTALLER_PREINIT
   !ifdef BUILD_UNINSTALLER
-    StrCpy $Open LecturerSessionId ""
-    StrCpy $Open LecturerIsUpdated "0"
-    StrCpy $Open LecturerSessionLogResult ""
-    StrCpy $Open LecturerSessionLogPath "$TEMP\${OPEN_LECTURER_FALLBACK_LOG}"
-    StrCpy $Open LecturerUninstallHadErrors "0"
-    StrCpy $Open LecturerUninstallLogResult ""
-    StrCpy $Open LecturerVerifyResourceResult ""
-    StrCpy $Open LecturerUpdatedAppExitWaitResult ""
-    StrCpy $Open LecturerActiveMarkerExecResult ""
-    StrCpy $Open LecturerActiveMarkerResult ""
-    StrCpy $Open LecturerStopResult ""
-    StrCpy $Open LecturerLockerListZh ""
-    StrCpy $Open LecturerLockerListEn ""
+    StrCpy $OpenLecturerSessionId ""
+    StrCpy $OpenLecturerIsUpdated "0"
+    StrCpy $OpenLecturerSessionLogResult ""
+    StrCpy $OpenLecturerSessionLogPath "$TEMP\${OPEN_LECTURER_FALLBACK_LOG}"
+    StrCpy $OpenLecturerUninstallHadErrors "0"
+    StrCpy $OpenLecturerUninstallLogResult ""
+    StrCpy $OpenLecturerVerifyResourceResult ""
+    StrCpy $OpenLecturerUpdatedAppExitWaitResult ""
+    StrCpy $OpenLecturerActiveMarkerExecResult ""
+    StrCpy $OpenLecturerActiveMarkerResult ""
+    StrCpy $OpenLecturerStopResult ""
+    StrCpy $OpenLecturerLockerListZh ""
+    StrCpy $OpenLecturerLockerListEn ""
   !else
     !insertmacro OPEN_LECTURER_RELEASE_INSTALL_DIR_OUTDIR
     !insertmacro OPEN_LECTURER_SESSION_BEGIN
-    !insertmacro OPEN_LECTURER_SLOG "event=installer-outdir-release outDir=$Open LecturerCurrentOutDir instDir=$INSTDIR"
+    !insertmacro OPEN_LECTURER_SLOG "event=installer-outdir-release outDir=$OpenLecturerCurrentOutDir instDir=$INSTDIR"
     ; Guard target/machine architecture as early as possible: this runs before customInit's
     ; registry heal/clear/repair, so a wrong-arch installer aborts without mutating an existing
     ; correct-arch install's registry or uninstaller state. (Sentry ELECTRON-3BX / code E1040)
@@ -185,19 +185,19 @@ Var /GLOBAL Open LecturerActiveMarkerResult
 !macro OPEN_LECTURER_VERIFY_BUNDLED_OPEN_LECTURER_CORE_RESOURCES _RUNTIME_KEY
   InitPluginsDir
   File "/oname=$PLUGINSDIR\verify-bundled-open-lecturer-core-install.ps1" "${PROJECT_DIR}\resources\windows\support\verify-bundled-open-lecturer-core-install.ps1"
-  nsExec::Exec `"$SYSDIR\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -File "$PLUGINSDIR\verify-bundled-open-lecturer-core-install.ps1" -InstallDir "$INSTDIR" -RuntimeKey "${_RUNTIME_KEY}" -LogPath "$Open LecturerSessionLogPath"`
-  Pop $Open LecturerVerifyResourceResult
+  nsExec::Exec `"$SYSDIR\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -File "$PLUGINSDIR\verify-bundled-open-lecturer-core-install.ps1" -InstallDir "$INSTDIR" -RuntimeKey "${_RUNTIME_KEY}" -LogPath "$OpenLecturerSessionLogPath"`
+  Pop $OpenLecturerVerifyResourceResult
 
-  ${If} $Open LecturerVerifyResourceResult != 0
+  ${If} $OpenLecturerVerifyResourceResult != 0
     !insertmacro OPEN_LECTURER_FAIL_UX \
       "${OPEN_LECTURER_E_BUNDLED_OPEN_LECTURER_CORE_INCOMPLETE}" \
-      "event=session-end result=fail code=${OPEN_LECTURER_E_BUNDLED_OPEN_LECTURER_CORE_INCOMPLETE} detail=bundled-open-lecturer-core-incomplete runtime=${_RUNTIME_KEY} result=$Open LecturerVerifyResourceResult" \
+      "event=session-end result=fail code=${OPEN_LECTURER_E_BUNDLED_OPEN_LECTURER_CORE_INCOMPLETE} detail=bundled-open-lecturer-core-incomplete runtime=${_RUNTIME_KEY} result=$OpenLecturerVerifyResourceResult" \
       "${OPEN_LECTURER_MSG_BUNDLED_OPEN_LECTURER_CORE_INCOMPLETE_ZH}" \
       "${OPEN_LECTURER_MSG_BUNDLED_OPEN_LECTURER_CORE_INCOMPLETE_EN}" \
       "${OPEN_LECTURER_MSG_BUNDLED_OPEN_LECTURER_CORE_INCOMPLETE_ACTION_ZH}" \
       "${OPEN_LECTURER_MSG_BUNDLED_OPEN_LECTURER_CORE_INCOMPLETE_ACTION_EN}" \
-      "bundled-open-lecturer-core-incomplete runtime=${_RUNTIME_KEY} result=$Open LecturerVerifyResourceResult instDir=$INSTDIR" \
-      "bundled-open-lecturer-core-incomplete runtime=${_RUNTIME_KEY} result=$Open LecturerVerifyResourceResult instDir=$INSTDIR"
+      "bundled-open-lecturer-core-incomplete runtime=${_RUNTIME_KEY} result=$OpenLecturerVerifyResourceResult instDir=$INSTDIR" \
+      "bundled-open-lecturer-core-incomplete runtime=${_RUNTIME_KEY} result=$OpenLecturerVerifyResourceResult instDir=$INSTDIR"
   ${EndIf}
 !macroend
 

@@ -399,9 +399,9 @@ SilentInstall normal
 
 Section
   StrCpy $INSTDIR "$TEMP\\Open Lecturer-messagebox-smoke"
-  StrCpy $Open LecturerSessionId "smokembox-${nsisQuote(scenario.code)}"
-  StrCpy $Open LecturerIsUpdated "1"
-  StrCpy $Open LecturerSessionLogPath "${nsisQuote(logPath)}"
+  StrCpy $OpenLecturerSessionId "smokembox-${nsisQuote(scenario.code)}"
+  StrCpy $OpenLecturerIsUpdated "1"
+  StrCpy $OpenLecturerSessionLogPath "${nsisQuote(logPath)}"
   BringToFront
   !insertmacro OPEN_LECTURER_FAIL_UX \
     "${nsisQuote(scenario.code)}" \

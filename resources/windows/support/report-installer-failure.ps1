@@ -65,7 +65,7 @@ function Write-InstallerLog([string]$event, [hashtable]$properties = @{}) {
   Add-Content -LiteralPath $log -Encoding UTF8 -Value ($payload | ConvertTo-Json -Compress -Depth 8)
 }
 
-function Read-Open LecturerAnalyticsId {
+function Read-OpenLecturerAnalyticsId {
   $candidates = @()
   if ($env:APPDATA) {
     $candidates += (Join-Path $env:APPDATA 'Open Lecturer\analytics.json')
@@ -324,7 +324,7 @@ try {
   $endpoint = $uri.Scheme + '://' + $uri.Authority + '/api/' + $projectId + '/envelope/'
   $logText = if (Test-Path -LiteralPath $log) { Get-Content -LiteralPath $log -Raw } else { '' }
   $eventId = [guid]::NewGuid().ToString('N')
-  $userId = Read-Open LecturerAnalyticsId
+  $userId = Read-OpenLecturerAnalyticsId
   $eventPayload = @{
     message = ('installer-failure ' + $Code)
     level = 'error'

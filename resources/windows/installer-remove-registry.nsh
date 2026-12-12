@@ -11,16 +11,16 @@
   Push $9
   nsExec::Exec `"$SYSDIR\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -Command "& { \
     $$ErrorActionPreference = 'SilentlyContinue'; \
-    $$log = '$Open LecturerSessionLogPath'; \
+    $$log = '$OpenLecturerSessionLogPath'; \
     if (-not $$log) { $$log = Join-Path $$env:TEMP '${OPEN_LECTURER_FALLBACK_LOG}' }; \
-    $$failed = '$Open LecturerAtomicFailedPath'; \
+    $$failed = '$OpenLecturerAtomicFailedPath'; \
     $$instDir = '$INSTDIR'; \
-    $$oldInstallDir = '$Open LecturerAtomicStagingDir'; \
+    $$oldInstallDir = '$OpenLecturerAtomicStagingDir'; \
     $$relative = $$failed; \
     if ($$failed.StartsWith($$instDir, [System.StringComparison]::CurrentCultureIgnoreCase)) { $$relative = $$failed.Substring($$instDir.Length).TrimStart('\') }; \
     $$tempCandidate = if ($$relative -and $$relative -ne $$failed) { Join-Path $$oldInstallDir $$relative } else { '' }; \
     $$kind = if ($$tempCandidate.Length -ge 260) { 'likely-long-path' } else { 'unknown' }; \
-    $$payload = [ordered]@{ schemaVersion = 1; ts = (Get-Date -Format o); session = '$Open LecturerSessionId'; version = '${VERSION}'; arch = '${OPEN_LECTURER_TARGET_ARCH}'; updated = ('$Open LecturerIsUpdated' -eq '1'); instDir = '$INSTDIR'; event = 'remove-atomic-failed'; kind = $$kind; pathLength = $$failed.Length; tempCandidateLength = $$tempCandidate.Length; atomicFailedPath = $$failed; tempCandidate = $$tempCandidate }; \
+    $$payload = [ordered]@{ schemaVersion = 1; ts = (Get-Date -Format o); session = '$OpenLecturerSessionId'; version = '${VERSION}'; arch = '${OPEN_LECTURER_TARGET_ARCH}'; updated = ('$OpenLecturerIsUpdated' -eq '1'); instDir = '$INSTDIR'; event = 'remove-atomic-failed'; kind = $$kind; pathLength = $$failed.Length; tempCandidateLength = $$tempCandidate.Length; atomicFailedPath = $$failed; tempCandidate = $$tempCandidate }; \
     Add-Content -LiteralPath $$log -Encoding UTF8 -Value ($$payload | ConvertTo-Json -Compress -Depth 8) \
   }"`
   Pop $9
@@ -28,23 +28,23 @@
 !macroend
 
 !macro OPEN_LECTURER_LOG_REMOVE_FAILURE_JSON _PHASE _FATAL _FAILED_PATH _EXTRA_FIELDS
-  !insertmacro OPEN_LECTURER_LOG_JSON_EVENT "failure" "$$lockerText = '$Open LecturerLockerList'; $$processes = @(); if ($$lockerText -and $$lockerText -notlike 'Windows did not identify*' -and $$lockerText -ne 'unknown process') { $$processes = @($$lockerText -split ',\s*' | Where-Object { $$_ } | ForEach-Object { if ($$_ -match '^(.*)\(([0-9]+)\)$$') { [ordered]@{ name = $$Matches[1]; pid = [int]$$Matches[2] } } else { [ordered]@{ name = $$_; pid = $$null } } }) }; $$payload.code = '${OPEN_LECTURER_E_INSTALL_DIR_REMOVE_OR_LOCKED}'; $$payload.phase = '${_PHASE}'; $$payload.failedPath = '${_FAILED_PATH}'; $$payload.blockingProcesses = @($$processes); if ($$lockerText -like 'Open Lecturer installer(*)') { $$payload.fallbackReason = 'installer-self-lock'; $$payload.message = 'The installer process is using the install directory as its current output directory.' } elseif ($$processes.Count -eq 0) { $$payload.fallbackReason = 'restart-manager-no-process'; $$payload.message = 'Windows did not identify a specific locking process. Close terminals, editors, and file managers opened in the install folder.' } else { $$payload.fallbackReason = ''; $$payload.message = '' }; $$payload.fatal = ('${_FATAL}' -eq '1'); ${_EXTRA_FIELDS}"
+  !insertmacro OPEN_LECTURER_LOG_JSON_EVENT "failure" "$$lockerText = '$OpenLecturerLockerList'; $$processes = @(); if ($$lockerText -and $$lockerText -notlike 'Windows did not identify*' -and $$lockerText -ne 'unknown process') { $$processes = @($$lockerText -split ',\s*' | Where-Object { $$_ } | ForEach-Object { if ($$_ -match '^(.*)\(([0-9]+)\)$$') { [ordered]@{ name = $$Matches[1]; pid = [int]$$Matches[2] } } else { [ordered]@{ name = $$_; pid = $$null } } }) }; $$payload.code = '${OPEN_LECTURER_E_INSTALL_DIR_REMOVE_OR_LOCKED}'; $$payload.phase = '${_PHASE}'; $$payload.failedPath = '${_FAILED_PATH}'; $$payload.blockingProcesses = @($$processes); if ($$lockerText -like 'Open Lecturer installer(*)') { $$payload.fallbackReason = 'installer-self-lock'; $$payload.message = 'The installer process is using the install directory as its current output directory.' } elseif ($$processes.Count -eq 0) { $$payload.fallbackReason = 'restart-manager-no-process'; $$payload.message = 'Windows did not identify a specific locking process. Close terminals, editors, and file managers opened in the install folder.' } else { $$payload.fallbackReason = ''; $$payload.message = '' }; $$payload.fatal = ('${_FATAL}' -eq '1'); ${_EXTRA_FIELDS}"
 !macroend
 
 !macro OPEN_LECTURER_REMOVE_INSTALL_DIR
-  StrCpy $Open LecturerRemoveResidueCount "0"
-  ${If} $Open LecturerRemoveResidueRoot == ""
-    StrCpy $Open LecturerRemoveResidueRoot "$INSTDIR"
+  StrCpy $OpenLecturerRemoveResidueCount "0"
+  ${If} $OpenLecturerRemoveResidueRoot == ""
+    StrCpy $OpenLecturerRemoveResidueRoot "$INSTDIR"
   ${EndIf}
-  StrCpy $Open LecturerRemoveFirstFailedPath ""
+  StrCpy $OpenLecturerRemoveFirstFailedPath ""
   nsExec::Exec `"$SYSDIR\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -Command "& { \
     $$ErrorActionPreference = 'Continue'; \
-    $$log = '$Open LecturerSessionLogPath'; \
+    $$log = '$OpenLecturerSessionLogPath'; \
     if (-not $$log) { $$log = Join-Path $$env:TEMP '${OPEN_LECTURER_FALLBACK_LOG}' }; \
-    $$path = [System.IO.Path]::GetFullPath('$Open LecturerRemoveResidueRoot'); \
+    $$path = [System.IO.Path]::GetFullPath('$OpenLecturerRemoveResidueRoot'); \
     $$firstFailedFile = '$PLUGINSDIR\open-lecturer-remove-first-failed.txt'; \
     Set-Content -LiteralPath $$firstFailedFile -Encoding UTF8 -NoNewline -Value ''; \
-    function Write-InstallerLog($$message) { $$payload = [ordered]@{ schemaVersion = 1; ts = (Get-Date -Format o); session = '$Open LecturerSessionId'; version = '${VERSION}'; arch = '${OPEN_LECTURER_TARGET_ARCH}'; updated = ('$Open LecturerIsUpdated' -eq '1'); instDir = '$INSTDIR'; event = 'remove-log'; message = $$message }; if ($$message -match '(^|\s)event=([^\s]+)') { $$payload.event = $$Matches[2] }; Add-Content -LiteralPath $$log -Encoding UTF8 -Value ($$payload | ConvertTo-Json -Compress -Depth 8) } \
+    function Write-InstallerLog($$message) { $$payload = [ordered]@{ schemaVersion = 1; ts = (Get-Date -Format o); session = '$OpenLecturerSessionId'; version = '${VERSION}'; arch = '${OPEN_LECTURER_TARGET_ARCH}'; updated = ('$OpenLecturerIsUpdated' -eq '1'); instDir = '$INSTDIR'; event = 'remove-log'; message = $$message }; if ($$message -match '(^|\s)event=([^\s]+)') { $$payload.event = $$Matches[2] }; Add-Content -LiteralPath $$log -Encoding UTF8 -Value ($$payload | ConvertTo-Json -Compress -Depth 8) } \
     function Convert-LongPath($$itemPath) { if ($$itemPath.StartsWith('\\')) { return '\\?\UNC\' + $$itemPath.TrimStart('\') } return '\\?\' + $$itemPath } \
     function Remove-WithRetries($$item, $$isDir) { \
       $$delays = @(200,500,1000); \
@@ -73,114 +73,114 @@
       exit 1 \
     } \
   }"`
-  Pop $Open LecturerRemoveDirResult
+  Pop $OpenLecturerRemoveDirResult
 
   ClearErrors
   SetDetailsPrint none
-  FileOpen $Open LecturerRemoveFirstFailedFile "$PLUGINSDIR\open-lecturer-remove-first-failed.txt" r
+  FileOpen $OpenLecturerRemoveFirstFailedFile "$PLUGINSDIR\open-lecturer-remove-first-failed.txt" r
   ${IfNot} ${Errors}
-    FileRead $Open LecturerRemoveFirstFailedFile $Open LecturerRemoveFirstFailedPath
-    FileClose $Open LecturerRemoveFirstFailedFile
+    FileRead $OpenLecturerRemoveFirstFailedFile $OpenLecturerRemoveFirstFailedPath
+    FileClose $OpenLecturerRemoveFirstFailedFile
   ${EndIf}
   SetDetailsPrint lastused
 
-  ${If} $Open LecturerRemoveDirResult == "error"
+  ${If} $OpenLecturerRemoveDirResult == "error"
     !insertmacro OPEN_LECTURER_LOG_EVENT "event=remove-longpath fallback=RMDir reason=no-powershell root=$INSTDIR"
-    RMDir /r "$Open LecturerRemoveResidueRoot"
-    ${If} ${FileExists} "$Open LecturerRemoveResidueRoot\*.*"
-      StrCpy $Open LecturerRemoveDirResult "1"
+    RMDir /r "$OpenLecturerRemoveResidueRoot"
+    ${If} ${FileExists} "$OpenLecturerRemoveResidueRoot\*.*"
+      StrCpy $OpenLecturerRemoveDirResult "1"
     ${Else}
-      StrCpy $Open LecturerRemoveDirResult "0"
+      StrCpy $OpenLecturerRemoveDirResult "0"
     ${EndIf}
   ${EndIf}
 
-  ${If} $Open LecturerRemoveDirResult != 0
-    StrCpy $Open LecturerRemoveResidueCount $Open LecturerRemoveDirResult
+  ${If} $OpenLecturerRemoveDirResult != 0
+    StrCpy $OpenLecturerRemoveResidueCount $OpenLecturerRemoveDirResult
   ${EndIf}
 !macroend
 
 !macro customRemoveFiles
   !insertmacro OPEN_LECTURER_LOG_EVENT "remove-start instDir=$INSTDIR"
-  Var /GLOBAL Open LecturerRemoveDirResult
-  Var /GLOBAL Open LecturerAtomicFailedPath
-  Var /GLOBAL Open LecturerAtomicRemoveSucceeded
-  Var /GLOBAL Open LecturerAtomicStagingDir
-  Var /GLOBAL Open LecturerRemoveResidueCount
-  Var /GLOBAL Open LecturerRemoveResidueRoot
-  Var /GLOBAL Open LecturerRemoveFirstFailedPath
-  Var /GLOBAL Open LecturerRemoveFirstFailedFile
-  StrCpy $Open LecturerAtomicFailedPath ""
-  StrCpy $Open LecturerAtomicRemoveSucceeded "0"
-  StrCpy $Open LecturerAtomicStagingDir ""
-  StrCpy $Open LecturerRemoveResidueCount "0"
-  StrCpy $Open LecturerRemoveResidueRoot "$INSTDIR"
-  StrCpy $Open LecturerRemoveFirstFailedPath ""
+  Var /GLOBAL OpenLecturerRemoveDirResult
+  Var /GLOBAL OpenLecturerAtomicFailedPath
+  Var /GLOBAL OpenLecturerAtomicRemoveSucceeded
+  Var /GLOBAL OpenLecturerAtomicStagingDir
+  Var /GLOBAL OpenLecturerRemoveResidueCount
+  Var /GLOBAL OpenLecturerRemoveResidueRoot
+  Var /GLOBAL OpenLecturerRemoveFirstFailedPath
+  Var /GLOBAL OpenLecturerRemoveFirstFailedFile
+  StrCpy $OpenLecturerAtomicFailedPath ""
+  StrCpy $OpenLecturerAtomicRemoveSucceeded "0"
+  StrCpy $OpenLecturerAtomicStagingDir ""
+  StrCpy $OpenLecturerRemoveResidueCount "0"
+  StrCpy $OpenLecturerRemoveResidueRoot "$INSTDIR"
+  StrCpy $OpenLecturerRemoveFirstFailedPath ""
 
   SetOutPath $TEMP
-  StrCpy $Open LecturerCurrentOutDir "$TEMP"
+  StrCpy $OpenLecturerCurrentOutDir "$TEMP"
 
   ${if} ${isUpdated}
-    StrCpy $Open LecturerAtomicStagingDir "$INSTDIR.__old"
-    ${If} ${FileExists} "$Open LecturerAtomicStagingDir\*.*"
-      StrCpy $Open LecturerRemoveResidueRoot "$Open LecturerAtomicStagingDir"
-      !insertmacro OPEN_LECTURER_LOG_EVENT "remove-stale-staging start root=$Open LecturerRemoveResidueRoot"
+    StrCpy $OpenLecturerAtomicStagingDir "$INSTDIR.__old"
+    ${If} ${FileExists} "$OpenLecturerAtomicStagingDir\*.*"
+      StrCpy $OpenLecturerRemoveResidueRoot "$OpenLecturerAtomicStagingDir"
+      !insertmacro OPEN_LECTURER_LOG_EVENT "remove-stale-staging start root=$OpenLecturerRemoveResidueRoot"
       !insertmacro OPEN_LECTURER_REMOVE_INSTALL_DIR
-      StrCpy $Open LecturerRemoveResidueRoot "$INSTDIR"
+      StrCpy $OpenLecturerRemoveResidueRoot "$INSTDIR"
     ${EndIf}
 
     open_lecturer_retry_atomic_rename:
       ClearErrors
-      Rename "$INSTDIR" "$Open LecturerAtomicStagingDir"
+      Rename "$INSTDIR" "$OpenLecturerAtomicStagingDir"
     ${if} ${Errors}
       DetailPrint "Atomic update cleanup failed before replacing previous installation: $INSTDIR"
-      StrCpy $Open LecturerAtomicFailedPath "$INSTDIR"
+      StrCpy $OpenLecturerAtomicFailedPath "$INSTDIR"
       !insertmacro OPEN_LECTURER_LOG_ATOMIC_REMOVE_FAILURE
-      !insertmacro OPEN_LECTURER_CAPTURE_FAILED_PATH_LOCKERS "$Open LecturerAtomicFailedPath"
+      !insertmacro OPEN_LECTURER_CAPTURE_FAILED_PATH_LOCKERS "$OpenLecturerAtomicFailedPath"
       ${IfNot} ${Silent}
-        !insertmacro OPEN_LECTURER_PROMPT_FAILED_PATH_LOCKERS "$Open LecturerAtomicFailedPath" "atomic-failed" open_lecturer_retry_atomic_rename open_lecturer_cancel_atomic_rename open_lecturer_continue_atomic_failed
+        !insertmacro OPEN_LECTURER_PROMPT_FAILED_PATH_LOCKERS "$OpenLecturerAtomicFailedPath" "atomic-failed" open_lecturer_retry_atomic_rename open_lecturer_cancel_atomic_rename open_lecturer_continue_atomic_failed
         open_lecturer_cancel_atomic_rename:
       ${EndIf}
       open_lecturer_continue_atomic_failed:
-      !insertmacro OPEN_LECTURER_LOG_REMOVE_FAILURE_JSON "atomic-failed" "1" "$Open LecturerAtomicFailedPath" "$$payload.atomicFailedPath = '$Open LecturerAtomicFailedPath'"
-      !insertmacro OPEN_LECTURER_LOG_EVENT "code=${OPEN_LECTURER_E_INSTALL_DIR_REMOVE_OR_LOCKED} phase=atomic-failed fatal=1 degraded=none firstFailed=$Open LecturerAtomicFailedPath atomicFailedPath=$Open LecturerAtomicFailedPath"
+      !insertmacro OPEN_LECTURER_LOG_REMOVE_FAILURE_JSON "atomic-failed" "1" "$OpenLecturerAtomicFailedPath" "$$payload.atomicFailedPath = '$OpenLecturerAtomicFailedPath'"
+      !insertmacro OPEN_LECTURER_LOG_EVENT "code=${OPEN_LECTURER_E_INSTALL_DIR_REMOVE_OR_LOCKED} phase=atomic-failed fatal=1 degraded=none firstFailed=$OpenLecturerAtomicFailedPath atomicFailedPath=$OpenLecturerAtomicFailedPath"
       !insertmacro OPEN_LECTURER_CLEAR_INSTALL_REGISTRY "remove-failed-before-quit"
-      !insertmacro OPEN_LECTURER_FAIL_REPORTABLE_BILINGUAL ${OPEN_LECTURER_E_INSTALL_DIR_REMOVE_OR_LOCKED} "event=session-end result=fail code=${OPEN_LECTURER_E_INSTALL_DIR_REMOVE_OR_LOCKED} phase=atomic-failed fatal=1 firstFailed=$Open LecturerAtomicFailedPath lockers=$Open LecturerLockerList" "${OPEN_LECTURER_MSG_REPLACE_LOCKED_EN}" "${OPEN_LECTURER_MSG_REPLACE_LOCKED_ZH}" "${OPEN_LECTURER_MSG_CLOSE_SHOWN_FILE_ACTION_EN}" "${OPEN_LECTURER_MSG_CLOSE_SHOWN_FILE_ACTION_ZH}"
+      !insertmacro OPEN_LECTURER_FAIL_REPORTABLE_BILINGUAL ${OPEN_LECTURER_E_INSTALL_DIR_REMOVE_OR_LOCKED} "event=session-end result=fail code=${OPEN_LECTURER_E_INSTALL_DIR_REMOVE_OR_LOCKED} phase=atomic-failed fatal=1 firstFailed=$OpenLecturerAtomicFailedPath lockers=$OpenLecturerLockerList" "${OPEN_LECTURER_MSG_REPLACE_LOCKED_EN}" "${OPEN_LECTURER_MSG_REPLACE_LOCKED_ZH}" "${OPEN_LECTURER_MSG_CLOSE_SHOWN_FILE_ACTION_EN}" "${OPEN_LECTURER_MSG_CLOSE_SHOWN_FILE_ACTION_ZH}"
     ${else}
-      !insertmacro OPEN_LECTURER_LOG_EVENT "remove-atomic result=0 staging=$Open LecturerAtomicStagingDir"
-      StrCpy $Open LecturerAtomicRemoveSucceeded "1"
-      StrCpy $Open LecturerRemoveResidueRoot "$Open LecturerAtomicStagingDir"
+      !insertmacro OPEN_LECTURER_LOG_EVENT "remove-atomic result=0 staging=$OpenLecturerAtomicStagingDir"
+      StrCpy $OpenLecturerAtomicRemoveSucceeded "1"
+      StrCpy $OpenLecturerRemoveResidueRoot "$OpenLecturerAtomicStagingDir"
     ${endif}
   ${endif}
 
   open_lecturer_retry_remove_install_dir:
     !insertmacro OPEN_LECTURER_REMOVE_INSTALL_DIR
-  ${if} $Open LecturerRemoveDirResult != 0
-    !insertmacro OPEN_LECTURER_CAPTURE_FAILED_PATH_LOCKERS "$Open LecturerRemoveFirstFailedPath"
-    ${if} $Open LecturerAtomicRemoveSucceeded == "1"
+  ${if} $OpenLecturerRemoveDirResult != 0
+    !insertmacro OPEN_LECTURER_CAPTURE_FAILED_PATH_LOCKERS "$OpenLecturerRemoveFirstFailedPath"
+    ${if} $OpenLecturerAtomicRemoveSucceeded == "1"
       ${IfNot} ${Silent}
-        !insertmacro OPEN_LECTURER_PROMPT_FAILED_PATH_LOCKERS "$Open LecturerRemoveFirstFailedPath" "residual-delete-failed" open_lecturer_retry_remove_install_dir open_lecturer_cancel_remove_after_rm open_lecturer_continue_after_rm
+        !insertmacro OPEN_LECTURER_PROMPT_FAILED_PATH_LOCKERS "$OpenLecturerRemoveFirstFailedPath" "residual-delete-failed" open_lecturer_retry_remove_install_dir open_lecturer_cancel_remove_after_rm open_lecturer_continue_after_rm
         open_lecturer_cancel_remove_after_rm:
-          !insertmacro OPEN_LECTURER_LOG_REMOVE_FAILURE_JSON "residual-delete-failed" "1" "$Open LecturerRemoveFirstFailedPath" "$$payload.residueRoot = '$Open LecturerRemoveResidueRoot'; $$payload.failedCount = '$Open LecturerRemoveResidueCount'; $$payload.removeDirResult = '$Open LecturerRemoveDirResult'; $$payload.atomicSucceeded = ('$Open LecturerAtomicRemoveSucceeded' -eq '1')"
-          !insertmacro OPEN_LECTURER_LOG_EVENT "code=${OPEN_LECTURER_E_INSTALL_DIR_REMOVE_OR_LOCKED} phase=residual-delete-failed userAction=cancel fatal=1 residueRoot=$Open LecturerRemoveResidueRoot failedCount=$Open LecturerRemoveResidueCount firstFailed=$Open LecturerRemoveFirstFailedPath removeDirResult=$Open LecturerRemoveDirResult removeResidueCount=$Open LecturerRemoveResidueCount atomicFailedPath=$Open LecturerAtomicFailedPath atomicSucceeded=$Open LecturerAtomicRemoveSucceeded"
-          !insertmacro OPEN_LECTURER_FAIL_REPORTABLE_BILINGUAL ${OPEN_LECTURER_E_INSTALL_DIR_REMOVE_OR_LOCKED} "event=session-end result=fail code=${OPEN_LECTURER_E_INSTALL_DIR_REMOVE_OR_LOCKED} phase=residual-delete-failed userAction=cancel fatal=1 firstFailed=$Open LecturerRemoveFirstFailedPath lockers=$Open LecturerLockerList" "${OPEN_LECTURER_MSG_PREVIOUS_FILE_OPEN_EN}" "${OPEN_LECTURER_MSG_PREVIOUS_FILE_OPEN_ZH}" "${OPEN_LECTURER_MSG_CLOSE_SHOWN_FILE_ACTION_EN}" "${OPEN_LECTURER_MSG_CLOSE_SHOWN_FILE_ACTION_ZH}"
+          !insertmacro OPEN_LECTURER_LOG_REMOVE_FAILURE_JSON "residual-delete-failed" "1" "$OpenLecturerRemoveFirstFailedPath" "$$payload.residueRoot = '$OpenLecturerRemoveResidueRoot'; $$payload.failedCount = '$OpenLecturerRemoveResidueCount'; $$payload.removeDirResult = '$OpenLecturerRemoveDirResult'; $$payload.atomicSucceeded = ('$OpenLecturerAtomicRemoveSucceeded' -eq '1')"
+          !insertmacro OPEN_LECTURER_LOG_EVENT "code=${OPEN_LECTURER_E_INSTALL_DIR_REMOVE_OR_LOCKED} phase=residual-delete-failed userAction=cancel fatal=1 residueRoot=$OpenLecturerRemoveResidueRoot failedCount=$OpenLecturerRemoveResidueCount firstFailed=$OpenLecturerRemoveFirstFailedPath removeDirResult=$OpenLecturerRemoveDirResult removeResidueCount=$OpenLecturerRemoveResidueCount atomicFailedPath=$OpenLecturerAtomicFailedPath atomicSucceeded=$OpenLecturerAtomicRemoveSucceeded"
+          !insertmacro OPEN_LECTURER_FAIL_REPORTABLE_BILINGUAL ${OPEN_LECTURER_E_INSTALL_DIR_REMOVE_OR_LOCKED} "event=session-end result=fail code=${OPEN_LECTURER_E_INSTALL_DIR_REMOVE_OR_LOCKED} phase=residual-delete-failed userAction=cancel fatal=1 firstFailed=$OpenLecturerRemoveFirstFailedPath lockers=$OpenLecturerLockerList" "${OPEN_LECTURER_MSG_PREVIOUS_FILE_OPEN_EN}" "${OPEN_LECTURER_MSG_PREVIOUS_FILE_OPEN_ZH}" "${OPEN_LECTURER_MSG_CLOSE_SHOWN_FILE_ACTION_EN}" "${OPEN_LECTURER_MSG_CLOSE_SHOWN_FILE_ACTION_ZH}"
       ${EndIf}
       open_lecturer_continue_after_rm:
       DetailPrint `Open Lecturer previous installation had locked residual files; continuing after atomic cleanup succeeded: $INSTDIR`
-      !insertmacro OPEN_LECTURER_LOG_EVENT "code=${OPEN_LECTURER_E_INSTALL_DIR_REMOVE_OR_LOCKED} phase=residual-delete-failed degraded=continue fatal=0 residueRoot=$Open LecturerRemoveResidueRoot failedCount=$Open LecturerRemoveResidueCount firstFailed=$Open LecturerRemoveFirstFailedPath removeDirResult=$Open LecturerRemoveDirResult removeResidueCount=$Open LecturerRemoveResidueCount atomicFailedPath=$Open LecturerAtomicFailedPath atomicSucceeded=$Open LecturerAtomicRemoveSucceeded"
+      !insertmacro OPEN_LECTURER_LOG_EVENT "code=${OPEN_LECTURER_E_INSTALL_DIR_REMOVE_OR_LOCKED} phase=residual-delete-failed degraded=continue fatal=0 residueRoot=$OpenLecturerRemoveResidueRoot failedCount=$OpenLecturerRemoveResidueCount firstFailed=$OpenLecturerRemoveFirstFailedPath removeDirResult=$OpenLecturerRemoveDirResult removeResidueCount=$OpenLecturerRemoveResidueCount atomicFailedPath=$OpenLecturerAtomicFailedPath atomicSucceeded=$OpenLecturerAtomicRemoveSucceeded"
     ${else}
       DetailPrint `Can't safely remove previous installation without atomic cleanup proof: $INSTDIR`
       ${IfNot} ${Silent}
-        !insertmacro OPEN_LECTURER_PROMPT_FAILED_PATH_LOCKERS "$Open LecturerRemoveFirstFailedPath" "residual-delete-failed-no-atomic-proof" open_lecturer_retry_remove_install_dir open_lecturer_cancel_remove_no_atomic open_lecturer_continue_remove_no_atomic
+        !insertmacro OPEN_LECTURER_PROMPT_FAILED_PATH_LOCKERS "$OpenLecturerRemoveFirstFailedPath" "residual-delete-failed-no-atomic-proof" open_lecturer_retry_remove_install_dir open_lecturer_cancel_remove_no_atomic open_lecturer_continue_remove_no_atomic
         open_lecturer_cancel_remove_no_atomic:
       ${EndIf}
       open_lecturer_continue_remove_no_atomic:
-      !insertmacro OPEN_LECTURER_LOG_REMOVE_FAILURE_JSON "residual-delete-failed-no-atomic-proof" "1" "$Open LecturerRemoveFirstFailedPath" "$$payload.residueRoot = '$Open LecturerRemoveResidueRoot'; $$payload.failedCount = '$Open LecturerRemoveResidueCount'; $$payload.removeDirResult = '$Open LecturerRemoveDirResult'; $$payload.atomicSucceeded = ('$Open LecturerAtomicRemoveSucceeded' -eq '1')"
-      !insertmacro OPEN_LECTURER_LOG_EVENT "code=${OPEN_LECTURER_E_INSTALL_DIR_REMOVE_OR_LOCKED} phase=residual-delete-failed-no-atomic-proof degraded=none fatal=1 residueRoot=$Open LecturerRemoveResidueRoot failedCount=$Open LecturerRemoveResidueCount firstFailed=$Open LecturerRemoveFirstFailedPath removeDirResult=$Open LecturerRemoveDirResult removeResidueCount=$Open LecturerRemoveResidueCount atomicFailedPath=$Open LecturerAtomicFailedPath atomicSucceeded=$Open LecturerAtomicRemoveSucceeded"
+      !insertmacro OPEN_LECTURER_LOG_REMOVE_FAILURE_JSON "residual-delete-failed-no-atomic-proof" "1" "$OpenLecturerRemoveFirstFailedPath" "$$payload.residueRoot = '$OpenLecturerRemoveResidueRoot'; $$payload.failedCount = '$OpenLecturerRemoveResidueCount'; $$payload.removeDirResult = '$OpenLecturerRemoveDirResult'; $$payload.atomicSucceeded = ('$OpenLecturerAtomicRemoveSucceeded' -eq '1')"
+      !insertmacro OPEN_LECTURER_LOG_EVENT "code=${OPEN_LECTURER_E_INSTALL_DIR_REMOVE_OR_LOCKED} phase=residual-delete-failed-no-atomic-proof degraded=none fatal=1 residueRoot=$OpenLecturerRemoveResidueRoot failedCount=$OpenLecturerRemoveResidueCount firstFailed=$OpenLecturerRemoveFirstFailedPath removeDirResult=$OpenLecturerRemoveDirResult removeResidueCount=$OpenLecturerRemoveResidueCount atomicFailedPath=$OpenLecturerAtomicFailedPath atomicSucceeded=$OpenLecturerAtomicRemoveSucceeded"
       !insertmacro OPEN_LECTURER_CLEAR_INSTALL_REGISTRY "remove-failed-before-quit"
-      !insertmacro OPEN_LECTURER_FAIL_REPORTABLE_BILINGUAL ${OPEN_LECTURER_E_INSTALL_DIR_REMOVE_OR_LOCKED} "event=session-end result=fail code=${OPEN_LECTURER_E_INSTALL_DIR_REMOVE_OR_LOCKED} phase=residual-delete-failed-no-atomic-proof fatal=1 firstFailed=$Open LecturerRemoveFirstFailedPath removeDirResult=$Open LecturerRemoveDirResult lockers=$Open LecturerLockerList" "${OPEN_LECTURER_MSG_REMOVE_PREVIOUS_DIR_EN}" "${OPEN_LECTURER_MSG_REMOVE_PREVIOUS_DIR_ZH}" "${OPEN_LECTURER_MSG_CLOSE_INSTALL_DIR_ACTION_EN}" "${OPEN_LECTURER_MSG_CLOSE_INSTALL_DIR_ACTION_ZH}"
+      !insertmacro OPEN_LECTURER_FAIL_REPORTABLE_BILINGUAL ${OPEN_LECTURER_E_INSTALL_DIR_REMOVE_OR_LOCKED} "event=session-end result=fail code=${OPEN_LECTURER_E_INSTALL_DIR_REMOVE_OR_LOCKED} phase=residual-delete-failed-no-atomic-proof fatal=1 firstFailed=$OpenLecturerRemoveFirstFailedPath removeDirResult=$OpenLecturerRemoveDirResult lockers=$OpenLecturerLockerList" "${OPEN_LECTURER_MSG_REMOVE_PREVIOUS_DIR_EN}" "${OPEN_LECTURER_MSG_REMOVE_PREVIOUS_DIR_ZH}" "${OPEN_LECTURER_MSG_CLOSE_INSTALL_DIR_ACTION_EN}" "${OPEN_LECTURER_MSG_CLOSE_INSTALL_DIR_ACTION_ZH}"
     ${endif}
   ${else}
-    !insertmacro OPEN_LECTURER_LOG_EVENT "remove-final errors=0 instDir=$INSTDIR removeDirResult=$Open LecturerRemoveDirResult removeResidueCount=$Open LecturerRemoveResidueCount removeResidueRoot=$Open LecturerRemoveResidueRoot atomicFailedPath=$Open LecturerAtomicFailedPath atomicSucceeded=$Open LecturerAtomicRemoveSucceeded"
+    !insertmacro OPEN_LECTURER_LOG_EVENT "remove-final errors=0 instDir=$INSTDIR removeDirResult=$OpenLecturerRemoveDirResult removeResidueCount=$OpenLecturerRemoveResidueCount removeResidueRoot=$OpenLecturerRemoveResidueRoot atomicFailedPath=$OpenLecturerAtomicFailedPath atomicSucceeded=$OpenLecturerAtomicRemoveSucceeded"
   ${endif}
 !macroend
 

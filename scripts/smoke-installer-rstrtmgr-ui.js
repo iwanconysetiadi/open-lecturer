@@ -111,38 +111,38 @@ SilentInstall normal
 !include "${nsisQuote(messagesPath)}"
 !include "${nsisQuote(processControlPath)}"
 
-Var Open LecturerSessionLogPath
-Var Open LecturerSessionId
-Var Open LecturerIsUpdated
+Var OpenLecturerSessionLogPath
+Var OpenLecturerSessionId
+Var OpenLecturerIsUpdated
 
 Section
   StrCpy $INSTDIR "${nsisQuote(installDir)}"
-  StrCpy $Open LecturerSessionLogPath "${nsisQuote(logPath)}"
-  StrCpy $Open LecturerSessionId "rstrtmgrui"
-  StrCpy $Open LecturerIsUpdated "1"
+  StrCpy $OpenLecturerSessionLogPath "${nsisQuote(logPath)}"
+  StrCpy $OpenLecturerSessionId "rstrtmgrui"
+  StrCpy $OpenLecturerIsUpdated "1"
   InitPluginsDir
   BringToFront
 
   open_lecturer_query_lockers:
-    !insertmacro OPEN_LECTURER_QUERY_LOCKERS "${nsisQuote(lockedFile)}" $Open LecturerLockerResult
-    StrCpy $Open LecturerLockerList ""
+    !insertmacro OPEN_LECTURER_QUERY_LOCKERS "${nsisQuote(lockedFile)}" $OpenLecturerLockerResult
+    StrCpy $OpenLecturerLockerList ""
     ClearErrors
     SetDetailsPrint none
-    FileOpen $Open LecturerLockerListFile "$PLUGINSDIR\\open-lecturer-rm-lockers.txt" r
+    FileOpen $OpenLecturerLockerListFile "$PLUGINSDIR\\open-lecturer-rm-lockers.txt" r
     \${IfNot} \${Errors}
-      FileRead $Open LecturerLockerListFile $Open LecturerLockerList
-      FileClose $Open LecturerLockerListFile
+      FileRead $OpenLecturerLockerListFile $OpenLecturerLockerList
+      FileClose $OpenLecturerLockerListFile
     \${EndIf}
     SetDetailsPrint lastused
-    \${If} $Open LecturerLockerList == ""
-      StrCpy $Open LecturerLockerList "\${OPEN_LECTURER_MSG_UNKNOWN_PROCESS_EN}"
-      StrCpy $Open LecturerLockerListZh "\${OPEN_LECTURER_MSG_UNKNOWN_PROCESS_ZH}"
-      StrCpy $Open LecturerLockerListEn "\${OPEN_LECTURER_MSG_UNKNOWN_PROCESS_EN}"
+    \${If} $OpenLecturerLockerList == ""
+      StrCpy $OpenLecturerLockerList "\${OPEN_LECTURER_MSG_UNKNOWN_PROCESS_EN}"
+      StrCpy $OpenLecturerLockerListZh "\${OPEN_LECTURER_MSG_UNKNOWN_PROCESS_ZH}"
+      StrCpy $OpenLecturerLockerListEn "\${OPEN_LECTURER_MSG_UNKNOWN_PROCESS_EN}"
     \${Else}
-      StrCpy $Open LecturerLockerListZh "$Open LecturerLockerList"
-      StrCpy $Open LecturerLockerListEn "$Open LecturerLockerList"
+      StrCpy $OpenLecturerLockerListZh "$OpenLecturerLockerList"
+      StrCpy $OpenLecturerLockerListEn "$OpenLecturerLockerList"
     \${EndIf}
-    MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "\${OPEN_LECTURER_MSG_FILE_OR_FOLDER_IN_USE_ZH}$\\r$\\n${nsisQuote(lockedFile)}$\\r$\\n$\\r$\\n\${OPEN_LECTURER_MSG_APPLICATION_USING_IT_ZH}$\\r$\\n$Open LecturerLockerListZh$\\r$\\n$\\r$\\n\${OPEN_LECTURER_MSG_CLOSE_LISTED_RETRY_ZH}$\\r$\\n$\\r$\\n\${OPEN_LECTURER_MSG_INSTALLER_LOG_ZH}:$\\r$\\n$Open LecturerSessionLogPath$\\r$\\n$\\r$\\n\${OPEN_LECTURER_MSG_BLOCK_SEPARATOR}$\\r$\\n$\\r$\\n\${OPEN_LECTURER_MSG_FILE_OR_FOLDER_IN_USE_EN}$\\r$\\n${nsisQuote(lockedFile)}$\\r$\\n$\\r$\\n\${OPEN_LECTURER_MSG_APPLICATION_USING_IT_EN}$\\r$\\n$Open LecturerLockerListEn$\\r$\\n$\\r$\\n\${OPEN_LECTURER_MSG_CLOSE_LISTED_RETRY_EN}$\\r$\\n$\\r$\\n\${OPEN_LECTURER_MSG_INSTALLER_LOG_EN}:$\\r$\\n$Open LecturerSessionLogPath" /SD IDCANCEL IDRETRY open_lecturer_query_lockers
+    MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "\${OPEN_LECTURER_MSG_FILE_OR_FOLDER_IN_USE_ZH}$\\r$\\n${nsisQuote(lockedFile)}$\\r$\\n$\\r$\\n\${OPEN_LECTURER_MSG_APPLICATION_USING_IT_ZH}$\\r$\\n$OpenLecturerLockerListZh$\\r$\\n$\\r$\\n\${OPEN_LECTURER_MSG_CLOSE_LISTED_RETRY_ZH}$\\r$\\n$\\r$\\n\${OPEN_LECTURER_MSG_INSTALLER_LOG_ZH}:$\\r$\\n$OpenLecturerSessionLogPath$\\r$\\n$\\r$\\n\${OPEN_LECTURER_MSG_BLOCK_SEPARATOR}$\\r$\\n$\\r$\\n\${OPEN_LECTURER_MSG_FILE_OR_FOLDER_IN_USE_EN}$\\r$\\n${nsisQuote(lockedFile)}$\\r$\\n$\\r$\\n\${OPEN_LECTURER_MSG_APPLICATION_USING_IT_EN}$\\r$\\n$OpenLecturerLockerListEn$\\r$\\n$\\r$\\n\${OPEN_LECTURER_MSG_CLOSE_LISTED_RETRY_EN}$\\r$\\n$\\r$\\n\${OPEN_LECTURER_MSG_INSTALLER_LOG_EN}:$\\r$\\n$OpenLecturerSessionLogPath" /SD IDCANCEL IDRETRY open_lecturer_query_lockers
 SectionEnd
 `;
 
