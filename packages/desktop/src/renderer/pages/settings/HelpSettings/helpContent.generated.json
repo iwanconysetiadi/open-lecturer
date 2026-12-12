@@ -12,11 +12,7 @@
           "title": "What is Open Lecturer?",
           "summary": "One academic workspace for conversations, projects, studios, references, and teams.",
           "keywords": [],
-          "related": [
-            "interface",
-            "first-conversation",
-            "setup"
-          ],
+          "related": ["interface", "first-conversation", "setup"],
           "sections": [
             {
               "title": "",
@@ -49,11 +45,7 @@
           "title": "Interface tour",
           "summary": "How the sidebar, main area, and settings rail fit together.",
           "keywords": [],
-          "related": [
-            "overview",
-            "first-conversation",
-            "setup"
-          ],
+          "related": ["overview", "first-conversation", "setup"],
           "sections": [
             {
               "title": "",
@@ -91,11 +83,7 @@
           "title": "Start your first conversation",
           "summary": "Pick an assistant, choose a project, and send your first message.",
           "keywords": [],
-          "related": [
-            "interface",
-            "setup",
-            "overview"
-          ],
+          "related": ["interface", "setup", "overview"],
           "sections": [
             {
               "title": "",
@@ -136,20 +124,8 @@
           "route": "/settings/model",
           "title": "Set up models, agents, and skills",
           "summary": "The three layers behind every assistant: providers and models, agent runtimes, and skills.",
-          "keywords": [
-            "setup",
-            "install",
-            "configure",
-            "provider",
-            "agent",
-            "skill",
-            "persiapan"
-          ],
-          "related": [
-            "first-conversation",
-            "providers",
-            "interface"
-          ],
+          "keywords": ["setup", "install", "configure", "provider", "agent", "skill", "persiapan"],
+          "related": ["first-conversation", "providers", "interface"],
           "sections": [
             {
               "title": "",
@@ -182,22 +158,8 @@
           "route": "/settings/model",
           "title": "Providers and models",
           "summary": "Connect an LLM provider, add models, choose defaults, and test them.",
-          "keywords": [
-            "provider",
-            "api key",
-            "model",
-            "quota",
-            "endpoint",
-            "base url",
-            "health",
-            "token",
-            "kunci"
-          ],
-          "related": [
-            "setup",
-            "agents",
-            "first-conversation"
-          ],
+          "keywords": ["provider", "api key", "model", "quota", "endpoint", "base url", "health", "token", "kunci"],
+          "related": ["setup", "agents", "first-conversation"],
           "sections": [
             {
               "title": "",
@@ -250,22 +212,8 @@
           "route": "/settings/agent",
           "title": "Agents",
           "summary": "Detect, test, configure, and repair the local runtimes that execute work.",
-          "keywords": [
-            "runtime",
-            "agent",
-            "cli",
-            "offline",
-            "missing",
-            "login",
-            "auth",
-            "repair",
-            "test connection"
-          ],
-          "related": [
-            "providers",
-            "skills",
-            "setup"
-          ],
+          "keywords": ["runtime", "agent", "cli", "offline", "missing", "login", "auth", "repair", "test connection"],
+          "related": ["providers", "skills", "setup"],
           "sections": [
             {
               "title": "",
@@ -322,20 +270,8 @@
           "route": "/settings/skills",
           "title": "Skills",
           "summary": "Import skill packs, inspect them, attach them to assistants, and map activities.",
-          "keywords": [
-            "skill",
-            "import",
-            "zip",
-            "SKILL.md",
-            "custom",
-            "official",
-            "activity map"
-          ],
-          "related": [
-            "agents",
-            "providers",
-            "setup"
-          ],
+          "keywords": ["skill", "import", "zip", "SKILL.md", "custom", "official", "activity map"],
+          "related": ["agents", "providers", "setup"],
           "sections": [
             {
               "title": "",
@@ -393,11 +329,7 @@
           "title": "Home",
           "summary": "Quick starts, Nora, recent conversations, and project shortcuts.",
           "keywords": [],
-          "related": [
-            "new-task",
-            "conversation",
-            "projects"
-          ],
+          "related": ["new-task", "conversation", "projects"],
           "sections": [
             {
               "title": "",
@@ -430,21 +362,8 @@
           "route": "/guid",
           "title": "New conversation",
           "summary": "The welcome composer: pick an assistant and project, adjust model and skills, and send the first message.",
-          "keywords": [
-            "new chat",
-            "send",
-            "model",
-            "permission",
-            "skills",
-            "mcp",
-            "project",
-            "prompt"
-          ],
-          "related": [
-            "home",
-            "conversation",
-            "projects"
-          ],
+          "keywords": ["new chat", "send", "model", "permission", "skills", "mcp", "project", "prompt"],
+          "related": ["home", "conversation", "projects"],
           "sections": [
             {
               "title": "",
@@ -480,21 +399,8 @@
           "category": "workspaces",
           "title": "Conversation workspace",
           "summary": "Chat, work output, review, and activity in one place.",
-          "keywords": [
-            "chat",
-            "conversation",
-            "draft",
-            "btw",
-            "focus",
-            "tabs",
-            "activity",
-            "work"
-          ],
-          "related": [
-            "new-task",
-            "projects",
-            "home"
-          ],
+          "keywords": ["chat", "conversation", "draft", "btw", "focus", "tabs", "activity", "work"],
+          "related": ["new-task", "projects", "home"],
           "sections": [
             {
               "title": "",
@@ -543,19 +449,8 @@
           "route": "/projects",
           "title": "Projects",
           "summary": "Group conversations, files, documents, and studio artifacts.",
-          "keywords": [
-            "project",
-            "workspace",
-            "files",
-            "archive",
-            "proyek",
-            "folder"
-          ],
-          "related": [
-            "conversation",
-            "research",
-            "new-task"
-          ],
+          "keywords": ["project", "workspace", "files", "archive", "proyek", "folder"],
+          "related": ["conversation", "research", "new-task"],
           "sections": [
             {
               "title": "",
@@ -597,11 +492,7 @@
           "title": "Research workspace",
           "summary": "Plan studies, read literature, design methods, and assemble evidence.",
           "keywords": [],
-          "related": [
-            "projects",
-            "teaching",
-            "conversation"
-          ],
+          "related": ["projects", "teaching", "conversation"],
           "sections": [
             {
               "title": "",
@@ -639,11 +530,7 @@
           "title": "Teaching workspace",
           "summary": "Plan courses, write materials, build assessments, and prepare laboratories.",
           "keywords": [],
-          "related": [
-            "research",
-            "writing",
-            "projects"
-          ],
+          "related": ["research", "writing", "projects"],
           "sections": [
             {
               "title": "",
@@ -681,11 +568,7 @@
           "title": "Writing workspace",
           "summary": "Outline, draft, revise, and prepare manuscripts with citations.",
           "keywords": [],
-          "related": [
-            "teaching",
-            "review",
-            "research"
-          ],
+          "related": ["teaching", "review", "research"],
           "sections": [
             {
               "title": "",
@@ -739,11 +622,7 @@
           "title": "Review workspace",
           "summary": "Check evidence, methods, and findings, then plan revisions.",
           "keywords": [],
-          "related": [
-            "writing",
-            "teaching",
-            "research"
-          ],
+          "related": ["writing", "teaching", "research"],
           "sections": [
             {
               "title": "",
@@ -793,10 +672,7 @@
             "kompilasi",
             "galat"
           ],
-          "related": [
-            "presentation",
-            "scientific-data"
-          ],
+          "related": ["presentation", "scientific-data"],
           "sections": [
             {
               "title": "",
@@ -837,21 +713,8 @@
           "route": "/presentation",
           "title": "Presentation Studio",
           "summary": "Edit Beamer source, compile it with a local engine, and review the PDF and diagnostics.",
-          "keywords": [
-            "beamer",
-            "slides",
-            "deck",
-            "presentation",
-            "compile",
-            "pdf",
-            "pptx",
-            "slide",
-            "presentasi"
-          ],
-          "related": [
-            "latex",
-            "scientific-data"
-          ],
+          "keywords": ["beamer", "slides", "deck", "presentation", "compile", "pdf", "pptx", "slide", "presentasi"],
+          "related": ["latex", "scientific-data"],
           "sections": [
             {
               "title": "",
@@ -913,10 +776,7 @@
             "kaggle",
             "dataset"
           ],
-          "related": [
-            "presentation",
-            "latex"
-          ],
+          "related": ["presentation", "latex"],
           "sections": [
             {
               "title": "",
@@ -982,11 +842,7 @@
             "evidence",
             "bukti"
           ],
-          "related": [
-            "scientific-data",
-            "teams",
-            "presentation"
-          ],
+          "related": ["scientific-data", "teams", "presentation"],
           "sections": [
             {
               "title": "",
@@ -1036,10 +892,7 @@
           "title": "Teams",
           "summary": "Let several assistants collaborate under one leader.",
           "keywords": [],
-          "related": [
-            "assistants",
-            "scheduled"
-          ],
+          "related": ["assistants", "scheduled"],
           "sections": [
             {
               "title": "",
@@ -1093,10 +946,7 @@
           "title": "Assistants",
           "summary": "Create, enable, and configure the AI workers you talk to.",
           "keywords": [],
-          "related": [
-            "teams",
-            "scheduled"
-          ],
+          "related": ["teams", "scheduled"],
           "sections": [
             {
               "title": "",
@@ -1141,19 +991,8 @@
           "route": "/scheduled",
           "title": "Scheduled tasks",
           "summary": "Run prompts on a schedule, with queue protection and run history.",
-          "keywords": [
-            "scheduled",
-            "cron",
-            "timer",
-            "automation",
-            "task",
-            "jadwal",
-            "tugas"
-          ],
-          "related": [
-            "assistants",
-            "teams"
-          ],
+          "keywords": ["scheduled", "cron", "timer", "automation", "task", "jadwal", "tugas"],
+          "related": ["assistants", "teams"],
           "sections": [
             {
               "title": "",
@@ -1203,11 +1042,7 @@
           "title": "Settings overview",
           "summary": "The settings rail and what each section controls.",
           "keywords": [],
-          "related": [
-            "templates",
-            "skills-tools",
-            "appearance-system"
-          ],
+          "related": ["templates", "skills-tools", "appearance-system"],
           "sections": [
             {
               "title": "",
@@ -1245,11 +1080,7 @@
           "title": "Templates",
           "summary": "Register document templates and choose a default for each output type.",
           "keywords": [],
-          "related": [
-            "settings-overview",
-            "skills-tools",
-            "appearance-system"
-          ],
+          "related": ["settings-overview", "skills-tools", "appearance-system"],
           "sections": [
             {
               "title": "",
@@ -1298,20 +1129,8 @@
           "route": "/settings/tools",
           "title": "Tools and MCP servers",
           "summary": "Connect external services through MCP and enable built-in tools such as image generation.",
-          "keywords": [
-            "mcp",
-            "server",
-            "json",
-            "oauth",
-            "tools",
-            "image generation",
-            "tool"
-          ],
-          "related": [
-            "templates",
-            "appearance-system",
-            "settings-overview"
-          ],
+          "keywords": ["mcp", "server", "json", "oauth", "tools", "image generation", "tool"],
+          "related": ["templates", "appearance-system", "settings-overview"],
           "sections": [
             {
               "title": "",
@@ -1353,11 +1172,7 @@
           "title": "Appearance, remote access, and system",
           "summary": "Theme, remote connection, desktop pet, system preferences, and archived items.",
           "keywords": [],
-          "related": [
-            "skills-tools",
-            "templates",
-            "settings-overview"
-          ],
+          "related": ["skills-tools", "templates", "settings-overview"],
           "sections": [
             {
               "title": "",
@@ -1397,19 +1212,8 @@
           "category": "support",
           "title": "Troubleshooting",
           "summary": "Common problems and where to look first.",
-          "keywords": [
-            "error",
-            "fix",
-            "failed",
-            "gagal",
-            "masalah",
-            "not working"
-          ],
-          "related": [
-            "shortcuts",
-            "glossary",
-            "limitations"
-          ],
+          "keywords": ["error", "fix", "failed", "gagal", "masalah", "not working"],
+          "related": ["shortcuts", "glossary", "limitations"],
           "sections": [
             {
               "title": "",
@@ -1450,11 +1254,7 @@
           "title": "Keyboard shortcuts",
           "summary": "Commands, file references, navigation, search, and Help search.",
           "keywords": [],
-          "related": [
-            "troubleshooting",
-            "glossary",
-            "limitations"
-          ],
+          "related": ["troubleshooting", "glossary", "limitations"],
           "sections": [
             {
               "title": "",
@@ -1495,11 +1295,7 @@
           "title": "Glossary",
           "summary": "The terms used across the app.",
           "keywords": [],
-          "related": [
-            "shortcuts",
-            "limitations",
-            "troubleshooting"
-          ],
+          "related": ["shortcuts", "limitations", "troubleshooting"],
           "sections": [
             {
               "title": "",
@@ -1532,11 +1328,7 @@
           "title": "Current limitations",
           "summary": "Known gaps that affect daily work.",
           "keywords": [],
-          "related": [
-            "glossary",
-            "shortcuts",
-            "troubleshooting"
-          ],
+          "related": ["glossary", "shortcuts", "troubleshooting"],
           "sections": [
             {
               "title": "",
@@ -1586,11 +1378,7 @@
           "title": "From Zotero to an evidence matrix",
           "summary": "Select papers, ask research questions, and turn indexed attachment text into a reviewable evidence matrix.",
           "keywords": [],
-          "related": [
-            "tutorial-data-figure",
-            "tutorial-lecture-deck",
-            "tutorial-review-revision"
-          ],
+          "related": ["tutorial-data-figure", "tutorial-lecture-deck", "tutorial-review-revision"],
           "sections": [
             {
               "title": "What you need",
@@ -1624,11 +1412,7 @@
           "title": "From CSV to figure and report",
           "summary": "Import a dataset, check its columns, build a figure, and turn the analysis into a notebook or report.",
           "keywords": [],
-          "related": [
-            "tutorial-zotero-evidence",
-            "tutorial-lecture-deck",
-            "tutorial-review-revision"
-          ],
+          "related": ["tutorial-zotero-evidence", "tutorial-lecture-deck", "tutorial-review-revision"],
           "sections": [
             {
               "title": "What you need",
@@ -1662,11 +1446,7 @@
           "title": "From outline to lecture deck",
           "summary": "Turn a course outline into a Beamer deck, compile it, and export the PDF.",
           "keywords": [],
-          "related": [
-            "tutorial-data-figure",
-            "tutorial-review-revision",
-            "tutorial-zotero-evidence"
-          ],
+          "related": ["tutorial-data-figure", "tutorial-review-revision", "tutorial-zotero-evidence"],
           "sections": [
             {
               "title": "What you need",
@@ -1700,11 +1480,7 @@
           "title": "From manuscript to review findings and revision",
           "summary": "Run a structured review, capture findings, discuss them with an assistant, and revise the manuscript.",
           "keywords": [],
-          "related": [
-            "tutorial-lecture-deck",
-            "tutorial-course-design",
-            "tutorial-data-figure"
-          ],
+          "related": ["tutorial-lecture-deck", "tutorial-course-design", "tutorial-data-figure"],
           "sections": [
             {
               "title": "What you need",
@@ -1738,11 +1514,7 @@
           "title": "From course outcomes to materials and assessment",
           "summary": "Use the Teaching room to align outcomes, materials, activities, and assessment before generating content.",
           "keywords": [],
-          "related": [
-            "tutorial-review-revision",
-            "tutorial-team-research",
-            "tutorial-lecture-deck"
-          ],
+          "related": ["tutorial-review-revision", "tutorial-team-research", "tutorial-lecture-deck"],
           "sections": [
             {
               "title": "What you need",
@@ -1776,11 +1548,7 @@
           "title": "Running a research team from brief to outputs",
           "summary": "Set a shared objective, choose specialists, monitor the team session, and review the outputs.",
           "keywords": [],
-          "related": [
-            "tutorial-course-design",
-            "tutorial-weekly-digest",
-            "tutorial-review-revision"
-          ],
+          "related": ["tutorial-course-design", "tutorial-weekly-digest", "tutorial-review-revision"],
           "sections": [
             {
               "title": "What you need",
@@ -1814,11 +1582,7 @@
           "title": "Set up a weekly literature digest",
           "summary": "Create a scheduled task that summarizes new papers, keeps a history, and can become a reusable skill.",
           "keywords": [],
-          "related": [
-            "tutorial-team-research",
-            "tutorial-template-project",
-            "tutorial-course-design"
-          ],
+          "related": ["tutorial-team-research", "tutorial-template-project", "tutorial-course-design"],
           "sections": [
             {
               "title": "What you need",
@@ -1852,11 +1616,7 @@
           "title": "From template to compiled LaTeX project",
           "summary": "Register a template, start a project from its files, set the compile root, and produce a clean PDF.",
           "keywords": [],
-          "related": [
-            "tutorial-weekly-digest",
-            "tutorial-team-research",
-            "tutorial-course-design"
-          ],
+          "related": ["tutorial-weekly-digest", "tutorial-team-research", "tutorial-course-design"],
           "sections": [
             {
               "title": "What you need",
@@ -1889,11 +1649,7 @@
           "title": "Frequently asked questions",
           "summary": "Short answers to the questions that come up most often across setup, studios, references, teams, and scheduling.",
           "keywords": [],
-          "related": [
-            "help-usage",
-            "limitations",
-            "glossary"
-          ],
+          "related": ["help-usage", "limitations", "glossary"],
           "sections": [
             {
               "title": "Getting started",
@@ -1934,11 +1690,7 @@
           "title": "Using Help",
           "summary": "Search the guide, jump to the page a topic documents, copy a link, or ask the assistant for a walkthrough.",
           "keywords": [],
-          "related": [
-            "faq",
-            "limitations",
-            "glossary"
-          ],
+          "related": ["faq", "limitations", "glossary"],
           "sections": [
             {
               "title": "",
@@ -1984,11 +1736,7 @@
           "title": "Apa itu Open Lecturer?",
           "summary": "Satu ruang kerja akademik untuk percakapan, proyek, studio, referensi, dan tim.",
           "keywords": [],
-          "related": [
-            "interface",
-            "first-conversation",
-            "setup"
-          ],
+          "related": ["interface", "first-conversation", "setup"],
           "sections": [
             {
               "title": "",
@@ -2021,11 +1769,7 @@
           "title": "Tur antarmuka",
           "summary": "Cara sidebar, area utama, dan rail pengaturan saling terhubung.",
           "keywords": [],
-          "related": [
-            "overview",
-            "first-conversation",
-            "setup"
-          ],
+          "related": ["overview", "first-conversation", "setup"],
           "sections": [
             {
               "title": "",
@@ -2063,11 +1807,7 @@
           "title": "Mulai percakapan pertama",
           "summary": "Pilih asisten, pilih proyek, lalu kirim pesan pertama.",
           "keywords": [],
-          "related": [
-            "interface",
-            "setup",
-            "overview"
-          ],
+          "related": ["interface", "setup", "overview"],
           "sections": [
             {
               "title": "",
@@ -2108,20 +1848,8 @@
           "route": "/settings/model",
           "title": "Menyiapkan model, agent, dan skill",
           "summary": "Tiga lapisan di balik setiap asisten: provider dan model, runtime agent, serta skill.",
-          "keywords": [
-            "setup",
-            "install",
-            "configure",
-            "provider",
-            "agent",
-            "skill",
-            "persiapan"
-          ],
-          "related": [
-            "first-conversation",
-            "providers",
-            "interface"
-          ],
+          "keywords": ["setup", "install", "configure", "provider", "agent", "skill", "persiapan"],
+          "related": ["first-conversation", "providers", "interface"],
           "sections": [
             {
               "title": "",
@@ -2154,22 +1882,8 @@
           "route": "/settings/model",
           "title": "Provider dan model",
           "summary": "Hubungkan provider LLM, tambahkan model, pilih default, dan uji koneksinya.",
-          "keywords": [
-            "provider",
-            "api key",
-            "model",
-            "quota",
-            "endpoint",
-            "base url",
-            "health",
-            "token",
-            "kunci"
-          ],
-          "related": [
-            "setup",
-            "agents",
-            "first-conversation"
-          ],
+          "keywords": ["provider", "api key", "model", "quota", "endpoint", "base url", "health", "token", "kunci"],
+          "related": ["setup", "agents", "first-conversation"],
           "sections": [
             {
               "title": "",
@@ -2222,22 +1936,8 @@
           "route": "/settings/agent",
           "title": "Agent",
           "summary": "Deteksi, uji, konfigurasi, dan perbaiki runtime lokal yang menjalankan pekerjaan.",
-          "keywords": [
-            "runtime",
-            "agent",
-            "cli",
-            "offline",
-            "missing",
-            "login",
-            "auth",
-            "repair",
-            "test connection"
-          ],
-          "related": [
-            "providers",
-            "skills",
-            "setup"
-          ],
+          "keywords": ["runtime", "agent", "cli", "offline", "missing", "login", "auth", "repair", "test connection"],
+          "related": ["providers", "skills", "setup"],
           "sections": [
             {
               "title": "",
@@ -2294,20 +1994,8 @@
           "route": "/settings/skills",
           "title": "Skill",
           "summary": "Impor paket skill, periksa, pasang ke asisten, dan petakan aktivitas.",
-          "keywords": [
-            "skill",
-            "import",
-            "zip",
-            "SKILL.md",
-            "custom",
-            "official",
-            "activity map"
-          ],
-          "related": [
-            "agents",
-            "providers",
-            "setup"
-          ],
+          "keywords": ["skill", "import", "zip", "SKILL.md", "custom", "official", "activity map"],
+          "related": ["agents", "providers", "setup"],
           "sections": [
             {
               "title": "",
@@ -2365,11 +2053,7 @@
           "title": "Beranda",
           "summary": "Quick start, Nora, percakapan terbaru, dan pintasan proyek.",
           "keywords": [],
-          "related": [
-            "new-task",
-            "conversation",
-            "projects"
-          ],
+          "related": ["new-task", "conversation", "projects"],
           "sections": [
             {
               "title": "",
@@ -2402,21 +2086,8 @@
           "route": "/guid",
           "title": "Percakapan baru",
           "summary": "Composer sambutan: pilih asisten dan proyek, atur model dan skill, lalu kirim pesan pertama.",
-          "keywords": [
-            "new chat",
-            "send",
-            "model",
-            "permission",
-            "skills",
-            "mcp",
-            "project",
-            "prompt"
-          ],
-          "related": [
-            "home",
-            "conversation",
-            "projects"
-          ],
+          "keywords": ["new chat", "send", "model", "permission", "skills", "mcp", "project", "prompt"],
+          "related": ["home", "conversation", "projects"],
           "sections": [
             {
               "title": "",
@@ -2452,21 +2123,8 @@
           "category": "workspaces",
           "title": "Ruang kerja percakapan",
           "summary": "Chat, hasil kerja, review, dan aktivitas dalam satu tempat.",
-          "keywords": [
-            "chat",
-            "conversation",
-            "draft",
-            "btw",
-            "focus",
-            "tabs",
-            "activity",
-            "work"
-          ],
-          "related": [
-            "new-task",
-            "projects",
-            "home"
-          ],
+          "keywords": ["chat", "conversation", "draft", "btw", "focus", "tabs", "activity", "work"],
+          "related": ["new-task", "projects", "home"],
           "sections": [
             {
               "title": "",
@@ -2515,19 +2173,8 @@
           "route": "/projects",
           "title": "Proyek",
           "summary": "Kelompokkan percakapan, berkas, dokumen, dan artefak studio.",
-          "keywords": [
-            "project",
-            "workspace",
-            "files",
-            "archive",
-            "proyek",
-            "folder"
-          ],
-          "related": [
-            "conversation",
-            "research",
-            "new-task"
-          ],
+          "keywords": ["project", "workspace", "files", "archive", "proyek", "folder"],
+          "related": ["conversation", "research", "new-task"],
           "sections": [
             {
               "title": "",
@@ -2569,11 +2216,7 @@
           "title": "Ruang kerja Research",
           "summary": "Rencanakan studi, baca literatur, rancang metode, dan susun bukti.",
           "keywords": [],
-          "related": [
-            "projects",
-            "teaching",
-            "conversation"
-          ],
+          "related": ["projects", "teaching", "conversation"],
           "sections": [
             {
               "title": "",
@@ -2611,11 +2254,7 @@
           "title": "Ruang kerja Teaching",
           "summary": "Rancang mata kuliah, tulis materi, susun asesmen, dan siapkan laboratorium.",
           "keywords": [],
-          "related": [
-            "research",
-            "writing",
-            "projects"
-          ],
+          "related": ["research", "writing", "projects"],
           "sections": [
             {
               "title": "",
@@ -2653,11 +2292,7 @@
           "title": "Ruang kerja Writing",
           "summary": "Buat kerangka, menulis, merevisi, dan menyiapkan manuskrip dengan sitasi.",
           "keywords": [],
-          "related": [
-            "teaching",
-            "review",
-            "research"
-          ],
+          "related": ["teaching", "review", "research"],
           "sections": [
             {
               "title": "",
@@ -2711,11 +2346,7 @@
           "title": "Ruang kerja Review",
           "summary": "Periksa bukti, metode, dan temuan, lalu rencanakan revisi.",
           "keywords": [],
-          "related": [
-            "writing",
-            "teaching",
-            "research"
-          ],
+          "related": ["writing", "teaching", "research"],
           "sections": [
             {
               "title": "",
@@ -2765,10 +2396,7 @@
             "kompilasi",
             "galat"
           ],
-          "related": [
-            "presentation",
-            "scientific-data"
-          ],
+          "related": ["presentation", "scientific-data"],
           "sections": [
             {
               "title": "",
@@ -2809,21 +2437,8 @@
           "route": "/presentation",
           "title": "Presentation Studio",
           "summary": "Edit sumber Beamer, kompilasi dengan engine lokal, lalu tinjau PDF dan diagnostiknya.",
-          "keywords": [
-            "beamer",
-            "slides",
-            "deck",
-            "presentation",
-            "compile",
-            "pdf",
-            "pptx",
-            "slide",
-            "presentasi"
-          ],
-          "related": [
-            "latex",
-            "scientific-data"
-          ],
+          "keywords": ["beamer", "slides", "deck", "presentation", "compile", "pdf", "pptx", "slide", "presentasi"],
+          "related": ["latex", "scientific-data"],
           "sections": [
             {
               "title": "",
@@ -2885,10 +2500,7 @@
             "kaggle",
             "dataset"
           ],
-          "related": [
-            "presentation",
-            "latex"
-          ],
+          "related": ["presentation", "latex"],
           "sections": [
             {
               "title": "",
@@ -2954,11 +2566,7 @@
             "evidence",
             "bukti"
           ],
-          "related": [
-            "scientific-data",
-            "teams",
-            "presentation"
-          ],
+          "related": ["scientific-data", "teams", "presentation"],
           "sections": [
             {
               "title": "",
@@ -3008,10 +2616,7 @@
           "title": "Tim",
           "summary": "Biarkan beberapa asisten berkolaborasi di bawah satu leader.",
           "keywords": [],
-          "related": [
-            "assistants",
-            "scheduled"
-          ],
+          "related": ["assistants", "scheduled"],
           "sections": [
             {
               "title": "",
@@ -3065,10 +2670,7 @@
           "title": "Asisten",
           "summary": "Buat, aktifkan, dan konfigurasi pekerja AI yang Anda ajak bicara.",
           "keywords": [],
-          "related": [
-            "teams",
-            "scheduled"
-          ],
+          "related": ["teams", "scheduled"],
           "sections": [
             {
               "title": "",
@@ -3113,19 +2715,8 @@
           "route": "/scheduled",
           "title": "Tugas terjadwal",
           "summary": "Jalankan prompt sesuai jadwal, dengan queue protection dan riwayat run.",
-          "keywords": [
-            "scheduled",
-            "cron",
-            "timer",
-            "automation",
-            "task",
-            "jadwal",
-            "tugas"
-          ],
-          "related": [
-            "assistants",
-            "teams"
-          ],
+          "keywords": ["scheduled", "cron", "timer", "automation", "task", "jadwal", "tugas"],
+          "related": ["assistants", "teams"],
           "sections": [
             {
               "title": "",
@@ -3175,11 +2766,7 @@
           "title": "Ringkasan Pengaturan",
           "summary": "Rail pengaturan dan fungsi tiap bagian.",
           "keywords": [],
-          "related": [
-            "templates",
-            "skills-tools",
-            "appearance-system"
-          ],
+          "related": ["templates", "skills-tools", "appearance-system"],
           "sections": [
             {
               "title": "",
@@ -3217,11 +2804,7 @@
           "title": "Template",
           "summary": "Daftarkan template dokumen dan pilih default untuk tiap jenis output.",
           "keywords": [],
-          "related": [
-            "settings-overview",
-            "skills-tools",
-            "appearance-system"
-          ],
+          "related": ["settings-overview", "skills-tools", "appearance-system"],
           "sections": [
             {
               "title": "",
@@ -3270,20 +2853,8 @@
           "route": "/settings/tools",
           "title": "Tool dan server MCP",
           "summary": "Hubungkan layanan eksternal melalui MCP dan aktifkan tool bawaan seperti image generation.",
-          "keywords": [
-            "mcp",
-            "server",
-            "json",
-            "oauth",
-            "tools",
-            "image generation",
-            "tool"
-          ],
-          "related": [
-            "templates",
-            "appearance-system",
-            "settings-overview"
-          ],
+          "keywords": ["mcp", "server", "json", "oauth", "tools", "image generation", "tool"],
+          "related": ["templates", "appearance-system", "settings-overview"],
           "sections": [
             {
               "title": "",
@@ -3325,11 +2896,7 @@
           "title": "Tampilan, akses jarak jauh, dan sistem",
           "summary": "Tema, koneksi jarak jauh, desktop pet, preferensi sistem, dan item terarsip.",
           "keywords": [],
-          "related": [
-            "skills-tools",
-            "templates",
-            "settings-overview"
-          ],
+          "related": ["skills-tools", "templates", "settings-overview"],
           "sections": [
             {
               "title": "",
@@ -3369,19 +2936,8 @@
           "category": "support",
           "title": "Pemecahan masalah",
           "summary": "Masalah umum dan tempat pertama yang perlu diperiksa.",
-          "keywords": [
-            "error",
-            "fix",
-            "failed",
-            "gagal",
-            "masalah",
-            "not working"
-          ],
-          "related": [
-            "shortcuts",
-            "glossary",
-            "limitations"
-          ],
+          "keywords": ["error", "fix", "failed", "gagal", "masalah", "not working"],
+          "related": ["shortcuts", "glossary", "limitations"],
           "sections": [
             {
               "title": "",
@@ -3422,11 +2978,7 @@
           "title": "Pintasan keyboard",
           "summary": "Perintah, referensi berkas, navigasi, pencarian, dan pencarian Help.",
           "keywords": [],
-          "related": [
-            "troubleshooting",
-            "glossary",
-            "limitations"
-          ],
+          "related": ["troubleshooting", "glossary", "limitations"],
           "sections": [
             {
               "title": "",
@@ -3467,11 +3019,7 @@
           "title": "Glosarium",
           "summary": "Istilah yang dipakai di seluruh aplikasi.",
           "keywords": [],
-          "related": [
-            "shortcuts",
-            "limitations",
-            "troubleshooting"
-          ],
+          "related": ["shortcuts", "limitations", "troubleshooting"],
           "sections": [
             {
               "title": "",
@@ -3504,11 +3052,7 @@
           "title": "Keterbatasan saat ini",
           "summary": "Keterbatasan yang diketahui dan memengaruhi pekerjaan harian.",
           "keywords": [],
-          "related": [
-            "glossary",
-            "shortcuts",
-            "troubleshooting"
-          ],
+          "related": ["glossary", "shortcuts", "troubleshooting"],
           "sections": [
             {
               "title": "",
@@ -3558,11 +3102,7 @@
           "title": "Dari Zotero ke matriks bukti",
           "summary": "Pilih paper, ajukan pertanyaan riset, dan ubah teks lampiran terindeks menjadi matriks bukti yang bisa ditinjau.",
           "keywords": [],
-          "related": [
-            "tutorial-data-figure",
-            "tutorial-lecture-deck",
-            "tutorial-review-revision"
-          ],
+          "related": ["tutorial-data-figure", "tutorial-lecture-deck", "tutorial-review-revision"],
           "sections": [
             {
               "title": "Yang Anda butuhkan",
@@ -3596,11 +3136,7 @@
           "title": "Dari CSV ke figure dan laporan",
           "summary": "Impor dataset, periksa kolomnya, buat figure, dan ubah analisis menjadi notebook atau laporan.",
           "keywords": [],
-          "related": [
-            "tutorial-zotero-evidence",
-            "tutorial-lecture-deck",
-            "tutorial-review-revision"
-          ],
+          "related": ["tutorial-zotero-evidence", "tutorial-lecture-deck", "tutorial-review-revision"],
           "sections": [
             {
               "title": "Yang Anda butuhkan",
@@ -3634,11 +3170,7 @@
           "title": "Dari kerangka ke deck kuliah",
           "summary": "Ubah kerangka menjadi deck Beamer, kompilasi, dan ekspor PDF.",
           "keywords": [],
-          "related": [
-            "tutorial-data-figure",
-            "tutorial-review-revision",
-            "tutorial-zotero-evidence"
-          ],
+          "related": ["tutorial-data-figure", "tutorial-review-revision", "tutorial-zotero-evidence"],
           "sections": [
             {
               "title": "Yang Anda butuhkan",
@@ -3672,11 +3204,7 @@
           "title": "Dari manuskrip ke temuan review dan revisi",
           "summary": "Jalankan review terstruktur, catat temuan, diskusikan dengan asisten, dan revisi manuskrip.",
           "keywords": [],
-          "related": [
-            "tutorial-lecture-deck",
-            "tutorial-course-design",
-            "tutorial-data-figure"
-          ],
+          "related": ["tutorial-lecture-deck", "tutorial-course-design", "tutorial-data-figure"],
           "sections": [
             {
               "title": "Yang Anda butuhkan",
@@ -3710,11 +3238,7 @@
           "title": "Dari capaian pembelajaran ke materi dan asesmen",
           "summary": "Gunakan Teaching room untuk menyelaraskan capaian, materi, aktivitas, dan asesmen sebelum membuat konten.",
           "keywords": [],
-          "related": [
-            "tutorial-review-revision",
-            "tutorial-team-research",
-            "tutorial-lecture-deck"
-          ],
+          "related": ["tutorial-review-revision", "tutorial-team-research", "tutorial-lecture-deck"],
           "sections": [
             {
               "title": "Yang Anda butuhkan",
@@ -3748,11 +3272,7 @@
           "title": "Menjalankan tim riset dari brief ke output",
           "summary": "Tetapkan tujuan bersama, pilih spesialis, pantau sesi tim, dan tinjau output.",
           "keywords": [],
-          "related": [
-            "tutorial-course-design",
-            "tutorial-weekly-digest",
-            "tutorial-review-revision"
-          ],
+          "related": ["tutorial-course-design", "tutorial-weekly-digest", "tutorial-review-revision"],
           "sections": [
             {
               "title": "Yang Anda butuhkan",
@@ -3786,11 +3306,7 @@
           "title": "Menyiapkan digest literatur mingguan",
           "summary": "Buat tugas terjadwal yang merangkum paper baru, menyimpan riwayat, dan bisa menjadi skill yang dipakai ulang.",
           "keywords": [],
-          "related": [
-            "tutorial-team-research",
-            "tutorial-template-project",
-            "tutorial-course-design"
-          ],
+          "related": ["tutorial-team-research", "tutorial-template-project", "tutorial-course-design"],
           "sections": [
             {
               "title": "Yang Anda butuhkan",
@@ -3824,11 +3340,7 @@
           "title": "Dari template ke proyek LaTeX terkompilasi",
           "summary": "Daftarkan template, mulai proyek dari berkasnya, atur compile root, dan hasilkan PDF bersih.",
           "keywords": [],
-          "related": [
-            "tutorial-weekly-digest",
-            "tutorial-team-research",
-            "tutorial-course-design"
-          ],
+          "related": ["tutorial-weekly-digest", "tutorial-team-research", "tutorial-course-design"],
           "sections": [
             {
               "title": "Yang Anda butuhkan",
@@ -3861,11 +3373,7 @@
           "title": "Pertanyaan yang sering diajukan",
           "summary": "Jawaban singkat untuk pertanyaan yang paling sering muncul tentang setup, studio, referensi, tim, dan penjadwalan.",
           "keywords": [],
-          "related": [
-            "help-usage",
-            "limitations",
-            "glossary"
-          ],
+          "related": ["help-usage", "limitations", "glossary"],
           "sections": [
             {
               "title": "Memulai",
@@ -3906,11 +3414,7 @@
           "title": "Menggunakan Help",
           "summary": "Cari panduan, lompat ke halaman yang didokumentasikan, salin tautan, atau minta penjelasan langkah demi langkah dari asisten.",
           "keywords": [],
-          "related": [
-            "faq",
-            "limitations",
-            "glossary"
-          ],
+          "related": ["faq", "limitations", "glossary"],
           "sections": [
             {
               "title": "",

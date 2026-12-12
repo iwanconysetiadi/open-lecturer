@@ -400,9 +400,9 @@ export const useGuidComposer = (options: GuidComposerOptions = {}): GuidComposer
               (server) => server.name === 'open-lecturer-zotero' && server.enabled && server.builtin === true
             )
           : undefined;
-      setGuidSelectedMcpServerIds(
-        [...new Set([...resolvedDefaults.mcpIds, ...(zoteroServer ? [zoteroServer.id] : [])])]
-      );
+      setGuidSelectedMcpServerIds([
+        ...new Set([...resolvedDefaults.mcpIds, ...(zoteroServer ? [zoteroServer.id] : [])]),
+      ]);
     };
 
     void applyAssistantDefaults().catch((error) => {

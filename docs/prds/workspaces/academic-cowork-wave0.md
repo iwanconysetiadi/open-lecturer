@@ -6,10 +6,10 @@ Parent plan: [academic-cowork-ui-plan.md](./academic-cowork-ui-plan.md).
 
 ## Baseline
 
-| Repo                    | Branch               | Commit    | Notes                                                                                               |
-| ----------------------- | -------------------- | --------- | --------------------------------------------------------------------------------------------------- |
-| `Open-Lecturer` (root)  | `main`               | `f3a1dcf` | Baseline commit. `core/` is ignored here.                                                           |
-| `core/` (own backend) | `open-lecturer-core` | `ce3ee8e` | Working tree committed here. This is the backend in use. |
+| Repo                   | Branch               | Commit    | Notes                                                    |
+| ---------------------- | -------------------- | --------- | -------------------------------------------------------- |
+| `Open-Lecturer` (root) | `main`               | `f3a1dcf` | Baseline commit. `core/` is ignored here.                |
+| `core/` (own backend)  | `open-lecturer-core` | `ce3ee8e` | Working tree committed here. This is the backend in use. |
 
 `core/` is a separate git repository. The root repo does not track it as a
 submodule, so root worktrees do not contain `core/`. Frontend work (Waves 0–2)

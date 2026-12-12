@@ -56,12 +56,12 @@ PDF preview is read-only. Page navigation and highlighting are not available yet
 
 ## Zotero panels
 
-| Panel    | Use it for                  | Output                            |
-| -------- | --------------------------- | --------------------------------- |
-| Library  | Browse, search, copy BibTeX | Citation keys and metadata        |
+| Panel    | Use it for                  | Output                                    |
+| -------- | --------------------------- | ----------------------------------------- |
+| Library  | Browse, search, copy BibTeX | Citation keys and metadata                |
 | Ask      | Ask about selected papers   | Local retrieval, then a Cita or Rita chat |
-| Compare  | Ask questions across papers | Evidence matrix with quotes       |
-| Discover | Find new records            | Candidate papers to add to Zotero |
+| Compare  | Ask questions across papers | Evidence matrix with quotes               |
+| Discover | Find new records            | Candidate papers to add to Zotero         |
 
 ## Example: a literature review
 

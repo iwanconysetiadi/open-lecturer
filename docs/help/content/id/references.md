@@ -56,12 +56,12 @@ Pratinjau PDF bersifat read-only. Navigasi halaman dan highlighting belum tersed
 
 ## Panel Zotero
 
-| Panel    | Untuk                                | Output                                 |
-| -------- | ------------------------------------ | -------------------------------------- |
-| Library  | Menjelajah, mencari, menyalin BibTeX | Citation key dan metadata              |
+| Panel    | Untuk                                | Output                                           |
+| -------- | ------------------------------------ | ------------------------------------------------ |
+| Library  | Menjelajah, mencari, menyalin BibTeX | Citation key dan metadata                        |
 | Ask      | Bertanya tentang paper terpilih      | Pencarian lokal, lalu chat dengan Cita atau Rita |
-| Compare  | Mengajukan pertanyaan lintas paper   | Matriks bukti dengan kutipan           |
-| Discover | Menemukan catatan baru               | Kandidat paper untuk ditambahkan       |
+| Compare  | Mengajukan pertanyaan lintas paper   | Matriks bukti dengan kutipan                     |
+| Discover | Menemukan catatan baru               | Kandidat paper untuk ditambahkan                 |
 
 ## Contoh: tinjauan literatur
 

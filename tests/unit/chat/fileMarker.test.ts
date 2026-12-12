@@ -9,7 +9,6 @@ import { parseFileMarker, resolveMessageFilePath } from '@/renderer/pages/conver
 const FILES = '[[OPEN_LECTURER_FILES]]';
 
 describe('parseFileMarker', () => {
-  });
   it('is a no-op when the message cannot carry attachments', () => {
     const content = `hi\n\n${FILES}\n/abs/a.rs`;
     expect(parseFileMarker(content, false)).toEqual({ text: content, files: [] });

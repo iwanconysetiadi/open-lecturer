@@ -12,7 +12,6 @@ import {
 } from '@/renderer/pages/conversation/Messages/components/sessionMarkers';
 
 describe('parseSessionsBlock', () => {
-  });
   it('strips the block from the visible text and returns the chips', () => {
     const content = [
       '问下他那边接口定完了没',
