@@ -209,7 +209,11 @@ function getInstallPathKind(resourcesPath: unknown): string | undefined {
   const pathValue = getString(resourcesPath);
   if (!pathValue) return undefined;
 
-  const normalized = pathValue.replace(/\//g, '\\').toLowerCase();
+  // The installer folder is named after productName ('Open Lecturer'); older builds used no space.
+  const normalized = pathValue
+    .replace(/\//g, '\\')
+    .toLowerCase()
+    .replace(/\\open lecturer\\/g, '\\openlecturer\\');
   if (normalized.includes('\\appdata\\local\\programs\\openlecturer\\resources')) {
     return 'user_local_programs';
   }

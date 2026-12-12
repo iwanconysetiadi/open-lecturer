@@ -103,8 +103,8 @@ describe('listLogFilesSync', () => {
 
       expect(relative).toEqual([
         '2026-07-02.log',
-        '2026/07/02/2026-07-02.open-lecturer-core.log',
         '2026/07/02/2026-07-02.lecturer.log',
+        '2026/07/02/2026-07-02.open-lecturer-core.log',
       ]);
     } finally {
       rmSync(logsDir, { recursive: true, force: true });
