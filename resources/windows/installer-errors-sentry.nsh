@@ -23,24 +23,14 @@
   ${If} ${Silent}
     StrCpy $9 "auto"
   ${Else}
-    StrCpy $9 "yes"
-    MessageBox MB_YESNO|MB_ICONSTOP \
-      "${OPEN_LECTURER_MSG_INSTALL_FAILED_ZH} (${_CODE})$\r$\n$\r$\n\
-      ${_MSG_ZH}$\r$\n$\r$\n\
-      ${OPEN_LECTURER_MSG_SUGGESTED_ACTION_ZH}:$\r$\n${_ACTION_ZH}$\r$\n$\r$\n\
-      ${OPEN_LECTURER_MSG_DIAGNOSTICS_ZH}:$\r$\n${_DIAGNOSTICS_ZH}$\r$\n$\r$\n\
-      ${OPEN_LECTURER_MSG_INSTALLER_LOG_ZH}:$\r$\n$OpenLecturerSessionLogPath$\r$\n$\r$\n\
-      ${OPEN_LECTURER_MSG_SEND_REPORT_ZH}$\r$\n$\r$\n\
-      ${OPEN_LECTURER_MSG_BLOCK_SEPARATOR}$\r$\n$\r$\n\
-      ${OPEN_LECTURER_MSG_INSTALL_FAILED_EN} (${_CODE})$\r$\n$\r$\n\
+    StrCpy $9 "no"
+    MessageBox MB_OK|MB_ICONSTOP \
+      "${OPEN_LECTURER_MSG_INSTALL_FAILED_EN} (${_CODE})$\r$\n$\r$\n\
       ${_MSG_EN}$\r$\n$\r$\n\
       ${OPEN_LECTURER_MSG_SUGGESTED_ACTION_EN}:$\r$\n${_ACTION_EN}$\r$\n$\r$\n\
       ${OPEN_LECTURER_MSG_DIAGNOSTICS_EN}:$\r$\n${_DIAGNOSTICS_EN}$\r$\n$\r$\n\
-      ${OPEN_LECTURER_MSG_INSTALLER_LOG_EN}:$\r$\n$OpenLecturerSessionLogPath$\r$\n$\r$\n\
-      ${OPEN_LECTURER_MSG_SEND_REPORT_EN}" \
-      /SD IDNO IDNO +2
-    Goto +2
-    StrCpy $9 "no"
+      ${OPEN_LECTURER_MSG_INSTALLER_LOG_EN}:$\r$\n$OpenLecturerSessionLogPath" \
+      /SD IDOK
   ${EndIf}
   ${If} $9 == "no"
     !insertmacro OPEN_LECTURER_SLOG "event=report-skipped reason=user-declined code=${_CODE}"

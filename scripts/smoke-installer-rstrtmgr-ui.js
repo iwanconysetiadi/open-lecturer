@@ -104,8 +104,8 @@ SilentInstall normal
 !define OPEN_LECTURER_FALLBACK_LOG "open-lecturer-installer-smoke-fallback.log"
 !define VERSION "rstrtmgr-ui-smoke"
 !define OPEN_LECTURER_TARGET_ARCH "x64"
-!define OPEN_LECTURER_APP_EXECUTABLE_FILENAME "Open Lecturer.exe"
-!define UNINSTALL_FILENAME "Uninstall Open Lecturer.exe"
+!define OPEN_LECTURER_APP_EXECUTABLE_FILENAME "OpenLecturer.exe"
+!define UNINSTALL_FILENAME "Uninstall OpenLecturer.exe"
 !define PROJECT_DIR "${nsisQuote(repoRoot)}"
 !include LogicLib.nsh
 !include "${nsisQuote(messagesPath)}"

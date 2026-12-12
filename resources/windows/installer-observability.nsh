@@ -1,7 +1,7 @@
 !ifndef OPEN_LECTURER_INSTALLER_OBSERVABILITY_NSH
 !define OPEN_LECTURER_INSTALLER_OBSERVABILITY_NSH
 
-!define OPEN_LECTURER_APP_EXECUTABLE_FILENAME "Open Lecturer.exe"
+!define OPEN_LECTURER_APP_EXECUTABLE_FILENAME "OpenLecturer.exe"
 !define OPEN_LECTURER_FALLBACK_LOG "open-lecturer-installer-${VERSION}-fallback-log.jsonl"
 
 !pragma warning disable 6001
@@ -106,16 +106,16 @@ Var /GLOBAL OpenLecturerSessionLogPath
 !macroend
 
 !macro OPEN_LECTURER_LOG_EXTRACT_RESULT _METHOD
-  ${IfNot} ${FileExists} "$INSTDIR\Open Lecturer.exe"
+  ${IfNot} ${FileExists} "$INSTDIR\OpenLecturer.exe"
     !insertmacro OPEN_LECTURER_FAIL_UX \
       "${OPEN_LECTURER_E_EXTRACT_FAILED}" \
-      "event=extract result=fail method=${_METHOD} missing=Open Lecturer.exe" \
+      "event=extract result=fail method=${_METHOD} missing=OpenLecturer.exe" \
       "${OPEN_LECTURER_MSG_EXTRACT_FAILED_ZH}" \
       "${OPEN_LECTURER_MSG_EXTRACT_FAILED_EN}" \
       "${OPEN_LECTURER_MSG_EXTRACT_FAILED_ACTION_ZH}" \
       "${OPEN_LECTURER_MSG_EXTRACT_FAILED_ACTION_EN}" \
-      "extract result=fail method=${_METHOD} missing=Open Lecturer.exe instDir=$INSTDIR" \
-      "extract result=fail method=${_METHOD} missing=Open Lecturer.exe instDir=$INSTDIR"
+      "extract result=fail method=${_METHOD} missing=OpenLecturer.exe instDir=$INSTDIR" \
+      "extract result=fail method=${_METHOD} missing=OpenLecturer.exe instDir=$INSTDIR"
   ${Else}
     !insertmacro OPEN_LECTURER_SLOG "event=extract result=ok method=${_METHOD} detail=customFiles_${OPEN_LECTURER_TARGET_ARCH}"
   ${EndIf}

@@ -78,8 +78,8 @@ try {
   } elseif ($targetPathFull -and (Test-Path -LiteralPath $targetPathFull -PathType Container)) {
     $topLevel = @(Get-ChildItem -LiteralPath $targetPathFull -Force -File -ErrorAction SilentlyContinue | ForEach-Object { $_.FullName })
     $knownRelative = @(
-      'Open Lecturer.exe',
-      'Uninstall Open Lecturer.exe',
+      'OpenLecturer.exe',
+      'Uninstall OpenLecturer.exe',
       'resources\app.asar',
       'resources\app-update.yml',
       'resources\bundled-open-lecturer-core\win32-x64\open-lecturer-core.exe'

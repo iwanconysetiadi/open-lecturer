@@ -857,11 +857,11 @@ try {
     const winUnpackedDir = path.join(outDir, 'win-unpacked');
     let cleaned = tryRemoveDir(winUnpackedDir);
     if (!cleaned) {
-      const appRunning = isProcessRunningWindows('Open Lecturer.exe');
+      const appRunning = isProcessRunningWindows('OpenLecturer.exe');
       const electronRunning = isProcessRunningWindows('electron.exe');
       if (appRunning || electronRunning) {
         console.log('⚠️  Detected running Open Lecturer/Electron process. Attempting to close...');
-        killWindowsProcesses(['Open Lecturer.exe', 'electron.exe']);
+        killWindowsProcesses(['OpenLecturer.exe', 'electron.exe']);
         cleaned = tryRemoveDir(winUnpackedDir);
         if (!cleaned) {
           console.log(
@@ -882,7 +882,7 @@ try {
   try {
     buildWithDmgRetry(builderCommand, targetArch);
   } catch (error) {
-    const winExePath = path.join(outDir, 'win-unpacked', 'Open Lecturer.exe');
+    const winExePath = path.join(outDir, 'win-unpacked', 'OpenLecturer.exe');
     const firstError = formatExecError(error);
     const canRetryWithoutExecutableEdit =
       process.platform === 'win32' && isWindowsBuild && process.env.CI !== 'true' && fs.existsSync(winExePath);
@@ -891,7 +891,7 @@ try {
       throw error;
     }
 
-    console.log('⚠️  Windows local build failed after Open Lecturer.exe was produced.');
+    console.log('⚠️  Windows local build failed after OpenLecturer.exe was produced.');
     if (firstError) {
       console.log('   First failure summary:');
       console.log(
@@ -904,7 +904,7 @@ try {
     }
     console.log('   Retrying local build with win.signAndEditExecutable=false...');
     console.log('   This fallback is intended for transient rcedit / file-lock failures on developer machines.');
-    killWindowsProcesses(['Open Lecturer.exe', 'electron.exe']);
+    killWindowsProcesses(['OpenLecturer.exe', 'electron.exe']);
     cleanupWindowsPackOutput();
 
     try {

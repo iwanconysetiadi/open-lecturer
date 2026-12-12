@@ -170,7 +170,7 @@ Var /GLOBAL OpenLecturerActiveMarkerResult
 
 !macro OPEN_LECTURER_VERIFY_CORE_APP_FILES
   !insertmacro OPEN_LECTURER_LOG_EVENT "verify-install start instDir=$INSTDIR"
-  !insertmacro OPEN_LECTURER_VERIFY_REQUIRED_FILE "$INSTDIR\Open Lecturer.exe" "Open Lecturer.exe"
+  !insertmacro OPEN_LECTURER_VERIFY_REQUIRED_FILE "$INSTDIR\OpenLecturer.exe" "OpenLecturer.exe"
   !insertmacro OPEN_LECTURER_VERIFY_REQUIRED_FILE "$INSTDIR\ffmpeg.dll" "ffmpeg.dll"
   !insertmacro OPEN_LECTURER_VERIFY_REQUIRED_FILE "$INSTDIR\libEGL.dll" "libEGL.dll"
   !insertmacro OPEN_LECTURER_VERIFY_REQUIRED_FILE "$INSTDIR\libGLESv2.dll" "libGLESv2.dll"
