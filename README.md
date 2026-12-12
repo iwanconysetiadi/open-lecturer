@@ -12,13 +12,13 @@
 [![Desktop](https://img.shields.io/badge/desktop-Windows%20%C2%B7%20macOS%20%C2%B7%20Linux-6d5ef6?style=for-the-badge)](#get-started)
 [![Free](https://img.shields.io/badge/application-free-368170?style=for-the-badge)](#get-started)
 
-[Highlights](#highlights) · [Your AI team](#your-ai-team) · [Skills](#skills) · [Features](#features-in-plain-words) · [Models](#bring-your-own-models) · [Q&A](#quick-qa) · [Get started](#get-started) · [Bahasa Indonesia](#bahasa-indonesia)
+[Highlights](#highlights) · [Your AI team](#your-ai-team) · [Skills](#skills) · [Features](#features-in-plain-words) · [Models](#bring-your-own-models) · [Technical Brief](#technical-brief) · [Q&A](#quick-qa) · [Get started](#get-started) · [Bahasa Indonesia](#bahasa-indonesia)
 
 <br />
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="packages/website/public/readme/stats-dark.svg" />
-  <img src="packages/website/public/readme/stats-light.svg" alt="20 assistants, 93 skills, 14 interface languages, free to download" width="100%" />
+  <img src="packages/website/public/readme/stats-light.svg" alt="20 assistants, 93 skills, free to download" width="100%" />
 </picture>
 
 </div>
@@ -33,7 +33,7 @@ The six things Open Lecturer is built to get right.
 | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **A team, not a single bot**<br />Nora reads your request, brings in the right specialists and keeps the steps in order. Twenty assistants, each with its own skills.             | **Real sources, never invented**<br />Cita searches your own Zotero library and returns exact BibTeX. Her rules forbid inventing a citation.                    |
 | **Real files you can open**<br />Plots, diagrams, lecture decks, Word handouts and Excel sheets, previewed right beside the chat so you can ask for changes and see them at once. | **You stay in control**<br />Assistants work inside your project folder. Every change is listed in the Review view, so nothing is rewritten behind your back.   |
-| **Your models, your keys**<br />The application is free. Add a key, press Check connection, and choose the model for each assistant. Hosted or local, you decide.                 | **Made with Indonesian academics in mind**<br />A full Indonesian interface and a skill for formal academic Indonesian, alongside 13 other interface languages. |
+| **Your models, your keys**<br />The application is free. Add a key, press Check connection, and choose the model for each assistant. Hosted or local, you decide.                 | **Made with Indonesian academics in mind**<br />A full Indonesian interface and a skill for formal academic Indonesian,. |
 
 <br />
 
@@ -272,14 +272,63 @@ Add a key, press **Check connection**, and Open Lecturer shows what that key can
       Build conference talks and thesis defenses around claims you can defend, with Q&A preparation.
     </td>
     <td width="50%" valign="top">
-      <img src="packages/website/public/screenshots/activity-map-800.webp" alt="Activity map" />
-      <br /><b>Stay oriented</b><br />
-      Follow what each assistant is reading, running and changing, and review before anything lands.
+      <img src="packages/website/public/screenshots/skills-800.webp" alt="Skills" />
+      <br /><b>Extend</b><br />
+      Browse the built-in skills each assistant uses, and add your own.
     </td>
   </tr>
 </table>
 
 Also in the box: a **desktop companion** that keeps you company while you work, **MCP connections** for the tools and sources each assistant may use, and **image generation** through a model you choose.
+
+<br />
+
+<img src="packages/website/public/readme/divider.svg" alt="" width="100%" />
+
+<br />
+
+## Technical Brief
+
+A 114-page guide to how Open Lecturer works, written in Indonesian: what agentic AI is, how to set up your first model, how the assistants, agents and skills fit together, and how the frontend and backend are built.
+
+<table>
+  <tr>
+    <td width="34%" valign="top">
+      <a href="docs/technical-brief/Open-Lecturer-Tech-Brief-v1.pdf"><img src="packages/website/public/readme/brief/cover.webp" alt="Cover of the Open Lecturer Technical Brief" /></a>
+    </td>
+    <td width="66%" valign="top">
+      <b>Open Lecturer: Technical Brief, Release v.1</b><br />
+      <sub>Iwan C. Setiadi · 2026 · PDF, 114 pages, Bahasa Indonesia</sub>
+      <br /><br />
+      1. Why Open Lecturer<br />
+      2. Understanding agentic AI<br />
+      3. Start here: a hands-on first setup<br />
+      4. The academic workspace<br />
+      5. Studio and references<br />
+      6. Assistants, agents and skills<br />
+      7. Collaboration and automation<br />
+      8. Frontend and backend architecture<br />
+      9. Limits and reliability<br />
+      Glossary
+      <br /><br />
+      <a href="docs/technical-brief/Open-Lecturer-Tech-Brief-v1.pdf"><b>Read the PDF</b></a>
+    </td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <img src="packages/website/public/readme/brief/assistants.webp" alt="Assistants, agents and skills compared" />
+    </td>
+    <td valign="top">
+      <img src="packages/website/public/readme/brief/architecture.webp" alt="Frontend and backend architecture diagram" />
+    </td>
+  </tr>
+</table>
+
+<br />
+
+<img src="packages/website/public/readme/divider.svg" alt="" width="100%" />
+
+<br />
 
 <br />
 
@@ -356,6 +405,30 @@ The default branch hosts the public website, built with React and Vite and deplo
 bun run --cwd packages/website dev      # local preview
 bun run --cwd packages/website build    # static build in packages/website/dist
 ```
+
+## Cite this work
+
+If Open Lecturer or its Technical Brief helps your work, please cite it.
+
+**APA**
+
+> Setiadi, I. C. (2026). _Open Lecturer: Technical brief, Release v.1. Ruang kerja akademik untuk mengajar, meneliti, dan menulis_ [Technical report]. https://github.com/iwanconysetiadi/open-lecturer
+
+**BibTeX**
+
+```bibtex
+@techreport{setiadi2026openlecturer,
+  author      = {Setiadi, Iwan C.},
+  title       = {Open Lecturer: Technical Brief, Release v.1},
+  subtitle    = {Ruang kerja akademik untuk mengajar, meneliti, dan menulis},
+  year        = {2026},
+  type        = {Technical report},
+  url         = {https://github.com/iwanconysetiadi/open-lecturer},
+  note        = {PDF in docs/technical-brief/}
+}
+```
+
+<br />
 
 ## License
 
