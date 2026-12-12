@@ -10,7 +10,7 @@
 
 <p align="center">
   <b>A free, open-source academic workspace with specialist AI assistants</b><br />
-  <i>20 Assistants | 93 Academic Skills | Bring Your Own API Key | Real Project Files | Zotero References | Cross-Platform</i>
+  <i>20 Assistants | 97 Built-in Skills | Bring Your Own API Key | Real Project Files | Zotero References | Cross-Platform</i>
 </p>
 
 <p align="center">
@@ -118,38 +118,38 @@ AI supports the work. You remain in control of it: the changes are listed for yo
 
 ## Academic skills
 
-**93 reusable academic skills** carry the procedures behind the assistants. You can add your own.
+**97 built-in skills** carry the procedures behind the assistants. You can add your own.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="packages/website/public/readme/skills-dark.svg" />
-  <img src="packages/website/public/readme/skills-light.svg" alt="58 research and writing skills, 22 teaching and documents, 11 data and analysis, 2 coordination." width="100%" />
+  <img src="packages/website/public/readme/skills-light.svg" alt="56 research and writing skills, 21 teaching and documents, 11 data and analysis, 9 coordination and system." width="100%" />
 </picture>
 
 <details>
-<summary><strong>Coordination</strong> · 2 skills</summary>
+<summary><strong>Coordination & system</strong> · 9 skills</summary>
 
-`Open Lecturer Config` · `Open Lecturer Troubleshooting`
-
-</details>
-
-<details>
-<summary><strong>Research & writing</strong> · 58 skills</summary>
-
-`Academic Style` · `Academic Writing` · `Analysis Plan` · `Bahasa Indonesia Akademik` · `Beamer Presentation` · `Budget Rationale` · `Citation Source Discovery` · `Claim Evidence Alignment` · `Concise Scientific Writing` · `Data Extraction` · `Deep Research` · `Document Continuity` · `Document Export` · `Evidence Check` · `Evidence Synthesis` · `Experimental Design` · `Grant Proposal Design` · `Hypothesis Design` · `Limitation Analysis` · `Literature Mapping` · `Methodology Audit` · `Methodology Design` · `Morph PPT` · `Novelty Claim Review` · `OfficeCLI Academic Paper` · `OfficeCLI DOCX` · `OfficeCLI PPTX` · `PDF` · `Paper Reading` · `Project Retrospective` · `Proposal Architecture` · `Proposal Review` · `Qualitative Analysis` · `Recommendation Design` · `Reference Management` · `Research Ethics Compliance` · `Research Framing` · `Research Gap Analysis` · `Research Question Design` · `Result Interpretation` · `Results To Findings` · `Revision` · `Risk Of Bias Appraisal` · `Scientific Argumentation` · `Scientific Plotting` · `Scientific Review` · `Scientific Validation` · `Screening` · `Search Strategy` · `Section Structure` · `Slide Architecture` · `Survey Instrument Design` · `Systematic Review Protocol` · `Systematic Review Reporting` · `Textbook Chapter Writing` · `Textbook Scientific Writing` · `Timeline Design` · `Work Package Design`
+`Conversation Create` · `Cron` · `OfficeCLI` · `Open Lecturer Config` · `Open Lecturer Troubleshooting` · `Open Lecturer WebUI Public` · `Open Lecturer WebUI Setup` · `Session Message` · `Skill Creator`
 
 </details>
 
 <details>
-<summary><strong>Teaching & documents</strong> · 22 skills</summary>
+<summary><strong>Research & writing</strong> · 56 skills</summary>
 
-`Assessment Blueprint` · `Assessment Review` · `Chapter Continuity` · `Chapter Outline` · `Concept Sequencing` · `Content Map` · `Data Validation` · `Exercise Design` · `Learning Objectives` · `Lecture Notes Writing` · `Lesson Outline` · `Material Architecture` · `Measurement Uncertainty` · `Misconception Check` · `Module Writing` · `OfficeCLI Word Form` · `Pedagogical Review` · `Question Bank` · `Question Design` · `Rubric Design` · `Solution Check` · `Worked Example`
+`Academic Integrity Check` · `Academic Style` · `Academic Writing` · `Analysis Plan` · `Bahasa Indonesia Akademik` · `Beamer Presentation` · `Budget Rationale` · `Claim Evidence Alignment` · `Concise Scientific Writing` · `Data Extraction` · `Deep Research` · `Document Continuity` · `Document Export` · `Evidence Check` · `Evidence Synthesis` · `Experimental Design` · `Grant Proposal Design` · `Hypothesis Design` · `Journal Submission Pack` · `Limitation Analysis` · `Literature Mapping` · `Methodology Audit` · `Methodology Design` · `Novelty Claim Review` · `Paper Reading` · `PDF` · `Project Retrospective` · `Proposal Architecture` · `Proposal Review` · `Q1 Scopus Paper Review` · `Qualitative Analysis` · `Recommendation Design` · `Reference Management` · `Research Ethics Compliance` · `Research Framing` · `Research Gap Analysis` · `Research Question Design` · `Result Interpretation` · `Results To Findings` · `Revision` · `Risk Of Bias Appraisal` · `Scientific Argumentation` · `Scientific Plotting` · `Scientific Review` · `Scientific Validation` · `Screening` · `Search Strategy` · `Section Structure` · `Slide Architecture` · `Survey Instrument Design` · `Systematic Review Protocol` · `Systematic Review Reporting` · `Textbook Chapter Writing` · `Textbook Scientific Writing` · `Timeline Design` · `Work Package Design`
+
+</details>
+
+<details>
+<summary><strong>Teaching & documents</strong> · 21 skills</summary>
+
+`Assessment Blueprint` · `Assessment Review` · `Chapter Continuity` · `Chapter Outline` · `Concept Sequencing` · `Content Map` · `Data Validation` · `Exercise Design` · `Learning Objectives` · `Lecture Notes Writing` · `Lesson Outline` · `Material Architecture` · `Measurement Uncertainty` · `Misconception Check` · `Module Writing` · `Pedagogical Review` · `Question Bank` · `Question Design` · `Rubric Design` · `Solution Check` · `Worked Example`
 
 </details>
 
 <details>
 <summary><strong>Data & analysis</strong> · 11 skills</summary>
 
-`Analysis Diagnostics` · `Curve Fitting` · `Data Inspection` · `GRADE Certainty` · `Mermaid` · `Meta Analysis` · `Numerical Modeling` · `OfficeCLI Data Dashboard` · `OfficeCLI XLSX` · `Scientific Python` · `Statistical Analysis`
+`Analysis Diagnostics` · `Bibliometric Analysis` · `Curve Fitting` · `Data Inspection` · `GRADE Certainty` · `Mermaid` · `Meta Analysis` · `Numerical Modeling` · `Reproducibility Data Management` · `Scientific Python` · `Statistical Analysis`
 
 </details>
 
