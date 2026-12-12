@@ -49,6 +49,110 @@
   "more": "Lainnya",
   "refresh": "Segarkan",
   "readOnly": "Hanya baca",
+  "backendStartup": {
+    "incompatibleRuntime": {
+      "title": "Sistem ini tidak didukung oleh backend bawaan",
+      "description": "Open Lecturer terbuka, tetapi backend lokal OpenLecturerCore tidak dapat berjalan di versi Linux ini. Harap tingkatkan ke distribusi Linux yang didukung lalu mulai ulang Open Lecturer.",
+      "requiredVersions": "Simbol runtime yang diperlukan: {{versions}}"
+    },
+    "incompleteInstallation": {
+      "title": "Instalasi Open Lecturer tidak lengkap",
+      "description": "Instalasi ini kehilangan sumber daya lokal yang diperlukan sehingga OpenLecturerCore tidak dapat dimulai. Silakan unduh dan instal ulang Open Lecturer versi terbaru. Jika masalah berulang setelah instal ulang, periksa apakah perangkat lunak keamanan atau antivirus mengarantina OpenLecturerCore.",
+      "downloadLatest": "Unduh versi terbaru",
+      "sendDiagnostics": "Kirim diagnostik",
+      "diagnosticsSent": "Diagnostik terkirim",
+      "diagnosticsReportSuccess": "Laporan diagnostik terkirim",
+      "diagnosticsReportFailed": "Gagal mengirim laporan diagnostik",
+      "runtimeComponentDescription": "Instalasi ini kehilangan komponen runtime bawaan yang diperlukan sehingga {{resource}} tidak dapat dimulai. Instal ulang paket Open Lecturer terbaru. Jika masih terjadi setelah instal ulang, periksa apakah perangkat lunak keamanan atau antivirus mengarantina komponen Open Lecturer."
+    },
+    "packageArchitectureMismatch": {
+      "title": "Arsitektur paket Open Lecturer tidak cocok",
+      "description": "Paket Open Lecturer ini untuk {{packageArch}}, tetapi Mac ini menggunakan {{deviceArch}}. Anda mungkin mengunduh paket yang salah. Silakan unduh dan instal paket {{expectedArch}}."
+    },
+    "dataMigration": {
+      "title": "Migrasi data lokal gagal",
+      "description": "Open Lecturer terbuka, tetapi OpenLecturerCore berhenti saat menginisialisasi data lokal. Menginstal ulang Open Lecturer mungkin tidak menyelesaikan masalah ini. Kirim laporan diagnostik atau hubungi dukungan agar migrasi basis data lokal dapat diperiksa.",
+      "sendDiagnostics": "Kirim diagnostik",
+      "diagnosticsSent": "Diagnostik terkirim",
+      "diagnosticsReportSuccess": "Laporan diagnostik terkirim",
+      "diagnosticsReportFailed": "Gagal mengirim laporan diagnostik"
+    },
+    "databaseNewerThanApp": {
+      "title": "Diperlukan Open Lecturer versi yang lebih baru",
+      "description": "Data lokal Anda dibuat oleh Open Lecturer versi yang lebih baru dan versi ini tidak dapat membukanya. Perbarui Open Lecturer ke versi terbaru untuk melanjutkan — data Anda aman, dan tidak perlu instal ulang atau mereset data.",
+      "descriptionWithVersion": "Data lokal Anda dibuat oleh Open Lecturer versi yang lebih baru daripada yang terpasang saat ini (v{{currentVersion}}), sehingga versi ini tidak dapat membukanya. Perbarui Open Lecturer ke versi terbaru untuk melanjutkan — data Anda aman, dan tidak perlu instal ulang atau mereset data."
+    },
+    "localDataRepair": {
+      "title": "Perbaikan data lokal gagal",
+      "description": "Open Lecturer terbuka, tetapi OpenLecturerCore berhenti saat menyiapkan data awal lokal seperti catatan asisten atau agen. Menginstal ulang Open Lecturer mungkin tidak menyelesaikan masalah ini. Kirim laporan diagnostik atau hubungi dukungan agar basis data lokal dapat diperiksa.",
+      "sendDiagnostics": "Kirim diagnostik",
+      "diagnosticsSent": "Diagnostik terkirim",
+      "diagnosticsReportSuccess": "Laporan diagnostik terkirim",
+      "diagnosticsReportFailed": "Gagal mengirim laporan diagnostik"
+    },
+    "startupDirectory": {
+      "title": "Direktori startup tidak tersedia",
+      "description": "Open Lecturer terbuka, tetapi OpenLecturerCore tidak dapat dimulai karena direktori kerja atau log yang dikonfigurasi tidak ada, tidak tersedia, atau diblokir oleh izin akses. Pastikan direktori yang dikonfigurasi ada dan dapat ditulisi, lalu mulai ulang Open Lecturer.",
+      "sendDiagnostics": "Kirim diagnostik",
+      "diagnosticsSent": "Diagnostik terkirim",
+      "diagnosticsReportSuccess": "Laporan diagnostik terkirim",
+      "diagnosticsReportFailed": "Gagal mengirim laporan diagnostik"
+    },
+    "recoverableDatabaseCorruption": {
+      "title": "Data lokal rusak",
+      "description": "Open Lecturer mendeteksi bahwa basis data lokal rusak dan tidak dapat melanjutkan startup. Setelah konfirmasi, Open Lecturer akan mencadangkan basis data lama dan membuat basis data lokal baru untuk melanjutkan startup. Percakapan sebelumnya tidak akan ditampilkan lagi, dan basis data lama akan disimpan sebagai berkas cadangan.",
+      "confirmRebuild": "Cadangkan DB lama dan bangun DB baru",
+      "sendDiagnostics": "Kirim diagnostik",
+      "diagnosticsHint": "Mengirim diagnostik tidak akan mengubah basis data lokal.",
+      "diagnosticsSent": "Diagnostik terkirim",
+      "diagnosticsReportSuccess": "Laporan diagnostik terkirim",
+      "diagnosticsReportFailed": "Gagal mengirim laporan diagnostik",
+      "rebuildFailed": "Gagal mencadangkan DB lama dan membangun DB baru",
+      "confirmDialog": {
+        "title": "Bangun ulang basis data?",
+        "content": "Tindakan ini akan mencadangkan basis data yang rusak saat ini dan membuat basis data kosong yang baru. Percakapan sebelumnya tidak akan ditampilkan lagi (basis data lama disimpan sebagai berkas cadangan). Lanjutkan?",
+        "okText": "Konfirmasi bangun ulang",
+        "cancelText": "Batal"
+      }
+    },
+    "transientConcurrentStartup": {
+      "title": "Open Lecturer sedang dimulai",
+      "description": "Proses startup Open Lecturer lainnya masih menggunakan data lokal saat jendela ini dibuka. Ini bersifat sementara dan data Anda aman — tidak perlu instal ulang. Harap tunggu sebentar lalu coba lagi, atau mulai ulang Open Lecturer.",
+      "sendDiagnostics": "Kirim diagnostik",
+      "diagnosticsSent": "Diagnostik terkirim",
+      "diagnosticsReportSuccess": "Laporan diagnostik terkirim",
+      "diagnosticsReportFailed": "Gagal mengirim laporan diagnostik",
+      "diagnosticsHint": "Jika ini terus terjadi, Anda dapat mengirim laporan diagnostik."
+    },
+    "pendingSlow": {
+      "title": "Sedang memulai",
+      "description": "OpenLecturerCore sedang dimulai, harap tunggu. Jika tidak merespons setelah beberapa saat, Anda dapat menutup dan membuka kembali aplikasi."
+    },
+    "exited": {
+      "title": "Startup tidak selesai",
+      "description": "OpenLecturerCore tidak dapat menyelesaikan startup dan telah keluar. Silakan mulai ulang aplikasi; jika ini terus terjadi, harap kirim diagnostik.",
+      "sendDiagnostics": "Kirim diagnostik",
+      "diagnosticsSent": "Diagnostik terkirim",
+      "diagnosticsReportSuccess": "Diagnostik dilaporkan",
+      "diagnosticsReportFailed": "Gagal mengirim diagnostik, silakan coba lagi"
+    },
+    "portReportTimeout": {
+      "title": "Startup habis waktu",
+      "description": "OpenLecturerCore tidak selesai dimulai dalam waktu yang diharapkan. Silakan mulai ulang aplikasi; jika ini terus terjadi, harap kirim diagnostik.",
+      "sendDiagnostics": "Kirim diagnostik",
+      "diagnosticsSent": "Diagnostik terkirim",
+      "diagnosticsReportSuccess": "Diagnostik dilaporkan",
+      "diagnosticsReportFailed": "Gagal mengirim diagnostik, silakan coba lagi"
+    },
+    "startupFailed": {
+      "title": "Startup gagal",
+      "description": "OpenLecturerCore gagal dimulai. Silakan mulai ulang aplikasi; jika ini terus terjadi, harap kirim diagnostik.",
+      "sendDiagnostics": "Kirim diagnostik",
+      "diagnosticsSent": "Diagnostik terkirim",
+      "diagnosticsReportSuccess": "Diagnostik dilaporkan",
+      "diagnosticsReportFailed": "Gagal mengirim diagnostik, silakan coba lagi"
+    }
+  },
   "name": "Nama",
   "added": "Ditambahkan",
   "status": "Status",

@@ -1,4 +1,246 @@
 {
+  "createError": {
+    "pathVariants": {
+      "WORKSPACE_PATH_UNAVAILABLE": "Jalur workspace yang dipilih tidak tersedia. Pastikan jalur workspace \"{{workspacePath}}\" ada dan dapat diakses."
+    },
+    "codes": {
+      "TEAM_ASSISTANT_ID_REQUIRED": "Pilih asisten sebelum membuat tim.",
+      "TEAM_ASSISTANT_NOT_FOUND": "Asisten {{assistantId}} tidak lagi tersedia. Muat ulang daftar asisten dan pilih yang lain.",
+      "TEAM_ASSISTANT_FIELD_UNSUPPORTED": "Gunakan assistant_id sebagai pengganti {{field}}."
+    }
+  },
+  "agentError": {
+    "fallbackTitle": "Agen tidak dapat membalas",
+    "errorCode": "Kode galat",
+    "retryable": "Dapat dicoba lagi",
+    "notRetryable": "Perlu konfigurasi",
+    "resolutionPrefix": "Saran: ",
+    "resolution": {
+      "retry": "Coba lagi nanti, atau kirim ulang pesan ini.",
+      "wait_for_current_response": "Tunggu respons saat ini selesai sebelum mengirim pesan lain.",
+      "start_new_session": "Mulai percakapan baru sebelum melanjutkan.",
+      "reconnect_agent": "Mulai ulang atau hubungkan kembali agen yang dipilih, lalu coba lagi.",
+      "check_agent_login": "Masuk ke agen yang dipilih, atau segarkan kredensialnya.",
+      "check_agent_installation": "Periksa instalasi agen dan konfigurasi perintah lokal.",
+      "check_agent_version": "Periksa kompatibilitas protokol dan versi agen.",
+      "check_local_command": "Instal perintah yang hilang, atau pastikan perintah tersebut sudah ditambahkan ke PATH.",
+      "check_provider_credentials": "Periksa kunci API atau kredensial akun penyedia model di pengaturan.",
+      "check_provider_billing": "Periksa saldo, kredit, atau kuota penyedia model.",
+      "check_provider_base_url": "Periksa Base URL penyedia model, jalur API, proxy, dan kompatibilitas API.",
+      "change_model": "Pilih model yang tersedia untuk akun saat ini dan mendukung permintaan ini.",
+      "reduce_context": "Kurangi isi pesan, berkas yang dirujuk, atau ukuran konteks, lalu coba lagi.",
+      "send_feedback": "Kirim masukan beserta log agar tim dapat menyelidikinya."
+    },
+    "ownership": {
+      "openlecturer": "Aplikasi",
+      "user_agent": "Agen",
+      "user_llm_provider": "Penyedia model",
+      "unknown_upstream": "Hulu"
+    },
+    "codes": {
+      "OPEN_LECTURER_STREAM_BROKEN": {
+        "title": "Aliran respons terputus",
+        "body": "Aplikasi menerima pesan Anda tetapi aliran respons berakhir secara tak terduga. Silakan coba lagi; jika terulang, kirim masukan."
+      },
+      "OPEN_LECTURER_STATE_INCONSISTENT": {
+        "title": "Status percakapan tidak sinkron",
+        "body": "Status percakapan tidak sinkron. Mulai ulang obrolan ini atau muat ulang aplikasi sebelum mencoba lagi."
+      },
+      "OPEN_LECTURER_PERMISSION_ERROR": {
+        "title": "Tidak dapat mengakses sumber daya yang diminta",
+        "body": "Pemeriksaan izin lokal atau sistem berkas gagal. Periksa jalur proyek dan izin aplikasi, lalu coba lagi."
+      },
+      "OPEN_LECTURER_INTERNAL_ERROR": {
+        "title": "Permintaan gagal di dalam aplikasi",
+        "body": "Permintaan gagal saat diproses oleh aplikasi. Silakan coba sekali lagi; jika berulang, kirim masukan."
+      },
+      "OPEN_LECTURER_CONVERSATION_BUSY": {
+        "title": "Percakapan sedang sibuk",
+        "body": "Respons lain masih berjalan. Tunggu hingga selesai sebelum mengirim pesan baru."
+      },
+      "USER_AGENT_NOT_INSTALLED": {
+        "title": "Agen yang dipilih belum terinstal",
+        "body": "Instal CLI atau aplikasi yang diperlukan agen ini, lalu hubungkan kembali di pengaturan."
+      },
+      "USER_AGENT_STARTUP_FAILED": {
+        "title": "Agen yang dipilih gagal dimulai",
+        "body": "Proses agen berhenti sebelum siap. Periksa instalasi, status login, dan konfigurasi perintah lokalnya."
+      },
+      "USER_AGENT_OPENCLAW_GATEWAY_UNREACHABLE": {
+        "title": "OpenClaw Gateway tidak dapat dijangkau",
+        "body": "OpenClaw Gateway tidak berjalan atau tidak dapat dijangkau di 127.0.0.1:18789.\n\nJalankan OpenClaw Gateway lalu coba lagi. Anda dapat menjalankan:\nopenclaw gateway status\nopenclaw gateway start"
+      },
+      "USER_AGENT_DISCONNECTED": {
+        "title": "Agen yang dipilih terputus",
+        "body": "Koneksi agen terputus saat menangani pesan ini. Mulai ulang atau hubungkan kembali agen, lalu coba lagi."
+      },
+      "USER_AGENT_AUTH_REQUIRED": {
+        "title": "Agen yang dipilih memerlukan autentikasi",
+        "body": "Masuk ke agen yang dipilih atau segarkan kredensialnya, lalu kirim pesan lagi."
+      },
+      "USER_AGENT_SESSION_NOT_FOUND": {
+        "title": "Sesi agen hilang",
+        "body": "Agen melaporkan bahwa sesi ini tidak ditemukan atau sudah tidak dikenalinya."
+      },
+      "USER_AGENT_UNSUPPORTED_METHOD": {
+        "title": "Agen yang dipilih tidak mendukung tindakan ini",
+        "body": "Agen melaporkan bahwa metode ACP yang diminta tidak didukung atau tidak tersedia."
+      },
+      "USER_AGENT_INVALID_PARAMS": {
+        "title": "Agen yang dipilih menolak permintaan",
+        "body": "Agen melaporkan bahwa parameter permintaan tidak valid."
+      },
+      "USER_AGENT_HANDSHAKE_FAILED": {
+        "title": "Handshake agen gagal",
+        "body": "Agen yang dipilih tidak dapat menyelesaikan handshake startup. Mulai ulang atau hubungkan kembali agen, lalu coba lagi."
+      },
+      "USER_AGENT_HANDSHAKE_TIMEOUT": {
+        "title": "Handshake agen habis waktu",
+        "body": "Agen yang dipilih tidak menyelesaikan handshake startup tepat waktu. Periksa apakah agen masih memulai atau terblokir, lalu coba lagi."
+      },
+      "USER_AGENT_ACP_INIT_FAILED": {
+        "title": "Inisialisasi protokol agen gagal",
+        "body": "Aplikasi tidak dapat menginisialisasi sesi Agent Client Protocol dengan agen ini."
+      },
+      "USER_AGENT_PROTOCOL_PARSE_ERROR": {
+        "title": "Agen melaporkan galat penguraian protokol",
+        "body": "Agen yang dipilih melaporkan bahwa pesan ACP/JSON-RPC tidak dapat diurai."
+      },
+      "USER_AGENT_INVALID_REQUEST": {
+        "title": "Agen melaporkan permintaan protokol tidak valid",
+        "body": "Agen yang dipilih melaporkan bahwa objek permintaan ACP/JSON-RPC tidak valid."
+      },
+      "USER_AGENT_RESOURCE_NOT_FOUND": {
+        "title": "Agen tidak menemukan sumber daya yang diperlukan",
+        "body": "Agen yang dipilih melaporkan bahwa sumber daya yang diperlukan, seperti berkas, tidak ditemukan."
+      },
+      "USER_AGENT_PROTOCOL_ERROR": {
+        "title": "Agen mengembalikan galat protokol",
+        "body": "Agen yang dipilih mengembalikan kode galat ACP yang tidak standar."
+      },
+      "USER_AGENT_PROTOCOL_MISMATCH": {
+        "title": "Versi protokol agen tidak kompatibel",
+        "body": "Aplikasi dan agen yang dipilih tidak dapat menggunakan versi protokol ACP yang kompatibel."
+      },
+      "USER_AGENT_NO_PREVIOUS_SESSION": {
+        "title": "Sesi agen sebelumnya tidak tersedia",
+        "body": "Agen tidak dapat melanjutkan sesi sebelumnya. Mulai percakapan baru untuk melanjutkan."
+      },
+      "USER_AGENT_COMMAND_NOT_FOUND": {
+        "title": "Perintah agen tidak ditemukan",
+        "body": "Perintah agen yang dikonfigurasi tidak ditemukan. Instal perintah tersebut atau perbarui jalur perintah di pengaturan."
+      },
+      "USER_AGENT_MISSING_ENV": {
+        "title": "Lingkungan agen kekurangan variabel yang diperlukan",
+        "body": "Agen memerlukan variabel lingkungan yang belum dikonfigurasi. Tambahkan di pengaturan atau lingkungan shell Anda, lalu hubungkan kembali."
+      },
+      "USER_LLM_PROVIDER_AUTH_FAILED": {
+        "title": "Autentikasi penyedia model gagal",
+        "body": "Penyedia yang dipilih menolak kunci API atau kredensial akun. Periksa pengaturan penyedia dan coba lagi."
+      },
+      "USER_LLM_PROVIDER_AWS_SSO_EXPIRED": {
+        "title": "Sesi AWS SSO kedaluwarsa",
+        "body": "Sesi AWS SSO Anda telah kedaluwarsa. Jalankan 'aws sso login' untuk profil yang sesuai, lalu kirim pesan lagi."
+      },
+      "USER_LLM_PROVIDER_CONFIG_ERROR": {
+        "title": "Konfigurasi penyedia model tidak valid",
+        "body": "Permintaan penyedia tidak dapat dibuat dari pengaturan saat ini. Periksa kredensial, wilayah, Base URL, dan konfigurasi khusus penyedia sebelum mencoba lagi."
+      },
+      "USER_LLM_PROVIDER_MODEL_NOT_FOUND": {
+        "title": "Model yang dipilih tidak ditemukan",
+        "body": "Penyedia tidak mengenali nama model ini. Pilih model yang tersedia dari pengaturan lalu coba lagi."
+      },
+      "USER_LLM_PROVIDER_RATE_LIMITED": {
+        "title": "Batas laju penyedia model tercapai",
+        "body": "Penyedia sementara membatasi permintaan. Tunggu sebentar, kurangi frekuensi permintaan, atau ganti model."
+      },
+      "USER_LLM_PROVIDER_TIMEOUT": {
+        "title": "Permintaan ke penyedia model habis waktu",
+        "body": "Penyedia tidak merespons tepat waktu. Coba lagi nanti atau beralih ke penyedia yang lebih stabil."
+      },
+      "USER_LLM_PROVIDER_NETWORK_ERROR": {
+        "title": "Tidak dapat menjangkau penyedia model",
+        "body": "Galat jaringan atau DNS mencegah akses ke penyedia. Periksa jaringan, proxy, dan Base URL Anda."
+      },
+      "USER_LLM_PROVIDER_GATEWAY_ERROR": {
+        "title": "Layanan penyedia model tidak tersedia",
+        "body": "Penyedia mengembalikan galat gateway atau layanan. Coba lagi nanti atau gunakan penyedia lain."
+      },
+      "USER_LLM_PROVIDER_PERMISSION_DENIED": {
+        "title": "Izin penyedia model ditolak",
+        "body": "Akun penyedia tidak memiliki izin untuk model atau operasi ini. Periksa izin akun atau pilih model lain."
+      },
+      "USER_LLM_PROVIDER_BILLING_REQUIRED": {
+        "title": "Diperlukan penagihan penyedia model",
+        "body": "Penyedia yang dipilih memerlukan penagihan aktif, kredit, atau kuota sebelum dapat menyelesaikan permintaan ini."
+      },
+      "USER_LLM_PROVIDER_UNSUPPORTED_MODEL": {
+        "title": "Model tidak mendukung permintaan ini",
+        "body": "Model yang dipilih tidak tersedia atau tidak mendukung kemampuan yang diminta. Pilih model yang didukung lalu coba lagi."
+      },
+      "USER_LLM_PROVIDER_ENDPOINT_NOT_FOUND": {
+        "title": "Endpoint penyedia model tidak ditemukan",
+        "body": "Endpoint penyedia atau jalur API tidak ditemukan. Periksa Base URL, nama deployment, dan kompatibilitas API."
+      },
+      "USER_LLM_PROVIDER_INVALID_REQUEST": {
+        "title": "Penyedia model menolak permintaan",
+        "body": "Penyedia melaporkan bahwa permintaan tidak valid. Sederhanakan pesan atau periksa pengaturan model/penyedia."
+      },
+      "USER_LLM_PROVIDER_INVALID_TOOL_SCHEMA": {
+        "title": "Skema alat ditolak oleh penyedia",
+        "body": "Penyedia menolak definisi alat dalam permintaan ini. Perbarui agen atau nonaktifkan alat yang tidak kompatibel, lalu coba lagi."
+      },
+      "USER_LLM_PROVIDER_CONTEXT_TOO_LARGE": {
+        "title": "Konteks terlalu besar untuk model",
+        "body": "Permintaan melebihi batas konteks model. Kurangi isi pesan, berkas yang dirujuk, atau riwayat percakapan, lalu coba lagi."
+      },
+      "USER_LLM_PROVIDER_EMPTY_RESPONSE": {
+        "title": "Penyedia model mengembalikan respons kosong",
+        "body": "Penyedia menyelesaikan permintaan tanpa konten yang dapat digunakan. Coba sekali lagi atau ganti penyedia jika berulang."
+      },
+      "WORKSPACE_PATH_RUNTIME_UNAVAILABLE": {
+        "title": "Agen saat ini gagal berjalan di jalur workspace ini",
+        "body": "Pastikan jalur workspace saat ini ada.",
+        "bodyWithPath": "Agen saat ini gagal berjalan di jalur workspace \"{{workspacePath}}\". Pastikan jalur workspace tersebut ada."
+      },
+      "UNKNOWN_UPSTREAM_ERROR": {
+        "title": "Agen atau penyedia hulu gagal",
+        "body": "Aplikasi menerima galat dari hulu tetapi tidak dapat menentukan apakah berasal dari agen, penyedia, jaringan, atau lingkungan lokal."
+      },
+      "MCP_HTTP_RESPONSE_READ_FAILED": {
+        "title": "Gagal membaca respons pembantu tim",
+        "body": "Open Lecturer tidak dapat membaca respons pembantu tim lokal. Coba sekali lagi, dan jika terus terjadi, mulai ulang aplikasi."
+      },
+      "MCP_TOOL_REMOTE_ERROR": {
+        "title": "Pembantu tim lokal menolak permintaan",
+        "body": "Pembantu tim lokal mengembalikan galat saat memproses permintaan ini. Tinjau detail di bawah dan coba lagi setelah menyesuaikan tindakan tim."
+      },
+      "MCP_TOOL_RESPONSE_UNEXPECTED": {
+        "title": "Pembantu tim mengembalikan respons tak terduga",
+        "body": "Open Lecturer menerima respons tak terduga dari pembantu tim lokal. Coba sekali lagi, dan laporkan jika masalah berlanjut."
+      },
+      "MCP_TCP_READ_FAILED": {
+        "title": "Gagal membaca dari pembantu tim lokal",
+        "body": "Open Lecturer tidak dapat membaca respons TCP pembantu tim lokal. Coba sekali lagi, dan mulai ulang aplikasi jika terus gagal."
+      },
+      "TEAM_SERVICE_UNAVAILABLE": {
+        "title": "Layanan tim belum siap",
+        "body": "Sesi tim lokal masih dimulai atau terputus. Tunggu sebentar lalu coba lagi."
+      },
+      "TEAM_ASSISTANT_ID_REQUIRED": {
+        "title": "Asisten anggota tim harus dipilih",
+        "body": "Pilih asisten sebenarnya dari katalog asisten yang tersedia sebelum membuat atau memunculkan anggota tim."
+      },
+      "TEAM_ASSISTANT_NOT_FOUND": {
+        "title": "Asisten yang dipilih tidak lagi tersedia",
+        "body": "Muat ulang katalog asisten, lalu pilih asisten lain untuk anggota tim ini."
+      },
+      "TEAM_ASSISTANT_FIELD_UNSUPPORTED": {
+        "title": "Permintaan menggunakan bidang identitas tim lama",
+        "body": "Tindakan tim ini harus menggunakan assistant_id, bukan bidang backend atau agen lama."
+      }
+    }
+  },
   "activity": {
     "running": "Sedang bekerja",
     "completed": "Aktivitas selesai",
@@ -124,5 +366,39 @@
   },
   "thinking": {
     "completeWithDuration": "Berpikir selama {{duration}}"
+  },
+  "agentTip": {
+    "codes": {
+      "ACP_EMPTY_TURN": {
+        "body": "Permintaan ini tidak menghasilkan balasan yang terlihat."
+      },
+      "ACP_EMPTY_TURN_NEEDS_AUTH": {
+        "body": "Permintaan ini tidak menghasilkan balasan yang terlihat. Jika Anda sudah masuk, ini mungkin masalah backend atau koneksi sementara — coba lagi atau mulai percakapan baru. Jika Anda belum masuk, Anda dapat masuk — {{hint}}."
+      },
+      "ACP_EMPTY_TURN_TOKEN_LIMIT": {
+        "body": "Permintaan ini tidak menghasilkan balasan yang terlihat. Percakapan saat ini mungkin mendekati batas panjang konteks — coba lagi, atau mulai percakapan baru lalu coba kembali."
+      },
+      "ACP_EMPTY_TURN_MAX_TOKENS": {
+        "body": "Permintaan ini mencapai batas token keluaran model sebelum balasan yang terlihat dihasilkan."
+      },
+      "ACP_EMPTY_TURN_MAX_TURN_REQUESTS": {
+        "body": "Permintaan ini mencapai batas permintaan model sebelum balasan yang terlihat dihasilkan."
+      },
+      "ACP_EMPTY_TURN_REFUSAL": {
+        "body": "Model menolak permintaan ini sebelum menghasilkan balasan yang terlihat."
+      },
+      "ANTIGRAVITY_STEPS_FAILED": {
+        "body": "{{count}} langkah gagal dan TIDAK berlaku. agy mengakhiri giliran seperti ini sebagai berhasil, jadi periksa hasilnya, bukan balasannya."
+      },
+      "CLI_VERSION_OLDER": {
+        "body": "{{cli}} yang terpasang lebih lama daripada versi yang diverifikasi Open Lecturer; beberapa fitur mungkin tidak tersedia. Pertimbangkan untuk memperbarui {{cli}}. (terpasang {{reported}} / diverifikasi Open Lecturer: {{verified}})"
+      },
+      "CLI_VERSION_NEWER": {
+        "body": "{{cli}} yang terpasang lebih baru daripada versi yang diverifikasi Open Lecturer. Seharusnya tetap berfungsi; laporkan jika ada perilaku yang aneh. (terpasang {{reported}} / diverifikasi Open Lecturer: {{verified}})"
+      },
+      "CODEX_RETRYING": {
+        "body": "{{detail}} (percobaan ke-{{attempts}}, sudah {{elapsed}} — penyedia agen terus memutus koneksi; Open Lecturer sedang menunggu.)"
+      }
+    }
   }
 }
