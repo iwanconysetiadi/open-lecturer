@@ -1,0 +1,84 @@
+name: Build macOS installer
+
+permissions:
+  contents: read
+
+on:
+  workflow_dispatch:
+    inputs:
+      core_ref:
+        description: 'open-lecturer-core branch, tag or commit to bundle'
+        required: false
+        default: 'main'
+        type: string
+
+jobs:
+  macos:
+    name: macOS ${{ matrix.arch }} (.dmg)
+    runs-on: macos-14
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: arm64
+            rust-target: aarch64-apple-darwin
+          - arch: x64
+            rust-target: x86_64-apple-darwin
+    steps:
+      - name: Checkout app
+        uses: actions/checkout@v4
+
+      - name: Checkout core
+        uses: actions/checkout@v4
+        with:
+          repository: iwanconysetiadi/open-lecturer-core
+          ref: ${{ inputs.core_ref }}
+          path: core
+
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.rust-target }}
+
+      - name: Cache cargo
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            core/target
+          key: core-macos-${{ matrix.arch }}-${{ hashFiles('core/Cargo.lock') }}
+          restore-keys: core-macos-${{ matrix.arch }}-
+
+      - name: Build core
+        run: cargo build --release --target ${{ matrix.rust-target }} -p open-lecturer-app --manifest-path core/Cargo.toml
+
+      - name: Locate core binary
+        id: core
+        run: |
+          BIN="$(pwd)/core/target/${{ matrix.rust-target }}/release/open-lecturer-core"
+          test -x "$BIN"
+          file "$BIN"
+          echo "bin=$BIN" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Build installer (unsigned)
+        env:
+          OPEN_LECTURER_BACKEND_LOCAL_BINARY: ${{ steps.core.outputs.bin }}
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: node scripts/build-with-builder.js ${{ matrix.arch }} --mac --${{ matrix.arch }}
+
+      - name: Upload installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: open-lecturer-macos-${{ matrix.arch }}
+          path: |
+            out/*.dmg
+            out/*.zip
+          if-no-files-found: error
