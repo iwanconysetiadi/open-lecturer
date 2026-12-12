@@ -1,0 +1,184 @@
+/* Premium finishing layer: depth, glass, gradients and motion. Loaded last. */
+:root {
+  --violet: #6d5ef6;
+  --glow-blue: rgb(36 91 237 / 16%);
+  --glow-violet: rgb(109 94 246 / 14%);
+  --ring: rgb(36 91 237 / 35%);
+}
+
+body {
+  background:
+    radial-gradient(900px 520px at 78% -6%, var(--glow-blue), transparent 70%),
+    radial-gradient(760px 480px at 8% 4%, var(--glow-violet), transparent 70%),
+    var(--canvas);
+  background-repeat: no-repeat;
+}
+
+/* Soft dotted grid behind the hero, faded at the edges. */
+main#top {
+  position: relative;
+}
+main#top::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 760px;
+  background-image: radial-gradient(rgb(23 40 56 / 9%) 1px, transparent 1px);
+  background-size: 26px 26px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 75%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Glass header. */
+.site-header {
+  background: rgb(255 255 255 / 72%);
+  backdrop-filter: saturate(180%) blur(18px);
+  -webkit-backdrop-filter: saturate(180%) blur(18px);
+  border-bottom: 1px solid rgb(23 40 56 / 7%);
+}
+
+/* Buttons: gradient fill, inner highlight, glow. */
+.arco-btn.site-button {
+  background: linear-gradient(180deg, #3b72f6 0%, #245bed 55%, #1d4fd6 100%);
+  border-color: rgb(255 255 255 / 0%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 28%),
+    0 1px 2px var(--shadow-light),
+    0 14px 30px -12px var(--blue-shadow);
+}
+.arco-btn.site-button:hover {
+  background: linear-gradient(180deg, #4a7ef8 0%, #2a63f0 55%, #2052dc 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 32%),
+    0 2px 4px var(--shadow-light),
+    0 20px 38px -12px var(--blue-shadow);
+}
+.secondary-link {
+  transition: color 0.2s;
+}
+
+/* Headline accent: blue to violet. */
+.hero h1 em {
+  background: linear-gradient(100deg, #245bed 10%, #6d5ef6 70%, #9a6bf5 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+.hero-badge {
+  background: rgb(255 255 255 / 80%);
+  border-color: rgb(36 91 237 / 18%);
+  box-shadow: 0 6px 18px -10px var(--blue-shadow);
+}
+
+/* Eyebrows become small pills. */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--blue-soft);
+  border: 1px solid rgb(36 91 237 / 14%);
+}
+
+/* Cards lift and gain a soft ring on hover. */
+[class*='platformGrid'] article,
+[class*='releaseCard'],
+[class*='teachingBrief'] {
+  border: 1px solid rgb(23 40 56 / 8%);
+  box-shadow:
+    0 1px 2px rgb(27 52 85 / 4%),
+    0 18px 40px -26px rgb(27 52 85 / 28%);
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.35s,
+    border-color 0.35s;
+}
+[class*='platformGrid'] article:hover,
+[class*='releaseCard']:hover {
+  transform: translateY(-4px);
+  border-color: var(--ring);
+  box-shadow:
+    0 2px 4px rgb(27 52 85 / 5%),
+    0 30px 56px -26px rgb(36 91 237 / 34%);
+}
+
+/* Proof strip under the hero. */
+.proof-strip {
+  max-width: 980px;
+  margin: 56px auto 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: 1px solid rgb(23 40 56 / 8%);
+  border-radius: 22px;
+  background: rgb(255 255 255 / 70%);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 24px 60px -34px rgb(27 52 85 / 30%);
+  overflow: hidden;
+}
+.proof-strip > div {
+  padding: 22px 20px;
+  text-align: center;
+  position: relative;
+}
+.proof-strip > div + div::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 22%;
+  bottom: 22%;
+  width: 1px;
+  background: var(--line);
+}
+.proof-strip strong {
+  display: block;
+  font: 500 34px/1.1 var(--serif);
+  letter-spacing: -1px;
+  background: linear-gradient(100deg, #172838 30%, #245bed 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.proof-strip span {
+  display: block;
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--body);
+}
+@media (max-width: 720px) {
+  .proof-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .proof-strip > div:nth-child(3)::before {
+    display: none;
+  }
+}
+
+::selection {
+  background: rgb(36 91 237 / 20%);
+}
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+@media (prefers-reduced-motion: reduce) {
+  [class*='platformGrid'] article:hover,
+  [class*='releaseCard']:hover {
+    transform: none;
+  }
+}
+
+/* The proof strip spans the whole hero grid. */
+.hero > .proof-strip {
+  grid-column: 1 / -1;
+  width: 100%;
+}
+.hero-badge {
+  padding: 5px 14px 5px 7px;
+  border: 1px solid rgb(36 91 237 / 18%);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 80%);
+  width: fit-content;
+}

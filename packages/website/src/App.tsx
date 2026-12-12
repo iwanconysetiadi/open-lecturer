@@ -157,6 +157,14 @@ export default function App(): React.ReactElement {
             <DesktopPet copy={copy} />
           </div>
           <ResearchScene copy={copy} />
+          <div className='proof-strip' data-reveal>
+            {copy.proofValues.map((value, i) => (
+              <div key={value}>
+                <strong>{value}</strong>
+                <span>{copy.proofLabels[i]}</span>
+              </div>
+            ))}
+          </div>
         </section>
 
         <section className='team-section section-space container' id='assistants'>

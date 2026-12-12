@@ -6,6 +6,7 @@ import '@arco-design/web-react/es/Carousel/style/css.js';
 import App from './App';
 import './styles.css';
 import './experience.css';
+import './premium.css';
 
 const root = document.getElementById('root');
 if (!root) throw new Error('Missing website root');
