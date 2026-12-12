@@ -4,8 +4,8 @@
  * Copyright 2025 AionUi (aionui.com)
  * SPDX-License-Identifier: Apache-2.0
  *
- * White-box tests for FeedbackButton: verifies the text-link renders the
- * expected label and forwards the module + autoScreenshot flag to useFeedback.
+ * White-box tests for FeedbackButton: verifies the button is intentionally
+ * disabled in Open Lecturer: it renders nothing and never opens feedback.
  */
 
 import React from 'react';
@@ -36,64 +36,35 @@ describe('FeedbackButton', () => {
     cleanup();
   });
 
-  it('renders the one-click feedback label', () => {
-    renderButton(<FeedbackButton module='mcp-tools' />);
-    expect(screen.getByText('settings.oneClickFeedback')).toBeInTheDocument();
+  it('renders nothing because reporting entry points are disabled', () => {
+    const { container } = renderButton(<FeedbackButton module='mcp-tools' />);
+    expect(screen.queryByText('settings.oneClickFeedback')).not.toBeInTheDocument();
+    expect(screen.queryByRole('button')).not.toBeInTheDocument();
+    expect(container.querySelector('.arco-btn, a, button')).toBeNull();
   });
 
-  it('calls openFeedback with the given module and autoScreenshot=true on click', async () => {
-    const user = userEvent.setup();
-    renderButton(<FeedbackButton module='agent-detection' />);
-
-    await user.click(screen.getByRole('button'));
-
-    expect(openFeedbackMock).toHaveBeenCalledTimes(1);
-    expect(openFeedbackMock).toHaveBeenCalledWith({
-      module: 'agent-detection',
-      autoScreenshot: true,
-    });
+  it('never calls openFeedback, with or without a module', () => {
+    renderButton(
+      <>
+        <FeedbackButton module='agent-detection' />
+        <FeedbackButton />
+      </>
+    );
+    expect(openFeedbackMock).not.toHaveBeenCalled();
   });
 
-  it('stops click propagation so wrapping handlers do not fire', async () => {
+  it('does not intercept clicks on wrapping handlers', async () => {
     const parentClick = vi.fn();
     const user = userEvent.setup();
     renderButton(
-      <div onClick={parentClick}>
+      <div data-testid='wrapper' onClick={parentClick}>
         <FeedbackButton module='conversation-session' />
       </div>
     );
 
-    await user.click(screen.getByRole('button'));
+    await user.click(screen.getByTestId('wrapper'));
 
-    expect(openFeedbackMock).toHaveBeenCalledTimes(1);
-    expect(parentClick).not.toHaveBeenCalled();
-  });
-
-  it('still invokes openFeedback when module is omitted (undefined flows through)', async () => {
-    const user = userEvent.setup();
-    renderButton(<FeedbackButton />);
-
-    await user.click(screen.getByRole('button'));
-
-    expect(openFeedbackMock).toHaveBeenCalledWith({
-      module: undefined,
-      autoScreenshot: true,
-    });
-  });
-
-  it('swallows rejections from openFeedback without throwing to the caller', async () => {
-    openFeedbackMock.mockRejectedValueOnce(new Error('boom'));
-    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
-    const user = userEvent.setup();
-    renderButton(<FeedbackButton module='system-settings' />);
-
-    await user.click(screen.getByRole('button'));
-    // Let the rejected promise settle
-    await Promise.resolve();
-    await Promise.resolve();
-
-    expect(openFeedbackMock).toHaveBeenCalledTimes(1);
-    expect(consoleError).toHaveBeenCalled();
-    consoleError.mockRestore();
+    expect(parentClick).toHaveBeenCalledTimes(1);
+    expect(openFeedbackMock).not.toHaveBeenCalled();
   });
 });

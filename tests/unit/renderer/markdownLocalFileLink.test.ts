@@ -149,7 +149,7 @@ describe('resolveLocalFileLinkPath', () => {
 
   it('formats local file paths as file URLs for browser link copying', () => {
     expect(toLocalFileHref('C:/Users/Administrator/AppData/Roaming/Open Lecturer/report.xlsx')).toBe(
-      'file:///C:/Users/Administrator/AppData/Roaming/Open Lecturer/report.xlsx'
+      'file:///C:/Users/Administrator/AppData/Roaming/Open%20Lecturer/report.xlsx'
     );
     expect(toLocalFileHref('/var/folders/demo/report.xlsx')).toBe('file:///var/folders/demo/report.xlsx');
   });

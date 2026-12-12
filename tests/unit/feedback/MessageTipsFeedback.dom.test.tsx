@@ -11,7 +11,6 @@
 import React from 'react';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { cleanup, render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 
@@ -113,7 +112,7 @@ const buildTips = (
     content: { type, content, ...(error ? { error } : {}), ...extra },
   }) as IMessageTips;
 
-describe('MessageTips — FeedbackButton wiring', () => {
+describe('MessageTips — feedback entry point disabled', () => {
   beforeEach(() => {
     openFeedbackMock.mockClear();
   });
@@ -137,35 +136,20 @@ describe('MessageTips — FeedbackButton wiring', () => {
     expect(screen.queryByText('settings.oneClickFeedback')).not.toBeInTheDocument();
   });
 
-  it('renders FeedbackButton when tip type is error', () => {
+  it('does not expose a feedback entry point when tip type is error', () => {
     render(<MessageTips message={buildTips('error')} />);
-    expect(screen.getByText('settings.oneClickFeedback')).toBeInTheDocument();
+    expect(screen.getByText('boom')).toBeInTheDocument();
+    expect(screen.queryByText('settings.oneClickFeedback')).not.toBeInTheDocument();
+    expect(openFeedbackMock).not.toHaveBeenCalled();
   });
 
-  it('click opens feedback with module=conversation-session', async () => {
-    const user = userEvent.setup();
-    render(<MessageTips message={buildTips('error')} />);
-    await user.click(screen.getByText('settings.oneClickFeedback'));
-
-    expect(openFeedbackMock).toHaveBeenCalledTimes(1);
-    expect(openFeedbackMock).toHaveBeenCalledWith({
-      module: 'conversation-session',
-      autoScreenshot: true,
-    });
-  });
-
-  it('renders FeedbackButton on JSON-formatted error content too', async () => {
-    const user = userEvent.setup();
+  it('does not expose a feedback entry point on JSON-formatted error content', () => {
     render(<MessageTips message={buildTips('error', '{"code":500}')} />);
-    await user.click(screen.getByText('settings.oneClickFeedback'));
-    expect(openFeedbackMock).toHaveBeenCalledWith({
-      module: 'conversation-session',
-      autoScreenshot: true,
-    });
+    expect(screen.queryByText('settings.oneClickFeedback')).not.toBeInTheDocument();
+    expect(openFeedbackMock).not.toHaveBeenCalled();
   });
 
-  it('click opens feedback with structured agent error metadata', async () => {
-    const user = userEvent.setup();
+  it('does not expose a feedback entry point even when structured errors recommend feedback', () => {
     render(
       <MessageTips
         message={buildTips('error', 'raw provider 401', {
@@ -183,30 +167,9 @@ describe('MessageTips — FeedbackButton wiring', () => {
       />
     );
 
-    await user.click(screen.getByText('settings.oneClickFeedback'));
-
-    expect(openFeedbackMock).toHaveBeenCalledWith({
-      module: 'conversation-session',
-      autoScreenshot: true,
-      tags: {
-        agent_error_code: 'USER_LLM_PROVIDER_AUTH_FAILED',
-        agent_error_ownership: 'user_llm_provider',
-        agent_error_retryable: 'false',
-        agent_error_resolution: 'check_provider_credentials',
-      },
-      extra: {
-        agent_error: {
-          code: 'USER_LLM_PROVIDER_AUTH_FAILED',
-          ownership: 'user_llm_provider',
-          retryable: false,
-          feedback_recommended: true,
-          resolution: {
-            kind: 'check_provider_credentials',
-            target: 'provider_settings',
-          },
-        },
-      },
-    });
+    expect(screen.getByText('Model provider authentication failed')).toBeInTheDocument();
+    expect(screen.queryByText('settings.oneClickFeedback')).not.toBeInTheDocument();
+    expect(openFeedbackMock).not.toHaveBeenCalled();
   });
 
   it('hides FeedbackButton but keeps ButlerDiagnoseButton when structured error opts out of feedback', () => {
@@ -233,8 +196,7 @@ describe('MessageTips — FeedbackButton wiring', () => {
     expect(screen.getByText('settings.talkToButler.solveWithButler')).toBeInTheDocument();
   });
 
-  it('carries the rawError diagnostic summary into the feedback extra for internal errors', async () => {
-    const user = userEvent.setup();
+  it('does not expose a feedback entry point for internal errors carrying rawError', () => {
     render(
       <MessageTips
         message={buildTips('error', 'Something went wrong, please try again.', {
@@ -254,15 +216,8 @@ describe('MessageTips — FeedbackButton wiring', () => {
       />
     );
 
-    await user.click(screen.getByText('settings.oneClickFeedback'));
-
-    const call = openFeedbackMock.mock.calls[0][0] as { extra: { agent_error: { rawError?: unknown } } };
-    expect(call.extra.agent_error.rawError).toEqual({
-      name: 'Error',
-      message: 'connect ECONNREFUSED 127.0.0.1:8080',
-      code: 'ECONNREFUSED',
-      stack: 'Error: connect ECONNREFUSED\n    at frame',
-    });
+    expect(screen.queryByText('settings.oneClickFeedback')).not.toBeInTheDocument();
+    expect(openFeedbackMock).not.toHaveBeenCalled();
   });
 
   it('renders HTML-like error text as literal text', () => {

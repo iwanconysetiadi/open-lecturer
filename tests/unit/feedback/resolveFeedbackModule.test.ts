@@ -58,8 +58,9 @@ describe('resolveFeedbackModule', () => {
       'utf-8'
     );
     // Pages where preselecting a module makes no sense (multi-purpose or
-    // pre-auth surfaces where the user picks the module themselves).
-    const moduleLess = new Set(['/guid', '/login', '/test/components']);
+    // pre-auth surfaces where the user picks the module themselves), plus
+    // legacy redirect-only routes (/figure just <Navigate>s to scientific data).
+    const moduleLess = new Set(['/guid', '/login', '/test/components', '/figure']);
     const paths = [...routerSrc.matchAll(/path='([^*'][^']*)'/g)].map((m) => m[1]);
     expect(paths.length).toBeGreaterThan(10);
     for (const routePath of paths) {

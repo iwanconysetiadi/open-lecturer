@@ -51,6 +51,20 @@ const PNG_1x1 = Buffer.from(
 const DATA_URL_PNG =
   'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==';
 
+/** Creating symlinks needs elevated rights on Windows; skip those cases when it is not permitted. */
+const canCreateSymlinks = (() => {
+  const dir = mkdtempSync(join(tmpdir(), 'open-lecturer-symlink-probe-'));
+  try {
+    writeFileSync(join(dir, 'a'), 'x');
+    symlinkSync(join(dir, 'a'), join(dir, 'b'));
+    return true;
+  } catch {
+    return false;
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+})();
+
 describe('processImageUri', () => {
   it('should return image_url for an HTTP URL without filesystem access', async () => {
     const result = await processImageUri('https://example.com/photo.png', '/nonexistent');
@@ -141,7 +155,7 @@ describe('processImageUri', () => {
     await expect(processImageUri('nonexistent.png', ws)).rejects.toThrow('Image file not found');
   });
 
-  it('should block a symlink inside the workspace that points outside', async () => {
+  it.skipIf(!canCreateSymlinks)('should block a symlink inside the workspace that points outside', async () => {
     const ws = createWorkspace();
     // Secret image lives outside the workspace; a symlink inside the workspace
     // points to it. The lexical containment check passes for the link path, but
@@ -153,16 +167,19 @@ describe('processImageUri', () => {
     await expect(processImageUri('linked.png', ws)).rejects.toThrow('Path traversal blocked');
   });
 
-  it('should block a symlinked directory inside the workspace that points outside', async () => {
-    const ws = createWorkspace();
-    const outsideDir = createWorkspace();
-    createImageFile(outsideDir, 'secret.png');
-    symlinkSync(outsideDir, join(ws, 'linked-dir'), 'dir');
+  it.skipIf(!canCreateSymlinks)(
+    'should block a symlinked directory inside the workspace that points outside',
+    async () => {
+      const ws = createWorkspace();
+      const outsideDir = createWorkspace();
+      createImageFile(outsideDir, 'secret.png');
+      symlinkSync(outsideDir, join(ws, 'linked-dir'), 'dir');
 
-    await expect(processImageUri('linked-dir/secret.png', ws)).rejects.toThrow('Path traversal blocked');
-  });
+      await expect(processImageUri('linked-dir/secret.png', ws)).rejects.toThrow('Path traversal blocked');
+    }
+  );
 
-  it('should allow a symlink inside the workspace that stays inside', async () => {
+  it.skipIf(!canCreateSymlinks)('should allow a symlink inside the workspace that stays inside', async () => {
     const ws = createWorkspace();
     const imgPath = createImageFile(ws, 'real.png');
     symlinkSync(imgPath, join(ws, 'alias.png'));

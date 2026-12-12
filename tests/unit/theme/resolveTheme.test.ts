@@ -27,7 +27,17 @@ const themes = [light, dark, userTheme];
 
 describe('resolveActiveTheme', () => {
   it('uses native previews without the retired upstream theme artwork', () => {
-    expect(BUILTIN_THEMES.map((theme) => theme.id)).toEqual([LIGHT_THEME_ID, DARK_THEME_ID]);
+    expect(BUILTIN_THEMES.map((theme) => theme.id)).toEqual([
+      LIGHT_THEME_ID,
+      DARK_THEME_ID,
+      'tropika',
+      'teratai',
+      'kertas',
+      'senja',
+      'samudra',
+      'terakota',
+      'kontras',
+    ]);
     expect(BUILTIN_THEMES.every((theme) => theme.cover === undefined)).toBe(true);
   });
   it('returns a theme by id', () => {

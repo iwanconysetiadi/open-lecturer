@@ -5,14 +5,13 @@
  * SPDX-License-Identifier: Apache-2.0
  *
  * Integration test for the FeedbackButton wired into MessageAgentStatus.
- * Ensures the link is shown only on 'error' status and invokes the feedback
- * hook with the 'conversation-session' module.
+ * Ensures no feedback link is shown on any status, including 'error'
+ * (reporting entry points are disabled in Open Lecturer).
  */
 
 import React from 'react';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { cleanup, render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
 
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({
@@ -57,21 +56,11 @@ describe('MessageAgentStatus — FeedbackButton wiring', () => {
     expect(screen.queryByText('settings.oneClickFeedback')).not.toBeInTheDocument();
   });
 
-  it('renders FeedbackButton when agent status is error', () => {
+  it('renders the error status without a feedback entry point', () => {
     render(<MessageAgentStatus message={buildMessage('error')} />);
-    expect(screen.getByText('settings.oneClickFeedback')).toBeInTheDocument();
-  });
-
-  it('opens feedback with module=conversation-session on click', async () => {
-    const user = userEvent.setup();
-    render(<MessageAgentStatus message={buildMessage('error')} />);
-    await user.click(screen.getByText('settings.oneClickFeedback'));
-
-    expect(openFeedbackMock).toHaveBeenCalledTimes(1);
-    expect(openFeedbackMock).toHaveBeenCalledWith({
-      module: 'conversation-session',
-      autoScreenshot: true,
-    });
+    expect(screen.getByText('Claude')).toBeInTheDocument();
+    expect(screen.queryByText('settings.oneClickFeedback')).not.toBeInTheDocument();
+    expect(openFeedbackMock).not.toHaveBeenCalled();
   });
 
   it('falls back to a capitalized backend name without consulting runtime agent catalogs', () => {

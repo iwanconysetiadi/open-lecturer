@@ -4,8 +4,8 @@
  * Copyright 2025 AionUi (aionui.com)
  * SPDX-License-Identifier: Apache-2.0
  *
- * Verifies MessageToolGroup renders the FeedbackButton only when a tool call
- * has status='Error' and wires it to module=conversation-session.
+ * Verifies MessageToolGroup never exposes a feedback entry point (reporting is
+ * disabled in Open Lecturer), including for tool calls with status='Error'.
  */
 
 import React from 'react';
@@ -84,20 +84,10 @@ describe('MessageToolGroup — FeedbackButton wiring', () => {
     expect(screen.queryByText('settings.oneClickFeedback')).not.toBeInTheDocument();
   });
 
-  it('renders FeedbackButton when status=Error', () => {
-    render(<MessageToolGroup message={buildToolGroup('Error')} />);
-    expect(screen.getByText('settings.oneClickFeedback')).toBeInTheDocument();
-  });
-
-  it('click opens feedback with module=conversation-session', async () => {
-    const user = userEvent.setup();
-    render(<MessageToolGroup message={buildToolGroup('Error')} />);
-    await user.click(screen.getByText('settings.oneClickFeedback'));
-
-    expect(openFeedbackMock).toHaveBeenCalledTimes(1);
-    expect(openFeedbackMock).toHaveBeenCalledWith({
-      module: 'conversation-session',
-      autoScreenshot: true,
-    });
+  it('does not expose a feedback entry point when status=Error', () => {
+    const { container } = render(<MessageToolGroup message={buildToolGroup('Error')} />);
+    expect(container.firstChild).not.toBeNull();
+    expect(screen.queryByText('settings.oneClickFeedback')).not.toBeInTheDocument();
+    expect(openFeedbackMock).not.toHaveBeenCalled();
   });
 });

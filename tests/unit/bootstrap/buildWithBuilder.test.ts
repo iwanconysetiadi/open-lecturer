@@ -273,16 +273,20 @@ childProcess.execSync = function mockedExecSync(command) {
       args: ['auto', '--mac', '--x64'],
       expectedArch: 'x64',
     },
-  ])('prepares bundled OpenLecturerCore for $expectedArch with args $args', ({ args, expectedArch }) => {
-    const tempDir = mkdtempSync(join(tmpdir(), 'open-lecturer-build-test-'));
-    const hookPath = join(tempDir, 'hook.cjs');
-    const callsPath = join(tempDir, 'prepare-calls.json');
-    const outDir = resolve(repoRoot, 'out');
-    const backupOutDir = resolve(repoRoot, `.tmp-out-backup-${process.pid}-${Date.now()}-${expectedArch}`);
+  ])(
+    'prepares bundled OpenLecturerCore for $expectedArch with args $args',
+    // Spawns the real build script, which is slow on a loaded Windows machine.
+    { timeout: 300_000 },
+    ({ args, expectedArch }) => {
+      const tempDir = mkdtempSync(join(tmpdir(), 'open-lecturer-build-test-'));
+      const hookPath = join(tempDir, 'hook.cjs');
+      const callsPath = join(tempDir, 'prepare-calls.json');
+      const outDir = resolve(repoRoot, 'out');
+      const backupOutDir = resolve(repoRoot, `.tmp-out-backup-${process.pid}-${Date.now()}-${expectedArch}`);
 
-    writeFileSync(
-      hookPath,
-      `
+      writeFileSync(
+        hookPath,
+        `
 const childProcess = require('node:child_process');
 const fs = require('node:fs');
 const Module = require('node:module');
@@ -340,46 +344,47 @@ childProcess.execSync = function mockedExecSync(command) {
   return Buffer.from('');
 };
 `,
-      'utf8'
-    );
-
-    let movedExistingOut = false;
-    try {
-      if (existsSync(outDir)) {
-        renameSync(outDir, backupOutDir);
-        movedExistingOut = true;
-      }
-
-      const result = spawnSync(process.execPath, ['scripts/build-with-builder.js', ...args], {
-        cwd: repoRoot,
-        encoding: 'utf8',
-        env: {
-          ...process.env,
-          OPEN_LECTURER_PREPARE_CALLS_FILE: callsPath,
-          NODE_OPTIONS: [process.env.NODE_OPTIONS, `--require=${hookPath}`].filter(Boolean).join(' '),
-        },
-      });
-
-      expect(result.status, result.stderr || result.stdout).toBe(0);
-      expect(readFileSync(resolve(repoRoot, 'resources/windows/support/_sentry-dsn.generated.nsh'), 'utf8')).toBe(
-        '!define OPEN_LECTURER_SENTRY_DSN ""\n'
+        'utf8'
       );
 
-      if (args.includes('--win')) {
-        const installUtil = readFileSync(resolveAppBuilderInstallUtil(), 'utf8');
-        expect(installUtil).toContain('Open Lecturer-bundled-uninstaller override source');
-        expect(installUtil).toContain('$PLUGINSDIR\\Open Lecturer-fixed-uninstaller.exe');
-        expect(installUtil.match(/Open Lecturer-bundled-uninstaller override source/g)).toHaveLength(1);
-      }
+      let movedExistingOut = false;
+      try {
+        if (existsSync(outDir)) {
+          renameSync(outDir, backupOutDir);
+          movedExistingOut = true;
+        }
 
-      const calls = JSON.parse(readFileSync(callsPath, 'utf8')) as Array<{ arch?: string } | null>;
-      expect(calls).toContainEqual(expect.objectContaining({ arch: expectedArch }));
-    } finally {
-      rmSync(outDir, { recursive: true, force: true });
-      if (movedExistingOut) {
-        renameSync(backupOutDir, outDir);
+        const result = spawnSync(process.execPath, ['scripts/build-with-builder.js', ...args], {
+          cwd: repoRoot,
+          encoding: 'utf8',
+          env: {
+            ...process.env,
+            OPEN_LECTURER_PREPARE_CALLS_FILE: callsPath,
+            NODE_OPTIONS: [process.env.NODE_OPTIONS, `--require=${hookPath}`].filter(Boolean).join(' '),
+          },
+        });
+
+        expect(result.status, result.stderr || result.stdout).toBe(0);
+        expect(readFileSync(resolve(repoRoot, 'resources/windows/support/_sentry-dsn.generated.nsh'), 'utf8')).toBe(
+          '!define OPEN_LECTURER_SENTRY_DSN ""\n'
+        );
+
+        if (args.includes('--win')) {
+          const installUtil = readFileSync(resolveAppBuilderInstallUtil(), 'utf8');
+          expect(installUtil).toContain('Open Lecturer-bundled-uninstaller override source');
+          expect(installUtil).toContain('$PLUGINSDIR\\Open Lecturer-fixed-uninstaller.exe');
+          expect(installUtil.match(/Open Lecturer-bundled-uninstaller override source/g)).toHaveLength(1);
+        }
+
+        const calls = JSON.parse(readFileSync(callsPath, 'utf8')) as Array<{ arch?: string } | null>;
+        expect(calls).toContainEqual(expect.objectContaining({ arch: expectedArch }));
+      } finally {
+        rmSync(outDir, { recursive: true, force: true });
+        if (movedExistingOut) {
+          renameSync(backupOutDir, outDir);
+        }
+        rmSync(tempDir, { recursive: true, force: true });
       }
-      rmSync(tempDir, { recursive: true, force: true });
     }
-  });
+  );
 });

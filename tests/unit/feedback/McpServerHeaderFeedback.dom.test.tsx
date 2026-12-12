@@ -4,14 +4,13 @@
  * Copyright 2025 AionUi (aionui.com)
  * SPDX-License-Identifier: Apache-2.0
  *
- * Verifies McpServerHeader only renders the FeedbackButton when the server
- * status is 'error', and that it is wired to module=mcp-tools.
+ * Verifies McpServerHeader never exposes a feedback entry point, including
+ * when the server status is 'error' (reporting is disabled in Open Lecturer).
  */
 
 import React from 'react';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { cleanup, render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
 import { ConfigProvider } from '@arco-design/web-react';
 
 vi.mock('react-i18next', () => ({
@@ -71,20 +70,10 @@ describe('McpServerHeader — FeedbackButton wiring', () => {
     expect(screen.queryByText('settings.oneClickFeedback')).not.toBeInTheDocument();
   });
 
-  it('renders FeedbackButton when server status is error', () => {
+  it('renders the server without a feedback entry point when status is error', () => {
     renderHeader('error');
-    expect(screen.getByText('settings.oneClickFeedback')).toBeInTheDocument();
-  });
-
-  it('click opens feedback with module=mcp-tools', async () => {
-    const user = userEvent.setup();
-    renderHeader('error');
-    await user.click(screen.getByText('settings.oneClickFeedback'));
-
-    expect(openFeedbackMock).toHaveBeenCalledTimes(1);
-    expect(openFeedbackMock).toHaveBeenCalledWith({
-      module: 'mcp-tools',
-      autoScreenshot: true,
-    });
+    expect(screen.getByText('my-server')).toBeInTheDocument();
+    expect(screen.queryByText('settings.oneClickFeedback')).not.toBeInTheDocument();
+    expect(openFeedbackMock).not.toHaveBeenCalled();
   });
 });

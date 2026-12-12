@@ -80,7 +80,8 @@ describe('navigation registry', () => {
 
   it('exposes every working studio and collaboration route', () => {
     expect(isNavigable(ROUTE_STATUS.scientificData)).toBe(true);
-    expect(isNavigable(ROUTE_STATUS.figure)).toBe(true);
+    // Figure was folded into scientific data; /figure is only a legacy redirect.
+    expect('figure' in ROUTE_STATUS).toBe(false);
     expect(isNavigable(ROUTE_STATUS.latex)).toBe(true);
     expect(isNavigable(ROUTE_STATUS.presentation)).toBe(true);
     expect(isNavigable(ROUTE_STATUS.teams)).toBe(true);

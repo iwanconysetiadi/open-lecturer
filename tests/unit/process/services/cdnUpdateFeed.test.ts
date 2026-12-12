@@ -55,7 +55,7 @@ describe('CdnGenericProvider', () => {
     } satisfies UpdateInfo);
 
     expect(files[0]?.url.href).toBe(
-      'https://static.openlecturer.com/releases/2.1.14/Open Lecturer-2.1.14-mac-arm64.dmg'
+      'https://static.openlecturer.com/releases/2.1.14/Open%20Lecturer-2.1.14-mac-arm64.dmg'
     );
   });
 });

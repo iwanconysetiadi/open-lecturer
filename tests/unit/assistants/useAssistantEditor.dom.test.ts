@@ -524,7 +524,9 @@ describe('useAssistantEditor', () => {
         model: { mode: 'fixed', value: 'gemini-2.5-pro' },
         permission: { mode: 'fixed', value: 'default' },
         thought_level: { mode: 'fixed', value: 'high' },
+        skills: { mode: 'fixed', value: ['skill-two'] },
       },
+      disabled_builtin_skills: [],
     });
   });
 
