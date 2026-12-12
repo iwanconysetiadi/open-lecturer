@@ -244,6 +244,7 @@ export const EN = {
   releaseMissing: 'Public installer links are not available yet.',
   releaseDownload: 'Download installer',
   releaseSoon: 'Installer coming soon',
+  readBrief: 'Read the Tech Brief',
   releaseFormat: 'Package format',
   releaseSystem: 'System requirements',
   releaseSystemBody:
@@ -666,6 +667,7 @@ export const ID: Translation = {
   releaseMissing: 'Tautan installer publik belum tersedia.',
   releaseDownload: 'Unduh installer',
   releaseSoon: 'Installer segera hadir',
+  readBrief: 'Baca Tech Brief',
   releaseFormat: 'Format paket',
   releaseSystem: 'Kebutuhan sistem',
   releaseSystemBody:

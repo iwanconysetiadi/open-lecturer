@@ -18,6 +18,7 @@ type Platform = 'windows' | 'macos' | 'linux';
 type Release = { published: boolean } & Record<Platform, { url: string | null }>;
 declare const __DESKTOP_RELEASE__: Release;
 const RELEASE = __DESKTOP_RELEASE__;
+const BRIEF_URL = 'https://github.com/iwanconysetiadi/open-lecturer/blob/main/docs/technical-brief/Open-Lecturer-Tech-Brief-v1.pdf';
 const REPO_URL = 'https://github.com/iwanconysetiadi/open-lecturer';
 const PLATFORM_CHIPS: Array<{ key: Platform; label: string; Icon: typeof WindowsIcon }> = [
   { key: 'windows', label: 'Windows', Icon: WindowsIcon },
@@ -175,6 +176,10 @@ export default function App(): React.ReactElement {
                 </span>
                 {copy.badge}
               </div>
+              <a className='hero-brief' href={BRIEF_URL} target='_blank' rel='noreferrer'>
+                <BookOpen size={13} />
+                {copy.readBrief}
+              </a>
               <InstallerChips className='hero-chips-inline' releaseSoon={copy.releaseSoon} />
             </div>
             <h1>
