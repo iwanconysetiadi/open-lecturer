@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="190" viewBox="0 0 1280 190" role="img" aria-label="Four domains: Research, Teaching, Writing and Scientific data. RESEARCH: Literature review, evidence synthesis, research planning, references, manuscript development and scientific reasoning. TEACHING: Lecture materials, assessments, diagrams, simulations, exercises and instructional artifacts. WRITING: Academic reports, manuscripts, long-form documents, LaTeX, technical writing and structured revision. SCIENTIFIC DATA: Datasets, analysis, scientific plots, statistics, figures and reproducible workflows.">
+<defs></defs>
+<line x1="0" y1="1" x2="290" y2="1" stroke="#d1d9e0"/><rect x="0" y="0" width="28" height="3" fill="#245bed"/>
+<text x="0" y="44" font-family="'Segoe UI', 'DM Sans', -apple-system, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#1f2328" text-anchor="start" letter-spacing="1.6">RESEARCH</text>
+<text x="0" y="78" font-family="'Segoe UI', 'DM Sans', -apple-system, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="400" fill="#59636e" text-anchor="start">Literature review, evidence</text>
+<text x="0" y="101" font-family="'Segoe UI', 'DM Sans', -apple-system, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="400" fill="#59636e" text-anchor="start">synthesis, research planning,</text>
+<text x="0" y="124" font-family="'Segoe UI', 'DM Sans', -apple-system, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="400" fill="#59636e" text-anchor="start">references, manuscript development</text>
+<text x="0" y="147" font-family="'Segoe UI', 'DM Sans', -apple-system, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="400" fill="#59636e" text-anchor="start">and scientific reasoning.</text>
+<line x1="330" y1="1" x2="620" y2="1" stroke="#d1d9e0"/><rect x="330" y="0" width="28" height="3" fill="#245bed"/>
+<text x="330" y="44" font-family="'Segoe UI', 'DM Sans', -apple-system, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#1f2328" text-anchor="start" letter-spacing="1.6">TEACHING</text>
+<text x="330" y="78" font-family="'Segoe UI', 'DM Sans', -apple-system, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="400" fill="#59636e" text-anchor="start">Lecture materials, assessments,</text>
+<text x="330" y="101" font-family="'Segoe UI', 'DM Sans', -apple-system, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="400" fill="#59636e" text-anchor="start">diagrams, simulations, exercises and</text>
+<text x="330" y="124" font-family="'Segoe UI', 'DM Sans', -apple-system, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="400" fill="#59636e" text-anchor="start">instructional artifacts.</text>
+<line x1="660" y1="1" x2="950" y2="1" stroke="#d1d9e0"/><rect x="660" y="0" width="28" height="3" fill="#245bed"/>
+<text x="660" y="44" font-family="'Segoe UI', 'DM Sans', -apple-system, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#1f2328" text-anchor="start" letter-spacing="1.6">WRITING</text>
+<text x="660" y="78" font-family="'Segoe UI', 'DM Sans', -apple-system, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="400" fill="#59636e" text-anchor="start">Academic reports, manuscripts, long-</text>
+<text x="660" y="101" font-family="'Segoe UI', 'DM Sans', -apple-system, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="400" fill="#59636e" text-anchor="start">form documents, LaTeX, technical</text>
+<text x="660" y="124" font-family="'Segoe UI', 'DM Sans', -apple-system, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="400" fill="#59636e" text-anchor="start">writing and structured revision.</text>
+<line x1="990" y1="1" x2="1280" y2="1" stroke="#d1d9e0"/><rect x="990" y="0" width="28" height="3" fill="#245bed"/>
+<text x="990" y="44" font-family="'Segoe UI', 'DM Sans', -apple-system, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#1f2328" text-anchor="start" letter-spacing="1.6">SCIENTIFIC DATA</text>
+<text x="990" y="78" font-family="'Segoe UI', 'DM Sans', -apple-system, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="400" fill="#59636e" text-anchor="start">Datasets, analysis, scientific</text>
+<text x="990" y="101" font-family="'Segoe UI', 'DM Sans', -apple-system, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="400" fill="#59636e" text-anchor="start">plots, statistics, figures and</text>
+<text x="990" y="124" font-family="'Segoe UI', 'DM Sans', -apple-system, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="400" fill="#59636e" text-anchor="start">reproducible workflows.</text>
+</svg>

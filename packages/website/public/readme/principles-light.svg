@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-label="Six design principles. Workspace, not just chat: Work stays connected to projects, files, context and artifacts. Specialist assistants: Focused assistants for focused academic tasks, rather than one generic chatbot. Real artifacts: Documents, references, figures, datasets, presentations and LaTeX you can open. Human in control: The Review view gathers changed files so you can check them. Judgment stays with you. Model agnostic: Bring your own provider and key. Workflows do not depend on one vendor. Open and extensible: Assistants and skills can evolve with the needs of the academic community.">
+<defs></defs>
+<line x1="0" y1="1" x2="386" y2="1" stroke="#d1d9e0"/>
+<text x="0" y="44" font-family="'Segoe UI', 'DM Sans', -apple-system, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#245bed" text-anchor="start" letter-spacing="1.5">01</text>
+<text x="36" y="46" font-family="Georgia, 'Source Serif 4', 'Times New Roman', serif" font-size="22" font-weight="500" fill="#1f2328" text-anchor="start">Workspace, not just chat</text>
+<text x="0" y="82" font-family="'Segoe UI', 'DM Sans', -apple-system, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="400" fill="#59636e" text-anchor="start">Work stays connected to projects, files,</text>
+<text x="0" y="105" font-family="'Segoe UI', 'DM Sans', -apple-system, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="400" fill="#59636e" text-anchor="start">context and artifacts.</text>
+<line x1="447" y1="1" x2="833" y2="1" stroke="#d1d9e0"/>
+<text x="447" y="44" font-family="'Segoe UI', 'DM Sans', -apple-system, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#245bed" text-anchor="start" letter-spacing="1.5">02</text>
+<text x="483" y="46" font-family="Georgia, 'Source Serif 4', 'Times New Roman', serif" font-size="22" font-weight="500" fill="#1f2328" text-anchor="start">Specialist assistants</text>
+<text x="447" y="82" font-family="'Segoe UI', 'DM Sans', -apple-system, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="400" fill="#59636e" text-anchor="start">Focused assistants for focused academic tasks,</text>
+<text x="447" y="105" font-family="'Segoe UI', 'DM Sans', -apple-system, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="400" fill="#59636e" text-anchor="start">rather than one generic chatbot.</text>
+<line x1="894" y1="1" x2="1280" y2="1" stroke="#d1d9e0"/>
+<text x="894" y="44" font-family="'Segoe UI', 'DM Sans', -apple-system, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#245bed" text-anchor="start" letter-spacing="1.5">03</text>
+<text x="930" y="46" font-family="Georgia, 'Source Serif 4', 'Times New Roman', serif" font-size="22" font-weight="500" fill="#1f2328" text-anchor="start">Real artifacts</text>
+<text x="894" y="82" font-family="'Segoe UI', 'DM Sans', -apple-system, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="400" fill="#59636e" text-anchor="start">Documents, references, figures, datasets,</text>
+<text x="894" y="105" font-family="'Segoe UI', 'DM Sans', -apple-system, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="400" fill="#59636e" text-anchor="start">presentations and LaTeX you can open.</text>
+<line x1="0" y1="171" x2="386" y2="171" stroke="#d1d9e0"/>
+<text x="0" y="214" font-family="'Segoe UI', 'DM Sans', -apple-system, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#245bed" text-anchor="start" letter-spacing="1.5">04</text>
+<text x="36" y="216" font-family="Georgia, 'Source Serif 4', 'Times New Roman', serif" font-size="22" font-weight="500" fill="#1f2328" text-anchor="start">Human in control</text>
+<text x="0" y="252" font-family="'Segoe UI', 'DM Sans', -apple-system, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="400" fill="#59636e" text-anchor="start">The Review view gathers changed files so you</text>
+<text x="0" y="275" font-family="'Segoe UI', 'DM Sans', -apple-system, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="400" fill="#59636e" text-anchor="start">can check them. Judgment stays with you.</text>
+<line x1="447" y1="171" x2="833" y2="171" stroke="#d1d9e0"/>
+<text x="447" y="214" font-family="'Segoe UI', 'DM Sans', -apple-system, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#245bed" text-anchor="start" letter-spacing="1.5">05</text>
+<text x="483" y="216" font-family="Georgia, 'Source Serif 4', 'Times New Roman', serif" font-size="22" font-weight="500" fill="#1f2328" text-anchor="start">Model agnostic</text>
+<text x="447" y="252" font-family="'Segoe UI', 'DM Sans', -apple-system, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="400" fill="#59636e" text-anchor="start">Bring your own provider and key. Workflows do</text>
+<text x="447" y="275" font-family="'Segoe UI', 'DM Sans', -apple-system, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="400" fill="#59636e" text-anchor="start">not depend on one vendor.</text>
+<line x1="894" y1="171" x2="1280" y2="171" stroke="#d1d9e0"/>
+<text x="894" y="214" font-family="'Segoe UI', 'DM Sans', -apple-system, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#245bed" text-anchor="start" letter-spacing="1.5">06</text>
+<text x="930" y="216" font-family="Georgia, 'Source Serif 4', 'Times New Roman', serif" font-size="22" font-weight="500" fill="#1f2328" text-anchor="start">Open and extensible</text>
+<text x="894" y="252" font-family="'Segoe UI', 'DM Sans', -apple-system, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="400" fill="#59636e" text-anchor="start">Assistants and skills can evolve with the</text>
+<text x="894" y="275" font-family="'Segoe UI', 'DM Sans', -apple-system, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="400" fill="#59636e" text-anchor="start">needs of the academic community.</text>
+</svg>

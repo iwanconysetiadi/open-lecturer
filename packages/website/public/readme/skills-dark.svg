@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="120" viewBox="0 0 1280 120" role="img" aria-label="Skills by domain: 58 research and writing, 22 teaching and documents, 11 data and analysis, 2 coordination.">
+<defs></defs>
+<line x1="0" y1="1" x2="290" y2="1" stroke="#30363d"/>
+<text x="0" y="70" font-family="Georgia, 'Source Serif 4', 'Times New Roman', serif" font-size="48" font-weight="400" fill="#e6edf3" text-anchor="start" letter-spacing="-1">58</text>
+<text x="0" y="100" font-family="'Segoe UI', 'DM Sans', -apple-system, Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#9198a1" text-anchor="start">Research &amp; writing</text>
+<line x1="330" y1="1" x2="620" y2="1" stroke="#30363d"/>
+<text x="330" y="70" font-family="Georgia, 'Source Serif 4', 'Times New Roman', serif" font-size="48" font-weight="400" fill="#e6edf3" text-anchor="start" letter-spacing="-1">22</text>
+<text x="330" y="100" font-family="'Segoe UI', 'DM Sans', -apple-system, Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#9198a1" text-anchor="start">Teaching &amp; documents</text>
+<line x1="660" y1="1" x2="950" y2="1" stroke="#30363d"/>
+<text x="660" y="70" font-family="Georgia, 'Source Serif 4', 'Times New Roman', serif" font-size="48" font-weight="400" fill="#e6edf3" text-anchor="start" letter-spacing="-1">11</text>
+<text x="660" y="100" font-family="'Segoe UI', 'DM Sans', -apple-system, Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#9198a1" text-anchor="start">Data &amp; analysis</text>
+<line x1="990" y1="1" x2="1280" y2="1" stroke="#30363d"/>
+<text x="990" y="70" font-family="Georgia, 'Source Serif 4', 'Times New Roman', serif" font-size="48" font-weight="400" fill="#e6edf3" text-anchor="start" letter-spacing="-1">2</text>
+<text x="990" y="100" font-family="'Segoe UI', 'DM Sans', -apple-system, Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#9198a1" text-anchor="start">Coordination</text>
+</svg>
