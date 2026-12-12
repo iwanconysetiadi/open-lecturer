@@ -1,22 +1,21 @@
 <h1 align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="packages/website/public/readme/hero-dark.svg" />
-  <img src="packages/website/public/readme/hero-light.svg" alt="Open Lecturer. An open academic AI workspace for research, teaching, writing, and scientific work." width="100%" />
+  <img src="packages/website/public/readme/hero-light.svg" alt="Open Lecturer. Big ideas need a little more room. Papers, data, writing and AI assistants, together in one academic workspace." width="100%" />
 </picture>
 </h1>
 
 <p align="center">
 <a href="https://iwanconysetiadi.github.io/open-lecturer/">Website</a> &nbsp;·&nbsp;
+<a href="#your-academic-team">Assistants</a> &nbsp;·&nbsp;
+<a href="#academic-skills">Skills</a> &nbsp;·&nbsp;
 <a href="#technical-brief">Technical Brief</a> &nbsp;·&nbsp;
-<a href="#get-started">Build from source</a> &nbsp;·&nbsp;
-<a href="#citation">Citation</a>
+<a href="#get-started">Get started</a>
 </p>
 
 <p align="center">
-<sub><b>20</b> assistants &nbsp;·&nbsp; <b>93</b> academic skills &nbsp;·&nbsp; model agnostic &nbsp;·&nbsp; local projects &nbsp;·&nbsp; open source (Apache-2.0)</sub>
+<sub><b>20</b> specialist assistants &nbsp;·&nbsp; <b>93</b> academic skills &nbsp;·&nbsp; model agnostic &nbsp;·&nbsp; open source</sub>
 </p>
-
-<br />
 
 ## What is Open Lecturer?
 
@@ -36,6 +35,11 @@ AI supports the work. You remain in control of it: the changes are listed for yo
 ## Open Lecturer in action
 
 <picture>
+  <source media="(prefers-color-scheme: dark)" srcset="packages/website/public/readme/primary-dark.svg" />
+  <img src="packages/website/public/readme/primary-light.svg" alt="The Open Lecturer home screen with a task box, quick-start academic jobs and recent projects." width="100%" />
+</picture>
+
+<picture>
   <source media="(prefers-color-scheme: dark)" srcset="packages/website/public/readme/gallery-dark.svg" />
   <img src="packages/website/public/readme/gallery-light.svg" alt="Screenshots of the research workspace, teaching workspace, scientific data studio and LaTeX studio." width="100%" />
 </picture>
@@ -49,9 +53,9 @@ AI supports the work. You remain in control of it: the changes are listed for yo
 
 ---
 
-## 20 specialist assistants
+## Your academic team
 
-A coordinated set of assistants for research, teaching, writing, scientific data, references and academic production. **Nora** coordinates; the others specialise.
+**20 specialist assistants** for research, teaching, writing and scientific work. **Nora** coordinates; the others specialise.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="packages/website/public/readme/roster-dark.svg" />
@@ -60,8 +64,6 @@ A coordinated set of assistants for research, teaching, writing, scientific data
 
 <details>
 <summary><strong>Explore all 20 assistants</strong></summary>
-
-<br />
 
 #### Coordination
 
@@ -105,9 +107,9 @@ A coordinated set of assistants for research, teaching, writing, scientific data
 
 </details>
 
-## 93 academic skills
+## Academic skills
 
-Reusable capabilities for research, teaching, scientific work, writing, analysis and academic artifact production. You can also add your own.
+**93 reusable academic skills** carry the procedures behind the assistants. You can add your own.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="packages/website/public/readme/skills-dark.svg" />
@@ -117,16 +119,12 @@ Reusable capabilities for research, teaching, scientific work, writing, analysis
 <details>
 <summary><strong>Coordination</strong> · 2 skills</summary>
 
-<br />
-
 `Open Lecturer Config` · `Open Lecturer Troubleshooting`
 
 </details>
 
 <details>
 <summary><strong>Research & writing</strong> · 58 skills</summary>
-
-<br />
 
 `Academic Style` · `Academic Writing` · `Analysis Plan` · `Bahasa Indonesia Akademik` · `Beamer Presentation` · `Budget Rationale` · `Citation Source Discovery` · `Claim Evidence Alignment` · `Concise Scientific Writing` · `Data Extraction` · `Deep Research` · `Document Continuity` · `Document Export` · `Evidence Check` · `Evidence Synthesis` · `Experimental Design` · `Grant Proposal Design` · `Hypothesis Design` · `Limitation Analysis` · `Literature Mapping` · `Methodology Audit` · `Methodology Design` · `Morph PPT` · `Novelty Claim Review` · `OfficeCLI Academic Paper` · `OfficeCLI DOCX` · `OfficeCLI PPTX` · `PDF` · `Paper Reading` · `Project Retrospective` · `Proposal Architecture` · `Proposal Review` · `Qualitative Analysis` · `Recommendation Design` · `Reference Management` · `Research Ethics Compliance` · `Research Framing` · `Research Gap Analysis` · `Research Question Design` · `Result Interpretation` · `Results To Findings` · `Revision` · `Risk Of Bias Appraisal` · `Scientific Argumentation` · `Scientific Plotting` · `Scientific Review` · `Scientific Validation` · `Screening` · `Search Strategy` · `Section Structure` · `Slide Architecture` · `Survey Instrument Design` · `Systematic Review Protocol` · `Systematic Review Reporting` · `Textbook Chapter Writing` · `Textbook Scientific Writing` · `Timeline Design` · `Work Package Design`
 
@@ -135,16 +133,12 @@ Reusable capabilities for research, teaching, scientific work, writing, analysis
 <details>
 <summary><strong>Teaching & documents</strong> · 22 skills</summary>
 
-<br />
-
 `Assessment Blueprint` · `Assessment Review` · `Chapter Continuity` · `Chapter Outline` · `Concept Sequencing` · `Content Map` · `Data Validation` · `Exercise Design` · `Learning Objectives` · `Lecture Notes Writing` · `Lesson Outline` · `Material Architecture` · `Measurement Uncertainty` · `Misconception Check` · `Module Writing` · `OfficeCLI Word Form` · `Pedagogical Review` · `Question Bank` · `Question Design` · `Rubric Design` · `Solution Check` · `Worked Example`
 
 </details>
 
 <details>
 <summary><strong>Data & analysis</strong> · 11 skills</summary>
-
-<br />
 
 `Analysis Diagnostics` · `Curve Fitting` · `Data Inspection` · `GRADE Certainty` · `Mermaid` · `Meta Analysis` · `Numerical Modeling` · `OfficeCLI Data Dashboard` · `OfficeCLI XLSX` · `Scientific Python` · `Statistical Analysis`
 
@@ -159,7 +153,7 @@ A project gives an assistant its context. The assistant draws on skills, a model
   <img src="packages/website/public/readme/how-it-works-light.svg" alt="Workflow: a project provides context to an assistant, which uses skills, models and sources to produce academic work that the user reviews." width="100%" />
 </picture>
 
-## Use the model that fits the work
+## Bring your own model
 
 Open Lecturer is built so that academic workflows do not depend permanently on one model provider. Add a key, press **Check connection**, and choose the model for each assistant. Local runtimes are supported as well.
 
@@ -169,93 +163,28 @@ Open Lecturer is built so that academic workflows do not depend permanently on o
 
 ## Technical Brief
 
-The Technical Brief is the companion publication to the software. It documents the design rationale, the academic workspace model, the assistant, agent and skill system, the frontend and backend architecture, and the limits of AI-assisted academic work. It is written in Indonesian.
+The companion publication to the software: design rationale, the academic workspace model, the assistant, agent and skill system, the architecture, and the limits of AI-assisted academic work. Written in Indonesian.
 
 <a href="docs/technical-brief/Open-Lecturer-Tech-Brief-v1.pdf"><picture>
 <source media="(prefers-color-scheme: dark)" srcset="packages/website/public/readme/brief-dark.svg" />
 <img src="packages/website/public/readme/brief-light.svg" alt="Open Lecturer: Technical Brief, Release v.1, by Iwan C. Setiadi. PDF, 114 pages, in Bahasa Indonesia." width="100%" />
 </picture></a>
-<br />
-</td>
-  </tr>
-</table>
 
 <p align="center">
-  <img src="packages/website/public/readme/brief/architecture.webp" alt="Figure 55 of the Technical Brief: the React renderer, Electron main process, core backend, SQLite, agent runtime and project files, connected by IPC and HTTP/WebSocket." width="78%" />
+  <img src="packages/website/public/readme/brief/assistants.webp" alt="Table 10 of the Technical Brief comparing assistant, agent and skill." width="49%" />
+  <img src="packages/website/public/readme/brief/architecture.webp" alt="Figure 55 of the Technical Brief: the React renderer, Electron main process, core backend, SQLite, agent runtime and project files." width="49%" />
 </p>
 
 <p align="center">
-  <sub><b>System overview (Technical Brief, Figure 55).</b> The React renderer talks to the Electron main process over IPC and to the core backend over HTTP and WebSocket. The core backend stores messages and settings in SQLite and runs the agent runtime, which works on local project files and, when used, calls a model provider or tool services.</sub>
+  <sub>Assistants, agents and skills compared (Table 10) &nbsp;·&nbsp; System architecture (Figure 55)</sub>
 </p>
-
-For the full architecture and the reasoning behind it, see the Technical Brief. The README stays short on purpose.
-
----
-
-## Citation
-
-If you use Open Lecturer in teaching, research, academic software development or scholarly work, please cite the project. GitHub shows a **Cite this repository** option on this page, generated from [`CITATION.cff`](CITATION.cff).
-
-<details>
-<summary><strong>Cite the software: BibTeX</strong></summary>
-
-```bibtex
-@software{setiadi_open_lecturer,
-  author = {Setiadi, Iwan C.},
-  title  = {Open Lecturer},
-  year   = {2026},
-  url    = {https://github.com/iwanconysetiadi/open-lecturer},
-  note   = {Open academic AI workspace for research, teaching, writing and scientific work}
-}
-```
-
-</details>
-
-<details>
-<summary><strong>Cite the software: plain text</strong></summary>
-
-<br />
-
-Setiadi, I. C. (2026). _Open Lecturer_ [Computer software]. https://github.com/iwanconysetiadi/open-lecturer
-
-</details>
-
-<details>
-<summary><strong>Cite the Technical Brief</strong></summary>
-
-<br />
-
-The Technical Brief is a separate publication with its own metadata. It has no DOI.
-
-```bibtex
-@techreport{setiadi_open_lecturer_brief,
-  author = {Setiadi, Iwan C.},
-  title  = {Open Lecturer: Technical Brief, Release v.1},
-  year   = {2026},
-  type   = {Technical report},
-  note   = {Ruang kerja akademik untuk mengajar, meneliti, dan menulis. 114 pages, in Indonesian},
-  url    = {https://github.com/iwanconysetiadi/open-lecturer/blob/main/docs/technical-brief/Open-Lecturer-Tech-Brief-v1.pdf}
-}
-```
-
-Setiadi, I. C. (2026). _Open Lecturer: Technical brief, Release v.1_ [Technical report]. https://github.com/iwanconysetiadi/open-lecturer/blob/main/docs/technical-brief/Open-Lecturer-Tech-Brief-v1.pdf
-
-</details>
-
-### Academic use
-
-Open Lecturer may be used as infrastructure or tooling in teaching, research workflows, demonstrations and academic software studies. When you report work created with AI assistance, you remain responsible for meeting institutional, journal, funding, authorship, disclosure and research-integrity requirements.
-
----
 
 ## Get started
 
-Packaged desktop installers are not published yet, so for now Open Lecturer runs from source. The [website](https://iwanconysetiadi.github.io/open-lecturer/) will offer downloads when a release is available. Watch this repository to be notified.
+**Desktop installers are being prepared.** For now Open Lecturer runs from source. The [website](https://iwanconysetiadi.github.io/open-lecturer/) will offer downloads when a release is available, and watching this repository will notify you.
 
 <details>
-<summary><strong>Run from source</strong></summary>
-
-<br />
+<summary><strong>Build from source</strong></summary>
 
 You need [Bun](https://bun.sh) and a Rust toolchain.
 
@@ -273,7 +202,8 @@ bun run start
 
 </details>
 
-## For developers
+<details>
+<summary><strong>For developers</strong></summary>
 
 Open Lecturer is an Electron, React and TypeScript desktop app (Arco Design, UnoCSS) with a Rust backend, **Open Lecturer Core**, kept in its own repository: [open-lecturer-core](https://github.com/iwanconysetiadi/open-lecturer-core).
 
@@ -296,16 +226,99 @@ bun run lint        # Oxlint
 
 Start with [CONTRIBUTING.md](CONTRIBUTING.md), [AGENTS.md](AGENTS.md) and [docs/architecture/overview.md](docs/architecture/overview.md). The Technical Brief explains the architecture; these documents cover implementation.
 
-## License and attribution
+</details>
 
-Open Lecturer is released under the [Apache License 2.0](LICENSE).
+## Quick Q&A
 
-It is based on [AionUI by iOfficeAI](https://github.com/iofficeai/aionui). Upstream license terms and copyright notices are retained in [LICENSE](LICENSE) and in source headers.
+<details>
+<summary><strong>Is Open Lecturer free?</strong></summary>
 
----
+Yes. The application is free. You pay only for the model provider you connect, if that provider charges.
+
+</details>
+
+<details>
+<summary><strong>Do I need to code to use it?</strong></summary>
+
+No. Add an API key, press Check connection and start a conversation.
+
+</details>
+
+<details>
+<summary><strong>Where is my work stored?</strong></summary>
+
+Projects and conversations are stored on your computer. Text goes to the model provider you choose when an assistant needs it.
+
+</details>
+
+<details>
+<summary><strong>Which assistant should I start with?</strong></summary>
+
+**Nora.** She plans the task and brings in the right specialists.
+
+</details>
+
+**Bahasa Indonesia.** Open Lecturer tersedia dalam Bahasa Indonesia, termasuk Technical Brief. [Buka situs Bahasa Indonesia](https://iwanconysetiadi.github.io/open-lecturer/)
+
+## Citation
+
+If you use Open Lecturer in teaching, research or scholarly work, please cite it. GitHub shows **Cite this repository** on this page, generated from [`CITATION.cff`](CITATION.cff).
+
+> Setiadi, I. C. (2026). _Open Lecturer_ [Computer software]. https://github.com/iwanconysetiadi/open-lecturer
+
+<details>
+<summary><strong>BibTeX: software</strong></summary>
+
+```bibtex
+@software{setiadi_open_lecturer,
+  author = {Setiadi, Iwan C.},
+  title  = {Open Lecturer},
+  year   = {2026},
+  url    = {https://github.com/iwanconysetiadi/open-lecturer},
+  note   = {Open academic AI workspace for research, teaching, writing and scientific work}
+}
+```
+
+</details>
+
+<details>
+<summary><strong>Plain text: software</strong></summary>
+
+Setiadi, I. C. (2026). _Open Lecturer_ [Computer software]. https://github.com/iwanconysetiadi/open-lecturer
+
+</details>
+
+<details>
+<summary><strong>Cite the Technical Brief (BibTeX and plain text)</strong></summary>
+
+The Technical Brief is a separate publication with its own metadata. It has no DOI.
+
+```bibtex
+@techreport{setiadi_open_lecturer_brief,
+  author = {Setiadi, Iwan C.},
+  title  = {Open Lecturer: Technical Brief, Release v.1},
+  year   = {2026},
+  type   = {Technical report},
+  note   = {Ruang kerja akademik untuk mengajar, meneliti, dan menulis. 114 pages, in Indonesian},
+  url    = {https://github.com/iwanconysetiadi/open-lecturer/blob/main/docs/technical-brief/Open-Lecturer-Tech-Brief-v1.pdf}
+}
+```
+
+Setiadi, I. C. (2026). _Open Lecturer: Technical brief, Release v.1_ [Technical report]. https://github.com/iwanconysetiadi/open-lecturer/blob/main/docs/technical-brief/Open-Lecturer-Tech-Brief-v1.pdf
+
+</details>
+
+<details>
+<summary><strong>Academic use</strong></summary>
+
+Open Lecturer may be used as infrastructure or tooling in teaching, research workflows, demonstrations and academic software studies. When you report work created with AI assistance, you remain responsible for meeting institutional, journal, funding, authorship, disclosure and research-integrity requirements.
+
+</details>
+
+## Attribution & license
+
+Open Lecturer is released under the [Apache License 2.0](LICENSE). It is based on [AionUI by iOfficeAI](https://github.com/iofficeai/aionui); upstream license terms and copyright notices are retained in [LICENSE](LICENSE) and in source headers.
 
 <p align="center">
-<b>Open Lecturer</b><br />
-<sub>Open academic software for research and teaching.</sub><br />
-<sub><a href="https://iwanconysetiadi.github.io/open-lecturer/">Website</a> &nbsp;·&nbsp; <a href="#technical-brief">Technical Brief</a> &nbsp;·&nbsp; <a href="#citation">Citation</a> &nbsp;·&nbsp; <a href="LICENSE">License</a></sub>
+<sub><b>Open Lecturer</b> &nbsp;·&nbsp; Open academic software for research and teaching &nbsp;·&nbsp; <a href="https://iwanconysetiadi.github.io/open-lecturer/">Website</a> &nbsp;·&nbsp; <a href="#technical-brief">Technical Brief</a> &nbsp;·&nbsp; <a href="#citation">Citation</a></sub>
 </p>
