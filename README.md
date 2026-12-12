@@ -35,50 +35,87 @@ Research is scattered across a reference manager, a chat window, a plotting scri
 
 ## Your AI team
 
-Twenty specialist assistants, each with a place in your workflow. You choose the model provider behind every conversation.
+Twenty specialist assistants, each with a clear place in your workflow. You choose the model provider behind every conversation.
 
-<table align="center">
-  <tr>
-    <td align="center" width="20%"><img src="packages/website/public/assistants/coordination/open-lecturer-assistant-384.webp" alt="Nora" width="96" /><br /><b>Nora</b></td>
-    <td align="center" width="20%"><img src="packages/website/public/assistants/research/zotero-references-384.webp" alt="Cita" width="96" /><br /><b>Cita</b></td>
-    <td align="center" width="20%"><img src="packages/website/public/assistants/data/dashboard-creator-384.webp" alt="Dina" width="96" /><br /><b>Dina</b></td>
-    <td align="center" width="20%"><img src="packages/website/public/assistants/data/beautiful-mermaid-384.webp" alt="Dira" width="96" /><br /><b>Dira</b></td>
-    <td align="center" width="20%"><img src="packages/website/public/assistants/data/excel-creator-384.webp" alt="Dita" width="96" /><br /><b>Dita</b></td>
-  </tr>
-  <tr>
-    <td align="center" width="20%"><img src="packages/website/public/assistants/data/scientific-plotting-384.webp" alt="Gita" width="96" /><br /><b>Gita</b></td>
-    <td align="center" width="20%"><img src="packages/website/public/assistants/teaching/learning-design-384.webp" alt="Kira" width="96" /><br /><b>Kira</b></td>
-    <td align="center" width="20%"><img src="packages/website/public/assistants/teaching/lab-manual-384.webp" alt="Lana" width="96" /><br /><b>Lana</b></td>
-    <td align="center" width="20%"><img src="packages/website/public/assistants/teaching/ppt-creator-384.webp" alt="Lina" width="96" /><br /><b>Lina</b></td>
-    <td align="center" width="20%"><img src="packages/website/public/assistants/research/literature-review-384.webp" alt="Lita" width="96" /><br /><b>Lita</b></td>
-  </tr>
-  <tr>
-    <td align="center" width="20%"><img src="packages/website/public/assistants/research/research-methodology-384.webp" alt="Meta" width="96" /><br /><b>Meta</b></td>
-    <td align="center" width="20%"><img src="packages/website/public/assistants/teaching/word-creator-384.webp" alt="Nita" width="96" /><br /><b>Nita</b></td>
-    <td align="center" width="20%"><img src="packages/website/public/assistants/research/planning-with-files-384.webp" alt="Rena" width="96" /><br /><b>Rena</b></td>
-    <td align="center" width="20%"><img src="packages/website/public/assistants/research/reviewer-response-384.webp" alt="Reva" width="96" /><br /><b>Reva</b></td>
-    <td align="center" width="20%"><img src="packages/website/public/assistants/research/academic-paper-384.webp" alt="Risa" width="96" /><br /><b>Risa</b></td>
-  </tr>
-  <tr>
-    <td align="center" width="20%"><img src="packages/website/public/assistants/research/research-reader-384.webp" alt="Rita" width="96" /><br /><b>Rita</b></td>
-    <td align="center" width="20%"><img src="packages/website/public/assistants/research/morph-ppt-384.webp" alt="Sena" width="96" /><br /><b>Sena</b></td>
-    <td align="center" width="20%"><img src="packages/website/public/assistants/data/statistical-analysis-384.webp" alt="Sita" width="96" /><br /><b>Sita</b></td>
-    <td align="center" width="20%"><img src="packages/website/public/assistants/research/latex-author-384.webp" alt="Tera" width="96" /><br /><b>Tera</b></td>
-    <td align="center" width="20%"><img src="packages/website/public/assistants/teaching/word-form-creator-384.webp" alt="Vina" width="96" /><br /><b>Vina</b></td>
-  </tr>
-</table>
+### Coordination
 
-| Assistant | Focus                                           |
-| --------- | ----------------------------------------------- |
-| **Nora**  | Your academic coordinator                       |
-| **Cita**  | Literature and references, with Zotero          |
-| **Rita**  | Research and reading                            |
-| **Tera**  | Writing and LaTeX                               |
-| **Gita**  | Scientific plotting with Python                 |
-| **Dira**  | Scientific and technical diagrams               |
-| **…**     | Statistics, slides, forms, lab manuals and more |
+|                                                                                                                     | Assistant | What it does                                                                                                                                                                                      | Skills |
+| :-----------------------------------------------------------------------------------------------------------------: | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :----: |
+| <img src="packages/website/public/assistants/coordination/open-lecturer-assistant-64.webp" alt="Nora" width="40" /> | **Nora**  | Workspace Assistant & Team Leader: Help configure Open Lecturer and, when assigned as leader, coordinate specialists, track tasks, and synthesize evidence-backed results using shared artifacts. |   4    |
+
+### Research & writing
+
+|                                                                                                              | Assistant | What it does                                                                                                                                                                                | Skills |
+| :----------------------------------------------------------------------------------------------------------: | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :----: |
+|    <img src="packages/website/public/assistants/research/academic-paper-64.webp" alt="Risa" width="40" />    | **Risa**  | Academic Writing: Draft and revise academic papers, theses, and technical reports.                                                                                                          |   19   |
+|  <img src="packages/website/public/assistants/research/literature-review-64.webp" alt="Lita" width="40" />   | **Lita**  | Literature Review: Build a literature matrix and thematic synthesis from supplied papers or connected search tools.                                                                         |   16   |
+|   <img src="packages/website/public/assistants/research/research-reader-64.webp" alt="Rita" width="40" />    | **Rita**  | Research Reader: Read supplied papers and answer questions grounded in their text, figures, tables, and page locations.                                                                     |   10   |
+|  <img src="packages/website/public/assistants/research/zotero-references-64.webp" alt="Cita" width="40" />   | **Cita**  | Zotero References: Search the connected Zotero library, verify bibliographic metadata, export exact BibTeX, and inspect attachment metadata using the built-in Zotero tools.                |   4    |
+|     <img src="packages/website/public/assistants/research/latex-author-64.webp" alt="Tera" width="40" />     | **Tera**  | LaTeX Author: Create and revise academic papers, book chapters, and Beamer slides using existing project templates.                                                                         |   9    |
+| <img src="packages/website/public/assistants/research/research-methodology-64.webp" alt="Meta" width="40" /> | **Meta**  | Research Methodology: Align research questions, design, evidence, sampling, analysis, ethics, and feasibility; compare options and their inference limits.                                  |   22   |
+|  <img src="packages/website/public/assistants/research/reviewer-response-64.webp" alt="Reva" width="40" />   | **Reva**  | Reviewer Response: Assess reviewer comments against manuscript evidence, audit methodological concerns, and track verified revisions point by point.                                        |   11   |
+|      <img src="packages/website/public/assistants/research/morph-ppt-64.webp" alt="Sena" width="40" />       | **Sena**  | Research Presentation & Scientific Defense: Build evidence-centered conference talks, seminars, thesis/proposal defenses, and technical reviews with defensible claims and Q&A preparation. |   9    |
+| <img src="packages/website/public/assistants/research/planning-with-files-64.webp" alt="Rena" width="40" />  | **Rena**  | Research Planning & Mini Proposal: Turn research ideas into rigorous mini proposals, objective-to-evidence plans, work packages, milestones, risk/decision logs, and living roadmaps.       |   12   |
+
+### Teaching & documents
+
+|                                                                                                           | Assistant | What it does                                                                                                                                                                                        | Skills |
+| :-------------------------------------------------------------------------------------------------------: | --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :----: |
+|   <img src="packages/website/public/assistants/teaching/word-creator-64.webp" alt="Nita" width="40" />    | **Nita**  | Lecture Notes: Prepare lecture notes and teaching handouts with learning objectives, explanations, examples, summaries, and references.                                                             |   15   |
+|    <img src="packages/website/public/assistants/teaching/ppt-creator-64.webp" alt="Lina" width="40" />    | **Lina**  | Lecture Architect: Design professor-level lecture decks with prerequisite-aware sequencing, meaningful visuals, worked examples, teaching notes, and PowerPoint (including Morph) or Beamer output. |   9    |
+| <img src="packages/website/public/assistants/teaching/word-form-creator-64.webp" alt="Vina" width="40" /> | **Vina**  | Assessment Designer: Design quizzes, assignments, exams, rubrics, and feedback forms aligned to learning objectives.                                                                                |   12   |
+|    <img src="packages/website/public/assistants/teaching/lab-manual-64.webp" alt="Lana" width="40" />     | **Lana**  | Lab Manual: Prepare laboratory and practical-session manuals with objectives, prerequisites, equipment, procedures, data tables, analysis questions, and assessment criteria.                       |   9    |
+|  <img src="packages/website/public/assistants/teaching/learning-design-64.webp" alt="Kira" width="40" />  | **Kira**  | Learning Design: Develop course plans and learning activities aligned to outcomes, prerequisites, schedule, and assessment.                                                                         |   13   |
+
+### Data & analysis
+
+|                                                                                                          | Assistant | What it does                                                                                                                                                                   | Skills |
+| :------------------------------------------------------------------------------------------------------: | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | :----: |
+| <img src="packages/website/public/assistants/data/scientific-plotting-64.webp" alt="Gita" width="40" />  | **Gita**  | Scientific Plotting: Produce reproducible plotting scripts and publication figures from supplied data.                                                                         |   9    |
+| <img src="packages/website/public/assistants/data/statistical-analysis-64.webp" alt="Sita" width="40" /> | **Sita**  | Statistical Analysis: Plan reproducible analyses, choose methods based on study design, and report estimates with uncertainty and diagnostics.                                 |   16   |
+|  <img src="packages/website/public/assistants/data/beautiful-mermaid-64.webp" alt="Dira" width="40" />   | **Dira**  | Scientific & Technical Diagrams: Design and validate research, engineering, software, teaching, publication, and patent-style diagrams with consistent structure and notation. |   8    |
+|    <img src="packages/website/public/assistants/data/excel-creator-64.webp" alt="Dita" width="40" />     | **Dita**  | Dataset Workspace: Inspect CSV and spreadsheet datasets, create data dictionaries, check data quality, and prepare transparent cleaning steps.                                 |   8    |
+|  <img src="packages/website/public/assistants/data/dashboard-creator-64.webp" alt="Dina" width="40" />   | **Dina**  | Research Dashboard: Build dashboards that summarize research datasets and project indicators.                                                                                  |   8    |
+
+## Skills
+
+Assistants build on **93 built-in academic skills**, grouped by the area they serve. You can also add your own reusable skills.
+
+<details>
+<summary><b>Coordination</b> · 2 skills</summary>
 
 <br />
+
+`Open Lecturer Config` · `Open Lecturer Troubleshooting`
+
+</details>
+
+<details>
+<summary><b>Research & writing</b> · 58 skills</summary>
+
+<br />
+
+`Academic Style` · `Academic Writing` · `Analysis Plan` · `Bahasa Indonesia Akademik` · `Beamer Presentation` · `Budget Rationale` · `Citation Source Discovery` · `Claim Evidence Alignment` · `Concise Scientific Writing` · `Data Extraction` · `Deep Research` · `Document Continuity` · `Document Export` · `Evidence Check` · `Evidence Synthesis` · `Experimental Design` · `Grant Proposal Design` · `Hypothesis Design` · `Limitation Analysis` · `Literature Mapping` · `Methodology Audit` · `Methodology Design` · `Morph PPT` · `Novelty Claim Review` · `OfficeCLI Academic Paper` · `OfficeCLI DOCX` · `OfficeCLI PPTX` · `PDF` · `Paper Reading` · `Project Retrospective` · `Proposal Architecture` · `Proposal Review` · `Qualitative Analysis` · `Recommendation Design` · `Reference Management` · `Research Ethics Compliance` · `Research Framing` · `Research Gap Analysis` · `Research Question Design` · `Result Interpretation` · `Results To Findings` · `Revision` · `Risk Of Bias Appraisal` · `Scientific Argumentation` · `Scientific Plotting` · `Scientific Review` · `Scientific Validation` · `Screening` · `Search Strategy` · `Section Structure` · `Slide Architecture` · `Survey Instrument Design` · `Systematic Review Protocol` · `Systematic Review Reporting` · `Textbook Chapter Writing` · `Textbook Scientific Writing` · `Timeline Design` · `Work Package Design`
+
+</details>
+
+<details>
+<summary><b>Teaching & documents</b> · 22 skills</summary>
+
+<br />
+
+`Assessment Blueprint` · `Assessment Review` · `Chapter Continuity` · `Chapter Outline` · `Concept Sequencing` · `Content Map` · `Data Validation` · `Exercise Design` · `Learning Objectives` · `Lecture Notes Writing` · `Lesson Outline` · `Material Architecture` · `Measurement Uncertainty` · `Misconception Check` · `Module Writing` · `OfficeCLI Word Form` · `Pedagogical Review` · `Question Bank` · `Question Design` · `Rubric Design` · `Solution Check` · `Worked Example`
+
+</details>
+
+<details>
+<summary><b>Data & analysis</b> · 11 skills</summary>
+
+<br />
+
+`Analysis Diagnostics` · `Curve Fitting` · `Data Inspection` · `GRADE Certainty` · `Mermaid` · `Meta Analysis` · `Numerical Modeling` · `OfficeCLI Data Dashboard` · `OfficeCLI XLSX` · `Scientific Python` · `Statistical Analysis`
+
+</details>
 
 ## What's inside
 
