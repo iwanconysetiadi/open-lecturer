@@ -6,15 +6,27 @@
 </h1>
 
 <p align="center">
-<a href="https://iwanconysetiadi.github.io/open-lecturer/">Website</a> &nbsp;·&nbsp;
-<a href="#your-academic-team">Assistants</a> &nbsp;·&nbsp;
-<a href="#academic-skills">Skills</a> &nbsp;·&nbsp;
-<a href="#technical-brief">Technical Brief</a> &nbsp;·&nbsp;
-<a href="#get-started">Get started</a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-3c3?style=flat-square" alt="License: Apache-2.0" /></a>
+  <a href="#get-started"><img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-555?style=flat-square" alt="Platform: Windows, macOS, Linux" /></a>
+  <a href="#technical-brief"><img src="https://img.shields.io/badge/technical%20brief-Release%20v.1-245bed?style=flat-square" alt="Technical Brief: Release v.1" /></a>
 </p>
 
 <p align="center">
-<sub><b>20</b> specialist assistants &nbsp;·&nbsp; <b>93</b> academic skills &nbsp;·&nbsp; model agnostic &nbsp;·&nbsp; open source</sub>
+  <b>A free, open-source academic workspace with specialist AI assistants</b><br />
+  <i>20 Assistants | 93 Academic Skills | Bring Your Own API Key | Real Project Files | Zotero References | Cross-Platform</i>
+</p>
+
+<p align="center">
+  <a href="#get-started"><img src="https://img.shields.io/badge/DOWNLOAD-INSTALLERS%20COMING%20SOON-245bed?style=for-the-badge&logo=github&logoColor=white" alt="Desktop installers are coming soon" /></a>
+</p>
+
+<p align="center">
+<a href="https://iwanconysetiadi.github.io/open-lecturer/">Official Website</a> &nbsp;|&nbsp;
+<a href="#your-academic-team">Assistants</a> &nbsp;|&nbsp;
+<a href="#academic-skills">Skills</a> &nbsp;|&nbsp;
+<a href="#technical-brief">Technical Brief</a> &nbsp;|&nbsp;
+<a href="#get-started">Get started</a> &nbsp;|&nbsp;
+<a href="#citation">Citation</a>
 </p>
 
 ## What is Open Lecturer?
