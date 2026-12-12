@@ -19,7 +19,7 @@
 
 <br />
 
-[Why Open Lecturer](#why-open-lecturer) · [Your AI team](#your-ai-team) · [Skills](#skills) · [Models](#bring-your-own-models) · [In action](#open-lecturer-in-action) · [Q&A](#quick-qa) · [Get started](#get-started) · [Bahasa Indonesia](#bahasa-indonesia)
+[Why Open Lecturer](#why-open-lecturer) · [Your AI team](#your-ai-team) · [Skills](#skills) · [Features](#features-in-plain-words) · [Models](#bring-your-own-models) · [In action](#open-lecturer-in-action) · [Q&A](#quick-qa) · [Get started](#get-started) · [Bahasa Indonesia](#bahasa-indonesia)
 
 </div>
 
@@ -123,6 +123,64 @@ Assistants build on **93 built-in academic skills**, grouped by the area they se
 `Analysis Diagnostics` · `Curve Fitting` · `Data Inspection` · `GRADE Certainty` · `Mermaid` · `Meta Analysis` · `Numerical Modeling` · `OfficeCLI Data Dashboard` · `OfficeCLI XLSX` · `Scientific Python` · `Statistical Analysis`
 
 </details>
+
+<br />
+
+## Features, in plain words
+
+### Chat with a team, not a single bot
+
+Open a conversation and describe what you need. **Nora** reads your request, decides which specialists to bring in and keeps track of the steps. You see who is doing what, and you approve the steps that matter before they start.
+
+> _Try:_ "Help me turn these three papers into a literature review section."
+
+### Work directly on your files
+
+Assistants work inside your project folder. They can read your PDFs, spreadsheets and drafts, then create or edit documents, and every change is shown to you first. Nothing is rewritten behind your back.
+
+> _Try:_ "Read the methods in this PDF and list what I would need to replicate it."
+
+### Cite real papers from your own library
+
+Connect Zotero and **Cita** searches your library, checks the details of each reference and gives you exact BibTeX. It does not invent references to fill a gap.
+
+> _Try:_ "Find my papers about sampling bias and give me the BibTeX."
+
+### Make figures, slides and documents
+
+Ask for a plot, a diagram, a lecture deck, a Word handout or an Excel sheet and get a real file you can open. Open Lecturer previews it right next to the chat, so you can ask for changes and see them at once.
+
+> _Try:_ "Make a box plot of these two groups and label the axes in English."
+
+### Pick up where the activity map points
+
+Not sure how to begin? The activity map lists common academic jobs, such as reviewing a paper, planning a study or preparing a lecture. It shows which assistants join each job and in what order, and starts the conversation for you.
+
+### Follow what is happening
+
+The **Activity** view lists what each assistant is reading, running and changing. The **Review** view gathers the files that changed so you can check them one by one. You stay in charge of the final result.
+
+### Teach with it
+
+**Meta**, **Kira**, **Lina**, **Nita** and **Lana** help with learning objectives, lecture notes, slide decks, exercises and lab manuals. They keep the same example running through the whole lesson so the material stays consistent.
+
+> _Try:_ "Prepare a 90 minute class on research design for first-year postgraduates."
+
+### Bring tools in with MCP
+
+Connect extra tools and sources once, then choose which ones each assistant may use. An assistant only reaches what you allow.
+
+### Generate images
+
+Pick an image model in the tool settings and ask for an illustration or a cover image. The result appears in the conversation and can be saved to your project.
+
+### Bring your favourite coding agents too
+
+Already use another agent such as Claude Code, Codex or OpenCode? Open Lecturer can show them next to the built-in assistants. The **Set up** button guides you through connecting each one.
+
+### A little company while you work
+
+A small desktop companion rests, works and celebrates along with your session. It is optional and stays out of the way.
 
 <br />
 
