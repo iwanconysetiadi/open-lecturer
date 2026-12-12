@@ -1,8 +1,5 @@
 <h1 align="center">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="packages/website/public/readme/hero-dark.svg" />
-  <img src="packages/website/public/readme/hero-light.svg" alt="Open Lecturer. Big ideas need a little more room. Papers, data, writing and AI assistants, together in one academic workspace." width="100%" />
-</picture>
+<img src="packages/website/public/readme/hero-site.webp" alt="Open Lecturer. Big ideas need a little more room. Papers, data, writing and AI assistants, together in one academic workspace." width="100%" />
 </h1>
 
 <p align="center">
@@ -17,11 +14,11 @@
 </p>
 
 <p align="center">
-  <a href="#get-started"><img src="https://img.shields.io/badge/DOWNLOAD-INSTALLERS%20COMING%20SOON-245bed?style=for-the-badge&logo=github&logoColor=white" alt="Desktop installers are coming soon" /></a>
+  <a href="https://github.com/iwanconysetiadi/open-lecturer/releases/latest"><img src="https://img.shields.io/badge/DOWNLOAD-v1.0.0-245bed?style=for-the-badge&logo=github&logoColor=white" alt="Download Open Lecturer v1.0.0" /></a>
 </p>
 
 <p align="center">
-<a href="https://iwanconysetiadi.github.io/open-lecturer/">Official Website</a> &nbsp;|&nbsp;
+<a href="https://www.openlecturer.site/">Official Website</a> &nbsp;|&nbsp;
 <a href="#your-academic-team">Assistants</a> &nbsp;|&nbsp;
 <a href="#academic-skills">Skills</a> &nbsp;|&nbsp;
 <a href="#technical-brief">Technical Brief</a> &nbsp;|&nbsp;
@@ -193,7 +190,16 @@ The companion publication to the software: design rationale, the academic worksp
 
 ## Get started
 
-**Desktop installers are being prepared.** For now Open Lecturer runs from source. The [website](https://iwanconysetiadi.github.io/open-lecturer/) will offer downloads when a release is available, and watching this repository will notify you.
+**Download Open Lecturer 1.0.0** (free, [all releases](https://github.com/iwanconysetiadi/open-lecturer/releases/latest)):
+
+| Platform | Download |
+| --- | --- |
+| Windows (x64) | [OpenLecturer-1.0.0-windows-x64.exe](https://github.com/iwanconysetiadi/open-lecturer/releases/download/v1.0.0/OpenLecturer-1.0.0-windows-x64.exe) |
+| macOS (Apple Silicon) | [OpenLecturer-1.0.0-macos-arm64.dmg](https://github.com/iwanconysetiadi/open-lecturer/releases/download/v1.0.0/OpenLecturer-1.0.0-macos-arm64.dmg) |
+| macOS (Intel) | [OpenLecturer-1.0.0-macos-x64.dmg](https://github.com/iwanconysetiadi/open-lecturer/releases/download/v1.0.0/OpenLecturer-1.0.0-macos-x64.dmg) |
+| Linux (x64, Debian/Ubuntu) | [OpenLecturer-1.0.0-linux-amd64.deb](https://github.com/iwanconysetiadi/open-lecturer/releases/download/v1.0.0/OpenLecturer-1.0.0-linux-amd64.deb) |
+
+The installers are not code-signed yet. Windows SmartScreen may show a warning, and on macOS you may need to right-click the app and choose **Open** the first time. The macOS and Linux packages have not been tested on real machines yet. You can also run Open Lecturer from source (below).
 
 <details>
 <summary><strong>Build from source</strong></summary>
@@ -270,7 +276,7 @@ Projects and conversations are stored on your computer. Text goes to the model p
 
 </details>
 
-**Bahasa Indonesia.** Open Lecturer tersedia dalam Bahasa Indonesia, termasuk Technical Brief. [Buka situs Bahasa Indonesia](https://iwanconysetiadi.github.io/open-lecturer/)
+**Bahasa Indonesia.** Open Lecturer tersedia dalam Bahasa Indonesia, termasuk Technical Brief. [Buka situs Bahasa Indonesia](https://www.openlecturer.site/)
 
 ## Citation
 
@@ -332,5 +338,5 @@ Open Lecturer may be used as infrastructure or tooling in teaching, research wor
 Open Lecturer is released under the [Apache License 2.0](LICENSE). It is based on [AionUI by iOfficeAI](https://github.com/iofficeai/aionui); upstream license terms and copyright notices are retained in [LICENSE](LICENSE) and in source headers.
 
 <p align="center">
-<sub><b>Open Lecturer</b> &nbsp;·&nbsp; Open academic software for research and teaching &nbsp;·&nbsp; <a href="https://iwanconysetiadi.github.io/open-lecturer/">Website</a> &nbsp;·&nbsp; <a href="#technical-brief">Technical Brief</a> &nbsp;·&nbsp; <a href="#citation">Citation</a></sub>
+<sub><b>Open Lecturer</b> &nbsp;·&nbsp; Open academic software for research and teaching &nbsp;·&nbsp; <a href="https://www.openlecturer.site/">Website</a> &nbsp;·&nbsp; <a href="#technical-brief">Technical Brief</a> &nbsp;·&nbsp; <a href="#citation">Citation</a></sub>
 </p>
