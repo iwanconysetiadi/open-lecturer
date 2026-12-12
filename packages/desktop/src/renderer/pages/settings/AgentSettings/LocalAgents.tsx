@@ -129,12 +129,6 @@ const LocalAgents: React.FC = () => {
         if (leftIsLecturer !== rightIsLecturer) {
           return leftIsLecturer ? -1 : 1;
         }
-        // Strategic partner: pin Kimi right after the builtin lecturer agent.
-        const leftIsKimi = left.backend === 'kimi';
-        const rightIsKimi = right.backend === 'kimi';
-        if (leftIsKimi !== rightIsKimi) {
-          return leftIsKimi ? -1 : 1;
-        }
         return left.name.localeCompare(right.name);
       }),
     [officialAgents]

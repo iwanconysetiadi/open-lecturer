@@ -335,37 +335,6 @@ describe('LocalAgents', () => {
     expect(getBoundAssistants(lecturerAgent, assistants)).toEqual([]);
   });
 
-  it('pins Kimi right after the lecturer agent in the official list', () => {
-    useManagedAgents.mockReturnValue({
-      agents: [
-        ...makeAgents(),
-        {
-          id: 'acp-kimi',
-          name: 'Kimi',
-          agent_type: 'acp',
-          agent_source: 'builtin',
-          backend: 'kimi',
-          enabled: true,
-          available: false,
-          installed: false,
-          status: 'missing',
-        },
-      ],
-      revalidate: vi.fn(),
-      refreshCatalog: vi.fn(),
-    });
-
-    render(<LocalAgents />);
-
-    // Alphabetically Claude Code < Kimi, so this order proves the pin rule:
-    // lecturer stays first, Kimi jumps ahead of the localeCompare ordering.
-    const lecturer = screen.getByText('Open Lecturer Agent');
-    const kimi = screen.getByText('Kimi');
-    const claude = screen.getByText('Claude Code');
-    expect(kimi.compareDocumentPosition(lecturer) & Node.DOCUMENT_POSITION_PRECEDING).toBeTruthy();
-    expect(claude.compareDocumentPosition(kimi) & Node.DOCUMENT_POSITION_PRECEDING).toBeTruthy();
-  });
-
   it('renders agent management as a single diagnostics page without local/remote tabs', () => {
     useManagedAgents.mockReturnValue({
       agents: makeAgents(),
