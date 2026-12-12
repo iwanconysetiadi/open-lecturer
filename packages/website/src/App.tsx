@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Button } from '@arco-design/web-react';
-import { ArrowRight, Apple, BookOpen, Check, Close, Code, FolderOpen, Github, Lightning, MenuUnfold } from './icons';
+import { ArrowRight, Apple, BookOpen, Check, Close, Code, FolderOpen, Github, Heart, Lightning, MenuUnfold } from './icons';
 import { LinuxIcon, WindowsIcon } from './PlatformIcons';
 import { EN, ID, type Language } from './copy';
 import ResearchScene from './ResearchScene';
@@ -19,6 +19,7 @@ type Release = { published: boolean } & Record<Platform, { url: string | null }>
 declare const __DESKTOP_RELEASE__: Release;
 const RELEASE = __DESKTOP_RELEASE__;
 const BRIEF_URL = './docs/Open-Lecturer-Tech-Brief-v1.pdf';
+const TIP_URL = 'https://trakteer.id/open-lecturer/tip';
 const REPO_URL = 'https://github.com/iwanconysetiadi/open-lecturer';
 const PLATFORM_CHIPS: Array<{ key: Platform; label: string; Icon: typeof WindowsIcon }> = [
   { key: 'windows', label: 'Windows', Icon: WindowsIcon },
@@ -100,12 +101,18 @@ export default function App(): React.ReactElement {
       </a>
       <header className='site-header'>
         <div className='container header-inner'>
-          <a href='#top' className='brand' aria-label='Open Lecturer'>
-            <picture>
-              <source srcSet='./brand/logo-368.webp 1x, ./brand/logo-552.webp 2x' type='image/webp' />
-              <img src='./brand/logo-368.png' alt='Open Lecturer' width='368' height='87' />
-            </picture>
-          </a>
+          <div className='brand-group'>
+            <a href='#top' className='brand' aria-label='Open Lecturer'>
+              <picture>
+                <source srcSet='./brand/logo-368.webp 1x, ./brand/logo-552.webp 2x' type='image/webp' />
+                <img src='./brand/logo-368.png' alt='Open Lecturer' width='368' height='87' />
+              </picture>
+            </a>
+            <a className='support-pill' href={TIP_URL} target='_blank' rel='noopener noreferrer'>
+              <Heart size={13} />
+              {copy.support}
+            </a>
+          </div>
           <nav className='desktop-nav' aria-label={copy.nav[0]}>
             {copy.nav.map((label, i) => (
               <a

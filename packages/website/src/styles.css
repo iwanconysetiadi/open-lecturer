@@ -118,6 +118,42 @@ em {
   width: 40px;
   height: 40px;
 }
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.support-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border: 1px solid rgba(23, 40, 56, 0.14);
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.85);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: #172838;
+  transition: background 0.2s, border-color 0.2s;
+}
+.support-pill svg {
+  color: #ff5d7d;
+}
+.support-pill:hover {
+  background: #fff0f3;
+  border-color: #ff9db1;
+  color: #172838;
+}
+@media (max-width: 440px) {
+  .brand-group {
+    gap: 10px;
+  }
+  .support-pill {
+    padding: 4px 9px;
+    font-size: 12px;
+  }
+}
 .brand-light {
   font-weight: 450;
 }

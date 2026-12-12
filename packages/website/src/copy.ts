@@ -245,6 +245,7 @@ export const EN = {
   releaseDownload: 'Download installer',
   releaseSoon: 'Installer coming soon',
   readBrief: 'Read the Tech Brief',
+  support: 'Support',
   releaseFormat: 'Package format',
   releaseSystem: 'System requirements',
   releaseSystemBody:
@@ -668,6 +669,7 @@ export const ID: Translation = {
   releaseDownload: 'Unduh installer',
   releaseSoon: 'Installer segera hadir',
   readBrief: 'Baca Tech Brief',
+  support: 'Dukung',
   releaseFormat: 'Format paket',
   releaseSystem: 'Kebutuhan sistem',
   releaseSystemBody:

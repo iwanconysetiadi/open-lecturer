@@ -21,3 +21,4 @@ export { default as PlayOne } from '@icon-park/react/es/icons/PlayOne';
 export { default as Download } from '@icon-park/react/es/icons/Download';
 export { default as Apple } from '@icon-park/react/es/icons/Apple';
 export { default as Github } from '@icon-park/react/es/icons/Github';
+export { default as Heart } from '@icon-park/react/es/icons/Heart';
