@@ -15,7 +15,7 @@ on:
 jobs:
   macos:
     name: macOS ${{ matrix.arch }} (.dmg)
-    runs-on: macos-14
+    runs-on: macos-latest
     timeout-minutes: 90
     strategy:
       fail-fast: false
