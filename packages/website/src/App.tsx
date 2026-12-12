@@ -3,6 +3,7 @@ import { Button } from '@arco-design/web-react';
 import { ArrowRight, Apple, BookOpen, Check, Close, Code, FolderOpen, Github, Heart, Lightning, MenuUnfold } from './icons';
 import { LinuxIcon, WindowsIcon } from './PlatformIcons';
 import { EN, ID, type Language } from './copy';
+import { useLaunchRemaining } from './launch';
 import ResearchScene from './ResearchScene';
 import { useExperience } from './useExperience';
 import ProductGallery from './sections/ProductGallery';
@@ -28,11 +29,12 @@ const PLATFORM_CHIPS: Array<{ key: Platform; label: string; Icon: typeof Windows
 ];
 
 function InstallerChips({ className, releaseSoon }: { className: string; releaseSoon: string }): React.ReactElement {
+  const launched = useLaunchRemaining() <= 0;
   return (
     <nav className={`hero-chips ${className}`} aria-label='Installers'>
       {PLATFORM_CHIPS.map(({ key, label, Icon }) => {
         const url = RELEASE[key].url;
-        const ready = RELEASE.published && !!url?.startsWith('https://');
+        const ready = launched && RELEASE.published && !!url?.startsWith('https://');
         return (
           <a
             key={key}
