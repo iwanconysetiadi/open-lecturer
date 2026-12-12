@@ -1,27 +1,43 @@
 <div align="center">
 
-<a href="https://iwanconysetiadi.github.io/open-lecturer/">
-  <img src="packages/website/public/brand/logo-552.webp" alt="Open Lecturer" width="320" />
-</a>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="packages/website/public/readme/hero-dark.svg" />
+  <img src="packages/website/public/readme/hero-light.svg" alt="Open Lecturer. Big ideas need a little more room." width="100%" />
+</picture>
 
-# Big ideas need _a little more room._
-
-**An academic desktop workspace where your papers, data, writing and AI assistants finally live together.**
+<br />
 
 [![Website](https://img.shields.io/badge/website-open--lecturer-245bed?style=for-the-badge&logo=githubpages&logoColor=white)](https://iwanconysetiadi.github.io/open-lecturer/)
 [![License](https://img.shields.io/badge/license-Apache%202.0-172838?style=for-the-badge)](LICENSE)
 [![Desktop](https://img.shields.io/badge/desktop-Windows%20%C2%B7%20macOS%20%C2%B7%20Linux-6d5ef6?style=for-the-badge)](#get-started)
 [![Free](https://img.shields.io/badge/application-free-368170?style=for-the-badge)](#get-started)
 
-<br />
-
-<img src="packages/website/public/screenshots/home-1600.webp" alt="Open Lecturer workspace" width="900" />
+[Highlights](#highlights) · [Your AI team](#your-ai-team) · [Skills](#skills) · [Features](#features-in-plain-words) · [Models](#bring-your-own-models) · [Q&A](#quick-qa) · [Get started](#get-started) · [Bahasa Indonesia](#bahasa-indonesia)
 
 <br />
 
-[Why Open Lecturer](#why-open-lecturer) · [Your AI team](#your-ai-team) · [Skills](#skills) · [Features](#features-in-plain-words) · [Models](#bring-your-own-models) · [In action](#open-lecturer-in-action) · [Q&A](#quick-qa) · [Get started](#get-started) · [Bahasa Indonesia](#bahasa-indonesia)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="packages/website/public/readme/stats-dark.svg" />
+  <img src="packages/website/public/readme/stats-light.svg" alt="20 assistants, 93 skills, 14 interface languages, free to download" width="100%" />
+</picture>
 
 </div>
+
+<br />
+
+## Highlights
+
+The six things Open Lecturer is built to get right.
+
+|                                                                                                                                                                                   |                                                                                                                                                                 |
+| :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **A team, not a single bot**<br />Nora reads your request, brings in the right specialists and keeps the steps in order. Twenty assistants, each with its own skills.             | **Real sources, never invented**<br />Cita searches your own Zotero library and returns exact BibTeX. Her rules forbid inventing a citation.                    |
+| **Real files you can open**<br />Plots, diagrams, lecture decks, Word handouts and Excel sheets, previewed right beside the chat so you can ask for changes and see them at once. | **You stay in control**<br />Assistants work inside your project folder. Every change is listed in the Review view, so nothing is rewritten behind your back.   |
+| **Your models, your keys**<br />The application is free. Add a key, press Check connection, and choose the model for each assistant. Hosted or local, you decide.                 | **Made with Indonesian academics in mind**<br />A full Indonesian interface and a skill for formal academic Indonesian, alongside 13 other interface languages. |
+
+<br />
+
+<img src="packages/website/public/readme/divider.svg" alt="" width="100%" />
 
 <br />
 
@@ -37,6 +53,10 @@ Research is scattered across a reference manager, a chat window, a plotting scri
 | Make figures, slides, documents | Describes them in text           | **Produces plots, decks, Word and Excel files you can open**     |
 | Choose the model                | Whatever the vendor offers       | **Your provider and your key, set per assistant**                |
 | Cost of the application         | Subscription                     | **Free to download**                                             |
+
+<br />
+
+<img src="packages/website/public/readme/divider.svg" alt="" width="100%" />
 
 <br />
 
@@ -126,6 +146,10 @@ Assistants build on **93 built-in academic skills**, grouped by the area they se
 
 <br />
 
+<img src="packages/website/public/readme/divider.svg" alt="" width="100%" />
+
+<br />
+
 ## Features, in plain words
 
 ### Chat with a team, not a single bot
@@ -181,6 +205,10 @@ Already use another agent such as Claude Code, Codex or OpenCode? Open Lecturer 
 ### A little company while you work
 
 A small desktop companion rests, works and celebrates along with your session. It is optional and stays out of the way.
+
+<br />
+
+<img src="packages/website/public/readme/divider.svg" alt="" width="100%" />
 
 <br />
 
@@ -252,6 +280,10 @@ Add a key, press **Check connection**, and Open Lecturer shows what that key can
 </table>
 
 Also in the box: a **desktop companion** that keeps you company while you work, **MCP connections** for the tools and sources each assistant may use, and **image generation** through a model you choose.
+
+<br />
+
+<img src="packages/website/public/readme/divider.svg" alt="" width="100%" />
 
 <br />
 
