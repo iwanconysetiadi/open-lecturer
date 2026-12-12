@@ -37,9 +37,36 @@ Research is scattered across a reference manager, a chat window, a plotting scri
 
 Twenty specialist assistants, each with a place in your workflow. You choose the model provider behind every conversation.
 
-<div align="center">
-  <img src="packages/website/public/screenshots/assistants-1600.webp" alt="The Open Lecturer assistant team" width="900" />
-</div>
+<table align="center">
+  <tr>
+    <td align="center" width="20%"><img src="packages/website/public/assistants/coordination/open-lecturer-assistant-384.webp" alt="Nora" width="96" /><br /><b>Nora</b></td>
+    <td align="center" width="20%"><img src="packages/website/public/assistants/research/zotero-references-384.webp" alt="Cita" width="96" /><br /><b>Cita</b></td>
+    <td align="center" width="20%"><img src="packages/website/public/assistants/data/dashboard-creator-384.webp" alt="Dina" width="96" /><br /><b>Dina</b></td>
+    <td align="center" width="20%"><img src="packages/website/public/assistants/data/beautiful-mermaid-384.webp" alt="Dira" width="96" /><br /><b>Dira</b></td>
+    <td align="center" width="20%"><img src="packages/website/public/assistants/data/excel-creator-384.webp" alt="Dita" width="96" /><br /><b>Dita</b></td>
+  </tr>
+  <tr>
+    <td align="center" width="20%"><img src="packages/website/public/assistants/data/scientific-plotting-384.webp" alt="Gita" width="96" /><br /><b>Gita</b></td>
+    <td align="center" width="20%"><img src="packages/website/public/assistants/teaching/learning-design-384.webp" alt="Kira" width="96" /><br /><b>Kira</b></td>
+    <td align="center" width="20%"><img src="packages/website/public/assistants/teaching/lab-manual-384.webp" alt="Lana" width="96" /><br /><b>Lana</b></td>
+    <td align="center" width="20%"><img src="packages/website/public/assistants/teaching/ppt-creator-384.webp" alt="Lina" width="96" /><br /><b>Lina</b></td>
+    <td align="center" width="20%"><img src="packages/website/public/assistants/research/literature-review-384.webp" alt="Lita" width="96" /><br /><b>Lita</b></td>
+  </tr>
+  <tr>
+    <td align="center" width="20%"><img src="packages/website/public/assistants/research/research-methodology-384.webp" alt="Meta" width="96" /><br /><b>Meta</b></td>
+    <td align="center" width="20%"><img src="packages/website/public/assistants/teaching/word-creator-384.webp" alt="Nita" width="96" /><br /><b>Nita</b></td>
+    <td align="center" width="20%"><img src="packages/website/public/assistants/research/planning-with-files-384.webp" alt="Rena" width="96" /><br /><b>Rena</b></td>
+    <td align="center" width="20%"><img src="packages/website/public/assistants/research/reviewer-response-384.webp" alt="Reva" width="96" /><br /><b>Reva</b></td>
+    <td align="center" width="20%"><img src="packages/website/public/assistants/research/academic-paper-384.webp" alt="Risa" width="96" /><br /><b>Risa</b></td>
+  </tr>
+  <tr>
+    <td align="center" width="20%"><img src="packages/website/public/assistants/research/research-reader-384.webp" alt="Rita" width="96" /><br /><b>Rita</b></td>
+    <td align="center" width="20%"><img src="packages/website/public/assistants/research/morph-ppt-384.webp" alt="Sena" width="96" /><br /><b>Sena</b></td>
+    <td align="center" width="20%"><img src="packages/website/public/assistants/data/statistical-analysis-384.webp" alt="Sita" width="96" /><br /><b>Sita</b></td>
+    <td align="center" width="20%"><img src="packages/website/public/assistants/research/latex-author-384.webp" alt="Tera" width="96" /><br /><b>Tera</b></td>
+    <td align="center" width="20%"><img src="packages/website/public/assistants/teaching/word-form-creator-384.webp" alt="Vina" width="96" /><br /><b>Vina</b></td>
+  </tr>
+</table>
 
 | Assistant | Focus                                           |
 | --------- | ----------------------------------------------- |
