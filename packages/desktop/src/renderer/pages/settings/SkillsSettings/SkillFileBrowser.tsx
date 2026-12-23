@@ -10,6 +10,7 @@ import type { SkillFileNode } from '@/common/adapter/ipcBridge';
 import CodeEditor from '@/renderer/pages/conversation/Preview/components/editors/CodeEditor';
 import MarkdownViewer from '@/renderer/pages/conversation/Preview/components/viewers/MarkdownViewer';
 import { Empty, Spin, Tree } from '@arco-design/web-react';
+import { FileText } from '@icon-park/react';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -49,6 +50,9 @@ const SkillFileBrowser: React.FC<SkillFileBrowserProps> = ({ skill }) => {
   const [loadFailed, setLoadFailed] = useState(false);
 
   const isMarkdown = /\.md$/i.test(selectedPath);
+  const markdownContent = /^skill\.md$/i.test(selectedPath)
+    ? content.replace(/^\uFEFF?---[ \t]*\r?\n[\s\S]*?\r?\n---[ \t]*(?:\r?\n|$)(?:[ \t]*\r?\n)*/, '')
+    : content;
   const skillRoot = useMemo(() => toSkillRoot(skill.location), [skill.location]);
   const absoluteFilePath = useMemo(
     () => (selectedPath ? toAbsoluteFilePath(skillRoot, selectedPath) : undefined),
@@ -123,8 +127,11 @@ const SkillFileBrowser: React.FC<SkillFileBrowserProps> = ({ skill }) => {
   }
 
   return (
-    <div className='h-420px min-h-0 flex overflow-hidden rounded-10px border border-solid border-border-3 bg-bg-1'>
-      <div data-testid='skill-file-tree-panel' className='w-220px min-w-160px shrink-0 overflow-auto bg-2 p-8px'>
+    <div className='flex h-520px min-h-0 flex-col overflow-hidden rounded-12px border border-solid border-b-base bg-base sm:flex-row'>
+      <div
+        data-testid='skill-file-tree-panel'
+        className='max-h-132px shrink-0 overflow-auto border-b border-solid border-b-base bg-1 p-8px sm:max-h-none sm:w-200px sm:border-b-0 sm:border-e'
+      >
         <Tree
           data-testid='skill-file-tree'
           treeData={nodes}
@@ -138,9 +145,12 @@ const SkillFileBrowser: React.FC<SkillFileBrowserProps> = ({ skill }) => {
         />
       </div>
 
-      <div className='min-w-0 flex-1 flex flex-col'>
-        <div className='h-40px shrink-0 flex items-center gap-8px border-b border-solid border-border-3 px-10px'>
-          <span className='min-w-0 truncate text-12px text-t-secondary'>{selectedPath}</span>
+      <div className='flex min-h-0 min-w-0 flex-1 flex-col'>
+        <div className='flex h-40px shrink-0 items-center gap-8px border-b border-solid border-b-base px-12px text-t-secondary'>
+          <FileText theme='outline' size={14} className='shrink-0' aria-hidden='true' />
+          <span className='min-w-0 truncate text-12px font-500' title={selectedPath}>
+            {selectedPath}
+          </span>
         </div>
 
         <div className='min-h-0 flex-1 overflow-hidden'>
@@ -155,7 +165,12 @@ const SkillFileBrowser: React.FC<SkillFileBrowserProps> = ({ skill }) => {
           ) : !selectedPath ? (
             <Empty />
           ) : isMarkdown ? (
-            <MarkdownViewer content={content} viewMode='preview' file_path={absoluteFilePath} workspace={skillRoot} />
+            <MarkdownViewer
+              content={markdownContent}
+              viewMode='preview'
+              file_path={absoluteFilePath}
+              workspace={skillRoot}
+            />
           ) : (
             <CodeEditor value={content} onChange={() => undefined} fileName={selectedPath} readOnly />
           )}

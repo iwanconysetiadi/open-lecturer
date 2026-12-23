@@ -8,16 +8,18 @@
 import { ipcBridge } from '@/common';
 import type { IProvider } from '@/common/config/storage';
 import { supportsOpenAiApiMode } from '@/common/utils/modelCapabilities';
-import { Button, Divider, Message, Popconfirm, Collapse, Tag, Switch, Tooltip } from '@arco-design/web-react';
+import { Button, Divider, Message, Popconfirm, Tag, Switch, Tooltip } from '@arco-design/web-react';
 import {
   DeleteFour,
   Heartbeat,
   Info,
+  Down,
   Minus,
   Plus,
   PreviewClose,
   PreviewOpen,
   Refresh,
+  Right,
   SettingTwo,
   Write,
 } from '@icon-park/react';
@@ -40,7 +42,6 @@ import { useModelProviderList, useProvidersQuery } from '@/renderer/hooks/agent/
 import { useSettingsViewMode } from '../settingsViewContext';
 import SettingsPageHeader from '@/renderer/pages/settings/components/SettingsPageHeader';
 import { consumePendingDeepLink } from '@/renderer/hooks/system/useDeepLink';
-import '../model-provider.css';
 
 /**
  * 获取协议显示标签颜色
@@ -373,7 +374,7 @@ const ModelModalContent: React.FC = () => {
   const headerActions = (
     <>
       <TalkToButlerButton
-        label={t('settings.addModel')}
+        label={t('settings.addModelProvider')}
         chatLabel={t('settings.talkToButler.addViaChat', { defaultValue: 'Add via chat' })}
         onManual={() => addPlatformModalCtrl.open({ initialPlatform: undefined, deepLinkData: undefined })}
         manualLabel={t('settings.talkToButler.addManually', { defaultValue: 'Add manually' })}
@@ -411,14 +412,7 @@ const ModelModalContent: React.FC = () => {
       {addModelModalContext}
 
       {isPageMode ? (
-        <SettingsPageHeader
-          data-testid='model-header'
-          title={t('settings.model')}
-          description={t('settings.modelDescription', {
-            defaultValue: 'Configure LLM providers and API keys for use across all assistants.',
-          })}
-          actions={headerActions}
-        />
+        <SettingsPageHeader data-testid='model-header' title={t('settings.model')} actions={headerActions} />
       ) : (
         /* Modal mode keeps its compact self-contained header. */
         <div className='flex-shrink-0 border-b border-[var(--color-border-2)] pb-12px mb-14px flex flex-col gap-10px'>
@@ -432,6 +426,11 @@ const ModelModalContent: React.FC = () => {
 
       {/* Content Area */}
       <OlScrollArea className='flex-1 min-h-0' disableOverflow={isPageMode}>
+        {isPageMode && (
+          <p className='m-0 mb-18px max-w-680px text-13px leading-21px text-t-secondary'>
+            {t('settings.modelDescription')}
+          </p>
+        )}
         {!data || data.length === 0 ? (
           <div className='flex flex-col items-center justify-center py-40px' data-testid='model-empty-state'>
             <Info theme='outline' size='48' className='text-t-secondary mb-16px' />
@@ -454,7 +453,10 @@ const ModelModalContent: React.FC = () => {
           </div>
         ) : (
           <div className='space-y-12px'>
-            <div className='grid grid-cols-3 gap-12px' data-testid='model-summary'>
+            <div
+              className='mb-20px flex flex-wrap overflow-hidden rounded-16px border border-solid border-b-base bg-base'
+              data-testid='model-summary'
+            >
               {[
                 { label: t('settings.statProviders'), value: providerStats.providers, tone: 'text-t-primary' },
                 { label: t('settings.statModels'), value: providerStats.chatModels, tone: 'text-t-primary' },
@@ -464,347 +466,313 @@ const ModelModalContent: React.FC = () => {
                   tone: providerStats.failing > 0 ? 'text-[rgb(var(--danger-6))]' : 'text-[rgb(var(--success-6))]',
                 },
               ].map((tile) => (
-                <div
-                  key={tile.label}
-                  className='rd-16px border border-solid border-[var(--color-border-2)] bg-[var(--color-bg-2)] px-16px py-12px'
-                >
+                <div key={tile.label} className='min-w-108px flex-1 px-16px py-14px md:px-20px md:py-16px'>
                   <div className={`text-24px font-600 leading-30px ${tile.tone}`}>{tile.value}</div>
                   <div className='text-12px text-t-secondary'>{tile.label}</div>
                 </div>
               ))}
             </div>
             {(data || []).map((platform: IProvider) => {
-              const key = platform.id;
               const isExpanded = collapseKey[platform.id] ?? false;
-              return (
-                <Collapse
-                  activeKey={isExpanded ? ['image-generation'] : []}
-                  onChange={(_, activeKeys) => {
-                    const expanded = activeKeys.includes('image-generation');
-                    setCollapseKey((prev) => ({ ...prev, [platform.id]: expanded }));
-                  }}
-                  key={key}
-                  bordered
-                  expandIconPosition='left'
-                  className={`[&_.arco-collapse-item]:!border [&_.arco-collapse-item]:!border-[var(--color-border-2)] [&_.arco-collapse-item]:!rounded-16px [&_.arco-collapse-item]:!overflow-hidden [&_.arco-collapse-item]:!bg-[var(--color-bg-2)] [&_.arco-collapse-item]:!shadow-sm [&_.arco-collapse-item]:transition-shadow [&_.arco-collapse-item:hover]:!shadow-md [&_.arco-collapse-item-header]:!bg-transparent [&_.arco-collapse-item-header]:!ps-40px [&_.arco-collapse-item-header]:!pe-14px [&_.arco-collapse-item-header]:!py-12px [&_.arco-collapse-item-header]:!border-0 [&_.arco-collapse-item-header]:!gap-8px [&_.arco-collapse-item-header-title]:!min-w-0 [&_.arco-collapse-item-header-icon]:!text-2 [&_.arco-collapse-item-header:hover_.arco-collapse-item-header-icon]:!text-1 [&_.arco-collapse-item-content]:!bg-fill-1 [&_.arco-collapse-item-content-box]:!px-12px [&_.arco-collapse-item-content-box]:!py-8px [&_.arco-collapse-item-content]:!border-t [&_.arco-collapse-item-content]:!border-[var(--color-border-2)] ${''}`}
-                >
-                  <Collapse.Item
-                    name='image-generation'
-                    className='[&_.arco-collapse-item-header-title]:flex-1 group'
-                    header={
-                      <div className='group flex items-center justify-between w-full min-h-32px gap-8px min-w-0'>
-                        <div
-                          className={`flex items-center gap-10px min-w-0 flex-1 ${getProviderState(platform).checked ? '' : 'opacity-60'}`}
-                        >
-                          <div className='size-40px shrink-0 rd-12px border border-solid border-[var(--color-border-2)] bg-[var(--color-bg-1)] flex-center overflow-hidden text-16px font-600 text-t-secondary'>
-                            {findPlatformLogo(platform) ? (
-                              <img src={findPlatformLogo(platform) ?? ''} alt='' className='size-24px object-contain' />
-                            ) : (
-                              platform.name.charAt(0).toUpperCase()
-                            )}
-                          </div>
-                          <div className='min-w-0 flex flex-col'>
-                            <div className='flex items-center gap-6px min-w-0'>
-                              <span
-                                className={`text-14px font-500 truncate ${isExpanded ? 'text-t-primary' : 'text-2 group-hover:text-1'}`}
-                              >
-                                {platform.name}
-                              </span>
-                              {!getProviderState(platform).checked ? (
-                                <Tag size='small' className='shrink-0'>
-                                  {t('settings.providerDisabled')}
-                                </Tag>
-                              ) : (platform.models ?? []).length > 0 && getAvailableModels(platform).length === 0 ? (
-                                <Tooltip content={t('settings.noChatModelsHint')}>
-                                  <Tag size='small' color='orange' className='shrink-0'>
-                                    {t('settings.noChatModelsBadge')}
-                                  </Tag>
-                                </Tooltip>
-                              ) : (
-                                <Tag size='small' color='green' className='shrink-0'>
-                                  {t('settings.providerActive')}
-                                </Tag>
-                              )}
-                            </div>
-                            <span className='text-12px text-t-secondary truncate'>
-                              {[
-                                hostOf(platform.base_url),
-                                (platform.models ?? [])
-                                  .slice(0, 3)
-                                  .join(', ')
-                                  .concat(
-                                    (platform.models ?? []).length > 3 ? ` +${(platform.models ?? []).length - 3}` : ''
-                                  ),
-                              ]
-                                .filter(Boolean)
-                                .join(' · ')}
-                            </span>
-                          </div>
-                        </div>
-                        <div
-                          className='flex items-center gap-8px shrink-0'
-                          onClick={(e) => {
-                            e.stopPropagation();
-                          }}
-                          onMouseDown={(e) => {
-                            e.stopPropagation();
-                          }}
-                        >
-                          <span className='text-12px text-t-secondary whitespace-nowrap hidden md:inline-flex items-center gap-6px'>
-                            {(() => {
-                              const health = Object.values(platform.model_health ?? {});
-                              const ok = health.filter((h) => h?.status === 'healthy').length;
-                              const bad = health.filter((h) => h?.status === 'unhealthy').length;
-                              return (
-                                <>
-                                  {ok > 0 && (
-                                    <span className='inline-flex items-center gap-4px'>
-                                      <span className='size-6px rd-full bg-[rgb(var(--success-6))]' />
-                                      {ok}
-                                    </span>
-                                  )}
-                                  {bad > 0 && (
-                                    <span className='inline-flex items-center gap-4px'>
-                                      <span className='size-6px rd-full bg-[rgb(var(--danger-6))]' />
-                                      {bad}
-                                    </span>
-                                  )}
-                                </>
-                              );
-                            })()}
-                            <span
-                              className='cursor-pointer rd-full bg-fill-2 px-10px py-2px hover:text-t-primary transition-colors'
-                              onClick={() => setCollapseKey((prev) => ({ ...prev, [platform.id]: !isExpanded }))}
-                            >
-                              {t('settings.modelCount')} {(platform.models ?? []).length}
-                            </span>
-                            <span
-                              className='cursor-pointer rd-full bg-fill-2 px-10px py-2px hover:text-t-primary transition-colors'
-                              onClick={() => editModalCtrl.open({ data: platform })}
-                            >
-                              {t('settings.apiKeyCount')} {getApiKeyCount(platform.api_key)}
-                            </span>
-                          </span>
-                          <span className='text-12px text-t-secondary whitespace-nowrap md:hidden'>
-                            {(platform.models ?? []).length} / {getApiKeyCount(platform.api_key)}
-                          </span>
-                          {/* 供应商启用开关 / Provider enable switch */}
-                          <Switch
-                            size='small'
-                            checked={getProviderState(platform).checked}
-                            onChange={() => toggleProviderEnabled(platform)}
-                          />
-                          <div className='flex items-center gap-4px'>
-                            <Tooltip content={t('settings.recheckProviderTip')}>
-                              <Button
-                                size='mini'
-                                data-testid={`provider-recheck-${platform.id}`}
-                                className='!h-28px'
-                                loading={recheckingId === platform.id}
-                                disabled={(platform.models ?? []).length === 0}
-                                icon={<Refresh size='14' />}
-                                onClick={() => void recheckProvider(platform)}
-                              >
-                                {t('settings.recheckProvider')}
-                              </Button>
-                            </Tooltip>
-                            <Button
-                              size='mini'
-                              className='model-provider-action-btn !w-28px !h-28px !min-w-28px text-t-secondary hover:text-t-primary'
-                              icon={<Plus size='14' />}
-                              onClick={() => addModelModalCtrl.open({ data: platform })}
-                            />
-                            <Popconfirm
-                              title={t('settings.deleteAllModelConfirm')}
-                              onOk={() => removePlatform(platform.id)}
-                            >
-                              <Button
-                                size='mini'
-                                className='model-provider-action-btn !w-28px !h-28px !min-w-28px text-t-secondary hover:text-t-primary'
-                                icon={<Minus size='14' />}
-                              />
-                            </Popconfirm>
-                            <Button
-                              size='mini'
-                              className='model-provider-action-btn !w-28px !h-28px !min-w-28px text-t-secondary hover:text-t-primary'
-                              icon={<Write size='14' />}
-                              onClick={() => editModalCtrl.open({ data: platform })}
-                            />
-                          </div>
-                        </div>
-                      </div>
-                    }
-                  >
-                    {(platform.models ?? []).map((model: string, index: number, arr: string[]) => {
-                      const isNewApiProvider = isNewApiPlatform(platform.platform);
-                      const modelProtocol = platform.model_protocols?.[model] || 'openai';
-                      const modelSettings = platform.model_settings?.[model];
-                      const imageInput = modelSettings?.image_input ?? 'auto';
-                      const showOpenAiApiMode = supportsOpenAiApiMode(platform.platform, modelProtocol);
-                      const model_health = platform.model_health?.[model];
-                      const healthStatus = model_health?.status || 'unknown';
+              const providerEnabled = getProviderState(platform).checked;
+              const modelCount = (platform.models ?? []).length;
+              const health = Object.values(platform.model_health ?? {});
+              const failing = health.filter((entry) => entry?.status === 'unhealthy').length;
+              const healthy = health.filter((entry) => entry?.status === 'healthy').length;
+              const toggleExpanded = () => setCollapseKey((prev) => ({ ...prev, [platform.id]: !isExpanded }));
 
-                      return (
-                        <div key={model}>
-                          <div className='flex items-center justify-between gap-8px px-8px py-12px transition-colors hover:bg-[var(--fill-0)]'>
-                            <div className='flex min-w-0 flex-1 items-center gap-8px'>
-                              {/* 健康状态指示器 / Health status indicator */}
-                              {healthStatus !== 'unknown' && (
+              return (
+                <section
+                  key={platform.id}
+                  className='overflow-hidden rounded-16px border border-solid border-b-base bg-base'
+                >
+                  <div className='flex flex-wrap items-center gap-x-16px gap-y-8px p-12px md:px-16px'>
+                    <Button
+                      type='text'
+                      aria-expanded={isExpanded}
+                      className='!h-auto !min-w-0 !flex-1 !justify-start !rounded-10px !p-6px !text-start'
+                      onClick={toggleExpanded}
+                    >
+                      <span className='flex w-full min-w-0 items-center gap-10px'>
+                        {isExpanded ? (
+                          <Down size={14} className='shrink-0' />
+                        ) : (
+                          <Right size={14} className='shrink-0 rtl:rotate-180' />
+                        )}
+                        <span className='size-40px shrink-0 rd-12px border border-solid border-[var(--color-border-2)] bg-[var(--color-bg-1)] flex-center overflow-hidden text-16px font-600 text-t-secondary'>
+                          {findPlatformLogo(platform) ? (
+                            <img src={findPlatformLogo(platform) ?? ''} alt='' className='size-24px object-contain' />
+                          ) : (
+                            platform.name.charAt(0).toUpperCase()
+                          )}
+                        </span>
+                        <span className='flex min-w-0 flex-1 flex-col items-start gap-3px'>
+                          <span className='w-full truncate text-14px font-600 text-t-primary'>{platform.name}</span>
+                          <span className='w-full truncate text-12px text-t-secondary'>
+                            {hostOf(platform.base_url)}
+                          </span>
+                        </span>
+                      </span>
+                    </Button>
+                    <div className='flex min-w-0 flex-wrap items-center gap-8px'>
+                      {!providerEnabled ? (
+                        <Tag size='small' className='!rounded-full'>
+                          {t('settings.providerDisabled')}
+                        </Tag>
+                      ) : modelCount > 0 && getAvailableModels(platform).length === 0 ? (
+                        <Tooltip content={t('settings.noChatModelsHint')}>
+                          <Tag size='small' color='orange' className='!rounded-full'>
+                            {t('settings.noChatModelsBadge')}
+                          </Tag>
+                        </Tooltip>
+                      ) : (
+                        <Tag size='small' color='green' className='!rounded-full'>
+                          {t('settings.providerActive')}
+                        </Tag>
+                      )}
+                      <Switch
+                        size='small'
+                        aria-label={platform.name + ' ? ' + t('settings.providerActive')}
+                        checked={providerEnabled}
+                        onChange={() => toggleProviderEnabled(platform)}
+                      />
+                    </div>
+                  </div>
+
+                  <div className='flex flex-wrap items-center justify-between gap-8px border-t border-solid border-b-base px-16px py-8px'>
+                    <div className='flex flex-wrap items-center gap-12px text-12px text-t-secondary'>
+                      <Button type='text' size='small' aria-expanded={isExpanded} onClick={toggleExpanded}>
+                        {t('settings.modelCount')} <span className='ms-4px tabular-nums'>{modelCount}</span>
+                      </Button>
+                      <span>
+                        {t('settings.apiKeyCount')} {getApiKeyCount(platform.api_key)}
+                      </span>
+                      {failing > 0 ? (
+                        <span className='text-danger-6'>
+                          {t('settings.statFailing')}: {failing}
+                        </span>
+                      ) : healthy > 0 ? (
+                        <span className='text-t-secondary'>
+                          {t('settings.statHealthy')}: {healthy}
+                        </span>
+                      ) : null}
+                    </div>
+                    <div className='flex flex-wrap items-center gap-4px'>
+                      <Tooltip content={t('settings.recheckProviderTip')}>
+                        <Button
+                          type='text'
+                          size='small'
+                          data-testid={`provider-recheck-${platform.id}`}
+                          loading={recheckingId === platform.id}
+                          disabled={modelCount === 0}
+                          icon={<Refresh size={14} />}
+                          onClick={() => void recheckProvider(platform)}
+                        >
+                          {t('settings.recheckProvider')}
+                        </Button>
+                      </Tooltip>
+                      <Button
+                        type='text'
+                        size='small'
+                        icon={<Plus size={14} />}
+                        onClick={() => addModelModalCtrl.open({ data: platform })}
+                      >
+                        {t('settings.addModel')}
+                      </Button>
+                      <Button
+                        type='text'
+                        size='small'
+                        icon={<Write size={14} />}
+                        onClick={() => editModalCtrl.open({ data: platform })}
+                      >
+                        {t('common.edit')}
+                      </Button>
+                      <Popconfirm
+                        title={t('settings.removeModelProviderConfirm')}
+                        onOk={() => removePlatform(platform.id)}
+                      >
+                        <Button type='text' status='danger' size='small' icon={<Minus size={14} />}>
+                          {t('common.remove')}
+                        </Button>
+                      </Popconfirm>
+                    </div>
+                  </div>
+                  {isExpanded && (
+                    <div className='border-t border-solid border-b-base bg-fill-1 px-8px md:px-12px'>
+                      {(platform.models ?? []).map((model: string, index: number, arr: string[]) => {
+                        const isNewApiProvider = isNewApiPlatform(platform.platform);
+                        const modelProtocol = platform.model_protocols?.[model] || 'openai';
+                        const modelSettings = platform.model_settings?.[model];
+                        const imageInput = modelSettings?.image_input ?? 'auto';
+                        const showOpenAiApiMode = supportsOpenAiApiMode(platform.platform, modelProtocol);
+                        const model_health = platform.model_health?.[model];
+                        const healthStatus = model_health?.status || 'unknown';
+
+                        return (
+                          <div key={model}>
+                            <div className='flex items-center justify-between gap-8px px-8px py-12px transition-colors hover:bg-[var(--fill-0)]'>
+                              <div className='flex min-w-0 flex-1 items-center gap-8px'>
+                                {/* 健康状态指示器 / Health status indicator */}
+                                {healthStatus !== 'unknown' && (
+                                  <Tooltip
+                                    content={
+                                      <div>
+                                        <div className='flex items-center gap-4px'>
+                                          <span>{healthStatus === 'healthy' ? '✅' : '❌'}</span>
+                                          <span>
+                                            {healthStatus === 'healthy' ? t('common.success') : t('common.failed')}
+                                          </span>
+                                        </div>
+                                        {model_health?.latency && (
+                                          <div className='text-12px mt-4px'>
+                                            {t('settings.latency')}: {model_health.latency}ms
+                                          </div>
+                                        )}
+                                        {model_health?.error && (
+                                          <div className='text-12px mt-4px'>{model_health.error}</div>
+                                        )}
+                                        {model_health?.last_check && (
+                                          <div className='text-12px mt-4px'>
+                                            {t('mcp.lastCheck')}:{' '}
+                                            {formatDateTime(model_health.last_check, i18n.language)}
+                                          </div>
+                                        )}
+                                      </div>
+                                    }
+                                  >
+                                    <div
+                                      className={`h-8px w-8px shrink-0 rounded-full ${healthStatus === 'healthy' ? 'bg-[rgb(var(--success-6))]' : 'bg-[rgb(var(--danger-6))]'}`}
+                                    />
+                                  </Tooltip>
+                                )}
+
+                                <span className='min-w-0 flex-1 truncate text-14px text-t-primary'>{model}</span>
+
+                                {/* New API 协议标签（点击循环切换）/ New API protocol badge (click to cycle) */}
+                                {isNewApiProvider && (
+                                  <Tag
+                                    size='small'
+                                    color={getProtocolColor(modelProtocol)}
+                                    className='shrink-0 cursor-pointer select-none'
+                                    onClick={() => {
+                                      const nextProtocol = getNextProtocol(modelProtocol);
+                                      const newProtocols = { ...platform.model_protocols };
+                                      newProtocols[model] = nextProtocol;
+                                      updatePlatform({ ...platform, model_protocols: newProtocols }, () => {});
+                                    }}
+                                  >
+                                    {getProtocolLabel(modelProtocol)}
+                                  </Tag>
+                                )}
+
                                 <Tooltip
                                   content={
-                                    <div>
-                                      <div className='flex items-center gap-4px'>
-                                        <span>{healthStatus === 'healthy' ? '✅' : '❌'}</span>
-                                        <span>
-                                          {healthStatus === 'healthy' ? t('common.success') : t('common.failed')}
-                                        </span>
-                                      </div>
-                                      {model_health?.latency && (
-                                        <div className='text-12px mt-4px'>
-                                          {t('settings.latency')}: {model_health.latency}ms
-                                        </div>
-                                      )}
-                                      {model_health?.error && (
-                                        <div className='text-12px mt-4px'>{model_health.error}</div>
-                                      )}
-                                      {model_health?.last_check && (
-                                        <div className='text-12px mt-4px'>
-                                          {t('mcp.lastCheck')}: {formatDateTime(model_health.last_check, i18n.language)}
-                                        </div>
-                                      )}
-                                    </div>
+                                    imageInput === 'supported'
+                                      ? t('settings.imageInputSupported')
+                                      : imageInput === 'unsupported'
+                                        ? t('settings.imageInputUnsupported')
+                                        : t('settings.imageInputAuto')
                                   }
                                 >
-                                  <div
-                                    className={`h-8px w-8px shrink-0 rounded-full ${healthStatus === 'healthy' ? 'bg-green-500' : 'bg-red-500'}`}
+                                  <span
+                                    className={`inline-flex h-20px w-20px shrink-0 items-center justify-center ${
+                                      imageInput === 'supported' ? 'text-success-6' : 'text-t-secondary'
+                                    }`}
+                                  >
+                                    {imageInput !== 'unsupported' ? (
+                                      <PreviewOpen theme='outline' size='15' />
+                                    ) : (
+                                      <PreviewClose theme='outline' size='15' />
+                                    )}
+                                  </span>
+                                </Tooltip>
+
+                                {showOpenAiApiMode && (
+                                  <Tag size='small' className='hidden shrink-0 md:inline-flex'>
+                                    {modelSettings?.openai_api_mode === 'responses'
+                                      ? t('settings.openAiApiModeResponses')
+                                      : modelSettings?.openai_api_mode === 'chat_completions'
+                                        ? t('settings.openAiApiModeChatCompletions')
+                                        : t('settings.openAiApiModeAuto')}
+                                  </Tag>
+                                )}
+
+                                {/* 模型启用开关 / Model enable switch */}
+                                <Switch
+                                  className='shrink-0'
+                                  size='small'
+                                  checked={isModelEnabled(platform, model)}
+                                  onChange={(checked) => toggleModelEnabled(platform, model, checked)}
+                                />
+                              </div>
+
+                              <div className='flex items-center gap-6px shrink-0'>
+                                <Tooltip content={t('settings.configureModel')}>
+                                  <Button
+                                    size='mini'
+                                    className='!w-28px !h-28px !min-w-28px !bg-[var(--color-bg-1)] text-t-secondary hover:text-t-primary hover:!bg-[var(--fill-0)]'
+                                    icon={<SettingTwo theme='outline' size='16' />}
+                                    onClick={() => addModelModalCtrl.open({ data: platform, model })}
                                   />
                                 </Tooltip>
-                              )}
 
-                              <span className='min-w-0 flex-1 truncate text-14px text-t-primary'>{model}</span>
+                                {/* 心跳检测按钮 / Health check button */}
+                                <Tooltip content={t('settings.healthCheck')}>
+                                  <Button
+                                    size='mini'
+                                    className='!w-28px !h-28px !min-w-28px !bg-[var(--color-bg-1)] text-t-secondary hover:text-t-primary hover:!bg-[var(--fill-0)]'
+                                    icon={<Heartbeat theme='outline' size='16' />}
+                                    loading={healthCheckLoading[`${platform.id}-${model}`]}
+                                    onClick={() => performHealthCheck(platform, model)}
+                                  />
+                                </Tooltip>
 
-                              {/* New API 协议标签（点击循环切换）/ New API protocol badge (click to cycle) */}
-                              {isNewApiProvider && (
-                                <Tag
-                                  size='small'
-                                  color={getProtocolColor(modelProtocol)}
-                                  className='shrink-0 cursor-pointer select-none'
-                                  onClick={() => {
-                                    const nextProtocol = getNextProtocol(modelProtocol);
+                                <Popconfirm
+                                  title={t('settings.deleteModelConfirm')}
+                                  onOk={() => {
+                                    const newModels = platform.models.filter((item: string) => item !== model);
+                                    // 同时清理模型相关状态，避免删除后重加模型时复用脏状态
+                                    // Clean all per-model state to avoid stale state on re-add.
                                     const newProtocols = { ...platform.model_protocols };
-                                    newProtocols[model] = nextProtocol;
-                                    updatePlatform({ ...platform, model_protocols: newProtocols }, () => {});
+                                    const newModelEnabled = { ...platform.model_enabled };
+                                    const newModelHealth = { ...platform.model_health };
+                                    const newModelSettings = { ...platform.model_settings };
+                                    delete newProtocols[model];
+                                    delete newModelEnabled[model];
+                                    delete newModelHealth[model];
+                                    delete newModelSettings[model];
+
+                                    updatePlatform(
+                                      {
+                                        ...platform,
+                                        models: newModels,
+                                        model_protocols:
+                                          Object.keys(newProtocols).length > 0 ? newProtocols : undefined,
+                                        model_enabled:
+                                          Object.keys(newModelEnabled).length > 0 ? newModelEnabled : undefined,
+                                        model_health:
+                                          Object.keys(newModelHealth).length > 0 ? newModelHealth : undefined,
+                                        model_settings: newModelSettings,
+                                      },
+                                      () => {}
+                                    );
                                   }}
                                 >
-                                  {getProtocolLabel(modelProtocol)}
-                                </Tag>
-                              )}
-
-                              <Tooltip
-                                content={
-                                  imageInput === 'supported'
-                                    ? t('settings.imageInputSupported')
-                                    : imageInput === 'unsupported'
-                                      ? t('settings.imageInputUnsupported')
-                                      : t('settings.imageInputAuto')
-                                }
-                              >
-                                <span
-                                  className={`inline-flex h-20px w-20px shrink-0 items-center justify-center ${
-                                    imageInput === 'supported' ? 'text-success-6' : 'text-t-secondary'
-                                  }`}
-                                >
-                                  {imageInput !== 'unsupported' ? (
-                                    <PreviewOpen theme='outline' size='15' />
-                                  ) : (
-                                    <PreviewClose theme='outline' size='15' />
-                                  )}
-                                </span>
-                              </Tooltip>
-
-                              {showOpenAiApiMode && (
-                                <Tag size='small' className='hidden shrink-0 md:inline-flex'>
-                                  {modelSettings?.openai_api_mode === 'responses'
-                                    ? t('settings.openAiApiModeResponses')
-                                    : modelSettings?.openai_api_mode === 'chat_completions'
-                                      ? t('settings.openAiApiModeChatCompletions')
-                                      : t('settings.openAiApiModeAuto')}
-                                </Tag>
-                              )}
-
-                              {/* 模型启用开关 / Model enable switch */}
-                              <Switch
-                                className='shrink-0'
-                                size='small'
-                                checked={isModelEnabled(platform, model)}
-                                onChange={(checked) => toggleModelEnabled(platform, model, checked)}
-                              />
+                                  <Button
+                                    size='mini'
+                                    className='!w-28px !h-28px !min-w-28px !bg-[var(--color-bg-1)] text-t-secondary hover:text-t-primary hover:!bg-[var(--fill-0)]'
+                                    icon={<DeleteFour theme='outline' size='18' strokeWidth={2} />}
+                                  />
+                                </Popconfirm>
+                              </div>
                             </div>
-
-                            <div className='flex items-center gap-6px shrink-0'>
-                              <Tooltip content={t('settings.configureModel')}>
-                                <Button
-                                  size='mini'
-                                  className='!w-28px !h-28px !min-w-28px !bg-[var(--color-bg-1)] text-t-secondary hover:text-t-primary hover:!bg-[var(--fill-0)]'
-                                  icon={<SettingTwo theme='outline' size='16' />}
-                                  onClick={() => addModelModalCtrl.open({ data: platform, model })}
-                                />
-                              </Tooltip>
-
-                              {/* 心跳检测按钮 / Health check button */}
-                              <Tooltip content={t('settings.healthCheck')}>
-                                <Button
-                                  size='mini'
-                                  className='!w-28px !h-28px !min-w-28px !bg-[var(--color-bg-1)] text-t-secondary hover:text-t-primary hover:!bg-[var(--fill-0)]'
-                                  icon={<Heartbeat theme='outline' size='16' />}
-                                  loading={healthCheckLoading[`${platform.id}-${model}`]}
-                                  onClick={() => performHealthCheck(platform, model)}
-                                />
-                              </Tooltip>
-
-                              <Popconfirm
-                                title={t('settings.deleteModelConfirm')}
-                                onOk={() => {
-                                  const newModels = platform.models.filter((item: string) => item !== model);
-                                  // 同时清理模型相关状态，避免删除后重加模型时复用脏状态
-                                  // Clean all per-model state to avoid stale state on re-add.
-                                  const newProtocols = { ...platform.model_protocols };
-                                  const newModelEnabled = { ...platform.model_enabled };
-                                  const newModelHealth = { ...platform.model_health };
-                                  const newModelSettings = { ...platform.model_settings };
-                                  delete newProtocols[model];
-                                  delete newModelEnabled[model];
-                                  delete newModelHealth[model];
-                                  delete newModelSettings[model];
-
-                                  updatePlatform(
-                                    {
-                                      ...platform,
-                                      models: newModels,
-                                      model_protocols: Object.keys(newProtocols).length > 0 ? newProtocols : undefined,
-                                      model_enabled:
-                                        Object.keys(newModelEnabled).length > 0 ? newModelEnabled : undefined,
-                                      model_health: Object.keys(newModelHealth).length > 0 ? newModelHealth : undefined,
-                                      model_settings: newModelSettings,
-                                    },
-                                    () => {}
-                                  );
-                                }}
-                              >
-                                <Button
-                                  size='mini'
-                                  className='!w-28px !h-28px !min-w-28px !bg-[var(--color-bg-1)] text-t-secondary hover:text-t-primary hover:!bg-[var(--fill-0)]'
-                                  icon={<DeleteFour theme='outline' size='18' strokeWidth={2} />}
-                                />
-                              </Popconfirm>
-                            </div>
+                            {index < arr.length - 1 && <Divider className='!my-0 !border-[var(--color-border-2)]/70' />}
                           </div>
-                          {index < arr.length - 1 && <Divider className='!my-0 !border-[var(--color-border-2)]/70' />}
-                        </div>
-                      );
-                    })}
-                  </Collapse.Item>
-                </Collapse>
+                        );
+                      })}
+                    </div>
+                  )}
+                </section>
               );
             })}
           </div>

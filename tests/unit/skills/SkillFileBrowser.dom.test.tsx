@@ -91,6 +91,17 @@ describe('SkillFileBrowser', () => {
     expect(screen.queryByText('common.save')).not.toBeInTheDocument();
   });
 
+  it('shows skill instructions without repeating the metadata header', async () => {
+    mocks.listSkillFiles.mockResolvedValue([{ name: 'SKILL.md', relativePath: 'SKILL.md', type: 'file' }]);
+    mocks.readSkillFile.mockResolvedValue(
+      '---\r\nname: demo\r\ndescription: A demo skill\r\n---\r\n\r\n# Instructions'
+    );
+
+    render(<SkillFileBrowser skill={{ location: '/tmp/skills/demo/SKILL.md' }} />);
+
+    expect(await screen.findByTestId('markdown-viewer')).toHaveTextContent(/^# Instructions$/);
+  });
+
   it('renders non-markdown files read-only for official skills', async () => {
     mocks.listSkillFiles.mockResolvedValue([{ name: 'config.json', relativePath: 'config.json', type: 'file' }]);
     mocks.readSkillFile.mockResolvedValue('{"enabled":true}');

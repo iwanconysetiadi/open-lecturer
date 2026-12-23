@@ -1,4 +1,7 @@
 {
+  "addModelProvider": "Добавить провайдера",
+  "removeModelProviderConfirm": "Удалить этого провайдера и все его модели?",
+  "webui.featureRemoteTitle": "Доступ через браузер",
   "title": "Настройки",
   "skillsHub": {
     "title": "Центр навыков",

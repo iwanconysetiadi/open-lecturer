@@ -1,4 +1,7 @@
 {
+  "addModelProvider": "プロバイダーを追加",
+  "removeModelProviderConfirm": "このプロバイダーとすべてのモデルを削除しますか？",
+  "webui.featureRemoteTitle": "ブラウザーアクセス",
   "title": "Settings",
   "skillsHub": {
     "title": "スキルハブ",

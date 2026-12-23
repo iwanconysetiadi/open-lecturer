@@ -21,8 +21,8 @@ import type { Assistant, UpdateAssistantRequest } from '@/common/types/agent/ass
 import { resolveLocaleKey } from '@/common/utils';
 import { useTalkToButler } from '@/renderer/hooks/assistant/useTalkToButler';
 import AssistantAvatar from '@/renderer/pages/settings/AssistantSettings/AssistantAvatar';
-import { Button, Dropdown, Menu, Message, Spin, Typography } from '@arco-design/web-react';
-import { ArrowLeft, Close, Plus, Right } from '@icon-park/react';
+import { Button, Dropdown, Menu, Message, Spin } from '@arco-design/web-react';
+import { ArrowLeft, Close, Lightning, Plus, Right } from '@icon-park/react';
 import React, { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
@@ -40,32 +40,15 @@ interface SkillInfo {
   source?: 'builtin' | 'custom' | 'cron' | 'extension';
 }
 
-const getAvatarColorClass = (name: string) => {
-  if (!name) return 'bg-[#165DFF] text-white';
-  const colors = [
-    'bg-[#165DFF] text-white', // Blue
-    'bg-[#00B42A] text-white', // Green
-    'bg-[#722ED1] text-white', // Purple
-    'bg-[#F5319D] text-white', // Pink
-    'bg-[#F77234] text-white', // Orange
-    'bg-[#14C9C9] text-white', // Cyan
-  ];
-  let hash = 0;
-  for (let i = 0; i < name.length; i++) {
-    hash = name.charCodeAt(i) + ((hash << 5) - hash);
-  }
-  return colors[Math.abs(hash) % colors.length];
-};
-
 const SectionCard: React.FC<{
   title: React.ReactNode;
   extra?: React.ReactNode;
   children: React.ReactNode;
   'data-testid'?: string;
 }> = ({ title, extra, children, 'data-testid': dataTestId }) => (
-  <section data-testid={dataTestId} className='rounded-16px border border-border-2 bg-base px-20px py-18px'>
-    <div className='mb-14px flex items-center justify-between gap-12px'>
-      <h2 className='m-0 text-14px font-600 text-t-primary'>{title}</h2>
+  <section data-testid={dataTestId} className='rounded-16px border border-solid border-b-base bg-base p-16px md:p-24px'>
+    <div className='mb-16px flex flex-wrap items-center justify-between gap-12px'>
+      <h2 className='m-0 text-16px font-600 text-t-primary'>{title}</h2>
       {extra}
     </div>
     {children}
@@ -189,7 +172,7 @@ const SkillDetailPage: React.FC = () => {
 
   return (
     <SettingsPageWrapper>
-      <div data-testid='skill-detail-page' className='flex flex-col gap-16px'>
+      <div data-testid='skill-detail-page' className='mx-auto flex w-full max-w-760px flex-col gap-16px'>
         <div className='flex items-center gap-10px'>
           <Button
             type='text'
@@ -214,21 +197,22 @@ const SkillDetailPage: React.FC = () => {
             {t('settings.skillsHub.detailNotFound', { defaultValue: 'Skill not found. It may have been deleted.' })}
           </div>
         ) : (
-          <div className='mx-auto flex w-full max-w-760px flex-col gap-16px'>
+          <div className='flex flex-col gap-16px'>
             {/* Basic info */}
-            <SectionCard
-              title={t('settings.skillsHub.detailInfoTitle', { defaultValue: 'Skill info' })}
+            <section
               data-testid='skill-detail-info'
+              className='rounded-16px border border-solid border-b-base bg-base p-16px md:p-24px'
             >
-              <div className='flex gap-16px'>
+              <div className='flex items-start gap-14px'>
                 <div
-                  className={`h-48px w-48px shrink-0 rounded-12px flex items-center justify-center text-18px font-bold shadow-sm text-transform-uppercase ${getAvatarColorClass(skill.name)}`}
+                  className='flex size-48px shrink-0 items-center justify-center rounded-12px bg-primary-1 text-primary-6'
+                  aria-hidden='true'
                 >
-                  {skill.name.charAt(0).toUpperCase()}
+                  <Lightning theme='outline' size={24} />
                 </div>
                 <div className='min-w-0 flex flex-col gap-6px'>
-                  <div className='flex items-center gap-8px'>
-                    <span className='text-16px font-600 text-t-primary'>{skill.name}</span>
+                  <div className='flex flex-wrap items-center gap-8px'>
+                    <h1 className='m-0 break-all text-22px font-600 leading-tight text-t-primary'>{skill.name}</h1>
                     <span className='rounded-4px border border-border-2 bg-fill-1 px-6px py-1px text-11px text-t-secondary'>
                       {sourceLabel(skill)}
                     </span>
@@ -239,7 +223,7 @@ const SkillDetailPage: React.FC = () => {
                   </p>
                 </div>
               </div>
-            </SectionCard>
+            </section>
 
             {/* Single source of truth: assistants using this skill, with inline add/remove */}
             <SectionCard
@@ -270,12 +254,12 @@ const SkillDetailPage: React.FC = () => {
                   }
                 >
                   <Button
-                    size='mini'
-                    type='text'
+                    size='small'
+                    type='primary'
+                    disabled={addableAssistants.length === 0}
                     loading={saving}
                     icon={<Plus size={14} />}
                     data-testid='btn-add-assistant'
-                    className='!h-24px !px-8px !text-12px !text-t-secondary hover:!text-t-primary'
                   >
                     {t('settings.skillsHub.detailAddAssistant', { defaultValue: 'Attach to assistant' })}
                   </Button>
@@ -292,39 +276,41 @@ const SkillDetailPage: React.FC = () => {
                   })}
                 </div>
               ) : (
-                <div className='flex flex-col gap-4px'>
-                  {usingAssistants.map((assistant) => {
-                    return (
-                      <div
-                        key={assistant.id}
-                        className='group flex cursor-pointer items-center gap-10px rounded-8px px-12px py-10px transition-colors hover:bg-fill-1'
+                <div className='overflow-hidden rounded-12px border border-solid border-b-base'>
+                  {usingAssistants.map((assistant, index) => (
+                    <div
+                      key={assistant.id}
+                      className={
+                        index
+                          ? 'flex items-center gap-4px border-t border-solid border-b-base p-4px'
+                          : 'flex items-center gap-4px p-4px'
+                      }
+                    >
+                      <Button
+                        type='text'
                         data-testid={`skill-used-by-row-${assistant.id}`}
                         onClick={() => openAssistant(assistant.id)}
+                        className='!h-auto !min-w-0 !flex-1 !rounded-8px !p-8px'
                       >
-                        <AssistantAvatar assistant={assistant} size={26} />
-                        <Typography.Text className='flex-1 truncate text-13px font-500 text-t-primary'>
-                          {assistantLabel(assistant)}
-                        </Typography.Text>
-                        <Button
-                          size='mini'
-                          type='text'
-                          icon={<Close size={13} />}
-                          data-testid={`btn-detach-${assistant.id}`}
-                          className='!h-22px !px-6px !text-12px !text-t-tertiary hover:!text-danger-6 opacity-0 group-hover:opacity-100 transition-opacity'
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            void setAttachment(assistant, false);
-                          }}
-                        >
-                          {t('settings.skillsHub.detailDetach', { defaultValue: 'Remove' })}
-                        </Button>
-                        <span className='flex items-center gap-2px text-12px text-t-tertiary group-hover:text-t-secondary'>
-                          {t('settings.agentManagement.viewAssistant', { defaultValue: 'View' })}
-                          <Right size={13} fill='currentColor' />
+                        <span className='flex w-full min-w-0 items-center gap-10px'>
+                          <AssistantAvatar assistant={assistant} size={26} />
+                          <span className='flex-1 truncate text-start font-500'>{assistantLabel(assistant)}</span>
+                          <Right size={13} className='shrink-0 rtl:rotate-180' />
                         </span>
-                      </div>
-                    );
-                  })}
+                      </Button>
+                      <Button
+                        size='small'
+                        type='text'
+                        status='danger'
+                        icon={<Close size={13} />}
+                        data-testid={`btn-detach-${assistant.id}`}
+                        disabled={saving}
+                        onClick={() => void setAttachment(assistant, false)}
+                      >
+                        {t('settings.skillsHub.detailDetach', { defaultValue: 'Remove' })}
+                      </Button>
+                    </div>
+                  ))}
                 </div>
               )}
             </SectionCard>
@@ -333,13 +319,7 @@ const SkillDetailPage: React.FC = () => {
               title={t('settings.skillsHub.detailFilesTitle', { defaultValue: 'Skill files' })}
               data-testid='skill-detail-files'
               extra={
-                <Button
-                  size='mini'
-                  type='text'
-                  data-testid='btn-edit-skill-via-chat'
-                  onClick={editViaChat}
-                  className='!h-24px !px-8px !text-12px !text-t-secondary hover:!text-t-primary'
-                >
+                <Button size='small' type='outline' data-testid='btn-edit-skill-via-chat' onClick={editViaChat}>
                   {t('settings.skillsHub.editViaChat.buttonLabel', { defaultValue: 'Edit via chat' })}
                 </Button>
               }

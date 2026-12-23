@@ -20,18 +20,15 @@ export const SectionCard: React.FC<SectionCardProps> = ({
   children,
 }) => {
   return (
-    <section
-      data-testid={testId}
-      className='rounded-12px border border-border-2 bg-2 px-[12px] py-[16px] md:rounded-16px md:px-[24px] md:py-[20px]'
-    >
-      <div className='mb-12px flex items-center gap-8px'>
-        <div className='text-14px font-500 text-t-primary'>{title}</div>
+    <section data-testid={testId} className='rounded-16px border border-solid border-b-base bg-base p-16px md:p-24px'>
+      <div className='mb-16px flex flex-wrap items-center gap-8px'>
+        <h2 className='m-0 text-16px font-600 text-t-primary'>{title}</h2>
         {legend ? (
           <span
-            className={`rounded-6px px-8px py-2px text-10px font-500 ${
+            className={`rounded-full px-9px py-3px text-11px font-600 ${
               legend.tone === 'now'
-                ? 'border border-success-8 bg-success-8 text-white font-600'
-                : 'border border-warning-8 bg-warning-8 text-white font-600'
+                ? 'border border-solid border-b-base bg-1 text-t-primary'
+                : 'bg-primary-1 text-primary-6'
             }`}
           >
             {legend.label}
@@ -55,8 +52,8 @@ export const FieldLabel: React.FC<{ children: React.ReactNode; required?: boolea
   icon,
 }) => {
   return (
-    <div className='w-86px flex-shrink-0 pt-6px text-13px leading-20px text-t-secondary'>
-      <span className='flex items-center gap-6px leading-none'>
+    <div className='shrink-0 text-13px font-500 leading-20px text-t-primary sm:w-132px sm:pt-6px'>
+      <span className='flex items-center gap-8px leading-20px'>
         {required ? <span className='text-[rgb(var(--danger-6))]'>*</span> : null}
         {icon ? <span className='inline-flex shrink-0 items-center text-t-tertiary'>{icon}</span> : null}
         <span>{children}</span>
@@ -75,11 +72,11 @@ type ConfigRowProps = {
 
 export const ConfigRow: React.FC<ConfigRowProps> = ({ label, children, hint, icon }) => {
   return (
-    <div className='flex items-start gap-12px'>
+    <div className='flex flex-col gap-6px sm:flex-row sm:items-start sm:gap-12px'>
       <FieldLabel icon={icon}>{label}</FieldLabel>
       <div className='min-w-0 flex-1 space-y-8px'>
         {children}
-        {hint ? <div className='text-11px leading-18px text-t-tertiary'>{hint}</div> : null}
+        {hint ? <div className='text-12px leading-18px text-t-secondary'>{hint}</div> : null}
       </div>
     </div>
   );

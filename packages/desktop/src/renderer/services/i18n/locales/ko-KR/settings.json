@@ -1,4 +1,7 @@
 {
+  "addModelProvider": "공급자 추가",
+  "removeModelProviderConfirm": "이 공급자와 모든 모델을 삭제하시겠습니까?",
+  "webui.featureRemoteTitle": "브라우저 접속",
   "title": "설정",
   "skillsHub": {
     "title": "스킬 허브",

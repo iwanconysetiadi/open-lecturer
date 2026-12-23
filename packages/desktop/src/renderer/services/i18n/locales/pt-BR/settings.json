@@ -1,4 +1,7 @@
 {
+  "addModelProvider": "Adicionar provedor",
+  "removeModelProviderConfirm": "Remover este provedor e todos os seus modelos?",
+  "webui.featureRemoteTitle": "Acesso pelo navegador",
   "title": "Configurações",
   "skillsHub": {
     "title": "Central de Habilidades",

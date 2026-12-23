@@ -1,4 +1,7 @@
 {
+  "addModelProvider": "Tambah penyedia",
+  "removeModelProviderConfirm": "Hapus penyedia ini beserta semua modelnya?",
+  "webui.featureRemoteTitle": "Akses lewat browser",
   "assistantGeneratedOpenLecturerEngineTip": "Asisten ini dibuat untuk Cony. Nama dan avatarnya tetap; Anda dapat memilih engine lain yang sudah terpasang untuk percakapan baru.",
   "assistantBuiltinReadonlyTip": "Ini adalah asisten resmi. Anda dapat mengubah skill dan pengaturan engine bawaannya. Identitas dan instruksi bawaan tetap dikelola Open Lecturer. Untuk menyesuaikan bagian lain, ",
   "assistantPickerGroup": "Pilih asisten",

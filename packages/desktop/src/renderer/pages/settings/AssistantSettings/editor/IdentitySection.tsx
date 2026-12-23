@@ -51,7 +51,7 @@ const IdentitySection: React.FC<IdentitySectionProps> = ({
       readOnlyLabel={readOnlyLabel}
       testId='assistant-card-identity'
     >
-      <div className='flex items-start gap-14px'>
+      <div className='flex flex-col items-start gap-16px sm:flex-row'>
         {!isIdentityEditable ? (
           <Avatar shape='circle' size={42} className='overflow-hidden bg-fill-1'>
             {renderAvatarPreview()}
@@ -69,6 +69,7 @@ const IdentitySection: React.FC<IdentitySectionProps> = ({
             >
               <Button
                 type='text'
+                aria-label={t('common.edit')}
                 data-testid='btn-assistant-avatar-emoji'
                 className='!h-42px !w-42px !rounded-full !bg-fill-1 !p-0'
               >
@@ -88,21 +89,23 @@ const IdentitySection: React.FC<IdentitySectionProps> = ({
             </Button>
           </div>
         )}
-        <div className='min-w-0 flex-1 space-y-10px'>
-          <div className='flex items-center gap-12px'>
+        <div className='w-full min-w-0 flex-1 space-y-12px'>
+          <div className='flex flex-col gap-6px sm:flex-row sm:items-center sm:gap-12px'>
             <FieldLabel required>{t('settings.assistantName', { defaultValue: 'Name' })}</FieldLabel>
             <Input
+              aria-label={t('settings.assistantName')}
               value={editName}
               onChange={(value) => setEditName(value)}
               disabled={!isIdentityEditable}
               placeholder={t('settings.agentNamePlaceholder', { defaultValue: 'Enter a name for this agent' })}
               data-testid='input-assistant-name'
-              className='rounded-8px border-border-2 bg-bg-0'
+              className='!rounded-8px'
             />
           </div>
-          <div className='flex items-center gap-12px'>
+          <div className='flex flex-col gap-6px sm:flex-row sm:items-center sm:gap-12px'>
             <FieldLabel>{t('settings.assistantDescription', { defaultValue: 'Description' })}</FieldLabel>
             <Input
+              aria-label={t('settings.assistantDescription')}
               value={editDescription}
               onChange={(value) => setEditDescription(value)}
               disabled={!isDescriptionEditable}
@@ -110,7 +113,7 @@ const IdentitySection: React.FC<IdentitySectionProps> = ({
               placeholder={t('settings.assistantDescriptionPlaceholder', {
                 defaultValue: 'What can this assistant help with?',
               })}
-              className='rounded-8px border-border-2 bg-bg-0'
+              className='!rounded-8px'
             />
           </div>
         </div>

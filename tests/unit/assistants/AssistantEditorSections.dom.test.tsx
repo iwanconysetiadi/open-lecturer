@@ -1016,13 +1016,13 @@ describe('AssistantEditorSections', () => {
     expect(setSelectedSkills).toHaveBeenCalledWith(['browse']);
   });
 
-  it('uses stronger contrast classes for applies-immediately badges', () => {
+  it('uses primary theme text on the neutral applies-immediately badge', () => {
     renderWithProviders(<AssistantEditorSections editor={createEditor()} activeAssistant={null} />);
 
     const legend = screen.getAllByText('Applies immediately')[0];
     expect(legend.className).toContain('border');
     expect(legend.className).toContain('font-600');
-    expect(legend.className).toContain('text-white');
+    expect(legend).toHaveClass('bg-1', 'text-t-primary');
   });
 
   it('does not autofocus the rules textarea when edit mode is visible', () => {

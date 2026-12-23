@@ -1,4 +1,7 @@
 {
+  "addModelProvider": "Anbieter hinzufügen",
+  "removeModelProviderConfirm": "Diesen Anbieter und alle seine Modelle entfernen?",
+  "webui.featureRemoteTitle": "Browserzugriff",
   "title": "Einstellungen",
   "skillsHub": {
     "title": "Skills-Hub",

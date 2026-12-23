@@ -1,4 +1,7 @@
 {
+  "addModelProvider": "添加服务商",
+  "removeModelProviderConfirm": "移除此服务商及其所有模型？",
+  "webui.featureRemoteTitle": "浏览器访问",
   "title": "设置",
   "skillsHub": {
     "title": "技能中心",

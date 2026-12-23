@@ -1,4 +1,7 @@
 {
+  "addModelProvider": "新增供應商",
+  "removeModelProviderConfirm": "移除此供應商及其所有模型？",
+  "webui.featureRemoteTitle": "瀏覽器存取",
   "title": "Settings",
   "skillsHub": {
     "title": "技能中心",

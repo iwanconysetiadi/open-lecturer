@@ -1,4 +1,7 @@
 {
+  "addModelProvider": "افزودن ارائه‌دهنده",
+  "removeModelProviderConfirm": "این ارائه‌دهنده و همه مدل‌های آن حذف شوند؟",
+  "webui.featureRemoteTitle": "دسترسی از مرورگر",
   "title": "تنظیمات",
   "skillsHub": {
     "title": "مرکز مهارت‌ها",

@@ -1,4 +1,7 @@
 {
+  "addModelProvider": "Sağlayıcı ekle",
+  "removeModelProviderConfirm": "Bu sağlayıcı ve tüm modelleri kaldırılsın mı?",
+  "webui.featureRemoteTitle": "Tarayıcı erişimi",
   "title": "Ayarlar",
   "skillsHub": {
     "title": "Beceri Merkezi",

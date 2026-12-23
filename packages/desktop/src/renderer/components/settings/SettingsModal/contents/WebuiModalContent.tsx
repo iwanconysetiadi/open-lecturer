@@ -12,16 +12,9 @@ import { configService } from '@/common/config/configService';
 import OlModal from '@/renderer/components/base/OlModal';
 import OlScrollArea from '@/renderer/components/base/OlScrollArea';
 import { useTalkToButler } from '@/renderer/hooks/assistant/useTalkToButler';
-import ChannelDingTalkLogo from '@/renderer/assets/channel-logos/dingtalk.svg';
-import ChannelDiscordLogo from '@/renderer/assets/channel-logos/discord.svg';
-import ChannelLarkLogo from '@/renderer/assets/channel-logos/lark.svg';
-import ChannelSlackLogo from '@/renderer/assets/channel-logos/slack.svg';
-import ChannelTelegramLogo from '@/renderer/assets/channel-logos/telegram.svg';
-import ChannelWecomLogo from '@/renderer/assets/channel-logos/wecom.svg';
-import ChannelWeixinLogo from '@/renderer/assets/channel-logos/weixin.svg';
 import { isElectronDesktop } from '@/renderer/utils/platform';
 import { Button, Form, Input, Message, Switch, Tabs, Tooltip } from '@arco-design/web-react';
-import { CheckOne, Communication, Copy, Earth, EditTwo, Refresh } from '@icon-park/react';
+import { Communication, Copy, Earth, EditTwo, Refresh } from '@icon-park/react';
 import React, { Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { formatTime } from '@/renderer/services/i18n/format';
@@ -37,27 +30,17 @@ const PreferenceRow: React.FC<{
   extra?: React.ReactNode;
   children: React.ReactNode;
 }> = ({ label, description, extra, children }) => (
-  <div className='flex items-center justify-between gap-12px py-12px'>
+  <div className='flex flex-wrap items-center justify-between gap-12px border-t border-solid border-b-base py-12px'>
     <div className='min-w-0 flex-1'>
-      <div className='flex items-center gap-8px'>
-        <span className='text-14px text-t-primary'>{label}</span>
+      <div className='flex flex-wrap items-center gap-8px'>
+        <span className='text-14px font-500 text-t-primary'>{label}</span>
         {extra}
       </div>
-      {description && <div className='text-12px text-t-tertiary mt-2px'>{description}</div>}
+      {description && <div className='mt-4px text-12px leading-18px text-t-secondary'>{description}</div>}
     </div>
     <div className='flex items-center shrink-0'>{children}</div>
   </div>
 );
-
-const CHANNEL_LOGOS = [
-  { src: ChannelTelegramLogo, alt: 'Telegram' },
-  { src: ChannelLarkLogo, alt: 'Lark' },
-  { src: ChannelDingTalkLogo, alt: 'DingTalk' },
-  { src: ChannelWeixinLogo, alt: 'WeChat' },
-  { src: ChannelWecomLogo, alt: 'WeCom' },
-  { src: ChannelSlackLogo, alt: 'Slack' },
-  { src: ChannelDiscordLogo, alt: 'Discord' },
-] as const;
 
 const ChannelModalContentLazy = React.lazy(() => import('./channels/ChannelModalContent'));
 const QRCodeSVGLazy = React.lazy(async () => {
@@ -573,54 +556,19 @@ const WebuiModalContent: React.FC = () => {
 
   const webuiPanel = (
     <OlScrollArea className='flex-1 min-h-0 pb-16px' disableOverflow={isPageMode}>
-      <div className='space-y-12px px-[12px] md:px-[28px]'>
-        {/* 标题 / Title */}
-        <h2 className='text-15px font-600 text-t-primary m-0'>WebUI</h2>
-
-        {/* 描述说明 / Description */}
-        <div className='space-y-6px'>
-          <p className='m-0 text-13px text-t-secondary leading-relaxed'>{t('settings.webui.description')}</p>
-          <div className='flex flex-wrap gap-x-12px gap-y-6px'>
-            {[
-              t('settings.webui.enable', { defaultValue: 'Enable WebUI' }),
-              t('settings.webui.accessUrl', { defaultValue: 'Access URL' }),
-              t('settings.webui.allowRemote', { defaultValue: 'Allow Remote Access' }),
-            ].map((stepLabel, idx) => (
-              <div key={stepLabel} className='inline-flex items-center gap-6px'>
-                <span className='inline-flex items-center justify-center w-16px h-16px rd-50% text-10px font-600 bg-[rgba(var(--primary-6),0.12)] text-[rgb(var(--primary-6))]'>
-                  {idx + 1}
-                </span>
-                <CheckOne theme='outline' size='12' className='text-[rgb(var(--primary-6))]' />
-                <span className='text-12px text-t-secondary'>{stepLabel}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Messaging 强引导入口 / Messaging primary entry — disabled, kept for future use
-        <div className='rd-12px border border-line bg-2 px-12px py-10px flex items-center justify-between gap-10px'>
-            <div className='min-w-0 flex items-center gap-8px'>
-              <Communication theme='outline' size='18' className='text-[rgb(var(--primary-6))] shrink-0' />
-              <div className='min-w-0'>
-                <div className='text-13px text-t-primary font-500'>{t('settings.webui.featureChannelsTitle')}</div>
-                <div className='text-12px text-t-secondary truncate'>{t('settings.webui.featureChannelsDesc')}</div>
-              </div>
+      <div className='mx-auto flex w-full max-w-760px flex-col gap-16px'>
+        <section className='rounded-16px border border-solid border-b-base bg-base px-16px py-12px md:px-24px'>
+          <div className='flex items-start gap-12px pb-12px pt-6px'>
+            <span className='flex size-40px shrink-0 items-center justify-center rounded-10px bg-primary-1 text-primary-6'>
+              <Earth theme='outline' size={20} />
+            </span>
+            <div>
+              <h2 className='m-0 text-16px font-600 text-t-primary'>{t('settings.webui.featureRemoteTitle')}</h2>
+              <p className='m-0 mt-3px text-13px leading-20px text-t-secondary'>
+                {t('settings.webui.featureRemoteDesc')}
+              </p>
             </div>
-            <Button type='primary' size='small' className='rd-100px' onClick={() => setActiveTab('channels')}>
-              {t('settings.webui.goToChannels')}
-            </Button>
           </div>
-        */}
-
-        {/* WebUI 服务卡片 / WebUI Service Card */}
-        <div className='px-[12px] md:px-[28px] py-14px bg-2 rd-16px'>
-          {/* WebUI 引导提示 / WebUI hint */}
-          <div className='mb-8px rd-10px border border-line bg-fill-1 px-10px py-8px flex items-start gap-6px'>
-            <Earth theme='outline' size='16' className='mt-1px text-[rgb(var(--primary-6))]' />
-            <div className='text-12px text-t-secondary leading-relaxed'>{t('settings.webui.featureRemoteDesc')}</div>
-          </div>
-
-          {/* 启用 WebUI / Enable WebUI */}
           <PreferenceRow
             label={t('settings.webui.enable')}
             extra={
@@ -631,26 +579,35 @@ const WebuiModalContent: React.FC = () => {
               ) : null
             }
           >
-            <Switch checked={webuiEnabled} loading={startLoading} onChange={handleToggle} />
+            <Switch
+              aria-label={t('settings.webui.enable')}
+              checked={webuiEnabled}
+              loading={startLoading}
+              onChange={handleToggle}
+            />
           </PreferenceRow>
 
           {/* 访问地址（启用 WebUI 后即显示，不依赖后端 running 状态）/ Access URL (shown whenever WebUI is enabled, not tied to backend running state) */}
           {webuiEnabled && (
             <PreferenceRow label={t('settings.webui.accessUrl')}>
               <div className='flex items-center gap-8px min-w-0'>
-                <button
-                  className='text-14px text-primary font-mono hover:underline cursor-pointer bg-transparent border-none p-0 truncate'
+                <Button
+                  type='text'
+                  size='small'
+                  title={getDisplayUrl()}
+                  className='!max-w-220px truncate !text-primary-6 sm:!max-w-320px'
                   onClick={() => shell.openExternal.invoke(getDisplayUrl()).catch(console.error)}
                 >
                   {getDisplayUrl()}
-                </button>
+                </Button>
                 <Tooltip content={t('common.copy')}>
-                  <button
-                    className='p-4px text-t-tertiary hover:text-t-primary cursor-pointer bg-transparent border-none'
+                  <Button
+                    type='text'
+                    size='small'
+                    aria-label={t('common.copy')}
+                    icon={<Copy size={16} />}
                     onClick={() => handleCopy(getDisplayUrl())}
-                  >
-                    <Copy size={16} />
-                  </button>
+                  />
                 </Tooltip>
               </div>
             </PreferenceRow>
@@ -663,8 +620,10 @@ const WebuiModalContent: React.FC = () => {
               <span className='text-t-secondary'>
                 {t('settings.webui.allowRemoteDesc')}
                 {'  '}
-                <button
-                  className='text-primary hover:underline cursor-pointer bg-transparent border-none p-0 text-12px'
+                <Button
+                  type='text'
+                  size='small'
+                  className='!h-auto !px-4px !text-primary-6'
                   onClick={() =>
                     void talkToButler({
                       prompt: t('settings.talkToButler.prompt.setupRemote', {
@@ -675,20 +634,24 @@ const WebuiModalContent: React.FC = () => {
                   }
                 >
                   {t('settings.webui.letButlerSetup', { defaultValue: 'Let the butler set it up' })}
-                </button>
+                </Button>
               </span>
             }
           >
-            <Switch checked={allowRemotePreference} onChange={handleAllowRemoteChange} />
+            <Switch
+              aria-label={t('settings.webui.allowRemote')}
+              checked={allowRemotePreference}
+              onChange={handleAllowRemoteChange}
+            />
           </PreferenceRow>
-        </div>
+        </section>
 
         {/* 登录信息卡片 / Login Info Card */}
-        <div className='px-[12px] md:px-[28px] py-14px bg-2 rd-16px'>
-          <div className='text-14px font-500 mb-8px text-t-primary'>{t('settings.webui.loginInfo')}</div>
+        <section className='rounded-16px border border-solid border-b-base bg-base px-16px py-12px md:px-24px'>
+          <h2 className='m-0 pb-12px pt-6px text-16px font-600 text-t-primary'>{t('settings.webui.loginInfo')}</h2>
 
           {/* 账号 / Account */}
-          <div className='flex items-center justify-between gap-12px py-12px'>
+          <div className='flex flex-wrap items-center justify-between gap-12px border-t border-solid border-b-base py-12px'>
             <span className='text-14px text-t-secondary shrink-0'>{t('settings.webui.username')}:</span>
             <div className='inline-flex items-center gap-8px rd-100px border border-line bg-fill-1 px-10px py-4px min-w-0'>
               <span className='text-14px text-t-primary truncate'>{displayUsername}</span>
@@ -716,7 +679,7 @@ const WebuiModalContent: React.FC = () => {
           </div>
 
           {/* 密码 / Password */}
-          <div className='flex items-center justify-between gap-12px py-12px'>
+          <div className='flex flex-wrap items-center justify-between gap-12px border-t border-solid border-b-base py-12px'>
             <span className='text-14px text-t-secondary shrink-0'>{t('settings.webui.initialPassword')}:</span>
             <div className='inline-flex items-center gap-8px rd-100px border border-line bg-fill-1 px-10px py-4px min-w-0'>
               <span className='text-14px text-t-primary truncate'>{displayPassword}</span>
@@ -796,7 +759,7 @@ const WebuiModalContent: React.FC = () => {
               </div>
             </>
           )}
-        </div>
+        </section>
       </div>
     </OlScrollArea>
   );
@@ -807,7 +770,7 @@ const WebuiModalContent: React.FC = () => {
         activeTab={activeTab}
         onChange={(key) => setActiveTab((key as 'webui' | 'channels') || 'webui')}
         type='line'
-        className='mb-12px settings-remote-tabs'
+        className='mx-auto mb-16px w-full max-w-760px settings-remote-tabs'
       >
         <Tabs.TabPane
           key='webui'
@@ -830,18 +793,6 @@ const WebuiModalContent: React.FC = () => {
             >
               <Communication theme='outline' size='15' />
               <span>{t('settings.channels', 'Channels')}</span>
-              <span className='inline-flex items-center gap-4px ms-2px'>
-                {CHANNEL_LOGOS.map((item) => (
-                  <span
-                    key={item.alt}
-                    className='inline-flex items-center justify-center w-16px h-16px rd-50% border border-line bg-fill-1'
-                    title={item.alt}
-                    aria-label={item.alt}
-                  >
-                    <img src={item.src} alt={item.alt} className='w-14px h-14px object-contain' />
-                  </span>
-                ))}
-              </span>
             </span>
           }
         />

@@ -68,7 +68,7 @@ const AssistantEditorPage: React.FC<AssistantEditorPageProps> = ({ editor, activ
       <div
         data-testid='assistant-editor-body'
         data-editor-popup-root
-        className='relative min-h-0 flex-1 overflow-auto px-18px py-18px pb-24px'
+        className='relative min-h-0 flex-1 overflow-auto px-16px py-24px md:px-32px md:py-32px'
       >
         <div className='mx-auto w-full max-w-760px'>
           <AssistantEditorSections editor={editor} activeAssistant={activeAssistant} />
