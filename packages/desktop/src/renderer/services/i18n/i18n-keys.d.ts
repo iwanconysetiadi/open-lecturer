@@ -354,6 +354,7 @@ export type I18nKey =
   | 'common.navigation.groups.workspaces'
   | 'common.navigation.home'
   | 'common.navigation.latex'
+  | 'common.navigation.menu'
   | 'common.navigation.presentation'
   | 'common.navigation.projects'
   | 'common.navigation.research'

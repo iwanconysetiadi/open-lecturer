@@ -849,6 +849,7 @@
     }
   },
   "navigation": {
+    "menu": "Menü",
     "groups": {
       "main": "HAUPT",
       "workspaces": "ARBEITSBEREICHE",

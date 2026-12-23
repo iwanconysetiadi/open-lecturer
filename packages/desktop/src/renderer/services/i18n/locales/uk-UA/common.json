@@ -852,6 +852,7 @@
     }
   },
   "navigation": {
+    "menu": "Меню",
     "groups": {
       "main": "ГОЛОВНЕ",
       "workspaces": "РОБОЧІ ПРОСТОРИ",

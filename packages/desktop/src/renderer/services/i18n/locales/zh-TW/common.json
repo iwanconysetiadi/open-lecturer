@@ -849,6 +849,7 @@
     }
   },
   "navigation": {
+    "menu": "選單",
     "groups": {
       "main": "主要",
       "workspaces": "工作區",

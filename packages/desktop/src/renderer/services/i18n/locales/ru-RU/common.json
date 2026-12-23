@@ -851,6 +851,7 @@
     }
   },
   "navigation": {
+    "menu": "Меню",
     "groups": {
       "main": "ГЛАВНОЕ",
       "workspaces": "РАБОЧИЕ ОБЛАСТИ",

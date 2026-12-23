@@ -808,6 +808,7 @@
     }
   },
   "navigation": {
+    "menu": "Menu",
     "groups": {
       "main": "UTAMA",
       "workspaces": "RUANG KERJA",

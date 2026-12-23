@@ -849,6 +849,7 @@
     }
   },
   "navigation": {
+    "menu": "メニュー",
     "groups": {
       "main": "メイン",
       "workspaces": "ワークスペース",

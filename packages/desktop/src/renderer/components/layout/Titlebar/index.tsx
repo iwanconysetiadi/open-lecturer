@@ -3,11 +3,14 @@ import classNames from 'classnames';
 import { ArrowCircleLeft, ArrowLeft, ArrowRight, ExpandLeft, ExpandRight, Peoples, Search } from '@icon-park/react';
 import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate } from 'react-router-dom';
+import { ROUTE_PATHS, type RouteId } from '@renderer/config';
+import { usePreviewContext } from '@renderer/pages/conversation/Preview/context/PreviewContext';
 
 import { ipcBridge } from '@/common';
 import { TEAM_MODE_ENABLED } from '@/common/config/constants';
 import ConversationSearchPopover from '@renderer/pages/conversation/GroupedHistory/ConversationSearchPopover';
 import MobileConversationBrand from './MobileConversationBrand';
+import TopMenuBar from './TopMenuBar';
 import WindowControls from '../WindowControls';
 import { WORKSPACE_STATE_EVENT, dispatchWorkspaceToggleEvent } from '@renderer/utils/workspace/workspaceEvents';
 import type { WorkspaceStateDetail } from '@renderer/utils/workspace/workspaceEvents';
@@ -61,6 +64,7 @@ const Titlebar: React.FC<TitlebarProps> = ({ workspaceAvailable }) => {
   const navigationHistory = useNavigationHistory();
   const location = useLocation();
   const navigate = useNavigate();
+  const { closePreview } = usePreviewContext();
   const containerRef = useRef<HTMLDivElement | null>(null);
   const menuRef = useRef<HTMLDivElement | null>(null);
   const toolbarRef = useRef<HTMLDivElement | null>(null);
@@ -115,6 +119,12 @@ const Titlebar: React.FC<TitlebarProps> = ({ workspaceAvailable }) => {
   // mobile keeps search inside the sidebar.
   const showSearchButton = !layout?.isMobile;
   const searchTooltip = t('conversation.historySearch.tooltip', { defaultValue: 'Search conversations' });
+
+  const showTopMenu = !(layout?.isMobile && isSettingsRoute);
+  const handleMenuNavigate = (routeId: RouteId) => {
+    closePreview();
+    void navigate(ROUTE_PATHS[routeId]);
+  };
 
   const handleSiderToggle = () => {
     if (!showSiderToggle || !layout?.setSiderCollapsed) return;
@@ -332,7 +342,13 @@ const Titlebar: React.FC<TitlebarProps> = ({ workspaceAvailable }) => {
             </button>
           </>
         )}
+        {layout?.isMobile && showTopMenu && (
+          <TopMenuBar pathname={location.pathname} isMobile onNavigate={handleMenuNavigate} />
+        )}
       </div>
+      {!layout?.isMobile && (
+        <TopMenuBar pathname={location.pathname} isMobile={false} onNavigate={handleMenuNavigate} />
+      )}
       <div
         className={classNames('app-titlebar__brand', {
           'app-titlebar__brand--centered': layout?.isMobile || !location.pathname.match(/^\/(conversation|team)\//),

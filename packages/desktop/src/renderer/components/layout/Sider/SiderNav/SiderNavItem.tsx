@@ -1,46 +1,12 @@
-import {
-  Book,
-  BookOne,
-  ChartLine,
-  ChartHistogram,
-  CheckOne,
-  EditName,
-  Experiment,
-  FileCode,
-  FolderOpen,
-  Home,
-  Peoples,
-  Pic,
-  Robot,
-  Setting,
-  Slide,
-  Time,
-} from '@icon-park/react';
+
 import { Tooltip } from '@arco-design/web-react';
 import classNames from 'classnames';
 import React from 'react';
 import type { NavigationIconName } from '@renderer/config';
+import { NAV_ICONS } from '../../navIcons';
 import type { SiderTooltipProps } from '@renderer/utils/ui/siderTooltip';
 import styles from '../Sider.module.css';
 
-const NAV_ICONS: Record<NavigationIconName, typeof Home> = {
-  Home,
-  FolderOpen,
-  Experiment,
-  BookOne,
-  EditName,
-  CheckOne,
-  ChartLine,
-  Pic,
-  ChartHistogram,
-  FileCode,
-  Slide,
-  Book,
-  Robot,
-  Peoples,
-  Time,
-  Setting,
-};
 
 export type SiderNavItemProps = {
   label: string;

@@ -849,6 +849,7 @@
     }
   },
   "navigation": {
+    "menu": "منو",
     "groups": {
       "main": "اصلی",
       "workspaces": "فضاهای کاری",
