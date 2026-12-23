@@ -15,7 +15,7 @@
 
 .app-titlebar--desktop {
   --titlebar-tool-size: 32px;
-  --titlebar-leading-icon-size: 20px;
+  --titlebar-leading-icon-size: 24px;
   -webkit-app-region: drag;
 }
 
