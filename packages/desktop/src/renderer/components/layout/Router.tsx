@@ -143,7 +143,10 @@ const PanelRoute: React.FC<{ layout: React.ReactElement }> = ({ layout }) => {
           <Route path={ROUTE_PATHS.automation} element={withRouteFallback(ScheduledTasksPage)} />
           <Route path='/scheduled/:job_id' element={withRouteFallback(TaskDetailPage)} />
         </Route>
-        <Route path='*' element={<Navigate to={status === 'authenticated' ? DEFAULT_LANDING_PATH : '/login'} replace />} />
+        <Route
+          path='*'
+          element={<Navigate to={status === 'authenticated' ? DEFAULT_LANDING_PATH : '/login'} replace />}
+        />
       </Routes>
     </HashRouter>
   );

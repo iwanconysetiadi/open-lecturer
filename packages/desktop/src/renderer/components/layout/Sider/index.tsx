@@ -7,8 +7,8 @@ import { useAuth } from '@renderer/hooks/context/AuthContext';
 import { useLayoutContext } from '@renderer/hooks/context/LayoutContext';
 import { blurActiveElement } from '@renderer/utils/ui/focus';
 import { useThemeContext } from '@renderer/hooks/context/ThemeContext';
-import { SiderNavGroups, SiderSearchEntry, SiderToolbar } from './SiderNav';
-import { DEFAULT_LANDING_PATH, ROUTE_PATHS, type RouteId } from '@renderer/config';
+import { SiderSearchEntry, SiderToolbar } from './SiderNav';
+import { DEFAULT_LANDING_PATH } from '@renderer/config';
 import SiderFooter from './SiderFooter';
 import TeamSiderSection from './TeamSiderSection';
 import siderStyles from './Sider.module.css';
@@ -82,15 +82,6 @@ const Sider: React.FC<SiderProps> = ({ onSessionClick, collapsed = false }) => {
     // keeps the preview open when switching between conversations of the same
     // scope and closes it only when the scope (today = workspace) actually changes.
     setIsBatchMode(false);
-  };
-
-  const handleNavigate = (routeId: RouteId) => {
-    cleanupSiderTooltips();
-    blurActiveElement();
-    closePreview();
-    setIsBatchMode(false);
-    Promise.resolve(navigate(ROUTE_PATHS[routeId])).catch((error) => console.error('Navigation failed:', error));
-    onSessionClick?.();
   };
 
   const handleQuickThemeToggle = () => {
@@ -185,26 +176,13 @@ const Sider: React.FC<SiderProps> = ({ onSessionClick, collapsed = false }) => {
                 onSessionClick={onSessionClick}
               />
             )}
-            <SiderNavGroups
-              pathname={pathname}
-              isMobile={isMobile}
-              collapsed={collapsed}
-              siderTooltipProps={siderTooltipProps}
-              onNavigate={handleNavigate}
-            />
             {!collapsed ? (
               <>
-                {/* Project and conversation history stays available in its existing context views. */}
-                <div
-                  className={classNames(
-                    'shrink-0 mt-6px mb-2px h-1px bg-[var(--color-border-2)]',
-                    collapsed ? 'mx-6px' : 'mx-10px'
-                  )}
-                />
                 <div className={classNames('flex-1 min-h-0 overflow-y-auto', siderStyles.scrollArea)}>
                   <Suspense fallback={<div className='min-h-200px' />}>
                     <WorkspaceGroupedHistory
                       {...workspaceHistoryProps}
+                      flat
                       afterPinnedContent={
                         <>
                           <TeamSiderSection

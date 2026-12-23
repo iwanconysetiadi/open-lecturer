@@ -84,6 +84,8 @@ export type WorkspaceGroupedHistoryProps = {
   batchMode?: boolean;
   onBatchModeChange?: (value: boolean) => void;
   afterPinnedContent?: ReactNode;
+  /** Flat list: no workspace-folder section; workspace conversations join the time sections. */
+  flat?: boolean;
 };
 
 export type DragItemType = 'conversation' | 'workspace';

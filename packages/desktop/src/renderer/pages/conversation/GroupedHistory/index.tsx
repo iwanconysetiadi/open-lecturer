@@ -10,6 +10,7 @@ import OlModal from '@/renderer/components/base/OlModal';
 import { useLayoutContext } from '@/renderer/hooks/context/LayoutContext';
 import { useCronJobsMap } from '@/renderer/pages/cron';
 import { restrictToVerticalAxis } from '@/renderer/utils/ui/dndModifiers';
+import { flattenTimelineSections } from './utils/groupingHelpers';
 import { DndContext, closestCenter } from '@dnd-kit/core';
 import { SortableContext, verticalListSortingStrategy } from '@dnd-kit/sortable';
 import { Button, Dropdown, Empty, Input, Menu, Modal, Tooltip } from '@arco-design/web-react';
@@ -35,6 +36,7 @@ const WorkspaceGroupedHistory: React.FC<WorkspaceGroupedHistoryProps> = ({
   batchMode = false,
   onBatchModeChange,
   afterPinnedContent,
+  flat = false,
 }) => {
   const { id } = useParams();
   const { t } = useTranslation();
@@ -53,7 +55,7 @@ const WorkspaceGroupedHistory: React.FC<WorkspaceGroupedHistoryProps> = ({
     clearManualUnread,
     expandedWorkspaces,
     pinnedConversations,
-    timelineSections,
+    timelineSections: groupedTimelineSections,
     handleToggleWorkspace,
     collapsedSections,
     toggleSection,
@@ -221,6 +223,11 @@ const WorkspaceGroupedHistory: React.FC<WorkspaceGroupedHistoryProps> = ({
 
   // Codex-style split: project folders (workspaces) on top, free conversations below.
   // Projects section: collect all workspace groups across timeline sections, ordered by recency.
+  const timelineSections = useMemo(
+    () => (flat ? flattenTimelineSections(groupedTimelineSections) : groupedTimelineSections),
+    [flat, groupedTimelineSections]
+  );
+
   const projectGroups = useMemo(() => {
     const seen = new Set<string>();
     const groups: Array<{ workspace: string; displayName: string; conversations: TChatConversation[] }> = [];
@@ -515,13 +522,13 @@ const WorkspaceGroupedHistory: React.FC<WorkspaceGroupedHistoryProps> = ({
         {/* L1: Conversations section — peer to projects, internally split by timeline */}
         {conversationOnlySections.length > 0 && (
           <div className='min-w-0'>
-            {!collapsed && (
+            {!collapsed && !flat && (
               <SectionLabel sectionKey='conversations' label={t('conversation.history.conversationsSection')} />
             )}
-            {!collapsedSections.has('conversations') &&
+            {(flat || !collapsedSections.has('conversations')) &&
               conversationOnlySections.map((section) => (
                 <div key={section.timeline} className='min-w-0'>
-                  {!collapsed && conversationOnlySections.length > 1 && (
+                  {!collapsed && (flat || conversationOnlySections.length > 1) && (
                     <div className='flex items-center px-16px h-24px select-none'>
                       <span className='text-11px text-t-secondary font-[500] leading-none'>{section.timeline}</span>
                     </div>

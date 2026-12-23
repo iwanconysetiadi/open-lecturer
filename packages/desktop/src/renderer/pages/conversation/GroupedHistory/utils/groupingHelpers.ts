@@ -120,3 +120,22 @@ export const buildGroupedHistory = (
     timelineSections: groupConversationsByWorkspace(normalConversations, t),
   };
 };
+
+/**
+ * Expands workspace folders into plain conversation items so the sidebar can show
+ * one flat list per time section. Sections left empty are dropped.
+ */
+export const flattenTimelineSections = (sections: TimelineSection[]): TimelineSection[] =>
+  sections
+    .map((section) => ({
+      ...section,
+      items: section.items.flatMap((item): TimelineItem[] => {
+        if (item.type !== 'workspace' || !item.workspaceGroup) return [item];
+        return item.workspaceGroup.conversations.map((conversation) => ({
+          type: 'conversation' as const,
+          time: item.time,
+          conversation,
+        }));
+      }),
+    }))
+    .filter((section) => section.items.length > 0);
