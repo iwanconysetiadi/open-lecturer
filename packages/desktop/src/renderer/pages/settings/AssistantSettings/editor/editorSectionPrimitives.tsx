@@ -1,4 +1,5 @@
 import React from 'react';
+import styles from './EditorSections.module.css';
 
 type SectionCardProps = {
   title: string;
@@ -20,14 +21,14 @@ export const SectionCard: React.FC<SectionCardProps> = ({
   children,
 }) => {
   return (
-    <section data-testid={testId} className='rounded-16px border border-solid border-b-base bg-base p-16px md:p-24px'>
-      <div className='mb-16px flex flex-wrap items-center gap-8px'>
-        <h2 className='m-0 text-16px font-600 text-t-primary'>{title}</h2>
-        {legend ? (
+    <section data-testid={testId} className={styles.card}>
+      <div className={`${styles.heading} flex flex-wrap items-center gap-8px`}>
+        <h2 className='m-0 text-14px font-600 text-t-primary'>{title}</h2>
+        {legend && !readOnly ? (
           <span
             className={`rounded-full px-9px py-3px text-11px font-600 ${
               legend.tone === 'now'
-                ? 'border border-solid border-b-base bg-1 text-t-primary'
+                ? 'border border-solid border-[var(--workspace-line)] bg-1 text-t-primary'
                 : 'bg-primary-1 text-primary-6'
             }`}
           >
@@ -35,13 +36,13 @@ export const SectionCard: React.FC<SectionCardProps> = ({
           </span>
         ) : null}
         {readOnly && readOnlyLabel ? (
-          <span className='ms-auto rounded-8px bg-fill-1 px-8px py-3px text-10px font-500 text-t-tertiary'>
+          <span className='ms-auto rounded-full border border-solid border-[var(--workspace-line)] bg-base px-8px py-3px text-11px font-500 text-t-secondary'>
             {readOnlyLabel}
           </span>
         ) : null}
         {extra ? <div className='ms-auto'>{extra}</div> : null}
       </div>
-      {children}
+      {children ? <div className='px-16px py-14px'>{children}</div> : null}
     </section>
   );
 };
@@ -74,7 +75,7 @@ export const ConfigRow: React.FC<ConfigRowProps> = ({ label, children, hint, ico
   return (
     <div className='flex flex-col gap-6px sm:flex-row sm:items-start sm:gap-12px'>
       <FieldLabel icon={icon}>{label}</FieldLabel>
-      <div className='min-w-0 flex-1 space-y-8px'>
+      <div className={`${styles.fields} min-w-0 flex-1 space-y-6px`}>
         {children}
         {hint ? <div className='text-12px leading-18px text-t-secondary'>{hint}</div> : null}
       </div>

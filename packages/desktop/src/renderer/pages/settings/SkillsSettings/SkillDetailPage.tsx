@@ -21,7 +21,7 @@ import type { Assistant, UpdateAssistantRequest } from '@/common/types/agent/ass
 import { resolveLocaleKey } from '@/common/utils';
 import { useTalkToButler } from '@/renderer/hooks/assistant/useTalkToButler';
 import AssistantAvatar from '@/renderer/pages/settings/AssistantSettings/AssistantAvatar';
-import { Button, Dropdown, Menu, Message, Spin } from '@arco-design/web-react';
+import { Button, Dropdown, Menu, Message, Spin, Tooltip } from '@arco-design/web-react';
 import { ArrowLeft, Close, Lightning, Plus, Right } from '@icon-park/react';
 import React, { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -46,12 +46,15 @@ const SectionCard: React.FC<{
   children: React.ReactNode;
   'data-testid'?: string;
 }> = ({ title, extra, children, 'data-testid': dataTestId }) => (
-  <section data-testid={dataTestId} className='rounded-16px border border-solid border-b-base bg-base p-16px md:p-24px'>
-    <div className='mb-16px flex flex-wrap items-center justify-between gap-12px'>
-      <h2 className='m-0 text-16px font-600 text-t-primary'>{title}</h2>
+  <section
+    data-testid={dataTestId}
+    className='min-w-0 overflow-hidden rounded-12px border border-solid border-[var(--workspace-line)] bg-base shadow-[var(--workspace-shadow)]'
+  >
+    <div className='flex min-h-46px flex-wrap items-center justify-between gap-8px border-b border-solid border-[var(--workspace-line)] bg-1 px-12px py-8px'>
+      <h2 className='m-0 text-14px font-600 text-t-primary'>{title}</h2>
       {extra}
     </div>
-    {children}
+    <div className='p-10px'>{children}</div>
   </section>
 );
 
@@ -172,7 +175,7 @@ const SkillDetailPage: React.FC = () => {
 
   return (
     <SettingsPageWrapper>
-      <div data-testid='skill-detail-page' className='mx-auto flex w-full max-w-760px flex-col gap-16px'>
+      <div data-testid='skill-detail-page' className='mx-auto flex w-full max-w-960px flex-col gap-12px'>
         <div className='flex items-center gap-10px'>
           <Button
             type='text'
@@ -201,7 +204,7 @@ const SkillDetailPage: React.FC = () => {
             {/* Basic info */}
             <section
               data-testid='skill-detail-info'
-              className='rounded-16px border border-solid border-b-base bg-base p-16px md:p-24px'
+              className='min-w-0 rounded-12px border border-solid border-[var(--workspace-line)] bg-base p-14px shadow-[var(--workspace-shadow)] md:p-18px'
             >
               <div className='flex items-start gap-14px'>
                 <div
@@ -212,8 +215,8 @@ const SkillDetailPage: React.FC = () => {
                 </div>
                 <div className='min-w-0 flex flex-col gap-6px'>
                   <div className='flex flex-wrap items-center gap-8px'>
-                    <h1 className='m-0 break-all text-22px font-600 leading-tight text-t-primary'>{skill.name}</h1>
-                    <span className='rounded-4px border border-border-2 bg-fill-1 px-6px py-1px text-11px text-t-secondary'>
+                    <h1 className='m-0 break-words text-20px font-600 leading-tight text-t-primary'>{skill.name}</h1>
+                    <span className='rounded-full border border-solid border-[var(--workspace-line)] bg-fill-1 px-8px py-2px text-11px text-t-secondary'>
                       {sourceLabel(skill)}
                     </span>
                   </div>
@@ -225,107 +228,117 @@ const SkillDetailPage: React.FC = () => {
               </div>
             </section>
 
-            {/* Single source of truth: assistants using this skill, with inline add/remove */}
-            <SectionCard
-              title={
-                t('settings.skillsHub.detailUsedByTitle', { defaultValue: 'Used by' }) + ` (${usingAssistants.length})`
-              }
-              data-testid='skill-detail-used-by'
-              extra={
-                <Dropdown
-                  trigger='click'
-                  position='br'
-                  disabled={saving || addableAssistants.length === 0}
-                  droplist={
-                    <Menu style={{ maxHeight: 320, overflow: 'auto' }}>
-                      {addableAssistants.map((assistant) => (
-                        <Menu.Item
-                          key={assistant.id}
-                          data-testid={`menu-add-assistant-${assistant.id}`}
-                          onClick={() => void setAttachment(assistant, true)}
-                        >
-                          <span className='flex items-center gap-8px'>
-                            <AssistantAvatar assistant={assistant} size={20} />
-                            <span className='truncate'>{assistantLabel(assistant)}</span>
-                          </span>
-                        </Menu.Item>
-                      ))}
-                    </Menu>
-                  }
-                >
+            <div className='grid min-w-0 items-start gap-12px lg:grid-cols-[minmax(0,1fr)_260px]'>
+              <SectionCard
+                title={t('settings.skillsHub.detailFilesTitle', { defaultValue: 'Skill files' })}
+                data-testid='skill-detail-files'
+                extra={
                   <Button
                     size='small'
-                    type='primary'
-                    disabled={addableAssistants.length === 0}
-                    loading={saving}
-                    icon={<Plus size={14} />}
-                    data-testid='btn-add-assistant'
+                    type='outline'
+                    className='!rounded-7px !border-[var(--workspace-line)] !bg-base'
+                    data-testid='btn-edit-skill-via-chat'
+                    onClick={editViaChat}
                   >
-                    {t('settings.skillsHub.detailAddAssistant', { defaultValue: 'Attach to assistant' })}
+                    {t('settings.skillsHub.editViaChat.buttonLabel', { defaultValue: 'Edit via chat' })}
                   </Button>
-                </Dropdown>
-              }
-            >
-              {usingAssistants.length === 0 ? (
-                <div
-                  data-testid='skill-detail-used-by-empty'
-                  className='rounded-8px bg-fill-1 px-12px py-16px text-center text-12px text-t-tertiary'
-                >
-                  {t('settings.skillsHub.detailUsedByEmpty', {
-                    defaultValue: 'No assistants are using this skill yet.',
-                  })}
-                </div>
-              ) : (
-                <div className='overflow-hidden rounded-12px border border-solid border-b-base'>
-                  {usingAssistants.map((assistant, index) => (
-                    <div
-                      key={assistant.id}
-                      className={
-                        index
-                          ? 'flex items-center gap-4px border-t border-solid border-b-base p-4px'
-                          : 'flex items-center gap-4px p-4px'
-                      }
+                }
+              >
+                <SkillFileBrowser skill={skill} />
+              </SectionCard>{' '}
+              {/* Single source of truth: assistants using this skill, with inline add/remove */}
+              <SectionCard
+                title={
+                  t('settings.skillsHub.detailUsedByTitle', { defaultValue: 'Used by' }) +
+                  ` (${usingAssistants.length})`
+                }
+                data-testid='skill-detail-used-by'
+                extra={
+                  <Dropdown
+                    trigger='click'
+                    position='br'
+                    disabled={saving || addableAssistants.length === 0}
+                    droplist={
+                      <Menu style={{ maxHeight: 320, overflow: 'auto' }}>
+                        {addableAssistants.map((assistant) => (
+                          <Menu.Item
+                            key={assistant.id}
+                            data-testid={`menu-add-assistant-${assistant.id}`}
+                            onClick={() => void setAttachment(assistant, true)}
+                          >
+                            <span className='flex items-center gap-8px'>
+                              <AssistantAvatar assistant={assistant} size={20} />
+                              <span className='truncate'>{assistantLabel(assistant)}</span>
+                            </span>
+                          </Menu.Item>
+                        ))}
+                      </Menu>
+                    }
+                  >
+                    <Button
+                      size='small'
+                      type='outline'
+                      className='!gap-5px !rounded-7px !border-[var(--workspace-line)] !bg-base'
+                      disabled={addableAssistants.length === 0}
+                      loading={saving}
+                      icon={<Plus size={14} />}
+                      data-testid='btn-add-assistant'
                     >
-                      <Button
-                        type='text'
-                        data-testid={`skill-used-by-row-${assistant.id}`}
-                        onClick={() => openAssistant(assistant.id)}
-                        className='!h-auto !min-w-0 !flex-1 !rounded-8px !p-8px'
+                      {t('settings.skillsHub.detailAddAssistant', { defaultValue: 'Attach to assistant' })}
+                    </Button>
+                  </Dropdown>
+                }
+              >
+                {usingAssistants.length === 0 ? (
+                  <div
+                    data-testid='skill-detail-used-by-empty'
+                    className='rounded-8px bg-fill-1 px-12px py-16px text-center text-12px text-t-tertiary'
+                  >
+                    {t('settings.skillsHub.detailUsedByEmpty', {
+                      defaultValue: 'No assistants are using this skill yet.',
+                    })}
+                  </div>
+                ) : (
+                  <div className='overflow-hidden rounded-12px border border-solid border-[var(--workspace-line)]'>
+                    {usingAssistants.map((assistant, index) => (
+                      <div
+                        key={assistant.id}
+                        className={
+                          index
+                            ? 'flex items-center gap-4px border-t border-solid border-[var(--workspace-line)] p-4px'
+                            : 'flex items-center gap-4px p-4px'
+                        }
                       >
-                        <span className='flex w-full min-w-0 items-center gap-10px'>
-                          <AssistantAvatar assistant={assistant} size={26} />
-                          <span className='flex-1 truncate text-start font-500'>{assistantLabel(assistant)}</span>
-                          <Right size={13} className='shrink-0 rtl:rotate-180' />
-                        </span>
-                      </Button>
-                      <Button
-                        size='small'
-                        type='text'
-                        status='danger'
-                        icon={<Close size={13} />}
-                        data-testid={`btn-detach-${assistant.id}`}
-                        disabled={saving}
-                        onClick={() => void setAttachment(assistant, false)}
-                      >
-                        {t('settings.skillsHub.detailDetach', { defaultValue: 'Remove' })}
-                      </Button>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </SectionCard>
-
-            <SectionCard
-              title={t('settings.skillsHub.detailFilesTitle', { defaultValue: 'Skill files' })}
-              data-testid='skill-detail-files'
-              extra={
-                <Button size='small' type='outline' data-testid='btn-edit-skill-via-chat' onClick={editViaChat}>
-                  {t('settings.skillsHub.editViaChat.buttonLabel', { defaultValue: 'Edit via chat' })}
-                </Button>
-              }
-            >
-              <SkillFileBrowser skill={skill} />
-            </SectionCard>
+                        <Button
+                          type='text'
+                          data-testid={`skill-used-by-row-${assistant.id}`}
+                          onClick={() => openAssistant(assistant.id)}
+                          className='!h-auto !min-w-0 !flex-1 !rounded-7px !p-6px'
+                        >
+                          <span className='flex w-full min-w-0 items-center gap-10px'>
+                            <AssistantAvatar assistant={assistant} size={26} />
+                            <span className='flex-1 truncate text-start font-500'>{assistantLabel(assistant)}</span>
+                            <Right size={13} className='shrink-0 rtl:rotate-180' />
+                          </span>
+                        </Button>
+                        <Tooltip content={t('settings.skillsHub.detailDetach', { defaultValue: 'Remove' })}>
+                          <Button
+                            size='small'
+                            type='text'
+                            aria-label={t('settings.skillsHub.detailDetach', { defaultValue: 'Remove' })}
+                            icon={<Close size={14} />}
+                            className='!rounded-7px !text-t-secondary hover:!text-danger-6'
+                            data-testid={`btn-detach-${assistant.id}`}
+                            disabled={saving}
+                            onClick={() => void setAttachment(assistant, false)}
+                          />
+                        </Tooltip>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </SectionCard>
+            </div>
           </div>
         )}
       </div>

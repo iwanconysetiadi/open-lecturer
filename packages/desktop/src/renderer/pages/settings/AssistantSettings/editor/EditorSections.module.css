@@ -1,0 +1,152 @@
+.editorFrame {
+  display: grid;
+  grid-template-columns: clamp(164px, 22%, 210px) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  width: min(100%, 980px);
+  min-height: 0;
+  max-height: 720px;
+  align-self: stretch;
+  border: 1px solid var(--workspace-line, var(--border-base));
+  border-radius: 16px;
+  background: var(--workspace-canvas, var(--bg-1));
+  box-shadow: var(--workspace-shadow);
+}
+
+.navigation {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  gap: 4px;
+  overflow: auto;
+  padding: 12px;
+  border-inline-end: 1px solid var(--workspace-line, var(--border-base));
+  border-start-start-radius: 15px;
+  background: var(--bg-base);
+}
+
+.navigation .navigationButton {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 7px;
+  min-height: 36px;
+  height: auto;
+  padding: 7px 9px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: var(--text-secondary);
+  white-space: normal;
+  text-align: start;
+}
+
+.navigation .navigationButton[aria-pressed='true'] {
+  border-color: color-mix(in srgb, var(--primary) 28%, var(--workspace-line)) !important;
+  background: var(--workspace-selection, var(--bg-2)) !important;
+  color: var(--text-primary) !important;
+  font-weight: 600;
+}
+
+.navigation .navigationButton :global(.arco-btn-icon) {
+  flex-shrink: 0;
+  margin: 0;
+}
+
+.editorBody {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 16px;
+}
+
+.footer {
+  display: flex;
+  grid-column: 1 / -1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-top: 1px solid var(--workspace-line, var(--border-base));
+  border-radius: 0 0 15px 15px;
+  background: var(--bg-base);
+}
+
+.footer :global(.arco-btn) {
+  border-radius: 8px;
+}
+
+.footer :global(.arco-btn-primary:not(.arco-btn-disabled)) {
+  border-color: var(--primary) !important;
+  background: var(--primary) !important;
+  color: var(--color-white) !important;
+}
+
+.footer :global(.arco-btn-primary:not(.arco-btn-disabled):hover) {
+  background: rgb(var(--primary-7)) !important;
+}
+
+@media (max-width: 640px) {
+  .editorFrame {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+
+  .navigation {
+    flex-direction: row;
+    padding: 8px;
+    border-inline-end: 0;
+    border-bottom: 1px solid var(--workspace-line, var(--border-base));
+    border-radius: 15px 15px 0 0;
+  }
+
+  .navigation .navigationButton {
+    flex-shrink: 0;
+  }
+
+  .editorBody {
+    padding: 10px;
+  }
+}
+
+.card {
+  border: 1px solid var(--workspace-line, var(--border-base));
+  border-radius: 12px;
+  background: var(--bg-base);
+  box-shadow: var(--workspace-shadow);
+}
+
+.heading {
+  min-height: 48px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--workspace-line, var(--border-base));
+  border-radius: 11px 11px 0 0;
+  background: var(--bg-1);
+}
+
+.fields :global(.arco-input),
+.fields :global(.arco-textarea),
+.fields :global(.arco-select .arco-select-view) {
+  min-height: 36px;
+  border: 1px solid var(--workspace-line, var(--border-base)) !important;
+  border-radius: 8px;
+  background: var(--bg-1);
+}
+
+.fields :global(.arco-input:hover:not(:disabled)),
+.fields :global(.arco-textarea:hover:not(:disabled)),
+.fields :global(.arco-select:not(.arco-select-disabled):hover .arco-select-view) {
+  border-color: var(--text-disabled) !important;
+}
+
+.fields :global(.arco-input:focus),
+.fields :global(.arco-textarea:focus),
+.fields :global(.arco-select.arco-select-focused .arco-select-view) {
+  border-color: var(--primary) !important;
+  box-shadow: var(--workspace-focus);
+}
+
+.fields :global(.arco-select.arco-select-disabled .arco-select-view) {
+  color: var(--text-secondary);
+  cursor: default;
+}

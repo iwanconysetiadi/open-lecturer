@@ -7,7 +7,7 @@
 
 import React from 'react';
 import { describe, it, expect, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { ConfigProvider } from '@arco-design/web-react';
 import AssistantEditorPage from '@/renderer/pages/settings/AssistantSettings/AssistantEditorPage';
 import type { AssistantEditorViewModel } from '@/renderer/pages/settings/AssistantSettings/types';
@@ -19,7 +19,9 @@ vi.mock('react-i18next', () => ({
 }));
 
 vi.mock('@/renderer/pages/settings/AssistantSettings/AssistantEditorSections', () => ({
-  default: () => <div data-testid='assistant-editor-sections' />,
+  default: ({ activeSection }: { activeSection: string }) => (
+    <div data-testid='assistant-editor-sections'>{activeSection}</div>
+  ),
 }));
 
 describe('AssistantEditorPage', () => {
@@ -93,6 +95,21 @@ describe('AssistantEditorPage', () => {
     );
 
     expect(screen.getByTestId('btn-back-assistant-editor').className).toContain('text-t-primary');
+  });
+
+  it('opens a settings section and keeps the save action available', () => {
+    render(
+      <ConfigProvider>
+        <AssistantEditorPage editor={createEditor()} activeAssistant={null} onBack={vi.fn()} />
+      </ConfigProvider>
+    );
+
+    const prompt = screen.getByRole('button', { name: 'Prompt' });
+    fireEvent.click(prompt);
+
+    expect(prompt).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByTestId('assistant-editor-sections')).toHaveTextContent('prompts');
+    expect(screen.getByTestId('btn-save-assistant')).toBeVisible();
   });
 
   it('prefers the editor profile name in the header title', () => {

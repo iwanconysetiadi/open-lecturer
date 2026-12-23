@@ -13,6 +13,7 @@ import {
   DeleteFour,
   Heartbeat,
   Info,
+  LinkCloud,
   Down,
   Minus,
   Plus,
@@ -402,7 +403,7 @@ const ModelModalContent: React.FC = () => {
     <div
       className={
         isPageMode
-          ? 'flex flex-col gap-16px'
+          ? 'mx-auto flex w-full max-w-900px flex-col gap-16px'
           : 'flex flex-col bg-2 rd-16px px-16px md:px-24px lg:px-28px py-16px md:py-18px'
       }
     >
@@ -454,21 +455,43 @@ const ModelModalContent: React.FC = () => {
         ) : (
           <div className='space-y-12px'>
             <div
-              className='mb-20px flex flex-wrap overflow-hidden rounded-16px border border-solid border-b-base bg-base'
+              className='mb-18px grid grid-cols-[repeat(auto-fit,minmax(min(100%,140px),1fr))] gap-10px'
               data-testid='model-summary'
             >
               {[
-                { label: t('settings.statProviders'), value: providerStats.providers, tone: 'text-t-primary' },
-                { label: t('settings.statModels'), value: providerStats.chatModels, tone: 'text-t-primary' },
+                {
+                  label: t('settings.statProviders'),
+                  value: providerStats.providers,
+                  icon: LinkCloud,
+                  tone: 'text-primary-6',
+                },
+                {
+                  label: t('settings.statModels'),
+                  value: providerStats.chatModels,
+                  icon: SettingTwo,
+                  tone: 'text-primary-6',
+                },
                 {
                   label: providerStats.failing > 0 ? t('settings.statFailing') : t('settings.statHealthy'),
                   value: providerStats.failing > 0 ? providerStats.failing : providerStats.healthy,
+                  icon: Heartbeat,
                   tone: providerStats.failing > 0 ? 'text-[rgb(var(--danger-6))]' : 'text-[rgb(var(--success-6))]',
                 },
-              ].map((tile) => (
-                <div key={tile.label} className='min-w-108px flex-1 px-16px py-14px md:px-20px md:py-16px'>
-                  <div className={`text-24px font-600 leading-30px ${tile.tone}`}>{tile.value}</div>
-                  <div className='text-12px text-t-secondary'>{tile.label}</div>
+              ].map(({ label, value, icon: Icon, tone }) => (
+                <div
+                  key={label}
+                  className='flex min-w-0 items-center gap-12px rounded-12px border border-solid border-[var(--workspace-line)] bg-base px-14px py-12px shadow-[var(--workspace-shadow)]'
+                >
+                  <span
+                    className={`flex size-36px shrink-0 items-center justify-center rounded-9px bg-fill-1 ${tone}`}
+                    aria-hidden='true'
+                  >
+                    <Icon theme='outline' size={18} />
+                  </span>
+                  <div className='min-w-0'>
+                    <div className='text-12px leading-17px text-t-secondary'>{label}</div>
+                    <div className='text-22px font-600 tabular-nums leading-28px text-t-primary'>{value}</div>
+                  </div>
                 </div>
               ))}
             </div>
@@ -484,9 +507,9 @@ const ModelModalContent: React.FC = () => {
               return (
                 <section
                   key={platform.id}
-                  className='overflow-hidden rounded-16px border border-solid border-b-base bg-base'
+                  className='overflow-hidden rounded-12px border border-solid border-[var(--workspace-line)] bg-base shadow-[var(--workspace-shadow)]'
                 >
-                  <div className='flex flex-wrap items-center gap-x-16px gap-y-8px p-12px md:px-16px'>
+                  <div className='flex flex-wrap items-center gap-x-10px gap-y-4px px-10px py-5px'>
                     <Button
                       type='text'
                       aria-expanded={isExpanded}
@@ -499,9 +522,9 @@ const ModelModalContent: React.FC = () => {
                         ) : (
                           <Right size={14} className='shrink-0 rtl:rotate-180' />
                         )}
-                        <span className='size-40px shrink-0 rd-12px border border-solid border-[var(--color-border-2)] bg-[var(--color-bg-1)] flex-center overflow-hidden text-16px font-600 text-t-secondary'>
+                        <span className='size-36px shrink-0 rd-9px border border-solid border-[var(--color-border-2)] bg-[var(--color-bg-1)] flex-center overflow-hidden text-16px font-600 text-t-secondary'>
                           {findPlatformLogo(platform) ? (
-                            <img src={findPlatformLogo(platform) ?? ''} alt='' className='size-24px object-contain' />
+                            <img src={findPlatformLogo(platform) ?? ''} alt='' className='size-22px object-contain' />
                           ) : (
                             platform.name.charAt(0).toUpperCase()
                           )}
@@ -532,16 +555,22 @@ const ModelModalContent: React.FC = () => {
                       )}
                       <Switch
                         size='small'
-                        aria-label={platform.name + ' ? ' + t('settings.providerActive')}
+                        aria-label={[platform.name, t('settings.providerActive')].join(' / ')}
                         checked={providerEnabled}
                         onChange={() => toggleProviderEnabled(platform)}
                       />
                     </div>
                   </div>
 
-                  <div className='flex flex-wrap items-center justify-between gap-8px border-t border-solid border-b-base px-16px py-8px'>
-                    <div className='flex flex-wrap items-center gap-12px text-12px text-t-secondary'>
-                      <Button type='text' size='small' aria-expanded={isExpanded} onClick={toggleExpanded}>
+                  <div className='flex flex-wrap items-center justify-between gap-x-12px gap-y-4px border-t border-solid border-[var(--workspace-line)] bg-1 px-10px py-5px'>
+                    <div className='flex flex-wrap items-center gap-x-10px gap-y-4px text-12px text-t-secondary'>
+                      <Button
+                        type='outline'
+                        size='mini'
+                        aria-expanded={isExpanded}
+                        className='!rounded-6px !border-[var(--workspace-line)] !bg-base'
+                        onClick={toggleExpanded}
+                      >
                         {t('settings.modelCount')} <span className='ms-4px tabular-nums'>{modelCount}</span>
                       </Button>
                       <span>
@@ -560,8 +589,9 @@ const ModelModalContent: React.FC = () => {
                     <div className='flex flex-wrap items-center gap-4px'>
                       <Tooltip content={t('settings.recheckProviderTip')}>
                         <Button
-                          type='text'
-                          size='small'
+                          type='outline'
+                          size='mini'
+                          className='!gap-5px !rounded-6px !border-[var(--workspace-line)] !bg-base'
                           data-testid={`provider-recheck-${platform.id}`}
                           loading={recheckingId === platform.id}
                           disabled={modelCount === 0}
@@ -573,7 +603,8 @@ const ModelModalContent: React.FC = () => {
                       </Tooltip>
                       <Button
                         type='text'
-                        size='small'
+                        size='mini'
+                        className='!gap-5px !rounded-6px'
                         icon={<Plus size={14} />}
                         onClick={() => addModelModalCtrl.open({ data: platform })}
                       >
@@ -581,7 +612,8 @@ const ModelModalContent: React.FC = () => {
                       </Button>
                       <Button
                         type='text'
-                        size='small'
+                        size='mini'
+                        className='!gap-5px !rounded-6px'
                         icon={<Write size={14} />}
                         onClick={() => editModalCtrl.open({ data: platform })}
                       >
@@ -591,14 +623,20 @@ const ModelModalContent: React.FC = () => {
                         title={t('settings.removeModelProviderConfirm')}
                         onOk={() => removePlatform(platform.id)}
                       >
-                        <Button type='text' status='danger' size='small' icon={<Minus size={14} />}>
+                        <Button
+                          type='text'
+                          status='danger'
+                          size='mini'
+                          className='!gap-5px !rounded-6px'
+                          icon={<Minus size={14} />}
+                        >
                           {t('common.remove')}
                         </Button>
                       </Popconfirm>
                     </div>
                   </div>
                   {isExpanded && (
-                    <div className='border-t border-solid border-b-base bg-fill-1 px-8px md:px-12px'>
+                    <div className='border-t border-solid border-[var(--workspace-line)] bg-fill-1 px-8px md:px-12px'>
                       {(platform.models ?? []).map((model: string, index: number, arr: string[]) => {
                         const isNewApiProvider = isNewApiPlatform(platform.platform);
                         const modelProtocol = platform.model_protocols?.[model] || 'openai';

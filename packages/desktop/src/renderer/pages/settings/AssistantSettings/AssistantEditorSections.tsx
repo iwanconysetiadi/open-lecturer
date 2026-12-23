@@ -24,12 +24,19 @@ import DefaultsSection from './editor/DefaultsSection';
 import RulesSection from './editor/RulesSection';
 import { ConfigRow, SectionCard } from './editor/editorSectionPrimitives';
 
+export type AssistantEditorSection = 'identity' | 'prompts' | 'engine' | 'defaults' | 'rules';
+
 export type AssistantEditorSectionsProps = {
+  activeSection?: AssistantEditorSection;
   editor: AssistantEditorViewModel;
   activeAssistant: AssistantListItem | null;
 };
 
-const AssistantEditorSections: React.FC<AssistantEditorSectionsProps> = ({ editor, activeAssistant }) => {
+const AssistantEditorSections: React.FC<AssistantEditorSectionsProps> = ({
+  editor,
+  activeAssistant,
+  activeSection,
+}) => {
   const { t, i18n } = useTranslation();
   const localeKey = i18n.language;
   const managedAgentRuntimeCatalog = useManagedAgentRuntimeCatalog();
@@ -344,10 +351,10 @@ const AssistantEditorSections: React.FC<AssistantEditorSectionsProps> = ({ edito
   };
 
   return (
-    <div className='flex flex-col gap-16px pb-24px'>
-      {isBuiltin && activeAssistant ? (
+    <div className='flex flex-col gap-12px'>
+      {(!activeSection || activeSection === 'identity') && isBuiltin && activeAssistant ? (
         <div
-          className='rounded-12px border border-solid border-b-base bg-base px-16px py-12px text-13px leading-20px text-t-secondary'
+          className='rounded-10px border border-solid border-[var(--workspace-line)] bg-[var(--workspace-selection)] px-14px py-10px text-13px leading-20px text-t-secondary'
           data-testid='assistant-builtin-readonly-banner'
         >
           <div className='flex items-start gap-8px'>
@@ -382,9 +389,9 @@ const AssistantEditorSections: React.FC<AssistantEditorSectionsProps> = ({ edito
           </div>
         </div>
       ) : null}
-      {isGenerated ? (
+      {(!activeSection || activeSection === 'identity') && isGenerated ? (
         <div
-          className='rounded-12px border border-solid border-b-base bg-base px-16px py-12px text-13px leading-20px text-t-secondary'
+          className='rounded-10px border border-solid border-[var(--workspace-line)] bg-[var(--workspace-selection)] px-14px py-10px text-13px leading-20px text-t-secondary'
           data-testid='assistant-cli-readonly-banner'
         >
           <div className='flex items-start gap-8px'>
@@ -404,174 +411,184 @@ const AssistantEditorSections: React.FC<AssistantEditorSectionsProps> = ({ edito
         </div>
       ) : null}
 
-      <IdentitySection
-        isIdentityLocked={isIdentityLocked}
-        isDescriptionReadOnly={isDescriptionReadOnly}
-        editAvatar={editAvatar}
-        editName={editName}
-        setEditName={setEditName}
-        editDescription={editDescription}
-        setEditDescription={setEditDescription}
-        setEditAvatar={setEditAvatar}
-        setEditAvatarPreview={setEditAvatarPreview}
-        builtinAvatarOptions={profile.builtinAvatarOptions}
-        onPickAvatarImage={() => void handlePickAvatarImage()}
-        renderAvatarPreview={renderAvatarPreview}
-        readOnlyLabel={readOnlyLabel}
-      />
+      <div hidden={activeSection !== undefined && activeSection !== 'identity'}>
+        <IdentitySection
+          isIdentityLocked={isIdentityLocked}
+          isDescriptionReadOnly={isDescriptionReadOnly}
+          editAvatar={editAvatar}
+          editName={editName}
+          setEditName={setEditName}
+          editDescription={editDescription}
+          setEditDescription={setEditDescription}
+          setEditAvatar={setEditAvatar}
+          setEditAvatarPreview={setEditAvatarPreview}
+          builtinAvatarOptions={profile.builtinAvatarOptions}
+          onPickAvatarImage={() => void handlePickAvatarImage()}
+          renderAvatarPreview={renderAvatarPreview}
+          readOnlyLabel={readOnlyLabel}
+        />
+      </div>
 
-      <PromptsSection
-        isReadOnly={isReadOnlyAssistant}
-        recommendedPromptItems={recommendedPromptItems}
-        addingPrompt={addingPrompt}
-        setAddingPrompt={setAddingPrompt}
-        newPromptDraft={newPromptDraft}
-        setNewPromptDraft={setNewPromptDraft}
-        editingPromptIndex={editingPromptIndex}
-        setEditingPromptIndex={setEditingPromptIndex}
-        editingPromptDraft={editingPromptDraft}
-        setEditingPromptDraft={setEditingPromptDraft}
-        onAddPrompt={handleAddPrompt}
-        onBeginPromptEdit={handleBeginPromptEdit}
-        onSavePromptEdit={handleSavePromptEdit}
-        onDeletePrompt={handleDeletePrompt}
-        readOnlyLabel={readOnlyLabel}
-      />
+      <div hidden={activeSection !== undefined && activeSection !== 'prompts'}>
+        <PromptsSection
+          isReadOnly={isReadOnlyAssistant}
+          recommendedPromptItems={recommendedPromptItems}
+          addingPrompt={addingPrompt}
+          setAddingPrompt={setAddingPrompt}
+          newPromptDraft={newPromptDraft}
+          setNewPromptDraft={setNewPromptDraft}
+          editingPromptIndex={editingPromptIndex}
+          setEditingPromptIndex={setEditingPromptIndex}
+          editingPromptDraft={editingPromptDraft}
+          setEditingPromptDraft={setEditingPromptDraft}
+          onAddPrompt={handleAddPrompt}
+          onBeginPromptEdit={handleBeginPromptEdit}
+          onSavePromptEdit={handleSavePromptEdit}
+          onDeletePrompt={handleDeletePrompt}
+          readOnlyLabel={readOnlyLabel}
+        />
+      </div>
 
-      <SectionCard
-        title={t('settings.assistantEngineSection', { defaultValue: 'Engine' })}
-        legend={{
-          label: t('settings.assistantOnlyNewConversation', { defaultValue: 'New conversations only' }),
-          tone: 'next',
-        }}
-        testId='assistant-card-engine'
-      >
-        <ConfigRow
-          label={t('settings.assistantMainAgent', { defaultValue: 'Agent' })}
-          icon={<Robot theme='outline' size={14} />}
-          hint={isGenerated && !canChangeGeneratedEngine ? undefined : t('settings.assistantEngineAffectsDefaults')}
+      <div hidden={activeSection !== undefined && activeSection !== 'engine'}>
+        <SectionCard
+          title={t('settings.assistantEngineSection', { defaultValue: 'Engine' })}
+          legend={{
+            label: t('settings.assistantOnlyNewConversation', { defaultValue: 'New conversations only' }),
+            tone: 'next',
+          }}
+          testId='assistant-card-engine'
         >
-          <Select
-            className='w-full'
-            getPopupContainer={getEditorSelectPopupContainer}
-            value={editAgent}
-            onChange={(value) => {
-              if (canChangeGeneratedEngine && value !== editAgent) {
-                setDefaultModelMode('auto');
-                setDefaultModelValue('');
-                setDefaultPermissionMode('auto');
-                setDefaultPermissionValue('');
-                setDefaultThoughtLevelMode('auto');
-                setDefaultThoughtLevelValue('');
-              }
-              setEditAgent(value as string);
-            }}
-            disabled={isGenerated && !canChangeGeneratedEngine}
-            data-testid='select-assistant-agent'
-            onVisibleChange={(visible) => {
-              // Reset on close so reopening starts from the full list rather
-              // than the last search, which would look like agents vanished.
-              if (!visible) setAgentQuery('');
-            }}
-            dropdownRender={(menu) =>
-              showAgentSearch ? (
-                <div>
-                  <div className='px-6px pt-4px pb-6px' style={{ background: 'var(--color-bg-popup)' }}>
-                    <OlInlineSearchInput
-                      value={agentQuery}
-                      onChange={setAgentQuery}
-                      placeholder={t('settings.assistantSearchAgent', { defaultValue: 'Search agents' })}
-                      data-testid='assistant-agent-search'
-                    />
-                  </div>
-                  {menu}
-                </div>
-              ) : (
-                menu
-              )
-            }
-            notFoundContent={
-              <div className='px-12px py-10px text-12px text-t-tertiary text-center'>
-                {t('settings.assistantNoMatchingAgent', { defaultValue: 'No matching agents' })}
-              </div>
-            }
-            renderFormat={(_option, value) => {
-              const selected = availableBackends.find((item) => item.id === value);
-              if (!selected) return (value as string) ?? '';
-              return (
-                <span className='flex items-center gap-8px'>
-                  {renderAgentAvatar(selected)}
-                  <span className='truncate'>{selected.name}</span>
-                </span>
-              );
-            }}
+          <ConfigRow
+            label={t('settings.assistantMainAgent', { defaultValue: 'Agent' })}
+            icon={<Robot theme='outline' size={14} />}
+            hint={isGenerated && !canChangeGeneratedEngine ? undefined : t('settings.assistantEngineAffectsDefaults')}
           >
-            {filteredBackends.map((option) => (
-              <Select.Option key={option.id} value={option.id}>
-                <span className='flex items-center gap-8px'>
-                  {renderAgentAvatar(option)}
-                  <span className='truncate'>{option.name}</span>
-                  {option.isExtension ? (
-                    <Tag size='small' color='arcoblue'>
-                      ext
-                    </Tag>
-                  ) : null}
-                </span>
-              </Select.Option>
-            ))}
-          </Select>
-        </ConfigRow>
-      </SectionCard>
+            <Select
+              className='w-full'
+              getPopupContainer={getEditorSelectPopupContainer}
+              value={editAgent}
+              onChange={(value) => {
+                if (canChangeGeneratedEngine && value !== editAgent) {
+                  setDefaultModelMode('auto');
+                  setDefaultModelValue('');
+                  setDefaultPermissionMode('auto');
+                  setDefaultPermissionValue('');
+                  setDefaultThoughtLevelMode('auto');
+                  setDefaultThoughtLevelValue('');
+                }
+                setEditAgent(value as string);
+              }}
+              disabled={isGenerated && !canChangeGeneratedEngine}
+              data-testid='select-assistant-agent'
+              onVisibleChange={(visible) => {
+                // Reset on close so reopening starts from the full list rather
+                // than the last search, which would look like agents vanished.
+                if (!visible) setAgentQuery('');
+              }}
+              dropdownRender={(menu) =>
+                showAgentSearch ? (
+                  <div>
+                    <div className='px-6px pt-4px pb-6px' style={{ background: 'var(--color-bg-popup)' }}>
+                      <OlInlineSearchInput
+                        value={agentQuery}
+                        onChange={setAgentQuery}
+                        placeholder={t('settings.assistantSearchAgent', { defaultValue: 'Search agents' })}
+                        data-testid='assistant-agent-search'
+                      />
+                    </div>
+                    {menu}
+                  </div>
+                ) : (
+                  menu
+                )
+              }
+              notFoundContent={
+                <div className='px-12px py-10px text-12px text-t-tertiary text-center'>
+                  {t('settings.assistantNoMatchingAgent', { defaultValue: 'No matching agents' })}
+                </div>
+              }
+              renderFormat={(_option, value) => {
+                const selected = availableBackends.find((item) => item.id === value);
+                if (!selected) return (value as string) ?? '';
+                return (
+                  <span className='flex items-center gap-8px'>
+                    {renderAgentAvatar(selected)}
+                    <span className='truncate'>{selected.name}</span>
+                  </span>
+                );
+              }}
+            >
+              {filteredBackends.map((option) => (
+                <Select.Option key={option.id} value={option.id}>
+                  <span className='flex items-center gap-8px'>
+                    {renderAgentAvatar(option)}
+                    <span className='truncate'>{option.name}</span>
+                    {option.isExtension ? (
+                      <Tag size='small' color='arcoblue'>
+                        ext
+                      </Tag>
+                    ) : null}
+                  </span>
+                </Select.Option>
+              ))}
+            </Select>
+          </ConfigRow>
+        </SectionCard>
+      </div>
 
-      <DefaultsSection
-        key={`assistant-defaults-${localeKey}-${editAgent}`}
-        localeKey={localeKey}
-        isBuiltin={isBuiltin}
-        isReadOnlyAssistant={isReadOnlyAssistant}
-        isCreating={isCreating}
-        showSkills={showSkills}
-        defaultModelMode={defaultModelMode}
-        setDefaultModelMode={setDefaultModelMode}
-        defaultModelValue={defaultModelValue}
-        setDefaultModelValue={setDefaultModelValue}
-        defaultPermissionMode={defaultPermissionMode}
-        setDefaultPermissionMode={setDefaultPermissionMode}
-        defaultPermissionValue={defaultPermissionValue}
-        setDefaultPermissionValue={setDefaultPermissionValue}
-        defaultThoughtLevelMode={defaultThoughtLevelMode}
-        setDefaultThoughtLevelMode={setDefaultThoughtLevelMode}
-        defaultThoughtLevelValue={defaultThoughtLevelValue}
-        setDefaultThoughtLevelValue={setDefaultThoughtLevelValue}
-        defaultSkillsMode={defaultSkillsMode}
-        setDefaultSkillsMode={setDefaultSkillsMode}
-        defaultMcpMode={defaultMcpMode}
-        setDefaultMcpMode={setDefaultMcpMode}
-        modelOptions={modelOptions}
-        permissionOptions={permissionOptions}
-        showThoughtLevelDefault={thoughtLevelOption !== null}
-        thoughtLevelOptions={thoughtLevelOptions}
-        editableSkillOptions={editableSkillOptions}
-        selectedSkillValues={selectedSkillValues}
-        enabledMcpServers={availableMcpServers}
-        selectedMcpIds={selectedMcpIds}
-        setSelectedMcpIds={setSelectedMcpIds}
-        handleSkillSelectionChange={handleSkillSelectionChange}
-        selectedItemsLabel={selectedItemsLabel}
-        autoDefaultOptionLabel={autoDefaultOptionLabel}
-        readonlySelectionSummary={readonlySelectionSummary}
-      />
+      <div hidden={activeSection !== undefined && activeSection !== 'defaults'}>
+        <DefaultsSection
+          key={`assistant-defaults-${localeKey}-${editAgent}`}
+          localeKey={localeKey}
+          isBuiltin={isBuiltin}
+          isReadOnlyAssistant={isReadOnlyAssistant}
+          isCreating={isCreating}
+          showSkills={showSkills}
+          defaultModelMode={defaultModelMode}
+          setDefaultModelMode={setDefaultModelMode}
+          defaultModelValue={defaultModelValue}
+          setDefaultModelValue={setDefaultModelValue}
+          defaultPermissionMode={defaultPermissionMode}
+          setDefaultPermissionMode={setDefaultPermissionMode}
+          defaultPermissionValue={defaultPermissionValue}
+          setDefaultPermissionValue={setDefaultPermissionValue}
+          defaultThoughtLevelMode={defaultThoughtLevelMode}
+          setDefaultThoughtLevelMode={setDefaultThoughtLevelMode}
+          defaultThoughtLevelValue={defaultThoughtLevelValue}
+          setDefaultThoughtLevelValue={setDefaultThoughtLevelValue}
+          defaultSkillsMode={defaultSkillsMode}
+          setDefaultSkillsMode={setDefaultSkillsMode}
+          defaultMcpMode={defaultMcpMode}
+          setDefaultMcpMode={setDefaultMcpMode}
+          modelOptions={modelOptions}
+          permissionOptions={permissionOptions}
+          showThoughtLevelDefault={thoughtLevelOption !== null}
+          thoughtLevelOptions={thoughtLevelOptions}
+          editableSkillOptions={editableSkillOptions}
+          selectedSkillValues={selectedSkillValues}
+          enabledMcpServers={availableMcpServers}
+          selectedMcpIds={selectedMcpIds}
+          setSelectedMcpIds={setSelectedMcpIds}
+          handleSkillSelectionChange={handleSkillSelectionChange}
+          selectedItemsLabel={selectedItemsLabel}
+          autoDefaultOptionLabel={autoDefaultOptionLabel}
+          readonlySelectionSummary={readonlySelectionSummary}
+        />
+      </div>
 
-      <RulesSection
-        isReadOnly={isReadOnlyAssistant}
-        promptViewMode={promptViewMode}
-        setPromptViewMode={setPromptViewMode}
-        rulesExpanded={rulesExpanded}
-        setRulesExpanded={setRulesExpanded}
-        rulesContainerHeight={rulesContainerHeight}
-        editContext={editContext}
-        setEditContext={setEditContext}
-        readOnlyLabel={readOnlyLabel}
-      />
+      <div hidden={activeSection !== undefined && activeSection !== 'rules'}>
+        <RulesSection
+          isReadOnly={isReadOnlyAssistant}
+          promptViewMode={promptViewMode}
+          setPromptViewMode={setPromptViewMode}
+          rulesExpanded={rulesExpanded}
+          setRulesExpanded={setRulesExpanded}
+          rulesContainerHeight={rulesContainerHeight}
+          editContext={editContext}
+          setEditContext={setEditContext}
+          readOnlyLabel={readOnlyLabel}
+        />
+      </div>
     </div>
   );
 };

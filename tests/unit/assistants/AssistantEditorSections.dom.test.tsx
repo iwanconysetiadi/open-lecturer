@@ -924,7 +924,8 @@ describe('AssistantEditorSections', () => {
 
     expect(screen.getByTestId('assistant-cli-readonly-banner')).toBeInTheDocument();
 
-    expect(screen.getByTestId('input-assistant-name')).toBeDisabled();
+    expect(screen.getByTestId('assistant-profile-name')).toBeVisible();
+    expect(screen.queryByTestId('input-assistant-name')).not.toBeInTheDocument();
     expect(screen.getByTestId('input-assistant-desc')).not.toBeDisabled();
 
     const agentSelect = container.querySelector('[data-testid="select-assistant-agent"]');

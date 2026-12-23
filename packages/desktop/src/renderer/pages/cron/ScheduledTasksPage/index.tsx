@@ -5,12 +5,10 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import classNames from 'classnames';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
-import { Empty, Message, Spin, Switch, Tooltip } from '@arco-design/web-react';
-import { useLayoutContext } from '@renderer/hooks/context/LayoutContext';
+import { Button, Message, Spin, Switch, Tooltip } from '@arco-design/web-react';
 import { useAllCronJobs } from '@renderer/pages/cron/useCronJobs';
 import { formatSchedule, formatNextRun } from '@renderer/pages/cron/cronUtils';
 import { systemSettings, type ICronJob } from '@/common/adapter/ipcBridge';
@@ -23,12 +21,10 @@ import { useAgentLogos } from '@renderer/utils/model/agentLogo';
 import ThemedLogo from '@/renderer/components/agent/ThemedLogo';
 import TalkToButlerButton from '@/renderer/components/base/TalkToButlerButton';
 import { OlSearchInput } from '@/renderer/components/base';
-import SettingsPageHeader from '@/renderer/pages/settings/components/SettingsPageHeader';
-import { Attention, Robot } from '@icon-park/react';
+import { WorkspaceHeader, WorkspaceShell } from '@renderer/components/workspace/WorkspaceShell';
+import { AlarmClock, Attention, Power, Right, Robot, Search } from '@icon-park/react';
 
 const ScheduledTasksPage: React.FC = () => {
-  const layout = useLayoutContext();
-  const isMobile = layout?.isMobile ?? false;
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const { jobs, loading, pauseJob, resumeJob } = useAllCronJobs();
@@ -117,90 +113,79 @@ const ScheduledTasksPage: React.FC = () => {
     [pauseJob, resumeJob, t]
   );
 
+  const title = t('cron.scheduledTasks');
+  const showWelcome = !loading && jobs.length === 0;
+  const searchLabel = t('cron.page.searchPlaceholder', { defaultValue: 'Search tasks...' });
+  const newTask = (
+    <TalkToButlerButton
+      label={t('cron.page.newTask')}
+      onChat={handleCreateViaChat}
+      chatLabel={t('cron.page.createViaChat')}
+      onManual={handleCreateManually}
+      manualLabel={t('cron.page.createManually')}
+      className='!border-[var(--primary)] !bg-[var(--primary)] !text-[var(--color-white)] hover:!bg-[rgb(var(--primary-7))]'
+    />
+  );
+
   return (
-    <div className='w-full h-full min-h-0 box-border bg-1 flex flex-col overflow-hidden'>
-      <div
-        className={classNames(
-          'shrink-0 bg-1',
-          isMobile ? 'px-16px pt-14px pb-14px' : 'px-12px pt-14px pb-14px md:px-40px md:pt-32px md:pb-16px'
-        )}
-      >
-        <div className='mx-auto w-full max-w-800px box-border'>
-          <SettingsPageHeader
-            sticky={false}
-            data-testid='scheduled-tasks-header'
-            title={t('cron.scheduledTasks')}
-            description={t('cron.page.description')}
-            actions={
-              <>
-                {!isMobile && (
-                  <OlSearchInput
-                    className='shrink-0 w-[200px] hidden md:flex'
-                    data-testid='input-search-scheduled-tasks'
-                    placeholder={t('cron.page.searchPlaceholder', { defaultValue: 'Search tasks...' })}
-                    value={searchQuery}
-                    onChange={setSearchQuery}
-                  />
-                )}
-                <TalkToButlerButton
-                  label={t('cron.page.newTask')}
-                  onChat={handleCreateViaChat}
-                  chatLabel={t('cron.page.createViaChat')}
-                  onManual={handleCreateManually}
-                  manualLabel={t('cron.page.createManually')}
-                />
-              </>
-            }
+    <WorkspaceShell
+      title={title}
+      header={
+        <div data-testid='scheduled-tasks-header' className='shrink-0'>
+          <WorkspaceHeader
+            title={title}
+            icon={<AlarmClock theme='outline' size={18} />}
+            actions={!showWelcome ? newTask : undefined}
           />
         </div>
-      </div>
-
-      <div
-        className={classNames(
-          'min-h-0 flex-1 overflow-y-auto overscroll-contain',
-          isMobile ? 'px-16px pb-14px' : 'px-12px pb-24px md:px-40px md:pb-32px'
-        )}
-      >
-        <div
-          className={classNames(
-            'mx-auto flex w-full max-w-800px box-border flex-col',
-            isMobile ? 'gap-14px' : 'gap-16px'
-          )}
-        >
-          <div className='grid w-full box-border grid-cols-[minmax(0,1fr)_auto] items-center gap-x-12px gap-y-10px rounded-12px border border-solid border-[var(--color-border-2)] bg-fill-2 px-14px py-12px sm:rounded-14px sm:px-16px max-[520px]:grid-cols-1'>
-            <span
-              className={classNames(
-                'min-w-0 text-t-primary',
-                isMobile ? 'text-12px leading-18px' : 'text-13px leading-20px'
-              )}
-            >
-              {t('cron.page.awakeBanner')}
-            </span>
-            <div className='justify-self-end max-[520px]:justify-self-start'>
-              <Tooltip content={t('cron.page.keepAwakeTooltip')}>
-                <div className='flex items-center gap-8px text-t-secondary text-12px leading-18px sm:text-13px'>
-                  <span>{t('cron.page.keepAwake')}</span>
-                  <Switch size='small' checked={keepAwake} onChange={handleKeepAwakeChange} />
-                </div>
-              </Tooltip>
-            </div>
+      }
+      contentClassName='overscroll-contain'
+    >
+      <div className='mx-auto flex w-full max-w-800px box-border flex-col gap-16px px-16px py-20px md:px-24px md:py-32px'>
+        {loading ? (
+          <div role='status' aria-label={t('common.loading')} className='flex min-h-180px items-center justify-center'>
+            <Spin />
           </div>
-
-          {loading ? (
-            <div className='flex min-h-220px items-center justify-center rounded-16px border border-dashed border-border-2 bg-fill-1'>
-              <Spin />
+        ) : showWelcome ? (
+          <section className='flex flex-col items-center gap-16px rounded-16px border border-solid border-[var(--workspace-line)] bg-base shadow-[var(--workspace-shadow)] px-16px py-32px text-center md:py-40px'>
+            <span
+              className='flex size-48px items-center justify-center rounded-12px bg-primary-1 text-primary-6'
+              aria-hidden='true'
+            >
+              <AlarmClock theme='outline' size={24} />
+            </span>
+            <div className='max-w-400px'>
+              <h2 className='m-0 text-18px font-600 text-t-primary'>{t('cron.noTasks')}</h2>
+              <p className='m-0 mt-6px text-13px leading-20px text-t-secondary'>{t('cron.page.description')}</p>
             </div>
-          ) : jobs.length === 0 ? (
-            <div className='flex min-h-220px items-center justify-center rounded-16px border border-dashed border-border-2 bg-fill-1'>
-              <Empty description={t('cron.noTasks')} />
+            {newTask}
+          </section>
+        ) : (
+          <section className='min-w-0 rounded-16px border border-solid border-[var(--workspace-line)] bg-base shadow-[var(--workspace-shadow)]'>
+            <div className='flex flex-wrap items-center justify-between gap-12px border-b border-solid border-[var(--workspace-line)] px-14px py-12px md:px-16px'>
+              <span className='text-13px font-600 text-t-primary'>{t('cron.taskCount', { count: jobs.length })}</span>
+              <OlSearchInput
+                className='w-full sm:w-220px'
+                data-testid='input-search-scheduled-tasks'
+                inputProps={{ 'aria-label': searchLabel }}
+                allowClear={filteredJobs.length > 0}
+                placeholder={searchLabel}
+                value={searchQuery}
+                onChange={setSearchQuery}
+              />
             </div>
-          ) : filteredJobs.length === 0 ? (
-            <div className='flex min-h-220px items-center justify-center rounded-16px border border-dashed border-border-2 bg-fill-1'>
-              <Empty description={t('cron.page.noSearchResults', { defaultValue: 'No matching scheduled tasks.' })} />
-            </div>
-          ) : (
-            <div className='w-full'>
-              {filteredJobs.map((job, index) => {
+            {filteredJobs.length === 0 ? (
+              <div className='flex flex-col items-center gap-10px p-24px text-center'>
+                <Search theme='outline' size={22} className='text-t-secondary' aria-hidden='true' />
+                <p role='status' className='m-0 text-13px text-t-secondary'>
+                  {t('cron.page.noSearchResults', { defaultValue: 'No matching scheduled tasks.' })}
+                </p>
+                <Button type='secondary' size='small' onClick={() => setSearchQuery('')}>
+                  {t('common.clear')}
+                </Button>
+              </div>
+            ) : (
+              filteredJobs.map((job, index) => {
                 const agentMeta = getJobAgentMeta(job, presetAssistants, logos);
                 const isManualOnly = job.schedule.kind === 'cron' && !job.schedule.expr;
                 const hasError = job.state.last_status === 'error' || job.state.last_status === 'missed';
@@ -216,51 +201,58 @@ const ScheduledTasksPage: React.FC = () => {
                 return (
                   <div
                     key={job.id}
-                    className={classNames(
-                      'group flex cursor-pointer items-center justify-between gap-12px rounded-12px border border-solid border-transparent bg-transparent px-12px py-6px transition-colors duration-180 hover:bg-fill-2',
-                      isMobile ? '' : 'min-h-48px'
-                    )}
-                    style={{ marginBottom: index === filteredJobs.length - 1 ? 0 : 12 }}
-                    onClick={() => handleGoToDetail(job)}
+                    className={
+                      index === 0
+                        ? 'flex flex-wrap items-center gap-4px px-8px py-4px md:px-10px'
+                        : 'flex flex-wrap items-center gap-4px border-t border-solid border-[var(--workspace-line)] px-8px py-4px md:px-10px'
+                    }
                   >
-                    <div className='flex min-w-0 flex-1 items-center gap-8px'>
-                      <Tooltip content={agentMeta.name}>
-                        <div className='flex h-24px w-24px shrink-0 items-center justify-center overflow-hidden rounded-50% bg-fill-2 text-11px text-t-secondary'>
+                    <Button
+                      type='text'
+                      aria-label={job.name}
+                      className='!h-auto !min-w-0 !flex-1 !justify-start !rounded-8px !p-8px !text-start'
+                      onClick={() => handleGoToDetail(job)}
+                    >
+                      <span className='flex w-full min-w-0 items-center gap-10px'>
+                        <span
+                          className='flex size-32px shrink-0 items-center justify-center overflow-hidden rounded-8px bg-fill-1 text-14px text-t-secondary'
+                          title={agentMeta.name}
+                        >
                           {agentMeta.logo ? (
                             <ThemedLogo
                               src={agentMeta.logo}
                               alt={agentMeta.name}
-                              className='object-cover'
-                              style={{ width: 24, height: 24 }}
+                              className='size-24px object-contain'
                             />
                           ) : agentMeta.emoji ? (
                             agentMeta.emoji
                           ) : (
-                            <Robot size='16' className='shrink-0 text-t-secondary' />
+                            <Robot size={16} />
                           )}
-                        </div>
-                      </Tooltip>
-                      <div className='min-w-0 flex-1'>
-                        <div className='flex min-w-0 items-center gap-8px'>
-                          <span className='min-w-0 truncate text-14px leading-19px font-medium text-t-primary'>
-                            {job.name}
+                        </span>
+                        <span className='min-w-0 flex-1'>
+                          <span className='flex min-w-0 flex-wrap items-center gap-x-8px gap-y-2px'>
+                            <span className='min-w-0 max-w-full truncate text-14px leading-19px font-600 text-t-primary'>
+                              {job.name}
+                            </span>
+                            <span className='max-w-full truncate text-11px leading-15px text-t-secondary'>
+                              {executionModeLabel}
+                            </span>
                           </span>
-                          <span className='shrink-0 rounded-4px bg-fill-2 px-5px py-1px text-11px leading-15px text-t-secondary'>
-                            {executionModeLabel}
+                          <span
+                            className='mt-3px block min-w-0 truncate text-12px leading-16px text-t-secondary'
+                            title={`${formatSchedule(job, t)} · ${t('cron.nextRun')}：${nextRun}`}
+                          >
+                            {formatSchedule(job, t)}
+                            <span className='mx-6px text-t-secondary opacity-60'>·</span>
+                            {t('cron.nextRun')}：{nextRun}
                           </span>
-                        </div>
-                        <div
-                          className='mt-1px min-w-0 truncate text-12px leading-16px text-t-secondary'
-                          title={`${formatSchedule(job, t)} · ${t('cron.nextRun')}：${nextRun}`}
-                        >
-                          {formatSchedule(job, t)}
-                          <span className='mx-6px text-t-secondary opacity-60'>·</span>
-                          {t('cron.nextRun')}：{nextRun}
-                        </div>
-                      </div>
-                    </div>
+                        </span>
+                        <Right size={14} className='shrink-0 text-t-secondary rtl:rotate-180' aria-hidden='true' />
+                      </span>
+                    </Button>
 
-                    <div className='flex shrink-0 items-center gap-6px' onClick={(event) => event.stopPropagation()}>
+                    <div className='flex shrink-0 items-center gap-8px pe-6px'>
                       {!isManualOnly && <CronStatusTag job={job} />}
                       {hasError && (
                         <Tooltip content={errorHint}>
@@ -273,19 +265,45 @@ const ScheduledTasksPage: React.FC = () => {
                         </Tooltip>
                       )}
                       {!isManualOnly && (
-                        <Switch size='small' checked={job.enabled} onChange={() => handleToggleEnabled(job)} />
+                        <Switch
+                          size='small'
+                          aria-label={`${job.name} ${t('cron.status.active')}`}
+                          checked={job.enabled}
+                          onChange={() => handleToggleEnabled(job)}
+                        />
                       )}
                     </div>
                   </div>
                 );
-              })}
-            </div>
-          )}
-        </div>
+              })
+            )}
+          </section>
+        )}
+
+        <section className='flex flex-wrap items-center gap-12px rounded-16px border border-solid border-[var(--workspace-line)] bg-base shadow-[var(--workspace-shadow)] p-14px md:px-16px'>
+          <span
+            className='flex size-36px shrink-0 items-center justify-center rounded-9px bg-fill-1 text-t-secondary'
+            aria-hidden='true'
+          >
+            <Power theme='outline' size={17} />
+          </span>
+          <div className='min-w-0 flex-1'>
+            <h2 className='m-0 text-13px font-600 text-t-primary'>{t('cron.page.keepAwake')}</h2>
+            <p className='m-0 mt-2px text-12px leading-18px text-t-secondary'>{t('cron.page.awakeBanner')}</p>
+          </div>
+          <Tooltip content={t('cron.page.keepAwakeTooltip')}>
+            <Switch
+              aria-label={t('cron.page.keepAwake')}
+              size='small'
+              checked={keepAwake}
+              onChange={handleKeepAwakeChange}
+            />
+          </Tooltip>
+        </section>
       </div>
 
       <CreateTaskDialog visible={createDialogVisible} onClose={() => setCreateDialogVisible(false)} />
-    </div>
+    </WorkspaceShell>
   );
 };
 

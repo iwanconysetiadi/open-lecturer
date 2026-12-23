@@ -3,7 +3,7 @@ import { Avatar, Button, Input } from '@arco-design/web-react';
 import type { BuiltinAvatarOption } from '../types';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { FieldLabel, SectionCard } from './editorSectionPrimitives';
+import { ConfigRow, SectionCard } from './editorSectionPrimitives';
 
 type IdentitySectionProps = {
   isIdentityLocked: boolean;
@@ -51,9 +51,9 @@ const IdentitySection: React.FC<IdentitySectionProps> = ({
       readOnlyLabel={readOnlyLabel}
       testId='assistant-card-identity'
     >
-      <div className='flex flex-col items-start gap-16px sm:flex-row'>
+      <div className='flex flex-wrap items-start gap-14px sm:flex-nowrap'>
         {!isIdentityEditable ? (
-          <Avatar shape='circle' size={42} className='overflow-hidden bg-fill-1'>
+          <Avatar shape='square' size={56} className='!rounded-12px overflow-hidden bg-fill-1'>
             {renderAvatarPreview()}
           </Avatar>
         ) : (
@@ -71,9 +71,9 @@ const IdentitySection: React.FC<IdentitySectionProps> = ({
                 type='text'
                 aria-label={t('common.edit')}
                 data-testid='btn-assistant-avatar-emoji'
-                className='!h-42px !w-42px !rounded-full !bg-fill-1 !p-0'
+                className='!h-56px !w-56px !rounded-12px !bg-fill-1 !p-0'
               >
-                <Avatar shape='circle' size={42} className='overflow-hidden bg-fill-1'>
+                <Avatar shape='square' size={56} className='!rounded-12px overflow-hidden bg-fill-1'>
                   {renderAvatarPreview()}
                 </Avatar>
               </Button>
@@ -89,33 +89,44 @@ const IdentitySection: React.FC<IdentitySectionProps> = ({
             </Button>
           </div>
         )}
-        <div className='w-full min-w-0 flex-1 space-y-12px'>
-          <div className='flex flex-col gap-6px sm:flex-row sm:items-center sm:gap-12px'>
-            <FieldLabel required>{t('settings.assistantName', { defaultValue: 'Name' })}</FieldLabel>
-            <Input
-              aria-label={t('settings.assistantName')}
-              value={editName}
-              onChange={(value) => setEditName(value)}
-              disabled={!isIdentityEditable}
-              placeholder={t('settings.agentNamePlaceholder', { defaultValue: 'Enter a name for this agent' })}
-              data-testid='input-assistant-name'
-              className='!rounded-8px'
-            />
-          </div>
-          <div className='flex flex-col gap-6px sm:flex-row sm:items-center sm:gap-12px'>
-            <FieldLabel>{t('settings.assistantDescription', { defaultValue: 'Description' })}</FieldLabel>
-            <Input
-              aria-label={t('settings.assistantDescription')}
-              value={editDescription}
-              onChange={(value) => setEditDescription(value)}
-              disabled={!isDescriptionEditable}
-              data-testid='input-assistant-desc'
-              placeholder={t('settings.assistantDescriptionPlaceholder', {
-                defaultValue: 'What can this assistant help with?',
-              })}
-              className='!rounded-8px'
-            />
-          </div>
+        <div className='min-w-180px flex-1 space-y-12px'>
+          {isIdentityEditable ? (
+            <ConfigRow label={t('settings.assistantName', { defaultValue: 'Name' })}>
+              <Input
+                aria-label={t('settings.assistantName')}
+                aria-required
+                value={editName}
+                onChange={setEditName}
+                placeholder={t('settings.agentNamePlaceholder', { defaultValue: 'Enter a name for this agent' })}
+                data-testid='input-assistant-name'
+              />
+            </ConfigRow>
+          ) : (
+            <p
+              data-testid='assistant-profile-name'
+              className='m-0 break-words text-20px font-600 leading-26px text-t-primary'
+            >
+              {editName}
+            </p>
+          )}
+          {isDescriptionEditable ? (
+            <ConfigRow label={t('settings.assistantDescription', { defaultValue: 'Description' })}>
+              <Input.TextArea
+                aria-label={t('settings.assistantDescription')}
+                value={editDescription}
+                onChange={setEditDescription}
+                autoSize={{ minRows: 2, maxRows: 5 }}
+                data-testid='input-assistant-desc'
+                placeholder={t('settings.assistantDescriptionPlaceholder', {
+                  defaultValue: 'What can this assistant help with?',
+                })}
+              />
+            </ConfigRow>
+          ) : editDescription ? (
+            <p className='m-0 whitespace-pre-wrap break-words text-13px leading-21px text-t-secondary'>
+              {editDescription}
+            </p>
+          ) : null}
         </div>
       </div>
     </SectionCard>

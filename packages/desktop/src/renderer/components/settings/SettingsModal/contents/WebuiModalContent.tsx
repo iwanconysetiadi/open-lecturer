@@ -30,7 +30,7 @@ const PreferenceRow: React.FC<{
   extra?: React.ReactNode;
   children: React.ReactNode;
 }> = ({ label, description, extra, children }) => (
-  <div className='flex flex-wrap items-center justify-between gap-12px border-t border-solid border-b-base py-12px'>
+  <div className='flex flex-wrap items-center justify-between gap-12px border-t border-solid border-[var(--workspace-line)] py-12px'>
     <div className='min-w-0 flex-1'>
       <div className='flex flex-wrap items-center gap-8px'>
         <span className='text-14px font-500 text-t-primary'>{label}</span>
@@ -557,7 +557,7 @@ const WebuiModalContent: React.FC = () => {
   const webuiPanel = (
     <OlScrollArea className='flex-1 min-h-0 pb-16px' disableOverflow={isPageMode}>
       <div className='mx-auto flex w-full max-w-760px flex-col gap-16px'>
-        <section className='rounded-16px border border-solid border-b-base bg-base px-16px py-12px md:px-24px'>
+        <section className='rounded-16px border border-solid border-[var(--workspace-line)] bg-base shadow-[var(--workspace-shadow)] px-16px py-12px md:px-24px'>
           <div className='flex items-start gap-12px pb-12px pt-6px'>
             <span className='flex size-40px shrink-0 items-center justify-center rounded-10px bg-primary-1 text-primary-6'>
               <Earth theme='outline' size={20} />
@@ -647,11 +647,11 @@ const WebuiModalContent: React.FC = () => {
         </section>
 
         {/* 登录信息卡片 / Login Info Card */}
-        <section className='rounded-16px border border-solid border-b-base bg-base px-16px py-12px md:px-24px'>
+        <section className='rounded-16px border border-solid border-[var(--workspace-line)] bg-base shadow-[var(--workspace-shadow)] px-16px py-12px md:px-24px'>
           <h2 className='m-0 pb-12px pt-6px text-16px font-600 text-t-primary'>{t('settings.webui.loginInfo')}</h2>
 
           {/* 账号 / Account */}
-          <div className='flex flex-wrap items-center justify-between gap-12px border-t border-solid border-b-base py-12px'>
+          <div className='flex flex-wrap items-center justify-between gap-12px border-t border-solid border-[var(--workspace-line)] py-12px'>
             <span className='text-14px text-t-secondary shrink-0'>{t('settings.webui.username')}:</span>
             <div className='inline-flex items-center gap-8px rd-100px border border-line bg-fill-1 px-10px py-4px min-w-0'>
               <span className='text-14px text-t-primary truncate'>{displayUsername}</span>
@@ -679,7 +679,7 @@ const WebuiModalContent: React.FC = () => {
           </div>
 
           {/* 密码 / Password */}
-          <div className='flex flex-wrap items-center justify-between gap-12px border-t border-solid border-b-base py-12px'>
+          <div className='flex flex-wrap items-center justify-between gap-12px border-t border-solid border-[var(--workspace-line)] py-12px'>
             <span className='text-14px text-t-secondary shrink-0'>{t('settings.webui.initialPassword')}:</span>
             <div className='inline-flex items-center gap-8px rd-100px border border-line bg-fill-1 px-10px py-4px min-w-0'>
               <span className='text-14px text-t-primary truncate'>{displayPassword}</span>

@@ -44,7 +44,7 @@ const PromptsSection: React.FC<PromptsSectionProps> = ({
 
   return (
     <SectionCard
-      title={t('settings.assistantRecommendedPromptsLabel', { defaultValue: 'Recommended Prompts' })}
+      title={t('settings.assistantPrompt', { defaultValue: 'Prompt' })}
       legend={{
         label: t('settings.assistantEffectiveImmediately', { defaultValue: 'Applies immediately' }),
         tone: 'now',

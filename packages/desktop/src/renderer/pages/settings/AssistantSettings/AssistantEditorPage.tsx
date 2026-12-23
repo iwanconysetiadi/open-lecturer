@@ -1,10 +1,11 @@
 import type { AssistantEditorViewModel, AssistantListItem } from './types';
 import { Button } from '@arco-design/web-react';
-import { ArrowLeft, Robot } from '@icon-park/react';
-import React from 'react';
+import { ArrowLeft, FileText, Message, Robot, SettingTwo, User } from '@icon-park/react';
+import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { WorkspaceHeader } from '@renderer/components/workspace/WorkspaceShell';
-import AssistantEditorSections from './AssistantEditorSections';
+import AssistantEditorSections, { type AssistantEditorSection } from './AssistantEditorSections';
+import styles from './editor/EditorSections.module.css';
 
 type AssistantEditorPageProps = {
   editor: AssistantEditorViewModel;
@@ -14,6 +15,22 @@ type AssistantEditorPageProps = {
 
 const AssistantEditorPage: React.FC<AssistantEditorPageProps> = ({ editor, activeAssistant, onBack }) => {
   const { t } = useTranslation();
+  const [activeSection, setActiveSection] = useState<AssistantEditorSection>('identity');
+  const navigation = [
+    { id: 'identity', label: t('settings.assistantIdentitySection', { defaultValue: 'Identity' }), icon: User },
+    {
+      id: 'prompts',
+      label: t('settings.assistantPrompt', { defaultValue: 'Prompt' }),
+      icon: Message,
+    },
+    { id: 'engine', label: t('settings.assistantEngineSection', { defaultValue: 'Engine' }), icon: Robot },
+    {
+      id: 'defaults',
+      label: t('settings.assistantDefaultConfigSection', { defaultValue: 'Default Configuration' }),
+      icon: SettingTwo,
+    },
+    { id: 'rules', label: t('settings.assistantRules', { defaultValue: 'Rules' }), icon: FileText },
+  ] as const;
   const { isCreating, actions, profile } = editor;
   const canDelete = !isCreating && activeAssistant?.source === 'user';
   const canSave = isCreating || Boolean(activeAssistant);
@@ -40,18 +57,37 @@ const AssistantEditorPage: React.FC<AssistantEditorPageProps> = ({ editor, activ
               {t('settings.assistantBackToList', { defaultValue: 'All assistants' })}
             </Button>
           }
-          actions={
-            <>
-              {canDelete && (
-                <Button
-                  status='danger'
-                  style={{ backgroundColor: 'rgb(var(--danger-1))' }}
-                  onClick={actions.requestDelete}
-                  data-testid='btn-delete-assistant'
-                >
-                  {t('common.delete', { defaultValue: 'Delete' })}
-                </Button>
-              )}
+        />
+      </div>
+
+      <div className='flex min-h-0 flex-1 justify-center px-12px py-12px md:px-24px md:py-24px'>
+        <div className={styles.editorFrame}>
+          <nav className={styles.navigation} aria-label={t('settings.assistants')}>
+            {navigation.map(({ id, label, icon: Icon }) => (
+              <Button
+                key={id}
+                type='text'
+                aria-pressed={activeSection === id}
+                onClick={() => setActiveSection(id)}
+                icon={<Icon theme='outline' size={16} />}
+                className={styles.navigationButton}
+              >
+                {label}
+              </Button>
+            ))}
+          </nav>
+
+          <div data-testid='assistant-editor-body' data-editor-popup-root className={styles.editorBody}>
+            <AssistantEditorSections editor={editor} activeAssistant={activeAssistant} activeSection={activeSection} />
+          </div>
+
+          <div className={styles.footer}>
+            {canDelete && (
+              <Button type='text' status='danger' onClick={actions.requestDelete} data-testid='btn-delete-assistant'>
+                {t('common.delete', { defaultValue: 'Delete' })}
+              </Button>
+            )}
+            <div className='ms-auto flex flex-wrap items-center justify-end gap-8px'>
               <Button onClick={onBack} data-testid='btn-cancel-assistant-editor'>
                 {t('common.cancel', { defaultValue: 'Cancel' })}
               </Button>
@@ -60,18 +96,8 @@ const AssistantEditorPage: React.FC<AssistantEditorPageProps> = ({ editor, activ
                   ? t('common.create', { defaultValue: 'Create' })
                   : t('common.save', { defaultValue: 'Save' })}
               </Button>
-            </>
-          }
-        />
-      </div>
-
-      <div
-        data-testid='assistant-editor-body'
-        data-editor-popup-root
-        className='relative min-h-0 flex-1 overflow-auto px-16px py-24px md:px-32px md:py-32px'
-      >
-        <div className='mx-auto w-full max-w-760px'>
-          <AssistantEditorSections editor={editor} activeAssistant={activeAssistant} />
+            </div>
+          </div>
         </div>
       </div>
     </div>
