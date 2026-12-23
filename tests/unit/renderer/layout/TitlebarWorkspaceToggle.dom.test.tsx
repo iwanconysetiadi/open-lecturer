@@ -32,6 +32,9 @@ vi.mock('@/renderer/hooks/context/FeedbackContext', () => ({
 vi.mock('@/renderer/services/feedback/resolveFeedbackModule', () => ({
   resolveFeedbackModule: () => 'conversation-session',
 }));
+vi.mock('@renderer/pages/conversation/Preview/context/PreviewContext', () => ({
+  usePreviewContext: () => ({ closePreview: vi.fn() }),
+}));
 vi.mock('@/renderer/utils/platform', () => ({
   isElectronDesktop: () => platform.desktop,
   isMacOS: () => platform.mac,
