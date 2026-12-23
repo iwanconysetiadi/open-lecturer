@@ -851,13 +851,14 @@
     }
   },
   "navigation": {
+    "assistants": "Ассистенты",
     "menu": "Меню",
     "groups": {
-      "main": "ГЛАВНОЕ",
-      "workspaces": "РАБОЧИЕ ОБЛАСТИ",
-      "studios": "СТУДИИ",
+      "main": "Главное",
+      "workspaces": "Рабочие области",
+      "studios": "Студии",
       "resources": "РЕСУРСЫ",
-      "collaboration": "СОВМЕСТНАЯ РАБОТА"
+      "collaboration": "Совместная работа"
     },
     "home": "Главная",
     "projects": "Проекты",

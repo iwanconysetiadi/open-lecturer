@@ -808,13 +808,14 @@
     }
   },
   "navigation": {
+    "assistants": "Asisten",
     "menu": "Menu",
     "groups": {
-      "main": "UTAMA",
-      "workspaces": "RUANG KERJA",
-      "studios": "STUDIO",
+      "main": "Utama",
+      "workspaces": "Ruang kerja",
+      "studios": "Studio",
       "resources": "SUMBER DAYA",
-      "collaboration": "KOLABORASI"
+      "collaboration": "Kolaborasi"
     },
     "home": "Beranda",
     "projects": "Proyek",

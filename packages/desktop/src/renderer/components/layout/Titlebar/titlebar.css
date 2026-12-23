@@ -373,8 +373,7 @@
 
 .app-topmenu-droplist .arco-menu-item-group-title {
   padding: 6px 10px 2px;
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 450;
   color: var(--color-text-3);
 }

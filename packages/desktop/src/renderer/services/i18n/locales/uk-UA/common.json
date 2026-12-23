@@ -852,13 +852,14 @@
     }
   },
   "navigation": {
+    "assistants": "Асистенти",
     "menu": "Меню",
     "groups": {
-      "main": "ГОЛОВНЕ",
-      "workspaces": "РОБОЧІ ПРОСТОРИ",
-      "studios": "СТУДІЇ",
+      "main": "Головне",
+      "workspaces": "Робочі простори",
+      "studios": "Студії",
       "resources": "РЕСУРСИ",
-      "collaboration": "СПІВПРАЦЯ"
+      "collaboration": "Співпраця"
     },
     "home": "Головна",
     "projects": "Проєкти",

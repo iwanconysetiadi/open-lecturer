@@ -849,6 +849,7 @@
     }
   },
   "navigation": {
+    "assistants": "アシスタント",
     "menu": "メニュー",
     "groups": {
       "main": "メイン",

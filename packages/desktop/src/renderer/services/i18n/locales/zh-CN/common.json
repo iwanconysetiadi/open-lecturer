@@ -849,6 +849,7 @@
     }
   },
   "navigation": {
+    "assistants": "助手",
     "menu": "菜单",
     "groups": {
       "main": "主要",

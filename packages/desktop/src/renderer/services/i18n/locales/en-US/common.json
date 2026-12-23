@@ -849,13 +849,14 @@
     }
   },
   "navigation": {
+    "assistants": "Assistants",
     "menu": "Menu",
     "groups": {
-      "main": "MAIN",
-      "workspaces": "WORKSPACES",
-      "studios": "STUDIOS",
+      "main": "Main",
+      "workspaces": "Workspaces",
+      "studios": "Studios",
       "resources": "RESOURCES",
-      "collaboration": "COLLABORATION"
+      "collaboration": "Collaboration"
     },
     "home": "Home",
     "projects": "Projects",

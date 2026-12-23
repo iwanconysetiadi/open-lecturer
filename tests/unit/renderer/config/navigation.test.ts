@@ -76,7 +76,9 @@ describe('navigation registry', () => {
     expect(groupIds).toContain('main');
     expect(groupIds).toContain('workspaces');
     expect(groupIds).toContain('studios');
-    expect(groupIds).toContain('resources');
+    expect(groupIds).toContain('references');
+    expect(groupIds).toContain('assistants');
+    expect(groupIds).not.toContain('resources');
     expect(groupIds).toContain('collaboration');
   });
 
@@ -84,6 +86,15 @@ describe('navigation registry', () => {
     expect(DEFAULT_LANDING_PATH).toBe('/guid');
     const main = getVisibleNavigationGroups().find((group) => group.id === 'main');
     expect(main?.items.map((item) => item.id)).toEqual(['projects']);
+  });
+
+  it('shows References and Assistants as separate one-item entries', () => {
+    const groups = getVisibleNavigationGroups();
+    const references = groups.find((group) => group.id === 'references');
+    const assistants = groups.find((group) => group.id === 'assistants');
+    expect(references?.items.map((item) => item.id)).toEqual(['references']);
+    expect(assistants?.items.map((item) => item.id)).toEqual(['assistants']);
+    expect(assistants?.items[0].labelKey).toBe('common.navigation.assistants');
   });
 
   it('exposes every working studio and collaboration route', () => {

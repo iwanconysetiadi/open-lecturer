@@ -343,6 +343,7 @@ export type I18nKey =
   | 'common.more'
   | 'common.name'
   | 'common.navigation.analysis'
+  | 'common.navigation.assistants'
   | 'common.navigation.assistantsSkills'
   | 'common.navigation.automation'
   | 'common.navigation.data'

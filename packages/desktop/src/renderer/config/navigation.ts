@@ -1,7 +1,7 @@
 import { isNavigable } from './capabilities';
 import { getRouteStatus, type RouteId } from './routes';
 
-export type NavigationGroupId = 'main' | 'workspaces' | 'studios' | 'resources' | 'collaboration';
+export type NavigationGroupId = 'main' | 'workspaces' | 'studios' | 'references' | 'assistants' | 'collaboration';
 
 /** Icons the shell maps to `@icon-park/react` components. */
 export type NavigationIconName =
@@ -116,14 +116,18 @@ export const NAVIGATION_GROUPS: readonly NavigationGroup[] = [
     ],
   },
   {
-    id: 'resources',
-    labelKey: 'common.navigation.groups.resources',
+    id: 'references',
+    labelKey: 'zotero.library',
+    items: [{ id: 'references', group: 'references', labelKey: 'zotero.library', icon: 'Book', routeId: 'references' }],
+  },
+  {
+    id: 'assistants',
+    labelKey: 'common.navigation.assistants',
     items: [
-      { id: 'references', group: 'resources', labelKey: 'zotero.library', icon: 'Book', routeId: 'references' },
       {
         id: 'assistants',
-        group: 'resources',
-        labelKey: 'common.navigation.assistantsSkills',
+        group: 'assistants',
+        labelKey: 'common.navigation.assistants',
         icon: 'Robot',
         routeId: 'assistants',
       },

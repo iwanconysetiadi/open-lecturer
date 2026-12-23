@@ -849,13 +849,14 @@
     }
   },
   "navigation": {
+    "assistants": "Assistenten",
     "menu": "Menü",
     "groups": {
-      "main": "HAUPT",
-      "workspaces": "ARBEITSBEREICHE",
-      "studios": "STUDIOS",
+      "main": "Haupt",
+      "workspaces": "Arbeitsbereiche",
+      "studios": "Studios",
       "resources": "RESSOURCEN",
-      "collaboration": "ZUSAMMENARBEIT"
+      "collaboration": "Zusammenarbeit"
     },
     "home": "Start",
     "projects": "Projekte",

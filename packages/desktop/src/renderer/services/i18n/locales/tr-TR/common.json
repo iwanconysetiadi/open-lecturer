@@ -849,13 +849,14 @@
     }
   },
   "navigation": {
+    "assistants": "Asistanlar",
     "menu": "Menü",
     "groups": {
-      "main": "ANA",
-      "workspaces": "ÇALIŞMA ALANLARI",
-      "studios": "STÜDYOLAR",
+      "main": "Ana",
+      "workspaces": "Çalışma alanları",
+      "studios": "Stüdyolar",
       "resources": "KAYNAKLAR",
-      "collaboration": "İŞ BİRLİĞİ"
+      "collaboration": "İş birliği"
     },
     "home": "Ana Sayfa",
     "projects": "Projeler",
