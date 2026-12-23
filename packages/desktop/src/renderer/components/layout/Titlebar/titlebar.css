@@ -377,3 +377,12 @@
   font-weight: 450;
   color: var(--color-text-3);
 }
+
+.app-titlebar__logo {
+  width: 22px;
+  height: 22px;
+  margin: 0 6px 0 2px;
+  object-fit: contain;
+  flex-shrink: 0;
+  -webkit-app-region: drag;
+}

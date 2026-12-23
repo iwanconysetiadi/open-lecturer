@@ -35,6 +35,9 @@ vi.mock('@/renderer/services/feedback/resolveFeedbackModule', () => ({
 vi.mock('@renderer/pages/conversation/Preview/context/PreviewContext', () => ({
   usePreviewContext: () => ({ closePreview: vi.fn() }),
 }));
+vi.mock('@renderer/hooks/context/ThemeContext', () => ({
+  useThemeContext: () => ({ theme: 'light', setTheme: vi.fn() }),
+}));
 vi.mock('@/renderer/utils/platform', () => ({
   isElectronDesktop: () => platform.desktop,
   isMacOS: () => platform.mac,
@@ -55,7 +58,9 @@ describe('Titlebar workspace toggle', () => {
     const workspace = screen.getByRole('button', { name: 'common.expandMore' });
 
     expect(screen.queryByRole('button', { name: 'conversation.welcome.quickActionFeedback' })).not.toBeInTheDocument();
-    expect(workspace.nextElementSibling).toBe(screen.getByTestId('window-controls'));
+    expect(
+      workspace.compareDocumentPosition(screen.getByTestId('window-controls')) & Node.DOCUMENT_POSITION_FOLLOWING
+    ).toBeTruthy();
   });
 
   it.each([

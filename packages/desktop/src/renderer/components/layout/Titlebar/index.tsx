@@ -1,6 +1,17 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import classNames from 'classnames';
-import { ArrowCircleLeft, ArrowLeft, ArrowRight, ExpandLeft, ExpandRight, Peoples, Search } from '@icon-park/react';
+import {
+  ArrowCircleLeft,
+  ArrowLeft,
+  ArrowRight,
+  ExpandLeft,
+  ExpandRight,
+  Help,
+  Moon,
+  Peoples,
+  Search,
+  SunOne,
+} from '@icon-park/react';
 import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { ROUTE_PATHS, type RouteId } from '@renderer/config';
@@ -14,6 +25,9 @@ import TopMenuBar from './TopMenuBar';
 import WindowControls from '../WindowControls';
 import { WORKSPACE_STATE_EVENT, dispatchWorkspaceToggleEvent } from '@renderer/utils/workspace/workspaceEvents';
 import type { WorkspaceStateDetail } from '@renderer/utils/workspace/workspaceEvents';
+import lecturerIcon from '@renderer/assets/logos/brand/app.png';
+import { useThemeContext } from '@renderer/hooks/context/ThemeContext';
+import { findHelpArticleIdForPath } from '@renderer/pages/settings/HelpSettings/helpRoutes';
 import { useLayoutContext } from '@/renderer/hooks/context/LayoutContext';
 import { useNavigationHistory } from '@/renderer/hooks/context/NavigationHistoryContext';
 import { isElectronDesktop, isMacOS } from '@/renderer/utils/platform';
@@ -65,6 +79,7 @@ const Titlebar: React.FC<TitlebarProps> = ({ workspaceAvailable }) => {
   const location = useLocation();
   const navigate = useNavigate();
   const { closePreview } = usePreviewContext();
+  const { theme, setTheme } = useThemeContext();
   const containerRef = useRef<HTMLDivElement | null>(null);
   const menuRef = useRef<HTMLDivElement | null>(null);
   const toolbarRef = useRef<HTMLDivElement | null>(null);
@@ -124,6 +139,16 @@ const Titlebar: React.FC<TitlebarProps> = ({ workspaceAvailable }) => {
   const handleMenuNavigate = (routeId: RouteId) => {
     closePreview();
     void navigate(ROUTE_PATHS[routeId]);
+  };
+
+  const themeTooltip = theme === 'dark' ? t('settings.lightMode') : t('settings.darkMode');
+  const helpTooltip = t('settings.help.contextual');
+  const handleThemeToggle = () => {
+    void setTheme(theme === 'dark' ? 'light' : 'dark');
+  };
+  const handleHelp = () => {
+    const articleId = findHelpArticleIdForPath(location.pathname);
+    void navigate(articleId ? `/settings/help/${articleId}` : '/settings/help');
   };
 
   const handleSiderToggle = () => {
@@ -276,6 +301,9 @@ const Titlebar: React.FC<TitlebarProps> = ({ workspaceAvailable }) => {
       })}
     >
       <div ref={menuRef} className='app-titlebar__menu' style={menuStyle}>
+        {!layout?.isMobile && (
+          <img src={lecturerIcon} alt='Open Lecturer' className='app-titlebar__logo' draggable={false} />
+        )}
         {showBackToChatButton && (
           <button
             type='button'
@@ -393,6 +421,28 @@ const Titlebar: React.FC<TitlebarProps> = ({ workspaceAvailable }) => {
             )}
           </button>
         )}
+        <button
+          type='button'
+          className={classNames('app-titlebar__button', layout?.isMobile && 'app-titlebar__button--mobile')}
+          onClick={handleThemeToggle}
+          aria-label={themeTooltip}
+          title={themeTooltip}
+        >
+          {theme === 'dark' ? (
+            <SunOne theme='outline' size={iconSize} fill='currentColor' />
+          ) : (
+            <Moon theme='outline' size={iconSize} fill='currentColor' />
+          )}
+        </button>
+        <button
+          type='button'
+          className={classNames('app-titlebar__button', layout?.isMobile && 'app-titlebar__button--mobile')}
+          onClick={handleHelp}
+          aria-label={helpTooltip}
+          title={helpTooltip}
+        >
+          <Help theme='outline' size={iconSize} fill='currentColor' />
+        </button>
         {showWindowControls && <WindowControls />}
       </div>
     </div>
