@@ -33,7 +33,7 @@ const TopMenuBar: React.FC<TopMenuBarProps> = ({ pathname, isMobile, onNavigate 
       return (
         <Menu.Item key={item.id}>
           <span className='flex items-center gap-8px'>
-            <Icon theme='outline' size='16' fill='currentColor' className='block leading-none' />
+            <Icon theme='outline' size='14' fill='currentColor' className='block leading-none' />
             {t(item.labelKey)}
           </span>
         </Menu.Item>
