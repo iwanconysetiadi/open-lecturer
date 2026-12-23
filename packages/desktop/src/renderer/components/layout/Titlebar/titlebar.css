@@ -305,8 +305,8 @@
   padding: 0 11px;
   border-radius: 8px;
   font-family: inherit;
-  font-size: var(--app-font-size, 14px);
-  font-weight: 500;
+  font-size: 13px;
+  font-weight: 400;
   letter-spacing: 0;
   color: var(--color-text-2);
   white-space: nowrap;
@@ -324,7 +324,7 @@
 
 .app-titlebar__topmenu-button--active.arco-btn {
   color: var(--color-text-1);
-  font-weight: 600;
+  font-weight: 500;
 }
 
 /* Hairline marker under the active group */
@@ -358,10 +358,7 @@
   margin: 1px 0;
   padding: 0 10px;
   border-radius: 8px;
-  font-family: inherit;
-  font-size: var(--app-font-size, 14px);
-  font-weight: 500;
-  color: var(--color-text-1);
+  font-size: 13px;
   transition: background-color 0.15s ease;
 }
 
@@ -378,7 +375,7 @@
 .app-topmenu-droplist .arco-menu-item-group-title {
   padding: 6px 10px 2px;
   font-family: inherit;
-  font-size: calc(var(--app-font-size, 14px) - 2px);
+  font-size: 12px;
   font-weight: 500;
   color: var(--color-text-3);
 }
