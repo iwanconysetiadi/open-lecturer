@@ -41,22 +41,17 @@ interface TitlebarProps {
 
 const COMPACT_MENU_WIDTH = 960;
 
-// Claude-desktop-style sidebar toggle icon: a rounded rectangle with a vertical divider
-// near the left edge, indicating a collapsible side panel. Rendered as inline SVG since
-// @icon-park doesn't ship this exact shape.
-//
-// Uses a 48-unit viewBox to match @icon-park's stroke scale, so passing the same
-// `strokeWidth` value here and to @icon-park icons produces visually identical lines.
-//
-// The rect spans y=10..38 (height 28), slightly taller than @icon-park's
-// ArrowLeft/ArrowRight (which span y=12..36) so the sidebar icon reads a
-// touch larger. The rect remains centered at y=24, matching the arrows'
-// centerline so all three icons stay on the same visual baseline.
-const SidebarIcon: React.FC<{ size?: number; strokeWidth?: number }> = ({ size = 18, strokeWidth = 4 }) => (
+// The desktop viewBox matches the painted width of the app logo, including its transparent inset.
+const SidebarIcon: React.FC<{ size: number; strokeWidth?: number; fitLogo: boolean }> = ({
+  size,
+  strokeWidth = 4,
+  fitLogo,
+}) => (
   <svg
+    className='app-titlebar__sider-icon'
     width={size}
     height={size}
-    viewBox='0 0 48 48'
+    viewBox={fitLogo ? '3 3 42 42' : '0 0 48 48'}
     fill='none'
     stroke='currentColor'
     strokeWidth={strokeWidth}
@@ -330,7 +325,11 @@ const Titlebar: React.FC<TitlebarProps> = ({ workspaceAvailable }) => {
             onClick={handleSiderToggle}
             aria-label={siderTooltip}
           >
-            <SidebarIcon size={iconSize} strokeWidth={desktopIconStroke} />
+            <SidebarIcon
+              size={iconSize}
+              strokeWidth={desktopIconStroke}
+              fitLogo={isDesktopRuntime && !layout?.isMobile}
+            />
           </button>
         )}
         {showSearchButton && (

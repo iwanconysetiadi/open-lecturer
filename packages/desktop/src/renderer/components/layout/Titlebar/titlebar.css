@@ -15,7 +15,13 @@
 
 .app-titlebar--desktop {
   --titlebar-tool-size: 32px;
+  --titlebar-leading-icon-size: 20px;
   -webkit-app-region: drag;
+}
+
+[data-theme='dark'] .app-shell .app-titlebar--desktop:not(.app-titlebar--mobile) {
+  background: linear-gradient(105deg, color-mix(in srgb, var(--primary) 15%, var(--bg-2)), var(--bg-2) 68%);
+  border-bottom-color: color-mix(in srgb, var(--primary) 20%, var(--workspace-line, var(--border-base)));
 }
 
 .app-titlebar--mobile {
@@ -371,6 +377,11 @@
   font-weight: 600;
 }
 
+[data-theme='dark'] .app-titlebar--desktop:not(.app-titlebar--mobile) .app-titlebar__topmenu-button--active.arco-btn {
+  background: color-mix(in srgb, var(--primary) 21%, var(--bg-2));
+  color: color-mix(in srgb, var(--primary) 40%, var(--text-primary));
+}
+
 /* Hairline marker under the active group */
 .app-titlebar__topmenu-button--active.arco-btn::after {
   content: '';
@@ -435,9 +446,12 @@
 }
 
 .app-titlebar--desktop .app-titlebar__logo {
-  width: 20px;
-  height: 20px;
   margin: 0 7px 0 2px;
+}
+
+.app-titlebar--desktop:not(.app-titlebar--mobile) :is(.app-titlebar__logo, .app-titlebar__sider-icon) {
+  width: var(--titlebar-leading-icon-size);
+  height: var(--titlebar-leading-icon-size);
 }
 
 .app-topmenu-droplist.arco-menu .arco-menu-item,
