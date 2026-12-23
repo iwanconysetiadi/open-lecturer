@@ -279,3 +279,45 @@
 [dir='rtl'] .rtl-text-right {
   text-align: right;
 }
+
+/* Light mode only: soft-blue translucent chrome (titlebar + sidebar) around a rounded content panel.
+   Colors derive from the Arco primary and bg tokens; dark mode keeps its existing look. */
+[data-theme='light'] {
+  --chrome-bg: color-mix(in srgb, rgb(var(--primary-6)) 9%, var(--bg-1));
+}
+
+[data-theme='light'] .app-titlebar,
+[data-theme='light'] .layout-sider {
+  background: var(--chrome-bg) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  backdrop-filter: blur(16px) saturate(1.2);
+}
+
+[data-theme='light'] .app-titlebar {
+  border-bottom-color: transparent !important;
+}
+
+[data-theme='light'] .layout-sider {
+  border-inline-end-color: transparent;
+}
+
+[data-theme='light'] .layout-sider .chat-history__item.conversation-item:hover {
+  background: rgba(var(--primary-6), 0.06);
+}
+
+/* The content panel curves into the chrome at the top-left corner. */
+[data-theme='light'] .layout-content {
+  position: relative;
+  overflow: hidden;
+  border-top-left-radius: 16px;
+  box-shadow:
+    0 0 0 1px rgba(var(--primary-6), 0.08),
+    0 4px 24px rgba(var(--primary-6), 0.06);
+}
+
+@media (max-width: 767px) {
+  [data-theme='light'] .layout-content {
+    border-top-left-radius: 0;
+    box-shadow: none;
+  }
+}
