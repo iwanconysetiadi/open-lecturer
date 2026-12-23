@@ -1,13 +1,13 @@
 import React from 'react';
 import { Navigate } from 'react-router-dom';
-import { ROUTE_PATHS } from '@renderer/config';
+import { DEFAULT_LANDING_PATH } from '@renderer/config';
 import AppLoader from '@renderer/components/layout/AppLoader';
 import { useSidebarProjects } from '@renderer/hooks/workspace/useSidebarProjects';
 import { getSelectedStudioProjectId } from '@renderer/pages/visualization/studioPersistence';
 
 /**
  * The standalone Projects directory was removed. `/projects` resolves to the
- * active project, falling back to the first available project and finally Home.
+ * active project, falling back to the first available project and finally the New Chat page.
  */
 const ProjectsRedirect: React.FC = () => {
   const { projects, isLoading } = useSidebarProjects();
@@ -20,7 +20,7 @@ const ProjectsRedirect: React.FC = () => {
       ? selectedProjectId
       : projects[0]?.projectId;
 
-  return <Navigate to={activeProjectId ? `/projects/${activeProjectId}` : ROUTE_PATHS.home} replace />;
+  return <Navigate to={activeProjectId ? `/projects/${activeProjectId}` : DEFAULT_LANDING_PATH} replace />;
 };
 
 export default ProjectsRedirect;

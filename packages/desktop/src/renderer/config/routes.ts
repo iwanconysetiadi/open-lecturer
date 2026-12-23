@@ -27,6 +27,9 @@ export const ROUTE_PATHS = {
   settings: '/settings',
 } as const;
 
+/** Page shown at app start, after login, and for the legacy `/home` address (the New Chat page). */
+export const DEFAULT_LANDING_PATH = '/guid';
+
 export type RouteId = keyof typeof ROUTE_PATHS;
 
 /**

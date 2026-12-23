@@ -9,7 +9,7 @@ import {
   NAVIGATION_GROUPS,
   SETTINGS_NAV_ITEM,
 } from '@/renderer/config/navigation';
-import { getRouteStatus, ROUTE_PATHS, ROUTE_STATUS } from '@/renderer/config/routes';
+import { DEFAULT_LANDING_PATH, getRouteStatus, ROUTE_PATHS, ROUTE_STATUS } from '@/renderer/config/routes';
 
 const EN_MODULES: Record<string, unknown> = { common, team, zotero };
 
@@ -62,9 +62,11 @@ describe('navigation registry', () => {
     expect(visibleIds).toContain('latex');
     expect(visibleIds).toContain('presentation');
     // Wave 2 pages are reachable and therefore visible.
-    for (const id of ['home', 'projects', 'research', 'teaching', 'writing', 'review']) {
+    for (const id of ['projects', 'research', 'teaching', 'writing', 'review']) {
       expect(visibleIds).toContain(id);
     }
+
+    expect(visibleIds).not.toContain('home');
 
     const groups = getVisibleNavigationGroups();
     for (const group of groups) {
@@ -76,6 +78,12 @@ describe('navigation registry', () => {
     expect(groupIds).toContain('studios');
     expect(groupIds).toContain('resources');
     expect(groupIds).toContain('collaboration');
+  });
+
+  it('lands on the New Chat page and keeps only Projects in the main group', () => {
+    expect(DEFAULT_LANDING_PATH).toBe('/guid');
+    const main = getVisibleNavigationGroups().find((group) => group.id === 'main');
+    expect(main?.items.map((item) => item.id)).toEqual(['projects']);
   });
 
   it('exposes every working studio and collaboration route', () => {

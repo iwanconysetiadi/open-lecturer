@@ -8,7 +8,7 @@ import { useLayoutContext } from '@renderer/hooks/context/LayoutContext';
 import { blurActiveElement } from '@renderer/utils/ui/focus';
 import { useThemeContext } from '@renderer/hooks/context/ThemeContext';
 import { SiderNavGroups, SiderSearchEntry, SiderToolbar } from './SiderNav';
-import { ROUTE_PATHS, type RouteId } from '@renderer/config';
+import { DEFAULT_LANDING_PATH, ROUTE_PATHS, type RouteId } from '@renderer/config';
 import SiderFooter from './SiderFooter';
 import TeamSiderSection from './TeamSiderSection';
 import siderStyles from './Sider.module.css';
@@ -33,8 +33,7 @@ const Sider: React.FC<SiderProps> = ({ onSessionClick, collapsed = false }) => {
   const { theme, setTheme } = useThemeContext();
   const [isBatchMode, setIsBatchMode] = useState(false);
   const isSettings = pathname.startsWith('/settings');
-  const isHome = pathname === ROUTE_PATHS.home;
-  const lastNonSettingsPathRef = useRef('/home');
+  const lastNonSettingsPathRef = useRef(DEFAULT_LANDING_PATH);
   const showLogout =
     typeof window !== 'undefined' && !(window as { electronAPI?: unknown }).electronAPI && status === 'authenticated';
 
@@ -61,7 +60,7 @@ const Sider: React.FC<SiderProps> = ({ onSessionClick, collapsed = false }) => {
     cleanupSiderTooltips();
     blurActiveElement();
     if (isSettings) {
-      const target = lastNonSettingsPathRef.current || '/home';
+      const target = lastNonSettingsPathRef.current || DEFAULT_LANDING_PATH;
       Promise.resolve(navigate(target)).catch((error) => {
         console.error('Navigation failed:', error);
       });
@@ -171,7 +170,7 @@ const Sider: React.FC<SiderProps> = ({ onSessionClick, collapsed = false }) => {
               isBatchMode={isBatchMode}
               collapsed={collapsed}
               siderTooltipProps={siderTooltipProps}
-              showBatchAction={!isHome}
+              showBatchAction
               onNewChat={handleNewChat}
               onToggleBatchMode={() => setIsBatchMode((prev) => !prev)}
             />

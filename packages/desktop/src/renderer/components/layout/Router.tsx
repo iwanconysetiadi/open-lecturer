@@ -5,11 +5,10 @@ import DocumentTitle from '@renderer/components/layout/DocumentTitle';
 import { useCrossSessionRateLimitNotice } from '@/renderer/hooks/system/useCrossSessionRateLimitNotice';
 import { useAuth } from '@renderer/hooks/context/AuthContext';
 import { TEAM_MODE_ENABLED } from '@/common/config/constants';
-import { ROUTE_PATHS } from '@renderer/config';
+import { DEFAULT_LANDING_PATH, ROUTE_PATHS } from '@renderer/config';
 import ProjectsRedirect from '@renderer/pages/projects/ProjectsRedirect';
 const Conversation = React.lazy(() => import('@renderer/pages/conversation'));
 const Guid = React.lazy(() => import('@renderer/pages/guid'));
-const Home = React.lazy(() => import('@renderer/pages/home'));
 const ProjectDetail = React.lazy(() => import('@renderer/pages/projects/ProjectDetail'));
 const ResearchPage = React.lazy(() => import('@renderer/pages/workspaces/ResearchPage'));
 const TeachingPage = React.lazy(() => import('@renderer/pages/workspaces/TeachingPage'));
@@ -83,12 +82,12 @@ const PanelRoute: React.FC<{ layout: React.ReactElement }> = ({ layout }) => {
         <Route
           path='/login'
           element={
-            status === 'authenticated' ? <Navigate to={ROUTE_PATHS.home} replace /> : withRouteFallback(LoginPage)
+            status === 'authenticated' ? <Navigate to={DEFAULT_LANDING_PATH} replace /> : withRouteFallback(LoginPage)
           }
         />
         <Route element={<ProtectedLayout layout={layout} />}>
-          <Route index element={<Navigate to={ROUTE_PATHS.home} replace />} />
-          <Route path={ROUTE_PATHS.home} element={withRouteFallback(Home)} />
+          <Route index element={<Navigate to={DEFAULT_LANDING_PATH} replace />} />
+          <Route path={ROUTE_PATHS.home} element={<Navigate to={DEFAULT_LANDING_PATH} replace />} />
           <Route path={ROUTE_PATHS.projects} element={<ProjectsRedirect />} />
           <Route path={ROUTE_PATHS.projectDetail} element={withRouteFallback(ProjectDetail)} />
           <Route path={ROUTE_PATHS.research} element={withRouteFallback(ResearchPage)} />
@@ -144,7 +143,7 @@ const PanelRoute: React.FC<{ layout: React.ReactElement }> = ({ layout }) => {
           <Route path={ROUTE_PATHS.automation} element={withRouteFallback(ScheduledTasksPage)} />
           <Route path='/scheduled/:job_id' element={withRouteFallback(TaskDetailPage)} />
         </Route>
-        <Route path='*' element={<Navigate to={status === 'authenticated' ? ROUTE_PATHS.home : '/login'} replace />} />
+        <Route path='*' element={<Navigate to={status === 'authenticated' ? DEFAULT_LANDING_PATH : '/login'} replace />} />
       </Routes>
     </HashRouter>
   );

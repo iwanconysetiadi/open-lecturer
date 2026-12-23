@@ -51,7 +51,6 @@ export const NAVIGATION_GROUPS: readonly NavigationGroup[] = [
     id: 'main',
     labelKey: 'common.navigation.groups.main',
     items: [
-      { id: 'home', group: 'main', labelKey: 'common.navigation.home', icon: 'Home', routeId: 'home' },
       {
         id: 'projects',
         group: 'main',
