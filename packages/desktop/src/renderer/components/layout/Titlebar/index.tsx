@@ -39,6 +39,8 @@ interface TitlebarProps {
   workspaceAvailable: boolean;
 }
 
+const COMPACT_MENU_WIDTH = 960;
+
 // Claude-desktop-style sidebar toggle icon: a rounded rectangle with a vertical divider
 // near the left edge, indicating a collapsible side panel. Rendered as inline SVG since
 // @icon-park doesn't ship this exact shape.
@@ -74,6 +76,7 @@ const Titlebar: React.FC<TitlebarProps> = ({ workspaceAvailable }) => {
   const [workspaceCollapsed, setWorkspaceCollapsed] = useState(true);
   const [mobileCenterTitle, setMobileCenterTitle] = useState(appTitle);
   const [mobileCenterOffset, setMobileCenterOffset] = useState(0);
+  const [compactMenu, setCompactMenu] = useState(() => window.innerWidth < COMPACT_MENU_WIDTH);
   const layout = useLayoutContext();
   const navigationHistory = useNavigationHistory();
   const location = useLocation();
@@ -104,6 +107,12 @@ const Titlebar: React.FC<TitlebarProps> = ({ workspaceAvailable }) => {
 
   const isDesktopRuntime = isElectronDesktop();
   const isMacRuntime = isDesktopRuntime && isMacOS();
+  useEffect(() => {
+    if (!isDesktopRuntime) return;
+    const update = () => setCompactMenu(window.innerWidth < COMPACT_MENU_WIDTH);
+    window.addEventListener('resize', update);
+    return () => window.removeEventListener('resize', update);
+  }, [isDesktopRuntime]);
   // Windows/Linux 显示自定义窗口按钮；macOS 在标题栏给工作区一个切换入口
   const showWindowControls = isDesktopRuntime && !isMacRuntime;
   // Keep the workspace entry in the titlebar on every platform.
@@ -114,7 +123,7 @@ const Titlebar: React.FC<TitlebarProps> = ({ workspaceAvailable }) => {
     : t('common.collapse', { defaultValue: 'Collapse workspace' });
   const backToChatTooltip = t('common.back', { defaultValue: 'Back to Chat' });
   const isSettingsRoute = location.pathname.startsWith('/settings');
-  const iconSize = 18;
+  const iconSize = isDesktopRuntime && !layout?.isMobile ? 17 : 18;
   // Desktop uses slimmer strokes to match macOS-native chrome aesthetics;
   // mobile keeps the default weight so icons stay legible at larger sizes.
   const desktopIconStroke = layout?.isMobile ? undefined : 2.5;
@@ -375,7 +384,11 @@ const Titlebar: React.FC<TitlebarProps> = ({ workspaceAvailable }) => {
         )}
       </div>
       {!layout?.isMobile && (
-        <TopMenuBar pathname={location.pathname} isMobile={false} onNavigate={handleMenuNavigate} />
+        <TopMenuBar
+          pathname={location.pathname}
+          isMobile={isDesktopRuntime && compactMenu}
+          onNavigate={handleMenuNavigate}
+        />
       )}
       <div
         className={classNames('app-titlebar__brand', {

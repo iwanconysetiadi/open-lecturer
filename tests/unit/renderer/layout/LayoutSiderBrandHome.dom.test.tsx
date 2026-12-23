@@ -181,6 +181,15 @@ describe('Layout sider brand Home button', () => {
     expect(navigate).not.toHaveBeenCalled();
   });
 
+  it('starts the Electron sidebar with its content rather than a brand header', () => {
+    platformMocks.isElectronDesktopMock.mockReturnValue(true);
+    const { container } = renderLayout();
+
+    expect(container.querySelector('.layout-sider-header')).not.toBeInTheDocument();
+    expect(screen.queryByRole('img', { name: 'Open Lecturer' })).not.toBeInTheDocument();
+    expect(screen.getByText('sider')).toBeVisible();
+  });
+
   it('uses the readable wordmark when the active theme becomes dark', () => {
     const { rerender } = renderLayout();
     themeMocks.theme = 'dark';

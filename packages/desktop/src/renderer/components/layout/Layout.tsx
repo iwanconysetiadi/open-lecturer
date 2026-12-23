@@ -377,6 +377,9 @@ const Layout: React.FC<{
         overflow: 'visible' as const,
       };
 
+  const showSiderBrand = !isElectronDesktop();
+  const showSiderClose = isMobile && !collapsed;
+
   return (
     <LayoutContext.Provider value={{ isMobile, siderCollapsed: collapsed, setSiderCollapsed: setCollapsed }}>
       <NavigationHistoryProvider>
@@ -397,55 +400,74 @@ const Layout: React.FC<{
               })}
               style={siderStyle}
             >
-              <ArcoLayout.Header
+              {(showSiderBrand || showSiderClose) && (
+                <ArcoLayout.Header
+                  className={classNames(
+                    'flex items-center pt-8px pb-8px gap-12px layout-sider-header',
+                    isMobile && 'layout-sider-header--mobile',
+                    collapsed
+                      ? 'justify-center px-0'
+                      : showSiderBrand
+                        ? 'justify-start ps-18px pe-16px'
+                        : 'justify-end px-8px',
+                    {
+                      'cursor-pointer group ': collapsed,
+                    }
+                  )}
+                >
+                  {showSiderBrand && (
+                    <Tooltip
+                      content={isSettingsRoute ? t('common.back', { defaultValue: 'Back to Chat' }) : undefined}
+                      position='bottom'
+                    >
+                      <Button
+                        type='text'
+                        className='!p-0 !h-auto !bg-transparent !border-0 min-w-0 max-w-full'
+                        aria-label={
+                          isSettingsRoute ? t('common.back', { defaultValue: 'Back to Chat' }) : 'Open Lecturer'
+                        }
+                        onClick={() => {
+                          onClick();
+                          if (isSettingsRoute) handleBrandHome();
+                        }}
+                      >
+                        <img
+                          src={
+                            collapsed
+                              ? lecturerIcon
+                              : theme === 'dark'
+                                ? lecturerDarkWordmark
+                                : './open-lecturer-logo.png'
+                          }
+                          alt='Open Lecturer'
+                          className={classNames(
+                            'max-w-full object-contain block',
+                            collapsed ? 'w-28px h-28px' : 'w-252px h-auto'
+                          )}
+                        />
+                      </Button>
+                    </Tooltip>
+                  )}
+                  {showSiderClose && (
+                    <button
+                      type='button'
+                      className='app-titlebar__button app-titlebar__button--mobile'
+                      onClick={() => setCollapsed(true)}
+                      title='Collapse sidebar'
+                      aria-label='Collapse sidebar'
+                    >
+                      <SidebarIcon size={18} strokeWidth={2.5} />
+                    </button>
+                  )}
+                  {/* 侧栏折叠改由标题栏统一控制 / Sidebar folding handled by Titlebar toggle */}
+                </ArcoLayout.Header>
+              )}
+              <ArcoLayout.Content
                 className={classNames(
-                  'flex items-center pt-8px pb-8px gap-12px layout-sider-header',
-                  isMobile && 'layout-sider-header--mobile',
-                  collapsed ? 'justify-center px-0' : 'justify-start ps-18px pe-16px',
-                  {
-                    'cursor-pointer group ': collapsed,
-                  }
+                  'px-8px pb-0 layout-sider-content',
+                  showSiderBrand || showSiderClose ? 'pt-0' : 'pt-8px'
                 )}
               >
-                <Tooltip
-                  content={isSettingsRoute ? t('common.back', { defaultValue: 'Back to Chat' }) : undefined}
-                  position='bottom'
-                >
-                  <Button
-                    type='text'
-                    className='!p-0 !h-auto !bg-transparent !border-0 min-w-0 max-w-full'
-                    aria-label={isSettingsRoute ? t('common.back', { defaultValue: 'Back to Chat' }) : 'Open Lecturer'}
-                    onClick={() => {
-                      onClick();
-                      if (isSettingsRoute) handleBrandHome();
-                    }}
-                  >
-                    <img
-                      src={
-                        collapsed ? lecturerIcon : theme === 'dark' ? lecturerDarkWordmark : './open-lecturer-logo.png'
-                      }
-                      alt='Open Lecturer'
-                      className={classNames(
-                        'max-w-full object-contain block',
-                        collapsed ? 'w-28px h-28px' : 'w-252px h-auto'
-                      )}
-                    />
-                  </Button>
-                </Tooltip>
-                {isMobile && !collapsed && (
-                  <button
-                    type='button'
-                    className='app-titlebar__button app-titlebar__button--mobile'
-                    onClick={() => setCollapsed(true)}
-                    title='Collapse sidebar'
-                    aria-label='Collapse sidebar'
-                  >
-                    <SidebarIcon size={18} strokeWidth={2.5} />
-                  </button>
-                )}
-                {/* 侧栏折叠改由标题栏统一控制 / Sidebar folding handled by Titlebar toggle */}
-              </ArcoLayout.Header>
-              <ArcoLayout.Content className='pt-0 px-8px pb-0 layout-sider-content'>
                 {React.isValidElement(sider)
                   ? React.cloneElement(sider, {
                       onSessionClick: () => {

@@ -99,4 +99,20 @@ describe('Titlebar brand, theme toggle and help', () => {
     expect(theme.compareDocumentPosition(help) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(help.nextElementSibling).toBe(controls);
   });
+
+  it('moves desktop navigation into a menu when the window narrows', () => {
+    vi.stubGlobal('innerWidth', 1200);
+    try {
+      render(<Titlebar workspaceAvailable={false} />);
+      expect(screen.queryByRole('button', { name: 'common.navigation.menu' })).not.toBeInTheDocument();
+
+      vi.stubGlobal('innerWidth', 860);
+      fireEvent(window, new Event('resize'));
+
+      expect(screen.getByRole('button', { name: 'common.navigation.menu' })).toBeVisible();
+      expect(screen.getByTestId('window-controls')).toBeVisible();
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
 });
