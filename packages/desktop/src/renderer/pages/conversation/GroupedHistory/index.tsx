@@ -7,7 +7,6 @@
 
 import type { TChatConversation } from '@/common/config/storage';
 import OlModal from '@/renderer/components/base/OlModal';
-import { useLayoutContext } from '@/renderer/hooks/context/LayoutContext';
 import { useCronJobsMap } from '@/renderer/pages/cron';
 import { restrictToVerticalAxis } from '@/renderer/utils/ui/dndModifiers';
 import { flattenTimelineSections } from './utils/groupingHelpers';
@@ -41,8 +40,6 @@ const WorkspaceGroupedHistory: React.FC<WorkspaceGroupedHistoryProps> = ({
   const { id } = useParams();
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const layout = useLayoutContext();
-  const isMobile = layout?.isMobile ?? false;
   const { getJobStatus, markAsRead, setActiveConversation } = useCronJobsMap();
 
   const {
@@ -457,28 +454,17 @@ const WorkspaceGroupedHistory: React.FC<WorkspaceGroupedHistoryProps> = ({
                       trailing={
                         <span className='flex items-center gap-6px'>
                           <Tooltip content={t('conversation.history.newConversationInProject')} position='top'>
-                            <span
-                              role='button'
-                              tabIndex={0}
+                            <Button
+                              type='text'
+                              size='mini'
                               aria-label={t('conversation.history.newConversationInProject')}
-                              className={classNames(
-                                'flex-center cursor-pointer transition-colors text-t-secondary hover:text-t-primary size-20px rd-4px sider-action-btn',
-                                isMobile ? 'flex' : 'hidden group-hover:flex'
-                              )}
+                              className='!size-20px !min-w-20px !p-0 !bg-transparent !text-t-secondary hover:!text-primary'
+                              icon={<Plus theme='outline' size={14} />}
                               onClick={(e) => {
                                 e.stopPropagation();
                                 void navigate('/guid', { state: { workspace: group.workspace } });
                               }}
-                              onKeyDown={(e) => {
-                                if (e.key === 'Enter' || e.key === ' ') {
-                                  e.preventDefault();
-                                  e.stopPropagation();
-                                  void navigate('/guid', { state: { workspace: group.workspace } });
-                                }
-                              }}
-                            >
-                              <Plus theme='outline' size='14' fill='currentColor' className='block leading-none' />
-                            </span>
+                            />
                           </Tooltip>
                           <Dropdown
                             droplist={projectMenu}
@@ -487,16 +473,14 @@ const WorkspaceGroupedHistory: React.FC<WorkspaceGroupedHistoryProps> = ({
                             getPopupContainer={() => document.body}
                             unmountOnExit={false}
                           >
-                            <span
-                              aria-label='Project actions'
-                              className={classNames(
-                                'flex-center cursor-pointer transition-colors text-t-secondary hover:text-t-primary size-20px rd-4px sider-action-btn',
-                                isMobile ? 'flex' : 'hidden group-hover:flex'
-                              )}
+                            <Button
+                              type='text'
+                              size='mini'
+                              aria-label={t('common.more')}
+                              className='!size-20px !min-w-20px !p-0 !bg-transparent !text-t-secondary hover:!text-primary'
+                              icon={<MoreOne theme='outline' size={14} />}
                               onClick={(e) => e.stopPropagation()}
-                            >
-                              <MoreOne theme='outline' size='14' fill='currentColor' className='block leading-none' />
-                            </span>
+                            />
                           </Dropdown>
                         </span>
                       }
