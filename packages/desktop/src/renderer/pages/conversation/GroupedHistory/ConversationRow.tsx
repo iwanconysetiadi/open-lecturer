@@ -243,7 +243,7 @@ const ConversationRow: React.FC<ConversationRowProps> = (props) => {
         >
           {assistantInfo?.name && (
             <div className='text-12px lh-16px overflow-hidden text-ellipsis whitespace-nowrap min-w-0 text-t-secondary'>
-              <span className='font-500'>{assistantInfo.name}</span>
+              <span>{assistantInfo.name}</span>
               {assistantRole && <span> | {assistantRole}</span>}
             </div>
           )}
@@ -256,7 +256,7 @@ const ConversationRow: React.FC<ConversationRowProps> = (props) => {
             popupHoverStay={false}
             position='top'
           >
-            <div className='chat-history__item-name overflow-hidden text-ellipsis flex items-center gap-4px w-full text-13px font-500 lh-19px whitespace-nowrap min-w-0 text-t-primary'>
+            <div className='chat-history__item-name overflow-hidden text-ellipsis flex items-center gap-4px w-full text-13px lh-19px whitespace-nowrap min-w-0 text-t-primary'>
               <span className='block overflow-hidden text-ellipsis whitespace-nowrap min-w-0'>{conversation.name}</span>
               {forkLineage && (
                 <Tooltip

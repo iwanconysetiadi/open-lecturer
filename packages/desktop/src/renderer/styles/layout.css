@@ -311,6 +311,12 @@
 
 .app-shell .layout-sider :is(.sider-team-name, .sider-project-name) {
   font-size: var(--sidebar-menu-font-size);
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+.app-shell .layout-sider .chat-history__item-name {
+  font-weight: 400;
 }
 
 .app-shell

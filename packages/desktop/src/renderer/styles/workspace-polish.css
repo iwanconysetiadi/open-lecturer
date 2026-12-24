@@ -43,11 +43,11 @@
 
 .app-shell .sider-section-title {
   font-size: var(--sidebar-group-font-size);
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: 0.01em;
   line-height: 1.3;
   text-transform: capitalize;
-  color: var(--text-primary);
+  color: var(--text-secondary);
 }
 
 .app-shell .chat-history__item {

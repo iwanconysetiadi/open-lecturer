@@ -446,11 +446,7 @@ const WorkspaceGroupedHistory: React.FC<WorkspaceGroupedHistoryProps> = ({
                       siderCollapsed={collapsed}
                       stickyHeader
                       stickyTop={26}
-                      header={
-                        <span className='sider-project-name font-500 truncate flex-1 text-t-primary min-w-0'>
-                          {group.displayName}
-                        </span>
-                      }
+                      header={<span className='sider-project-name truncate flex-1 min-w-0'>{group.displayName}</span>}
                       trailing={
                         <span className='flex items-center gap-6px'>
                           <Tooltip content={t('conversation.history.newConversationInProject')} position='top'>
