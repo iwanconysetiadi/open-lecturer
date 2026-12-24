@@ -43,9 +43,10 @@
 
 /* Keep the window buttons flush against the frame. */
 .app-titlebar--desktop:not(.app-titlebar--mac):not(.app-titlebar--mobile) {
+  --titlebar-start-padding: 14px;
   height: 44px;
   min-height: 44px;
-  padding-inline: 14px 0;
+  padding-inline: var(--titlebar-start-padding) 0;
   /* Let the right-side toolbar stretch edge-to-edge so system window controls
      (minimize/maximize/close) go full height like native Windows chrome. */
   align-items: stretch;
@@ -446,6 +447,13 @@
 
 .app-titlebar--desktop .app-titlebar__logo {
   margin: 0 7px 0 2px;
+}
+
+.app-titlebar--desktop:not(.app-titlebar--mac):not(.app-titlebar--mobile) .app-titlebar__logo {
+  margin-inline-start: calc(
+    (var(--sidebar-rail-width, 64px) - var(--titlebar-leading-icon-size)) / 2 - var(--titlebar-start-padding)
+  );
+  margin-inline-end: 3px;
 }
 
 .app-titlebar--desktop:not(.app-titlebar--mobile) :is(.app-titlebar__logo, .app-titlebar__sider-icon) {
