@@ -177,14 +177,14 @@ const Sider: React.FC<SiderProps> = ({ onSessionClick, collapsed = false }) => {
                     <WorkspaceGroupedHistory
                       {...workspaceHistoryProps}
                       afterPinnedContent={
-                        <>
+                        !collapsed && (
                           <TeamSiderSection
-                            collapsed={collapsed}
+                            collapsed={false}
                             pathname={pathname}
                             siderTooltipProps={siderTooltipProps}
                             onSessionClick={onSessionClick}
                           />
-                        </>
+                        )
                       }
                     />
                   </Suspense>
