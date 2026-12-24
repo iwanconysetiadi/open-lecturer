@@ -323,11 +323,11 @@
   .layout-sider
   :is(.sider-section-label, .sider-team-item, .workspace-collapse__toggle, .conversation-item):hover {
   border-radius: 8px;
-  background-color: color-mix(in srgb, var(--text-primary) 5%, var(--chrome-surface, var(--bg-2)));
+  background-color: color-mix(in srgb, var(--primary) 7%, var(--chrome-surface, var(--bg-2)));
 }
 
 .app-shell .layout-sider :is(.sider-team-item[data-current='true'], .conversation-item[data-highlighted='true']) {
-  background-color: color-mix(in srgb, var(--text-primary) 8%, var(--chrome-surface, var(--bg-2)));
+  background-color: color-mix(in srgb, var(--primary) 14%, var(--chrome-surface, var(--bg-2)));
 }
 
 /* The content panel curves into the chrome at the top-left corner. */
