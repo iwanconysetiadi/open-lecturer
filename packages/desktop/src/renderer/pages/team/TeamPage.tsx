@@ -449,19 +449,27 @@ const AssistantChatSlot: React.FC<{
           nameClassName='text-13px font-600'
           nameStyle={{ color }}
         />
-        <div className='flex items-center gap-8px shrink-0'>
+        <div className='flex items-center gap-8px min-w-0'>
           {conversation && <CronJobManager conversation_id={conversation.id} cron_job_id={cronJobId} />}
-          {!isMobile && assistant.conversation_id && !isLecturer && isAcpLike && (
-            <div className='min-w-0 max-w-140px [&_button]:max-w-full [&_button_span]:truncate'>
-              <AcpModelSelector
-                key={assistant.conversation_id}
-                conversation_id={assistant.conversation_id}
-                backend={assistant.assistant_backend}
-                initialModelId={initialModelId}
-                prepareSetRuntime={teamPermission?.warmupSession}
-                configOptionsPort={teamPermission?.configOptionsPort}
-                warmup={warmup}
-              />
+          {!isMobile && assistant.conversation_id && (isLecturer || isAcpLike) && (
+            <div className='team-model-picker'>
+              {isLecturer ? (
+                <LecturerHeaderModelSelector
+                  key={assistant.conversation_id}
+                  conversation_id={assistant.conversation_id}
+                  initialModel={conversation?.model as TProviderWithModel | undefined}
+                />
+              ) : (
+                <AcpModelSelector
+                  key={assistant.conversation_id}
+                  conversation_id={assistant.conversation_id}
+                  backend={assistant.assistant_backend}
+                  initialModelId={initialModelId}
+                  prepareSetRuntime={teamPermission?.warmupSession}
+                  configOptionsPort={teamPermission?.configOptionsPort}
+                  warmup={warmup}
+                />
+              )}
             </div>
           )}
           {assistant.conversation_id && !isLecturer && isAcpLike && isLeader && (
@@ -485,15 +493,6 @@ const AssistantChatSlot: React.FC<{
                 runtimeAvailability={runtimeActionAvailability}
                 contextResetAvailability={contextResetAvailability}
                 onRuntimeChanged={handleRuntimeChanged}
-              />
-            </div>
-          )}
-          {!isMobile && isLecturer && assistant.conversation_id && (
-            <div className='min-w-0 max-w-140px [&_button]:max-w-full [&_button_span]:truncate'>
-              <LecturerHeaderModelSelector
-                key={assistant.conversation_id}
-                conversation_id={assistant.conversation_id}
-                initialModel={conversation?.model as TProviderWithModel | undefined}
               />
             </div>
           )}

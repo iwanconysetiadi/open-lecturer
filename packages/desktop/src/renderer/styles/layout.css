@@ -364,3 +364,47 @@
     box-shadow: none;
   }
 }
+
+.team-model-picker {
+  --team-model-fill: color-mix(in srgb, var(--primary) 5%, var(--bg-base));
+  --team-model-line: color-mix(in srgb, var(--primary) 16%, var(--border-base));
+  flex: 0 1 140px;
+  width: min(140px, 100%);
+  min-width: 0;
+}
+
+.team-model-picker .header-model-btn.arco-btn {
+  width: 100%;
+  min-width: 0;
+  height: 28px;
+  padding-inline: 10px;
+  border: 1px solid var(--team-model-line);
+  border-radius: 8px;
+  background: var(--team-model-fill);
+  color: var(--text-secondary);
+  font-size: 13px;
+  text-align: start;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+
+.team-model-picker .header-model-btn.arco-btn:not(:disabled):is(:hover, :focus-visible, .arco-dropdown-popup-visible) {
+  border-color: color-mix(in srgb, var(--primary) 40%, var(--border-base));
+  background: color-mix(in srgb, var(--primary) 11%, var(--bg-base));
+  color: var(--text-primary);
+}
+
+.team-model-picker .header-model-btn.arco-btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.team-model-picker .header-model-btn .arco-btn-content {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.team-model-picker .header-model-loading-slot {
+  width: 100%;
+}
