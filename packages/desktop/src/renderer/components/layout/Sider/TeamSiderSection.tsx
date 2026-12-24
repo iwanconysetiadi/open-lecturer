@@ -190,7 +190,7 @@ const TeamSiderSection: React.FC<TeamSiderSectionProps> = ({
             <span className='ms-4px flex shrink-0 items-center justify-center text-t-secondary'>
               <Right
                 theme='outline'
-                size={12}
+                size={14}
                 className={classNames('transition-transform duration-150', { 'rotate-90': expanded })}
               />
             </span>

@@ -75,8 +75,8 @@ const WorkspaceCollapse: React.FC<WorkspaceCollapseProps> = ({
 
             <Right
               theme='outline'
-              size={12}
-              className={classNames('shrink-0 text-t-tertiary transition-transform', expanded ? 'rotate-90' : '')}
+              size={14}
+              className={classNames('shrink-0 text-t-secondary transition-transform', expanded ? 'rotate-90' : '')}
               aria-hidden='true'
             />
 

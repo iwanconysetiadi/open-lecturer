@@ -70,7 +70,7 @@ const WorkspaceGroupedHistory: React.FC<WorkspaceGroupedHistoryProps> = ({
           <span className='ms-4px flex shrink-0 items-center justify-center text-t-secondary'>
             <Right
               theme='outline'
-              size={12}
+              size={14}
               className={classNames('transition-transform duration-150', { 'rotate-90': !isCollapsed })}
             />
           </span>
@@ -447,7 +447,7 @@ const WorkspaceGroupedHistory: React.FC<WorkspaceGroupedHistoryProps> = ({
                       stickyHeader
                       stickyTop={26}
                       header={
-                        <span className='sider-project-name text-13px font-500 truncate flex-1 text-t-primary min-w-0'>
+                        <span className='sider-project-name font-500 truncate flex-1 text-t-primary min-w-0'>
                           {group.displayName}
                         </span>
                       }

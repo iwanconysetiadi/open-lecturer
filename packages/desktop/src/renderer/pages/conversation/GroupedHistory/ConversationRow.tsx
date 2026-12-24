@@ -176,7 +176,7 @@ const ConversationRow: React.FC<ConversationRowProps> = (props) => {
     >
       <div
         id={'c-' + conversation.id}
-        data-current={selected}
+        data-highlighted={selected || (batchMode && checked)}
         className={classNames(
           'chat-history__item rd-8px flex items-center group cursor-pointer relative overflow-hidden shrink-0 conversation-item [&.conversation-item+&.conversation-item]:mt-2px min-w-0 transition-colors',
           collapsed ? 'h-34px justify-center px-0' : 'h-42px justify-start gap-8px pe-12px',
