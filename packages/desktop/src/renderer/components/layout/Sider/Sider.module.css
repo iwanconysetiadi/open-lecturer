@@ -107,11 +107,6 @@
   box-sizing: border-box;
   min-height: 30px;
   padding-block: 10px 4px;
-  font-size: var(--sidebar-group-font-size);
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--workspace-muted, var(--text-secondary));
 }
 
 .newChatIcon {

@@ -1,7 +1,7 @@
 {
   "history": {
-    "projectsSection": "Percakapan proyek",
-    "conversationsSection": "Percakapan terbaru"
+    "projectsSection": "Proyek",
+    "conversationsSection": "Terbaru"
   },
   "createError": {
     "pathVariants": {
