@@ -241,12 +241,6 @@ const ConversationRow: React.FC<ConversationRowProps> = (props) => {
           className='h-36px min-w-0 flex-1 collapsed-hidden'
           containerClassName='flex flex-col justify-center gap-1px min-w-0'
         >
-          {assistantInfo?.name && (
-            <div className='text-12px lh-16px overflow-hidden text-ellipsis whitespace-nowrap min-w-0 text-t-secondary'>
-              <span>{assistantInfo.name}</span>
-              {assistantRole && <span> | {assistantRole}</span>}
-            </div>
-          )}
           <Tooltip
             content={conversation.name}
             disabled={!inlineNameTooltipEnabled}
@@ -274,6 +268,17 @@ const ConversationRow: React.FC<ConversationRowProps> = (props) => {
               )}
             </div>
           </Tooltip>
+          {assistantInfo?.name && (
+            <div className='chat-history__item-meta min-w-0 truncate text-11px leading-15px'>
+              {assistantInfo.name}
+              {assistantRole && (
+                <>
+                  <span aria-hidden='true'> · </span>
+                  {assistantRole}
+                </>
+              )}
+            </div>
+          )}
         </FlexFullContainer>
 
         {renderCompletionUnreadDot()}

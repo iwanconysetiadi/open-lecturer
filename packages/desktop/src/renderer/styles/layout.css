@@ -100,6 +100,10 @@
   max-width: 100%;
 }
 
+.chat-history__item-meta {
+  color: color-mix(in srgb, var(--text-secondary) 80%, var(--chrome-surface, var(--bg-2)));
+}
+
 .settings-sider__item-label {
   display: block;
 }
