@@ -272,7 +272,7 @@ const LecturerConversationPanel: React.FC<{
     );
   }
   return (
-    <ChatLayout {...chatLayoutProps} conversation_id={conversation.id}>
+    <ChatLayout {...chatLayoutProps} conversation_id={conversation.id} hideConversationTitle>
       {chat}
     </ChatLayout>
   );
@@ -459,6 +459,7 @@ const ChatConversation: React.FC<{
     <ChatLayout
       title={conversation?.name}
       {...chatLayoutProps}
+      hideConversationTitle
       headerExtra={headerExtraNode}
       siderTitle={sliderTitle}
       sider={<ChatSlider conversation={conversation} />}

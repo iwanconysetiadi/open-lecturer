@@ -14,6 +14,7 @@ type ChatTitleEditorProps = {
   submitTitleRename: () => Promise<void>;
   titleAreaMaxWidth: number;
   title: React.ReactNode;
+  hideTitle?: boolean;
   conversation_id?: string;
   leading?: React.ReactNode;
   subtitle?: string;
@@ -31,6 +32,7 @@ const ChatTitleEditor: React.FC<ChatTitleEditorProps> = ({
   canRenameTitle,
   submitTitleRename,
   title,
+  hideTitle,
   leading,
   subtitle,
   identity,
@@ -42,7 +44,7 @@ const ChatTitleEditor: React.FC<ChatTitleEditorProps> = ({
   const hasIdentity = Boolean(identity?.trim());
 
   return (
-    <div className={classNames('chat-workspace-header', styles.content)}>
+    <div className={classNames('chat-workspace-header', styles.content, hideTitle && styles.withoutTitle)}>
       <div
         className={classNames('chat-workspace-header__identity', styles.identity)}
         data-testid='chat-header-identity'
@@ -59,40 +61,42 @@ const ChatTitleEditor: React.FC<ChatTitleEditorProps> = ({
           </span>
         )}
       </div>
-      <div className={styles.title} data-testid='chat-header-title'>
-        {editingTitle && canRenameTitle ? (
-          <Input
-            autoFocus
-            value={titleDraft}
-            disabled={renameLoading}
-            maxLength={120}
-            onChange={setTitleDraft}
-            onFocus={(event) => event.target.select()}
-            onPressEnter={() => void submitTitleRename()}
-            onBlur={() => void submitTitleRename()}
-            onKeyDown={(event) => {
-              if (event.key === 'Escape') {
-                setTitleDraft(typeof title === 'string' ? title : '');
-                setEditingTitle(false);
-              }
-            }}
-            placeholder={t('conversation.history.renamePlaceholder')}
-          />
-        ) : (
-          <Button
-            type='text'
-            className={styles.titleButton}
-            title={typeof displayTitle === 'string' ? displayTitle : undefined}
-            data-testid={hasIdentity ? 'chat-title-conversation' : 'chat-title-editor-trigger'}
-            onClick={() => {
-              if (canRenameTitle) setEditingTitle(true);
-            }}
-            style={{ cursor: canRenameTitle ? 'text' : 'default' }}
-          >
-            <span className={styles.titleText}>{displayTitle}</span>
-          </Button>
-        )}
-      </div>
+      {!hideTitle && (
+        <div className={styles.title} data-testid='chat-header-title'>
+          {editingTitle && canRenameTitle ? (
+            <Input
+              autoFocus
+              value={titleDraft}
+              disabled={renameLoading}
+              maxLength={120}
+              onChange={setTitleDraft}
+              onFocus={(event) => event.target.select()}
+              onPressEnter={() => void submitTitleRename()}
+              onBlur={() => void submitTitleRename()}
+              onKeyDown={(event) => {
+                if (event.key === 'Escape') {
+                  setTitleDraft(typeof title === 'string' ? title : '');
+                  setEditingTitle(false);
+                }
+              }}
+              placeholder={t('conversation.history.renamePlaceholder')}
+            />
+          ) : (
+            <Button
+              type='text'
+              className={styles.titleButton}
+              title={typeof displayTitle === 'string' ? displayTitle : undefined}
+              data-testid={hasIdentity ? 'chat-title-conversation' : 'chat-title-editor-trigger'}
+              onClick={() => {
+                if (canRenameTitle) setEditingTitle(true);
+              }}
+              style={{ cursor: canRenameTitle ? 'text' : 'default' }}
+            >
+              <span className={styles.titleText}>{displayTitle}</span>
+            </Button>
+          )}
+        </div>
+      )}
       <div className={styles.actions} data-testid='chat-header-actions'>
         {actions}
       </div>

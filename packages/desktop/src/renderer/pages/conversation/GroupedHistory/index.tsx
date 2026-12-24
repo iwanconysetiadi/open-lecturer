@@ -69,10 +69,8 @@ const WorkspaceGroupedHistory: React.FC<WorkspaceGroupedHistoryProps> = ({
           className='group/label sider-section-label flex items-center px-12px h-26px select-none sticky top-0 z-10 mt-8px cursor-pointer'
           onClick={() => toggleSection(sectionKey)}
         >
-          <span className='text-11px text-t-tertiary sider-section-title group-hover/label:text-t-primary transition-colors font-600 uppercase tracking-[0.06em] leading-none'>
-            {label}
-          </span>
-          <span className='ms-2px flex items-center justify-center opacity-0 group-hover/label:opacity-100 transition-opacity text-t-tertiary shrink-0'>
+          <span className='sider-section-title truncate'>{label}</span>
+          <span className='ms-4px flex shrink-0 items-center justify-center text-t-secondary'>
             <Right
               theme='outline'
               size={12}
@@ -452,7 +450,7 @@ const WorkspaceGroupedHistory: React.FC<WorkspaceGroupedHistoryProps> = ({
                       stickyHeader
                       stickyTop={26}
                       header={
-                        <span className='text-13px font-600 truncate flex-1 text-t-primary min-w-0'>
+                        <span className='sider-project-name text-13px font-500 truncate flex-1 text-t-primary min-w-0'>
                           {group.displayName}
                         </span>
                       }

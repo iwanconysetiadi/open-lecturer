@@ -1,4 +1,8 @@
 {
+  "history": {
+    "projectsSection": "Percakapan proyek",
+    "conversationsSection": "Percakapan terbaru"
+  },
   "createError": {
     "pathVariants": {
       "WORKSPACE_PATH_UNAVAILABLE": "Jalur workspace yang dipilih tidak tersedia. Pastikan jalur workspace \"{{workspacePath}}\" ada dan dapat diakses."

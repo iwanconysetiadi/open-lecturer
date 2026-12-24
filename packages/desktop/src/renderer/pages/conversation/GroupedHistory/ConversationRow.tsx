@@ -108,7 +108,7 @@ const ConversationRow: React.FC<ConversationRowProps> = (props) => {
         <ThemedLogo
           src={leadingMark.value}
           alt={leadingMark.label}
-          className={classNames(collapsed ? 'size-26px' : 'size-36px', 'rounded-50% flex-shrink-0', composedClass)}
+          className={classNames(collapsed ? 'size-26px' : 'size-32px', 'rounded-50% flex-shrink-0', composedClass)}
         />
       );
     }
@@ -176,15 +176,12 @@ const ConversationRow: React.FC<ConversationRowProps> = (props) => {
     >
       <div
         id={'c-' + conversation.id}
+        data-current={selected}
         className={classNames(
           'chat-history__item rd-8px flex items-center group cursor-pointer relative overflow-hidden shrink-0 conversation-item [&.conversation-item+&.conversation-item]:mt-2px min-w-0 transition-colors',
-          collapsed ? 'h-34px justify-center px-0' : 'h-44px justify-start gap-8px pe-12px',
+          collapsed ? 'h-34px justify-center px-0' : 'h-42px justify-start gap-8px pe-12px',
           // dimIcon means this row sits inside a project/cron parent — visually indent the row content while keeping the bg full-width
-          !collapsed && (dimIcon ? 'ps-28px' : 'ps-10px'),
-          {
-            'hover:bg-fill-3': !batchMode && !selected,
-            'bg-[rgba(var(--primary-6),0.08)]': selected || (batchMode && checked),
-          }
+          !collapsed && (dimIcon ? 'ps-28px' : 'ps-10px')
         )}
         onClick={handleRowClick}
         onContextMenu={handleRowContextMenu}
@@ -202,7 +199,7 @@ const ConversationRow: React.FC<ConversationRowProps> = (props) => {
         )}
         <span
           className={classNames(
-            collapsed ? 'size-26px' : 'size-36px',
+            collapsed ? 'size-26px' : 'size-32px',
             'flex items-center justify-center shrink-0 relative'
           )}
         >
@@ -241,13 +238,13 @@ const ConversationRow: React.FC<ConversationRowProps> = (props) => {
             ))}
         </span>
         <FlexFullContainer
-          className='h-32px min-w-0 flex-1 collapsed-hidden'
+          className='h-36px min-w-0 flex-1 collapsed-hidden'
           containerClassName='flex flex-col justify-center gap-1px min-w-0'
         >
           {assistantInfo?.name && (
-            <div className='text-11px lh-14px overflow-hidden text-ellipsis whitespace-nowrap min-w-0'>
-              <span className='text-t-secondary'>{assistantInfo.name}</span>
-              {assistantRole && <span className='text-t-tertiary'> | {assistantRole}</span>}
+            <div className='text-12px lh-16px overflow-hidden text-ellipsis whitespace-nowrap min-w-0 text-t-secondary'>
+              <span className='font-500'>{assistantInfo.name}</span>
+              {assistantRole && <span> | {assistantRole}</span>}
             </div>
           )}
           <Tooltip
@@ -259,7 +256,7 @@ const ConversationRow: React.FC<ConversationRowProps> = (props) => {
             popupHoverStay={false}
             position='top'
           >
-            <div className='chat-history__item-name overflow-hidden text-ellipsis flex items-center gap-4px w-full text-13px font-[500] lh-18px whitespace-nowrap min-w-0 text-t-primary'>
+            <div className='chat-history__item-name overflow-hidden text-ellipsis flex items-center gap-4px w-full text-13px font-500 lh-19px whitespace-nowrap min-w-0 text-t-primary'>
               <span className='block overflow-hidden text-ellipsis whitespace-nowrap min-w-0'>{conversation.name}</span>
               {forkLineage && (
                 <Tooltip

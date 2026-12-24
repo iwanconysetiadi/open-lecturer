@@ -108,3 +108,12 @@
     width: 135px;
   }
 }
+
+.content.withoutTitle {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.withoutTitle .actions {
+  grid-column: 2;
+  grid-row: 1;
+}

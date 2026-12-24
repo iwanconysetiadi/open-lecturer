@@ -32,6 +32,7 @@ import styles from './ChatLayout.module.css';
 const ChatLayout: React.FC<{
   children: React.ReactNode;
   title?: React.ReactNode;
+  hideConversationTitle?: boolean;
   sider: React.ReactNode;
   siderTitle?: React.ReactNode;
   backend?: string;
@@ -221,6 +222,7 @@ const ChatLayout: React.FC<{
         submitTitleRename={submitTitleRename}
         titleAreaMaxWidth={titleAreaMaxWidth}
         title={props.title}
+        hideTitle={props.hideConversationTitle}
         identity={display_name}
         subtitle={assistant_role}
         actions={

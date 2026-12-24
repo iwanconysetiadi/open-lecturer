@@ -2,7 +2,7 @@
 
 /* Sticky section labels in the sider (team / cron / projects / timeline). */
 .sider-section-label {
-  background-color: var(--bg-2);
+  background-color: var(--chrome-surface, var(--bg-2));
 }
 
 /* Sidebar row action buttons (more / plus) — use opaque tokens so text
@@ -26,7 +26,6 @@
    In dark mode, the tertiary token (#5a5a5a) is too dim on #0e0e0e,
    while --text-secondary (#ced3da) is too bright; pick a mid-gray
    shared by sidebar section titles and settings group headers. */
-[data-theme='dark'] .sider-section-title,
 [data-theme='dark'] .settings-sider__group-header {
   color: #9098a1;
 }
@@ -280,17 +279,21 @@
   text-align: right;
 }
 
-/* Light mode only: soft-blue translucent chrome (titlebar + sidebar) around a rounded content panel.
-   Colors derive from the Arco primary and bg tokens; dark mode keeps its existing look. */
+/* A single surface color runs through the sidebar and top menu. */
 [data-theme='light'] {
-  --chrome-bg: color-mix(in srgb, rgb(var(--primary-6)) 9%, var(--bg-1));
+  --chrome-surface: color-mix(in srgb, var(--primary) 8%, var(--bg-1));
 }
 
-[data-theme='light'] .app-titlebar,
-[data-theme='light'] .layout-sider {
-  background: var(--chrome-bg) !important;
-  -webkit-backdrop-filter: blur(16px) saturate(1.2);
-  backdrop-filter: blur(16px) saturate(1.2);
+[data-theme='dark'] {
+  --chrome-surface: color-mix(in srgb, var(--primary) 20%, var(--bg-base));
+}
+
+.app-shell .app-titlebar:not(.app-titlebar--mobile-conversation) {
+  background: var(--chrome-surface, var(--bg-2));
+}
+
+.app-shell .layout-sider {
+  background: var(--chrome-surface, var(--bg-2)) !important;
 }
 
 [data-theme='light'] .app-titlebar {
@@ -301,8 +304,30 @@
   border-inline-end-color: transparent;
 }
 
-[data-theme='light'] .layout-sider .chat-history__item.conversation-item:hover {
-  background: rgba(var(--primary-6), 0.06);
+.app-shell .layout-sider .sider-action-btn,
+.app-shell .layout-sider .sider-action-btn:hover {
+  background-color: var(--chrome-surface, var(--bg-2));
+}
+
+.app-shell .layout-sider :is(.sider-team-item, .workspace-collapse__toggle, .conversation-item):hover {
+  background-color: transparent;
+}
+
+.app-shell
+  .layout-sider
+  :is(.sider-section-label, .sider-team-item, .workspace-collapse__toggle, .conversation-item):hover
+  :is(.sider-section-title, .sider-team-name, .sider-project-name, .chat-history__item-name) {
+  color: var(--primary);
+}
+
+.app-shell .layout-sider :is(.sider-team-item, .conversation-item)[data-current='true']::before {
+  position: absolute;
+  inset-block: 7px;
+  inset-inline-start: 0;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--primary);
+  content: '';
 }
 
 /* The content panel curves into the chrome at the top-left corner. */

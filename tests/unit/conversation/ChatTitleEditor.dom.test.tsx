@@ -70,6 +70,14 @@ describe('ChatTitleEditor with a named conversation', () => {
     expect(screen.getByText('Lecture Slides')).toBeInTheDocument();
   });
 
+  it('keeps assistant identity and actions when the conversation title is hidden', () => {
+    renderEditor({ title: 'Private notes', identity: 'Lina', hideTitle: true, actions: <span>Model controls</span> });
+
+    expect(screen.queryByText('Private notes')).not.toBeInTheDocument();
+    expect(screen.getByTestId('chat-title-primary')).toHaveTextContent('Lina');
+    expect(screen.getByTestId('chat-header-actions')).toHaveTextContent('Model controls');
+  });
+
   it('only renames the conversation when its title is selected', () => {
     const { setEditingTitle } = renderEditor({ title: 'PPT Bab 1', identity: 'Lina', subtitle: 'Lecture Slides' });
     fireEvent.click(screen.getByTestId('chat-title-primary'));

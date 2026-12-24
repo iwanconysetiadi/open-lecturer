@@ -56,13 +56,8 @@ const SiderItem: React.FC<SiderItemProps> = ({
       position='top'
     >
       <div
-        className={classNames(
-          'h-34px rd-8px flex items-center gap-8px ps-10px pe-8px cursor-pointer relative overflow-hidden shrink-0 group min-w-0 transition-colors',
-          {
-            'hover:bg-fill-3': !selected,
-            'bg-[rgba(var(--primary-6),0.08)]': selected,
-          }
-        )}
+        data-current={selected}
+        className='sider-team-item h-34px rd-8px flex items-center gap-8px ps-10px pe-8px cursor-pointer relative overflow-hidden shrink-0 group min-w-0'
         onClick={onClick}
         onContextMenu={onContextMenu}
       >
@@ -87,7 +82,7 @@ const SiderItem: React.FC<SiderItemProps> = ({
 
         {/* Name with truncation — reserve room for the hover three-dot menu */}
         <div className='h-24px min-w-0 flex-1 overflow-hidden pe-12px'>
-          <div className='overflow-hidden text-ellipsis block w-full text-14px font-[500] lh-24px whitespace-nowrap min-w-0 text-t-primary'>
+          <div className='sider-team-name overflow-hidden text-ellipsis block w-full text-13px font-500 lh-24px whitespace-nowrap min-w-0 text-t-primary'>
             <span className='block overflow-hidden text-ellipsis whitespace-nowrap'>{name}</span>
           </div>
         </div>

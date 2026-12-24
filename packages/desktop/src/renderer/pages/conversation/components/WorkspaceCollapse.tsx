@@ -55,11 +55,11 @@ const WorkspaceCollapse: React.FC<WorkspaceCollapseProps> = ({
           内层的半透明 hover 高亮叠在遮罩上而非透出下方滚动内容。 */}
       {!siderCollapsed && (
         <div
-          className={classNames(stickyEnabled && 'sticky z-[9] bg-[var(--bg-2)]')}
+          className={classNames(stickyEnabled && 'sticky z-[9] bg-[var(--chrome-surface,var(--bg-2))]')}
           style={stickyEnabled ? { top: stickyTop ?? 0 } : undefined}
         >
           <div
-            className='flex items-center gap-8px h-36px ps-10px pe-8px cursor-pointer hover:bg-fill-3 rd-8px transition-colors min-w-0 group'
+            className='workspace-collapse__toggle flex items-center gap-8px h-36px ps-10px pe-8px cursor-pointer min-w-0 group'
             onClick={onToggle}
           >
             <span className='size-22px flex items-center justify-center shrink-0 text-t-primary'>

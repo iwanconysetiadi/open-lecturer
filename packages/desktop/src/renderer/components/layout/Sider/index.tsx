@@ -176,7 +176,6 @@ const Sider: React.FC<SiderProps> = ({ onSessionClick, collapsed = false }) => {
                   <Suspense fallback={<div className='min-h-200px' />}>
                     <WorkspaceGroupedHistory
                       {...workspaceHistoryProps}
-                      flat
                       afterPinnedContent={
                         <>
                           <TeamSiderSection

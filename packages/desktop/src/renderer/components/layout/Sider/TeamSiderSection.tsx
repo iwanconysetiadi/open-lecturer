@@ -186,10 +186,8 @@ const TeamSiderSection: React.FC<TeamSiderSectionProps> = ({
             data-testid='team-section-toggle'
             onClick={() => setExpanded((v) => !v)}
           >
-            <span className='text-11px text-t-tertiary sider-section-title group-hover/label:text-t-primary transition-colors font-600 uppercase tracking-[0.06em] leading-none'>
-              {t('team.sider.title')}
-            </span>
-            <span className='ms-2px flex items-center justify-center opacity-0 group-hover/label:opacity-100 transition-opacity text-t-tertiary shrink-0'>
+            <span className='sider-section-title truncate'>{t('team.sider.title')}</span>
+            <span className='ms-4px flex shrink-0 items-center justify-center text-t-secondary'>
               <Right
                 theme='outline'
                 size={12}
