@@ -241,10 +241,7 @@ const SettingsSider: React.FC<{ collapsed?: boolean; tooltipEnabled?: boolean }>
                 siderStyles.navItem,
                 siderStyles.railPillHost,
                 'settings-sider__item flex items-center gap-8px group cursor-pointer relative shrink-0 transition-colors',
-                collapsed ? 'h-36px w-40px mx-auto justify-center rd-10px' : 'h-34px justify-start ps-10px pe-8px',
-                {
-                  'hover:bg-fill-3': !isSelected,
-                }
+                collapsed ? 'h-36px w-40px mx-auto justify-center rd-10px' : 'h-34px justify-start ps-10px pe-8px'
               )}
               onClick={() => {
                 Promise.resolve(navigate(`/settings/${item.path}`, { replace: true })).catch((error) => {

@@ -136,7 +136,7 @@ const Sider: React.FC<SiderProps> = ({ onSessionClick, collapsed = false }) => {
     collapsed,
     tooltipEnabled,
     onSessionClick,
-    batchMode: isBatchMode,
+    batchMode: isBatchMode && !collapsed,
     onBatchModeChange: setIsBatchMode,
   };
 
@@ -170,7 +170,7 @@ const Sider: React.FC<SiderProps> = ({ onSessionClick, collapsed = false }) => {
                 onSessionClick={onSessionClick}
               />
             )}
-            {!collapsed ? (
+            {!collapsed || !isMobile ? (
               <>
                 <div className={classNames('flex-1 min-h-0 overflow-y-auto', siderStyles.scrollArea)}>
                   <Suspense fallback={<div className='min-h-200px' />}>

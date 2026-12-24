@@ -8,7 +8,7 @@
   font-family: inherit;
   height: 32px;
   min-height: calc(var(--sidebar-menu-font-size) * 1.5 + 10px);
-  border-radius: 6px;
+  border-radius: 8px;
   color: var(--text-secondary);
   transition:
     background-color 140ms ease,
@@ -20,11 +20,6 @@
   color: inherit;
 }
 
-.navItem > span:last-child:not(.railPill) {
-  font-size: var(--sidebar-menu-font-size);
-  font-weight: 500;
-}
-
 .navLabel {
   font-family: inherit;
   font-size: var(--sidebar-menu-font-size);
@@ -33,14 +28,8 @@
   color: inherit;
 }
 
-.navItem[aria-current='page'] {
-  color: var(--primary);
-  box-shadow: none;
-}
-
-.navItem:hover {
-  background-color: transparent;
-  color: var(--primary);
+.navItem .navLabel {
+  font-weight: 400;
 }
 
 .railItemActive {
@@ -56,11 +45,11 @@
 }
 
 .railNewChat {
-  background: color-mix(in srgb, var(--text-primary) 14%, var(--bg-base));
+  border: 1px solid var(--workspace-line, var(--border-base));
 }
 
 .railNewChat:hover {
-  background: color-mix(in srgb, var(--text-primary) 20%, var(--bg-base));
+  background: color-mix(in srgb, var(--primary) 7%, var(--chrome-surface, var(--bg-2)));
 }
 
 .railPillHost {

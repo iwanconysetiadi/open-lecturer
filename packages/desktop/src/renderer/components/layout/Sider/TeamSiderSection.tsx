@@ -142,10 +142,8 @@ const TeamSiderSection: React.FC<TeamSiderSectionProps> = ({
                 <Tooltip key={team.id} {...siderTooltipProps} content={team.name} position='right'>
                   <div
                     data-testid={`collapsed-team-item-${team.id}`}
-                    className={classNames(
-                      'relative w-full h-40px flex items-center justify-center cursor-pointer transition-colors rd-8px',
-                      isActive ? '!bg-active' : 'hover:bg-fill-3 active:bg-fill-4'
-                    )}
+                    data-current={isActive}
+                    className='sider-team-item relative mx-auto h-36px w-40px flex items-center justify-center cursor-pointer transition-colors rd-8px'
                     onClick={() => handleTeamClick(team.id)}
                   >
                     {isRunning ? (

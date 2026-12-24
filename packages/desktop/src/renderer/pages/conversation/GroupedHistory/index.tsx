@@ -257,9 +257,11 @@ const WorkspaceGroupedHistory: React.FC<WorkspaceGroupedHistoryProps> = ({
     return (
       <>
         {afterPinnedContent}
-        <div className='py-48px flex-center'>
-          <Empty description={t('conversation.history.noHistory')} />
-        </div>
+        {!collapsed && (
+          <div className='py-48px flex-center'>
+            <Empty description={t('conversation.history.noHistory')} />
+          </div>
+        )}
       </>
     );
   }
@@ -395,7 +397,7 @@ const WorkspaceGroupedHistory: React.FC<WorkspaceGroupedHistoryProps> = ({
           {pinnedConversations.length > 0 && (
             <div className='min-w-0'>
               {!collapsed && <SectionLabel sectionKey='pinned' label={t('conversation.history.pinnedSection')} />}
-              {!collapsedSections.has('pinned') && (
+              {(collapsed || !collapsedSections.has('pinned')) && (
                 <SortableContext items={pinnedIds} strategy={verticalListSortingStrategy}>
                   <div className='min-w-0'>
                     {pinnedConversations.map((conversation) => {
@@ -420,7 +422,7 @@ const WorkspaceGroupedHistory: React.FC<WorkspaceGroupedHistoryProps> = ({
         {projectGroups.length > 0 && (
           <div className='min-w-0'>
             {!collapsed && <SectionLabel sectionKey='projects' label={t('conversation.history.projectsSection')} />}
-            {!collapsedSections.has('projects') &&
+            {(collapsed || !collapsedSections.has('projects')) &&
               projectGroups.map((group) => {
                 const projectMenu = (
                   <Menu
@@ -503,7 +505,7 @@ const WorkspaceGroupedHistory: React.FC<WorkspaceGroupedHistoryProps> = ({
             {!collapsed && !flat && (
               <SectionLabel sectionKey='conversations' label={t('conversation.history.conversationsSection')} />
             )}
-            {(flat || !collapsedSections.has('conversations')) &&
+            {(collapsed || flat || !collapsedSections.has('conversations')) &&
               conversationOnlySections.map((section) => (
                 <div key={section.timeline} className='min-w-0'>
                   {!collapsed && (flat || conversationOnlySections.length > 1) && (

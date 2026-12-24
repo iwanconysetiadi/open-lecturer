@@ -179,7 +179,7 @@ const ConversationRow: React.FC<ConversationRowProps> = (props) => {
         data-highlighted={selected || (batchMode && checked)}
         className={classNames(
           'chat-history__item rd-8px flex items-center group cursor-pointer relative overflow-hidden shrink-0 conversation-item [&.conversation-item+&.conversation-item]:mt-2px min-w-0 transition-colors',
-          collapsed ? 'h-34px justify-center px-0' : 'h-42px justify-start gap-8px pe-12px',
+          collapsed ? 'mx-auto h-36px w-40px justify-center px-0' : 'h-42px justify-start gap-8px pe-12px',
           // dimIcon means this row sits inside a project/cron parent — visually indent the row content while keeping the bg full-width
           !collapsed && (dimIcon ? 'ps-28px' : 'ps-10px')
         )}
