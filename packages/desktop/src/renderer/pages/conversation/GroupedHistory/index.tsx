@@ -503,7 +503,7 @@ const WorkspaceGroupedHistory: React.FC<WorkspaceGroupedHistoryProps> = ({
         {conversationOnlySections.length > 0 && (
           <div className='min-w-0'>
             {!collapsed && !flat && (
-              <SectionLabel sectionKey='conversations' label={t('conversation.history.conversationsSection')} />
+              <SectionLabel sectionKey='conversations' label={t('conversation.workspace.chat')} />
             )}
             {(collapsed || flat || !collapsedSections.has('conversations')) &&
               conversationOnlySections.map((section) => (
