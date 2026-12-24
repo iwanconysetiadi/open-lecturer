@@ -421,7 +421,7 @@ const WorkspaceGroupedHistory: React.FC<WorkspaceGroupedHistoryProps> = ({
         {/* L1: Projects section — workspace folders, peer to conversations */}
         {projectGroups.length > 0 && (
           <div className='min-w-0'>
-            {!collapsed && <SectionLabel sectionKey='projects' label={t('conversation.history.projectsSection')} />}
+            {!collapsed && <SectionLabel sectionKey='projects' label={t('common.navigation.projects')} />}
             {(collapsed || !collapsedSections.has('projects')) &&
               projectGroups.map((group) => {
                 const projectMenu = (
@@ -503,7 +503,7 @@ const WorkspaceGroupedHistory: React.FC<WorkspaceGroupedHistoryProps> = ({
         {conversationOnlySections.length > 0 && (
           <div className='min-w-0'>
             {!collapsed && !flat && (
-              <SectionLabel sectionKey='conversations' label={t('conversation.workspace.chat')} />
+              <SectionLabel sectionKey='conversations' label={t('conversation.history.conversationsSection')} />
             )}
             {(collapsed || flat || !collapsedSections.has('conversations')) &&
               conversationOnlySections.map((section) => (

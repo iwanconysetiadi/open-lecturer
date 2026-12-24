@@ -74,7 +74,7 @@
     "deleteSuccess": "삭제되었습니다",
     "deleteFailed": "삭제에 실패했습니다",
     "projectsSection": "프로젝트",
-    "conversationsSection": "최근",
+    "conversationsSection": "채팅",
     "newConversationInProject": "이 프로젝트에서 새 대화",
     "deleting": "삭제 중...",
     "reorderPinned": "드래그하여 고정된 대화 순서 변경",
