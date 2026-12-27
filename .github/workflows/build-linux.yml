@@ -1,7 +1,7 @@
 name: Build Linux installer
 
 permissions:
-  contents: read
+  contents: write # only to attach the installer to a release
 
 on:
   workflow_dispatch:
@@ -10,6 +10,11 @@ on:
         description: 'open-lecturer-core branch, tag or commit to bundle'
         required: false
         default: 'main'
+        type: string
+      release_tag:
+        description: 'existing release to attach the .deb to, such as v1.1.0 (optional)'
+        required: false
+        default: ''
         type: string
 
 jobs:
@@ -76,3 +81,13 @@ jobs:
             out/*.deb
             out/latest-linux*.yml
           if-no-files-found: error
+
+      - name: Attach to release
+        if: ${{ inputs.release_tag != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.release_tag }}
+        run: |
+          NAME="OpenLecturer-${TAG#v}-linux-amd64.deb"
+          cp out/*.deb "$NAME"
+          gh release upload "$TAG" "$NAME" --clobber --repo "$GITHUB_REPOSITORY"
