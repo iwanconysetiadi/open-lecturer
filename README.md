@@ -89,13 +89,13 @@ The 1.1.0 installer is available for Windows. macOS and Linux downloads are stil
 
 #### Coordination
 
-|                                                                                                                      | Assistant | What it does                                                                                                                                                                                      | Skills |
+|                       &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;                       | Assistant | What it does                                                                                                                                                                                      | Skills |
 | :------------------------------------------------------------------------------------------------------------------: | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :----: |
 | <img src="packages/website/public/assistants/coordination/open-lecturer-assistant-128.webp" alt="Nora" width="40" /> | **Nora**  | Workspace Assistant & Team Leader: Help configure Open Lecturer and, when assigned as leader, coordinate specialists, track tasks, and synthesize evidence-backed results using shared artifacts. |   4    |
 
 #### Research & writing
 
-|                                                                                                               | Assistant | What it does                                                                                                                                                                                | Skills |
+|                   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;                    | Assistant | What it does                                                                                                                                                                                | Skills |
 | :-----------------------------------------------------------------------------------------------------------: | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :----: |
 |    <img src="packages/website/public/assistants/research/academic-paper-128.webp" alt="Risa" width="40" />    | **Risa**  | Academic Writing: Draft and revise academic papers, theses, and technical reports.                                                                                                          |   22   |
 |  <img src="packages/website/public/assistants/research/literature-review-128.webp" alt="Lita" width="40" />   | **Lita**  | Literature Review: Build a literature matrix and thematic synthesis from supplied papers or connected search tools.                                                                         |   19   |
@@ -109,7 +109,7 @@ The 1.1.0 installer is available for Windows. macOS and Linux downloads are stil
 
 #### Teaching & documents
 
-|                                                                                                            | Assistant | What it does                                                                                                                                                                                        | Skills |
+|                  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;                  | Assistant | What it does                                                                                                                                                                                        | Skills |
 | :--------------------------------------------------------------------------------------------------------: | --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :----: |
 |   <img src="packages/website/public/assistants/teaching/word-creator-128.webp" alt="Nita" width="40" />    | **Nita**  | Lecture Notes: Prepare lecture notes and teaching handouts with learning objectives, explanations, examples, summaries, and references.                                                             |   16   |
 |    <img src="packages/website/public/assistants/teaching/ppt-creator-128.webp" alt="Lina" width="40" />    | **Lina**  | Lecture Architect: Design professor-level lecture decks with prerequisite-aware sequencing, meaningful visuals, worked examples, teaching notes, and PowerPoint (including Morph) or Beamer output. |   10   |
@@ -119,7 +119,7 @@ The 1.1.0 installer is available for Windows. macOS and Linux downloads are stil
 
 #### Data & analysis
 
-|                                                                                                           | Assistant | What it does                                                                                                                                                                   | Skills |
+|                 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;                  | Assistant | What it does                                                                                                                                                                   | Skills |
 | :-------------------------------------------------------------------------------------------------------: | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | :----: |
 | <img src="packages/website/public/assistants/data/scientific-plotting-128.webp" alt="Gita" width="40" />  | **Gita**  | Scientific Plotting: Produce reproducible plotting scripts and publication figures from supplied data.                                                                         |   11   |
 | <img src="packages/website/public/assistants/data/statistical-analysis-128.webp" alt="Sita" width="40" /> | **Sita**  | Statistical Analysis: Plan reproducible analyses, choose methods based on study design, and report estimates with uncertainty and diagnostics.                                 |   17   |
