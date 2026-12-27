@@ -8,10 +8,16 @@ export const getSiderPopupContainer = (_node: HTMLElement): Element => document.
 
 const SIDER_TOOLTIP_CLASS = 'sider-tooltip-popup';
 
+/**
+ * Hides sidebar tooltips left open when a click navigates away before the mouse leaves.
+ * Hide only, never remove: React still owns these nodes and throws
+ * "Failed to execute 'removeChild'" when it later finds one already gone.
+ */
 export const cleanupSiderTooltips = () => {
   if (typeof document === 'undefined') return;
-  // Arco Tooltip occasionally leaves detached popup nodes; remove both scoped and global tooltip popups.
-  document.querySelectorAll(`.${SIDER_TOOLTIP_CLASS}, .arco-tooltip-popup`).forEach((node) => node.remove());
+  document.querySelectorAll<HTMLElement>(`.${SIDER_TOOLTIP_CLASS}`).forEach((node) => {
+    node.style.display = 'none';
+  });
 };
 
 export type SiderTooltipProps = Pick<
