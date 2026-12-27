@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/iwanconysetiadi/open-lecturer/releases/latest"><img src="https://img.shields.io/badge/DOWNLOAD-Windows%20%7C%20macOS%201.1.0-245bed?style=for-the-badge&logo=github&logoColor=white" alt="Download Open Lecturer 1.1.0 for Windows and macOS" /></a>
+  <a href="https://github.com/iwanconysetiadi/open-lecturer/releases/latest"><img src="https://img.shields.io/badge/DOWNLOAD-1.1.0-245bed?style=for-the-badge&logo=github&logoColor=white" alt="Download Open Lecturer 1.1.0 for Windows, macOS and Linux" /></a>
 </p>
 
 <p align="center">
@@ -45,7 +45,7 @@ AI supports the work. You remain in control of it: the changes are listed for yo
 | **Faces for your academic team**     | All 20 assistants now have their own portrait.                                          |
 | **A folder for every chat**          | A chat without a project keeps its files in its own folder.                             |
 
-Version 1.1.0 is available for Windows and macOS. The Linux download is still 1.0.0.
+Version 1.1.0 is available for Windows, macOS and Linux.
 
 ## What you can do
 
@@ -211,9 +211,9 @@ The companion publication to the software: design rationale, the academic worksp
 | Windows (x64)              | [OpenLecturer-1.1.0-windows-x64.exe](https://github.com/iwanconysetiadi/open-lecturer/releases/download/v1.1.0/OpenLecturer-1.1.0-windows-x64.exe) |
 | macOS (Apple Silicon)      | [OpenLecturer-1.1.0-macos-arm64.dmg](https://github.com/iwanconysetiadi/open-lecturer/releases/download/v1.1.0/OpenLecturer-1.1.0-macos-arm64.dmg) |
 | macOS (Intel)              | [OpenLecturer-1.1.0-macos-x64.dmg](https://github.com/iwanconysetiadi/open-lecturer/releases/download/v1.1.0/OpenLecturer-1.1.0-macos-x64.dmg)     |
-| Linux (x64, Debian/Ubuntu) | [OpenLecturer-1.0.0-linux-amd64.deb](https://github.com/iwanconysetiadi/open-lecturer/releases/download/v1.0.0/OpenLecturer-1.0.0-linux-amd64.deb) |
+| Linux (x64, Debian/Ubuntu) | [OpenLecturer-1.1.0-linux-amd64.deb](https://github.com/iwanconysetiadi/open-lecturer/releases/download/v1.1.0/OpenLecturer-1.1.0-linux-amd64.deb) |
 
-Windows and macOS are version **1.1.0**; Linux is version **1.0.0**.
+All downloads are version **1.1.0**.
 
 On first launch, a short guided setup walks you through your name, your AI connection, your assistant and your files:
 
