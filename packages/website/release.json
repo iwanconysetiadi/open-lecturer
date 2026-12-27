@@ -5,8 +5,8 @@
     "format": ".exe (NSIS)"
   },
   "macos": {
-    "url": "https://github.com/iwanconysetiadi/open-lecturer/releases/download/v1.0.0/OpenLecturer-1.0.0-macos-arm64.dmg",
-    "urlIntel": "https://github.com/iwanconysetiadi/open-lecturer/releases/download/v1.0.0/OpenLecturer-1.0.0-macos-x64.dmg",
+    "url": "https://github.com/iwanconysetiadi/open-lecturer/releases/download/v1.1.0/OpenLecturer-1.1.0-macos-arm64.dmg",
+    "urlIntel": "https://github.com/iwanconysetiadi/open-lecturer/releases/download/v1.1.0/OpenLecturer-1.1.0-macos-x64.dmg",
     "format": ".dmg (Apple Silicon / Intel)"
   },
   "linux": {
