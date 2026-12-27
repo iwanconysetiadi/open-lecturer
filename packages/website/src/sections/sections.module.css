@@ -3031,3 +3031,68 @@
     font-size: 22px;
   }
 }
+
+/* First-run wizard: the four moments a new user sees, in the Get Started night section. */
+.firstRun {
+  position: relative;
+  z-index: 1;
+  margin-top: 72px;
+  text-align: center;
+}
+.firstRun h3 {
+  margin: 0;
+  color: var(--canvas);
+  font: 600 clamp(20px, 2vw, 26px)/1.25 var(--sans);
+  letter-spacing: -0.6px;
+}
+.firstRun p {
+  margin: 10px 0 0;
+  color: var(--night-body);
+  font-size: 14px;
+  line-height: 1.7;
+}
+.firstRun ol {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin: 30px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.firstRun figure {
+  margin: 0;
+}
+.firstRun img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border: 1px solid var(--night-line);
+  border-radius: 14px;
+  box-shadow: 0 18px 40px -24px rgb(0 0 0 / 70%);
+  transition: transform 0.3s;
+}
+.firstRun li:hover img {
+  transform: translateY(-4px);
+}
+.firstRun figcaption {
+  margin-top: 12px;
+  color: var(--night-body);
+  font-size: 13px;
+}
+@media (max-width: 1000px) {
+  .firstRun ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .firstRun ol {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .firstRun img {
+    transition: none;
+  }
+}

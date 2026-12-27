@@ -2,7 +2,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const site = path.resolve(__dirname, '..');
-const source = path.resolve(site, '../../core/crates/open-lecturer-app/assets/builtin-assistants');
+// The core repository is checked out beside the app; point CORE_DIR at it when building elsewhere.
+const core = path.resolve(process.env.CORE_DIR || path.join(site, '../../core'));
+const source = path.join(core, 'crates/open-lecturer-app/assets/builtin-assistants');
 const catalog = JSON.parse(fs.readFileSync(path.join(source, 'assistants.json'), 'utf8')).assistants;
 // Both locales are authored here; names and avatar paths come from the canonical inventory.
 const descriptions = {
@@ -125,225 +127,133 @@ const cardDetails = {
       en: 'A task needs a plan or several specialists.',
       id: 'Tugas membutuhkan rencana atau beberapa spesialis.',
     },
-    exampleSkills: ['Team Spark', 'Next Step', 'Task Compass', 'Team Handoff', 'Brief Builder', 'Priority Path'],
   },
   'academic-paper': {
     whenToUse: {
       en: 'You are drafting or revising a paper, thesis, or report.',
       id: 'Saat menyusun atau merevisi paper, tesis, atau laporan.',
     },
-    exampleSkills: [
-      'Draft Thread',
-      'Clarity Pass',
-      'Argument Map',
-      'Revision Notes',
-      'Structure Guide',
-      'Source Thread',
-    ],
   },
   'literature-review': {
     whenToUse: {
       en: 'You need to connect papers, themes, and research gaps.',
       id: 'Saat perlu menghubungkan paper, tema, dan celah riset.',
     },
-    exampleSkills: ['Paper Compass', 'Theme Weaver', 'Gap Finder', 'Evidence Table', 'Theme Matrix', 'Review Outline'],
   },
   'research-reader': {
     whenToUse: {
       en: 'You want to understand a paper and check its evidence.',
       id: 'Saat ingin memahami paper dan memeriksa buktinya.',
     },
-    exampleSkills: ['Close Read', 'Evidence Lens', 'Claim Check', 'Method Notes', 'Finding Notes', 'Reading Map'],
   },
   'zotero-references': {
     whenToUse: {
       en: 'You need to find, check, or organize Zotero references.',
       id: 'Saat mencari, memeriksa, atau merapikan referensi Zotero.',
     },
-    exampleSkills: [
-      'Citation Trail',
-      'Library Tidy',
-      'Metadata Check',
-      'Reference Link',
-      'BibTeX Buddy',
-      'Collection Map',
-    ],
   },
   'latex-author': {
     whenToUse: {
       en: 'Your document needs equations, structured chapters, or Beamer slides.',
       id: 'Saat dokumen membutuhkan persamaan, bab terstruktur, atau slide Beamer.',
     },
-    exampleSkills: [
-      'Equation Polish',
-      'Page Composer',
-      'Chapter Frame',
-      'Slide Typesetter',
-      'Reference Stitch',
-      'Layout Check',
-    ],
   },
   'scientific-plotting': {
     whenToUse: {
       en: 'You need readable figures and reusable plotting code.',
       id: 'Saat membutuhkan grafik yang jelas dan kode plotting yang bisa dipakai lagi.',
     },
-    exampleSkills: ['Plot Palette', 'Axis Check', 'Figure Layout', 'Caption Craft', 'Color Compass', 'Export Ready'],
   },
   'statistical-analysis': {
     whenToUse: {
       en: 'You need to choose an analysis or interpret uncertainty.',
       id: 'Saat memilih analisis atau menafsirkan ketidakpastian.',
     },
-    exampleSkills: [
-      'Method Match',
-      'Uncertainty Lens',
-      'Assumption Check',
-      'Result Guide',
-      'Model Notes',
-      'Effect Explorer',
-    ],
   },
   'research-methodology': {
     whenToUse: {
       en: 'You are turning a research question into a defensible study.',
       id: 'Saat mengembangkan pertanyaan riset menjadi studi yang dapat dipertanggungjawabkan.',
     },
-    exampleSkills: [
-      'Design Compass',
-      'Question Bridge',
-      'Sampling Path',
-      'Measure Map',
-      'Feasibility Check',
-      'Protocol Frame',
-    ],
   },
   'reviewer-response': {
     whenToUse: {
       en: 'Reviewer comments need a clear response and traceable revisions.',
       id: 'Saat komentar reviewer membutuhkan tanggapan jelas dan revisi yang terlacak.',
     },
-    exampleSkills: [
-      'Review Map',
-      'Revision Trail',
-      'Response Craft',
-      'Change Tracker',
-      'Evidence Reply',
-      'Revision Ledger',
-    ],
   },
   'beautiful-mermaid': {
     whenToUse: {
       en: 'A concept, process, or system is easier to explain visually.',
       id: 'Saat konsep, proses, atau sistem lebih mudah dijelaskan secara visual.',
     },
-    exampleSkills: [
-      'Concept Sketch',
-      'Flow Builder',
-      'Link Mapper',
-      'Diagram Polish',
-      'Sequence Sketch',
-      'Node Compass',
-    ],
   },
   'word-creator': {
     whenToUse: {
       en: 'A lecture needs structured notes and worked examples.',
       id: 'Saat kuliah membutuhkan catatan terstruktur dan contoh perhitungan.',
     },
-    exampleSkills: [
-      'Lesson Thread',
-      'Example Builder',
-      'Concept Guide',
-      'Practice Notes',
-      'Summary Craft',
-      'Learning Check',
-    ],
   },
   'ppt-creator': {
     whenToUse: {
       en: 'Your lecture needs a clear sequence, visuals, and speaker notes.',
       id: 'Saat kuliah membutuhkan alur, visual, dan catatan pembicara yang jelas.',
     },
-    exampleSkills: ['Slide Rhythm', 'Concept Stage', 'Visual Cue', 'Speaker Guide', 'Deck Outline', 'Timing Guide'],
   },
   'morph-ppt': {
     whenToUse: {
       en: 'You are preparing a research talk, defense, or scientific discussion.',
       id: 'Saat menyiapkan presentasi riset, sidang, atau diskusi ilmiah.',
     },
-    exampleSkills: [
-      'Research Story',
-      'Defense Prep',
-      'Talk Outline',
-      'Question Bank',
-      'Evidence Stage',
-      'Audience Lens',
-    ],
   },
   'word-form-creator': {
     whenToUse: {
       en: 'You need questions, rubrics, and feedback aligned to learning goals.',
       id: 'Saat membutuhkan soal, rubrik, dan umpan balik sesuai tujuan belajar.',
     },
-    exampleSkills: [
-      'Question Craft',
-      'Rubric Compass',
-      'Feedback Loop',
-      'Outcome Check',
-      'Marking Guide',
-      'Practice Builder',
-    ],
   },
   'lab-manual': {
     whenToUse: {
       en: 'A practical session needs instructions, worksheets, and checkpoints.',
       id: 'Saat praktikum membutuhkan petunjuk, lembar kerja, dan pemeriksaan.',
     },
-    exampleSkills: [
-      'Lab Route',
-      'Procedure Check',
-      'Safety Prompt',
-      'Worksheet Craft',
-      'Observation Log',
-      'Result Sheet',
-    ],
   },
   'learning-design': {
     whenToUse: {
       en: 'You are planning a course and aligning activities with outcomes.',
       id: 'Saat merencanakan kuliah dan menyelaraskan kegiatan dengan capaian belajar.',
     },
-    exampleSkills: [
-      'Outcome Map',
-      'Learning Path',
-      'Activity Match',
-      'Course Rhythm',
-      'Assessment Match',
-      'Session Planner',
-    ],
   },
   'excel-creator': {
     whenToUse: {
       en: 'A dataset needs an overview, a data dictionary, or cleaning steps.',
       id: 'Saat dataset membutuhkan ikhtisar, kamus data, atau langkah pembersihan.',
     },
-    exampleSkills: ['Data Welcome', 'Tidy Trail', 'Variable Guide', 'Quality Check', 'Missing Map', 'Clean Ledger'],
   },
   'dashboard-creator': {
     whenToUse: {
       en: 'You need an overview of research data or project indicators.',
       id: 'Saat membutuhkan ikhtisar data riset atau indikator proyek.',
     },
-    exampleSkills: ['Signal Board', 'Metric Window', 'Filter Flow', 'Overview Craft', 'Trend Lens', 'Indicator Notes'],
   },
   'planning-with-files': {
     whenToUse: {
       en: 'A research idea needs scope, milestones, and a practical roadmap.',
       id: 'Saat ide riset membutuhkan lingkup, tahapan, dan peta jalan.',
     },
-    exampleSkills: ['Idea Route', 'Milestone Map', 'Scope Check', 'Progress Trail', 'Resource Map', 'Decision Log'],
   },
+};
+// Skills every assistant carries; shown only when an assistant has too few of its own.
+const SHARED_SKILLS = new Set(['open-lecturer-config', 'open-lecturer-troubleshooting', 'project-retrospective']);
+const WORDS = { officecli: 'OfficeCLI', pdf: 'PDF', ppt: 'PPT', pptx: 'PPTX', docx: 'DOCX', xlsx: 'XLSX', grade: 'GRADE', q1: 'Q1' };
+const skillTitle = (name) =>
+  name
+    .split('-')
+    .map((word) => WORDS[word] ?? word.charAt(0).toUpperCase() + word.slice(1))
+    .join(' ');
+const cardSkills = (assistant) => {
+  const own = assistant.enabled_skills.filter((name) => !SHARED_SKILLS.has(name) && !name.startsWith('officecli'));
+  return (own.length >= 3 ? own : assistant.enabled_skills).slice(0, 6).map(skillTitle);
 };
 const groupNames = { 1: 'research', 2: 'teaching', 3: 'data', 4: 'coordination' };
 if (catalog.length !== Object.keys(descriptions).length)
@@ -367,6 +277,7 @@ const assistants = catalog
       role,
       summary: { en, id },
       ...cardDetails[assistant.id],
+      exampleSkills: cardSkills(assistant),
     };
   })
   .sort((a, b) => (a.name === 'Nora' ? -1 : b.name === 'Nora' ? 1 : a.name.localeCompare(b.name)));

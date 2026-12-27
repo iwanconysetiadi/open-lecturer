@@ -18,12 +18,10 @@ export const ASSISTANTS = [
       "id": "Tugas membutuhkan rencana atau beberapa spesialis."
     },
     "exampleSkills": [
-      "Team Spark",
-      "Next Step",
-      "Task Compass",
-      "Team Handoff",
-      "Brief Builder",
-      "Priority Path"
+      "Open Lecturer Config",
+      "Open Lecturer Troubleshooting",
+      "Systematic Review Protocol",
+      "Project Retrospective"
     ]
   },
   {
@@ -44,12 +42,9 @@ export const ASSISTANTS = [
       "id": "Saat mencari, memeriksa, atau merapikan referensi Zotero."
     },
     "exampleSkills": [
-      "Citation Trail",
-      "Library Tidy",
-      "Metadata Check",
-      "Reference Link",
-      "BibTeX Buddy",
-      "Collection Map"
+      "Reference Management",
+      "Literature Mapping",
+      "Citation Source Discovery"
     ]
   },
   {
@@ -70,12 +65,12 @@ export const ASSISTANTS = [
       "id": "Saat membutuhkan ikhtisar data riset atau indikator proyek."
     },
     "exampleSkills": [
-      "Signal Board",
-      "Metric Window",
-      "Filter Flow",
-      "Overview Craft",
-      "Trend Lens",
-      "Indicator Notes"
+      "Scientific Plotting",
+      "Data Inspection",
+      "Data Validation",
+      "Results To Findings",
+      "Recommendation Design",
+      "Statistical Analysis"
     ]
   },
   {
@@ -96,12 +91,12 @@ export const ASSISTANTS = [
       "id": "Saat konsep, proses, atau sistem lebih mudah dijelaskan secara visual."
     },
     "exampleSkills": [
-      "Concept Sketch",
-      "Flow Builder",
-      "Link Mapper",
-      "Diagram Polish",
-      "Sequence Sketch",
-      "Node Compass"
+      "Mermaid",
+      "Content Map",
+      "Experimental Design",
+      "Proposal Architecture",
+      "Timeline Design",
+      "Slide Architecture"
     ]
   },
   {
@@ -122,12 +117,12 @@ export const ASSISTANTS = [
       "id": "Saat dataset membutuhkan ikhtisar, kamus data, atau langkah pembersihan."
     },
     "exampleSkills": [
-      "Data Welcome",
-      "Tidy Trail",
-      "Variable Guide",
-      "Quality Check",
-      "Missing Map",
-      "Clean Ledger"
+      "Data Inspection",
+      "Data Validation",
+      "Scientific Python",
+      "Statistical Analysis",
+      "Analysis Diagnostics",
+      "Measurement Uncertainty"
     ]
   },
   {
@@ -148,12 +143,12 @@ export const ASSISTANTS = [
       "id": "Saat membutuhkan grafik yang jelas dan kode plotting yang bisa dipakai lagi."
     },
     "exampleSkills": [
-      "Plot Palette",
-      "Axis Check",
-      "Figure Layout",
-      "Caption Craft",
-      "Color Compass",
-      "Export Ready"
+      "Scientific Plotting",
+      "Scientific Python",
+      "Data Inspection",
+      "Data Validation",
+      "Measurement Uncertainty",
+      "Curve Fitting"
     ]
   },
   {
@@ -174,12 +169,12 @@ export const ASSISTANTS = [
       "id": "Saat merencanakan kuliah dan menyelaraskan kegiatan dengan capaian belajar."
     },
     "exampleSkills": [
-      "Outcome Map",
-      "Learning Path",
-      "Activity Match",
-      "Course Rhythm",
-      "Assessment Match",
-      "Session Planner"
+      "Learning Objectives",
+      "Lesson Outline",
+      "Concept Sequencing",
+      "Material Architecture",
+      "Module Writing",
+      "Pedagogical Review"
     ]
   },
   {
@@ -200,12 +195,12 @@ export const ASSISTANTS = [
       "id": "Saat praktikum membutuhkan petunjuk, lembar kerja, dan pemeriksaan."
     },
     "exampleSkills": [
-      "Lab Route",
-      "Procedure Check",
-      "Safety Prompt",
-      "Worksheet Craft",
-      "Observation Log",
-      "Result Sheet"
+      "Experimental Design",
+      "Measurement Uncertainty",
+      "Scientific Validation",
+      "Data Validation",
+      "Exercise Design",
+      "Question Design"
     ]
   },
   {
@@ -226,12 +221,12 @@ export const ASSISTANTS = [
       "id": "Saat kuliah membutuhkan alur, visual, dan catatan pembicara yang jelas."
     },
     "exampleSkills": [
-      "Slide Rhythm",
-      "Concept Stage",
-      "Visual Cue",
-      "Speaker Guide",
-      "Deck Outline",
-      "Timing Guide"
+      "Morph PPT",
+      "Beamer Presentation",
+      "Slide Architecture",
+      "Learning Objectives",
+      "Concept Sequencing",
+      "Concise Scientific Writing"
     ]
   },
   {
@@ -252,12 +247,12 @@ export const ASSISTANTS = [
       "id": "Saat perlu menghubungkan paper, tema, dan celah riset."
     },
     "exampleSkills": [
-      "Paper Compass",
-      "Theme Weaver",
-      "Gap Finder",
-      "Evidence Table",
-      "Theme Matrix",
-      "Review Outline"
+      "PDF",
+      "Deep Research",
+      "Literature Mapping",
+      "Research Gap Analysis",
+      "Scientific Review",
+      "Evidence Synthesis"
     ]
   },
   {
@@ -278,12 +273,12 @@ export const ASSISTANTS = [
       "id": "Saat mengembangkan pertanyaan riset menjadi studi yang dapat dipertanggungjawabkan."
     },
     "exampleSkills": [
-      "Design Compass",
-      "Question Bridge",
-      "Sampling Path",
-      "Measure Map",
-      "Feasibility Check",
-      "Protocol Frame"
+      "Research Framing",
+      "Research Question Design",
+      "Research Gap Analysis",
+      "Hypothesis Design",
+      "Methodology Design",
+      "Experimental Design"
     ]
   },
   {
@@ -304,12 +299,12 @@ export const ASSISTANTS = [
       "id": "Saat kuliah membutuhkan catatan terstruktur dan contoh perhitungan."
     },
     "exampleSkills": [
-      "Lesson Thread",
-      "Example Builder",
-      "Concept Guide",
-      "Practice Notes",
-      "Summary Craft",
-      "Learning Check"
+      "Lecture Notes Writing",
+      "Bahasa Indonesia Akademik",
+      "Chapter Outline",
+      "Chapter Continuity",
+      "Textbook Chapter Writing",
+      "Textbook Scientific Writing"
     ]
   },
   {
@@ -330,12 +325,12 @@ export const ASSISTANTS = [
       "id": "Saat ide riset membutuhkan lingkup, tahapan, dan peta jalan."
     },
     "exampleSkills": [
-      "Idea Route",
-      "Milestone Map",
-      "Scope Check",
-      "Progress Trail",
-      "Resource Map",
-      "Decision Log"
+      "Research Framing",
+      "Research Question Design",
+      "Evidence Synthesis",
+      "Proposal Architecture",
+      "Experimental Design",
+      "Document Continuity"
     ]
   },
   {
@@ -356,12 +351,12 @@ export const ASSISTANTS = [
       "id": "Saat komentar reviewer membutuhkan tanggapan jelas dan revisi yang terlacak."
     },
     "exampleSkills": [
-      "Review Map",
-      "Revision Trail",
-      "Response Craft",
-      "Change Tracker",
-      "Evidence Reply",
-      "Revision Ledger"
+      "PDF",
+      "Revision",
+      "Scientific Review",
+      "Claim Evidence Alignment",
+      "Evidence Check",
+      "Document Continuity"
     ]
   },
   {
@@ -382,12 +377,12 @@ export const ASSISTANTS = [
       "id": "Saat menyusun atau merevisi paper, tesis, atau laporan."
     },
     "exampleSkills": [
-      "Draft Thread",
-      "Clarity Pass",
-      "Argument Map",
-      "Revision Notes",
-      "Structure Guide",
-      "Source Thread"
+      "Academic Style",
+      "Academic Writing",
+      "Bahasa Indonesia Akademik",
+      "Journal Submission Pack",
+      "Academic Integrity Check",
+      "Concise Scientific Writing"
     ]
   },
   {
@@ -408,12 +403,12 @@ export const ASSISTANTS = [
       "id": "Saat ingin memahami paper dan memeriksa buktinya."
     },
     "exampleSkills": [
-      "Close Read",
-      "Evidence Lens",
-      "Claim Check",
-      "Method Notes",
-      "Finding Notes",
-      "Reading Map"
+      "PDF",
+      "Paper Reading",
+      "Evidence Check",
+      "Scientific Review",
+      "Literature Mapping",
+      "Limitation Analysis"
     ]
   },
   {
@@ -434,12 +429,12 @@ export const ASSISTANTS = [
       "id": "Saat menyiapkan presentasi riset, sidang, atau diskusi ilmiah."
     },
     "exampleSkills": [
-      "Research Story",
-      "Defense Prep",
-      "Talk Outline",
-      "Question Bank",
-      "Evidence Stage",
-      "Audience Lens"
+      "Morph PPT",
+      "Beamer Presentation",
+      "Slide Architecture",
+      "Scientific Argumentation",
+      "Evidence Synthesis",
+      "Concise Scientific Writing"
     ]
   },
   {
@@ -460,12 +455,12 @@ export const ASSISTANTS = [
       "id": "Saat memilih analisis atau menafsirkan ketidakpastian."
     },
     "exampleSkills": [
-      "Method Match",
-      "Uncertainty Lens",
-      "Assumption Check",
-      "Result Guide",
-      "Model Notes",
-      "Effect Explorer"
+      "Statistical Analysis",
+      "Analysis Diagnostics",
+      "Analysis Plan",
+      "Data Inspection",
+      "Data Validation",
+      "Result Interpretation"
     ]
   },
   {
@@ -486,12 +481,12 @@ export const ASSISTANTS = [
       "id": "Saat dokumen membutuhkan persamaan, bab terstruktur, atau slide Beamer."
     },
     "exampleSkills": [
-      "Equation Polish",
-      "Page Composer",
-      "Chapter Frame",
-      "Slide Typesetter",
-      "Reference Stitch",
-      "Layout Check"
+      "Document Export",
+      "Figure Authoring",
+      "Scientific Validation",
+      "Academic Style",
+      "Reference Management",
+      "Scientific Plotting"
     ]
   },
   {
@@ -512,12 +507,12 @@ export const ASSISTANTS = [
       "id": "Saat membutuhkan soal, rubrik, dan umpan balik sesuai tujuan belajar."
     },
     "exampleSkills": [
-      "Question Craft",
-      "Rubric Compass",
-      "Feedback Loop",
-      "Outcome Check",
-      "Marking Guide",
-      "Practice Builder"
+      "Assessment Blueprint",
+      "Assessment Review",
+      "Exercise Design",
+      "Question Bank",
+      "Question Design",
+      "Rubric Design"
     ]
   }
 ] as const;
