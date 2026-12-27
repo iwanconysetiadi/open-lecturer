@@ -1,4 +1,6 @@
 {
+  "chatsDir": "Sohbet Klasörü",
+  "changeChatsDir": "Sohbet klasörünü değiştir",
   "addModelProvider": "Sağlayıcı ekle",
   "removeModelProviderConfirm": "Bu sağlayıcı ve tüm modelleri kaldırılsın mı?",
   "webui.featureRemoteTitle": "Tarayıcı erişimi",
@@ -167,7 +169,7 @@
       "planningOnly": "Planning guide, not execution status. Use only the stages and outputs needed for your request. Review, teaching, and analysis paths may branch by task.",
       "approval": "Human checkpoint before the next stage",
       "stage": "Stage {{number}}",
-      "outputs": "Possible outputs ? create only what is needed",
+      "outputs": "Possible outputs · create only what is needed",
       "enableAssistant": "This assistant is currently disabled. Enable it in assistant settings before use.",
       "assistantUnavailable": "This assistant is not available in the current catalog.",
       "notAssigned": "Suggested for this stage; not currently assigned to this assistant.",
@@ -438,7 +440,7 @@
   "assistantNoDefaultMcpsSelected": "Varsayılan MCP seçilmedi",
   "assistantRecommendedPromptsLabel": "Önerilen İstemler",
   "assistantRecommendedPromptsPlaceholder": "Her satıra bir önerilen istem girin",
-  "assistantBuiltinReadonlyTip": "Bu bir resmi asistandır — yalnızca motorla ilgili ayarlar değiştirilebilir. Başka bir şeyi özelleştirmek için ",
+  "assistantBuiltinReadonlyTip": "Bu bir resmi asistandır. Avatarını, becerilerini ve motor varsayılanlarını değiştirebilirsiniz. Adı ve yerleşik talimatları Open Lecturer tarafından yönetilir. Başka bir şeyi özelleştirmek için ",
   "assistantBuiltinReadonlyDuplicateLink": "\"Asistanım\" olarak çoğaltın",
   "assistantBuiltinReadonlyTipSuffix": ".",
   "assistantCliReadonlyTip": "Bu asistan bir Agent tarafından otomatik olarak oluşturulur ve ilgili CLI ile bire bir ilişkilendirilir. Ad, avatar ve Agent değiştirilemez; diğer her şey serbestçe düzenlenebilir.",
@@ -475,6 +477,17 @@
   "rule_content": "Kural İçeriği / Talimatlar",
   "delete_preset_confirm": "Bu hazır ayarı silmek istediğinizden emin misiniz?",
   "cssTheme": {
+    "templateHint": "Change the colour codes (#rrggbb) below to suit your taste. Leave the rest as it is.",
+    "presetNames": {
+      "arang": "Rembulan Kelabu",
+      "kobalt": "Biru Tengah Malam",
+      "gagak": "Bara Redup",
+      "lempung": "Embun Pagi",
+      "rimba": "Gece Ormanı",
+      "merapi": "Merapi Lavı",
+      "pasir": "Plaj Kumu",
+      "kabut": "Dağ Sisi"
+    },
     "selectOrCustomize": "Bir tema seçin veya özelleştirin",
     "followSystem": "Sistemi Takip Et",
     "addManually": "Tema Ekle",
@@ -1635,6 +1648,24 @@
     "entrypoint": "Main file or style file",
     "existingHint": "Register existing templates rather than uploading them again. Includes, styles, assets and licenses are preserved. Teams check file access and dependencies before using a template; removing a registration does not delete its files."
   },
+  "user": {
+    "anonymous": "Anonymous",
+    "title": "User",
+    "description": "Your name and avatar, used only on this device to introduce you in Open Lecturer.",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "firstNamePlaceholder": "e.g. Budi",
+    "lastNamePlaceholder": "e.g. Santoso",
+    "namePlaceholder": "Your name",
+    "gender": "Gender",
+    "male": "Male",
+    "female": "Female",
+    "chooseAvatar": "Choose an avatar",
+    "pickGenderFirst": "Choose a gender to see the matching avatars.",
+    "avatarOption": "Avatar {{number}}",
+    "save": "Save",
+    "saved": "Profile saved"
+  },
   "help": {
     "title": "Yardım",
     "description": "Open Lecturer içindeki her sayfa ve özellik için kılavuzlar. Arayın, alana göre göz atın veya okuduğunuz sayfayı açın.",
@@ -1703,5 +1734,17 @@
   "statProviders": "Sağlayıcılar",
   "statModels": "Sohbetteki modeller",
   "statHealthy": "Sağlıklı modeller",
-  "statFailing": "Hatalı modeller"
+  "modelProblem": "Problem",
+  "statFailing": "Hatalı modeller",
+  "modelPicker": {
+    "title": "Asistan modelleri",
+    "provider": "Sağlayıcı",
+    "modelProviders": "Model sağlayıcıları",
+    "status": "Durum",
+    "untested": "Test edilmedi",
+    "engineOnly": "Seçilen modeli değil, motorun bağlantısını denetler.",
+    "connected": "Bağlı",
+    "test": "Test et",
+    "subtitle": "Her asistanın modelini seçin. Seçtiğiniz anda kaydedilir."
+  }
 }

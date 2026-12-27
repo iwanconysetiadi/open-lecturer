@@ -17,6 +17,7 @@ import { useTranslation } from 'react-i18next';
 import useModeModeList from '@renderer/hooks/agent/useModeModeList';
 import useProtocolDetection from '@renderer/hooks/system/useProtocolDetection';
 import OlModal from '@/renderer/components/base/OlModal';
+import styles from './AddPlatformModal.module.css';
 import {
   DEFAULT_PLATFORM_VALUE,
   MODEL_PLATFORMS,
@@ -479,6 +480,7 @@ const AddPlatformModal = ModalHOC<{
   return (
     <OlModal
       variant='standard'
+      className={styles.modal}
       visible={modalProps.visible}
       onCancel={modalCtrl.close}
       header={{ title: t('settings.addModel'), showClose: true }}
@@ -493,19 +495,21 @@ const AddPlatformModal = ModalHOC<{
         <Form form={form} layout='vertical' className='[&_.arco-form-item]:mb-12px [&_.arco-form-item:last-child]:mb-0'>
           {/* Popular providers: one click instead of scrolling a long list. */}
           <div className='mb-12px' data-testid='popular-platforms'>
-            <div className='mb-6px text-12px text-t-secondary'>{t('settings.popularPlatforms')}</div>
+            <div className={styles.popularLabel}>{t('settings.popularPlatforms')}</div>
             <div className='flex flex-wrap gap-8px'>
               {POPULAR_PLATFORM_VALUES.map((value) => {
                 const plat = getPlatformByValue(value);
                 if (!plat) return null;
                 return (
                   <Button
+                    type='text'
                     key={value}
-                    size='small'
-                    shape='round'
-                    type={platformValue === value ? 'primary' : 'outline'}
+                    className={`${styles.chip} ${platformValue === value ? styles.chipActive : ''}`}
                     onClick={() => applyPlatform(value)}
                   >
+                    <span className={styles.chipLogo}>
+                      <ProviderLogo logo={plat.logo} name='' size={14} />
+                    </span>
                     {plat.name}
                   </Button>
                 );
@@ -618,6 +622,7 @@ const AddPlatformModal = ModalHOC<{
                   <div className='flex items-start gap-8px mt-6px' data-testid='connection-check'>
                     <Button
                       size='mini'
+                      className={styles.checkButton}
                       loading={modelListState.isValidating}
                       disabled={!api_key}
                       onClick={() => void modelListState.mutate()}

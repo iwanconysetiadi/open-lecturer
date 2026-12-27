@@ -241,6 +241,12 @@ describe('buildSpawnEnv', () => {
     expect(env.PATH).toBe(process.env.PATH); // inherits
   });
 
+  it('passes the chat folder only when one is configured', () => {
+    const dirs = { cacheDir: '/c', workDir: '/w', logDir: '/l' };
+    expect(buildSpawnEnv({ ...dirs, chatsDir: '/docs/Chat' }).OPEN_LECTURER_CHATS_DIR).toBe('/docs/Chat');
+    expect(buildSpawnEnv(dirs).OPEN_LECTURER_CHATS_DIR).toBe(process.env.OPEN_LECTURER_CHATS_DIR);
+  });
+
   it('strips PREBUILDS_ONLY so agent CLIs spawned under open-lecturer-core can load their build/Release natives (#4070)', () => {
     const prev = process.env.PREBUILDS_ONLY;
     process.env.PREBUILDS_ONLY = '1';

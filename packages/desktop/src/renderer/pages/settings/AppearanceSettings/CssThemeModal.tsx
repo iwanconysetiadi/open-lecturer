@@ -18,6 +18,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { CSSProperties } from 'react';
 import { injectBackgroundCssBlock } from './backgroundUtils.ts';
+import { buildCssThemeTemplate } from './cssThemeTemplate.ts';
 
 /** CodeMirror 编辑器样式 / CodeMirror editor styles */
 const CODE_MIRROR_STYLE: CSSProperties = {
@@ -70,10 +71,23 @@ const CssThemeModal: React.FC<CssThemeModalProps> = ({ visible, theme, onClose, 
     } else {
       setName('');
       setCover('');
-      setCss('');
+      // New theme: start from a real, complete set of variables the user only has to recolour.
+      setCss(buildCssThemeTemplate('light', t('settings.cssTheme.templateHint')));
       setAppearance('light');
     }
-  }, [theme, visible]);
+  }, [theme, visible, t]);
+
+  // Switching light/dark swaps the starting template, but never overwrites CSS the user has edited.
+  const handleAppearanceChange = useCallback(
+    (next: 'light' | 'dark') => {
+      const hint = t('settings.cssTheme.templateHint');
+      setCss((current) =>
+        !theme && current === buildCssThemeTemplate(appearance, hint) ? buildCssThemeTemplate(next, hint) : current
+      );
+      setAppearance(next);
+    },
+    [theme, appearance, t]
+  );
 
   /**
    * 处理封面图片上传 / Handle cover image upload
@@ -193,7 +207,7 @@ const CssThemeModal: React.FC<CssThemeModalProps> = ({ visible, theme, onClose, 
             {/* 外观模式选择 / Appearance mode selector */}
             <div>
               <div className='text-13px text-t-secondary mb-8px'>{t('settings.cssTheme.appearance')}</div>
-              <Radio.Group value={appearance} onChange={(val: 'light' | 'dark') => setAppearance(val)}>
+              <Radio.Group value={appearance} onChange={(val: 'light' | 'dark') => handleAppearanceChange(val)}>
                 <Radio value='light'>{t('settings.lightMode')}</Radio>
                 <Radio value='dark'>{t('settings.darkMode')}</Radio>
               </Radio.Group>

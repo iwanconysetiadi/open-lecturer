@@ -13,6 +13,7 @@ import OlScrollArea from '@/renderer/components/base/OlScrollArea';
 import { FONT_SIZE_KEYS, FONT_SIZE_SPECS, FONT_SIZE_STEP, type FontSizeKey } from '@/common/config/fontSizes';
 import { useThemeContext } from '@renderer/hooks/context/ThemeContext';
 import { useSettingsViewMode } from '../../settingsViewContext';
+import controls from '../../../SettingsControls.module.css';
 import FontSizeStepper from './FontSizeStepper';
 import FontFamilySelect from './FontFamilySelect';
 import FontWeightSelect from './FontWeightSelect';
@@ -71,13 +72,12 @@ const AppearanceModalContent: React.FC = () => {
         <div className='space-y-16px'>
           {/* 主题画廊 / Theme Gallery */}
           <div className='px-16px md:px-24px lg:px-28px py-14px md:py-16px bg-2 rd-16px'>
-            <div className='text-14px text-t-primary leading-22px mb-12px'>{t('settings.theme')}</div>
-            <CssThemeSettings />
+            <CssThemeSettings title={<div className={controls.sectionTitle}>{t('settings.theme')}</div>} />
           </div>
 
           {/* 字体（字族 + 字号）/ Fonts (family + size) */}
           <div className='px-16px md:px-24px lg:px-28px py-14px md:py-16px bg-2 rd-16px'>
-            <div className='text-14px text-t-primary leading-22px mb-12px'>{t('settings.fonts')}</div>
+            <div className={controls.sectionTitle}>{t('settings.fonts')}</div>
             <div className='w-full flex flex-col divide-y divide-border-2'>
               {FONT_SIZE_KEYS.map((key) => (
                 <PreferenceRow key={key} label={t(FONT_REGION_LABEL_KEY[key])}>

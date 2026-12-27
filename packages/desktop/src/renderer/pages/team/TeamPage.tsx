@@ -25,6 +25,7 @@ import { CronJobManager } from '@/renderer/pages/cron';
 import { resolveCronJobId } from '@/renderer/pages/cron/cronUtils';
 import TeamTabs from './components/TeamTabs';
 import TeamChatView from './components/TeamChatView';
+import TeamGroupChatView from './groupChat/TeamGroupChatView';
 import TeamAgentIdentity from './components/TeamAgentIdentity';
 import TeamViewToggle from './components/TeamViewToggle';
 import TeamActivityView from './activity/TeamActivityView';
@@ -45,8 +46,6 @@ import { setCurrentProject } from '@/renderer/pages/conversation/explorer/curren
 import { setCurrentConversation } from '@/renderer/pages/conversation/explorer/currentConversationStore';
 import { getSnapshotConversationProjectId } from '@/renderer/pages/conversation/GroupedHistory/hooks/useConversationListSync';
 import { isBackendHttpError } from '@/common/adapter/httpBridge';
-import PaperOrchestraButton from './workflows/PaperOrchestraButton';
-import { requestConversationSendBoxPrefill } from '@renderer/hooks/chat/useSendBoxDraft';
 
 type Props = {
   team: TTeam;
@@ -818,16 +817,7 @@ const TeamPageContent: React.FC<TeamPageContentProps> = ({
           onRenameTitle={onRenameTeam}
           headerExtra={
             <div className='flex items-center gap-8px'>
-              <PaperOrchestraButton
-                disabled={!leadAssistant || isWarmingUp}
-                onPrepare={(prompt) => {
-                  if (!leadAssistant) return;
-                  switchTab(leadAssistant.slot_id);
-                  setViewMode('single');
-                  requestConversationSendBoxPrefill(leadAssistant.conversation_id, prompt);
-                }}
-              />
-              {assistants.length > 1 ? <TeamViewToggle value={viewMode} onChange={setViewMode} /> : null}
+              <TeamViewToggle value={viewMode} onChange={setViewMode} />
             </div>
           }
           headerLeading={
@@ -844,7 +834,12 @@ const TeamPageContent: React.FC<TeamPageContentProps> = ({
               colorOf={colorOf}
               onRetry={onRetryWarmup}
             />
-            {viewMode === 'board' ? (
+            {viewMode === 'chat' ? (
+              // 群聊视图：只读的成员对话时间线。
+              <div className='flex-1 h-full min-w-0'>
+                <TeamGroupChatView team={team} onTeamRunAck={teamRun.applyAck} />
+              </div>
+            ) : viewMode === 'board' ? (
               // 看板视图：只读展现全队 mailbox 与 task-board。
               <div className='flex-1 h-full min-w-0'>
                 <TeamActivityView team={team} />

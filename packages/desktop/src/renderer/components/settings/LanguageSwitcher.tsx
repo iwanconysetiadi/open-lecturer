@@ -30,18 +30,6 @@ const LanguageSwitcher: React.FC = () => {
   return (
     <div className='flex items-center gap-8px'>
       <OlSelect ref={selectRef} className='w-160px' value={i18n.language} onChange={handleLanguageChange}>
-        <OlSelect.Option value='zh-CN'>简体中文</OlSelect.Option>
-        <OlSelect.Option value='zh-TW'>繁體中文</OlSelect.Option>
-        <OlSelect.Option value='ja-JP'>日本語</OlSelect.Option>
-        <OlSelect.Option value='ko-KR'>한국어</OlSelect.Option>
-        <OlSelect.Option value='tr-TR'>Türkçe</OlSelect.Option>
-        <OlSelect.Option value='ru-RU'>Русский</OlSelect.Option>
-        <OlSelect.Option value='uk-UA'>Українська</OlSelect.Option>
-        <OlSelect.Option value='pt-BR'>Português (BR)</OlSelect.Option>
-        <OlSelect.Option value='de-DE'>Deutsch</OlSelect.Option>
-        <OlSelect.Option value='es-ES'>Español</OlSelect.Option>
-        <OlSelect.Option value='fr-FR'>Français</OlSelect.Option>
-        <OlSelect.Option value='fa-IR'>فارسی</OlSelect.Option>
         <OlSelect.Option value='id-ID'>Bahasa Indonesia</OlSelect.Option>
         <OlSelect.Option value='en-US'>English</OlSelect.Option>
       </OlSelect>

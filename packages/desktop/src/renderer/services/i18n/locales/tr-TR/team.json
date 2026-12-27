@@ -38,6 +38,9 @@
     "placeholder": "Takım lideri asistana mesaj gönder..."
   },
   "create": {
+    "patternLabel": "Etkinlik şablonu",
+    "patternNone": "Şablon yok",
+    "patternSkipped": "Kullanılamadığı için atlandı: {{names}}",
     "title": "New Team",
     "namePlaceholder": "Team name",
     "dispatchAgentPlaceholder": "Takım liderini seçin",
@@ -82,6 +85,7 @@
     "confirmContentActive": "This member is working. Remove it anyway? Its current work will be interrupted."
   },
   "emptyState": {
+    "usePattern": "\"{{activity}}\" iş sırasını kullan",
     "subtitle": "Hedefini söyle, ekibi koordine ederek tamamlayayım",
     "suggestions": {
       "debate": "Farklı tarafları savunan asistanlarla bir tartışma düzenle",
@@ -104,9 +108,29 @@
   },
   "view": {
     "label": "View",
+    "chat": "Sohbet",
     "parallel": "Parallel",
     "single": "Single",
     "board": "Pano"
+  },
+  "chat": {
+    "empty": "Henüz konuşma yok. Üyeler arasındaki mesajlar burada görünür.",
+    "loadEarlier": "Önceki mesajları yükle",
+    "typing": "{{names}} yazıyor…",
+    "jumpLatest": "En yeniye git",
+    "placeholder": "Takıma mesaj yazın… üye anmak için @ yazın",
+    "sendFailed": "Mesaj gönderilemedi.",
+    "everyone": "Herkes",
+    "react": "Tepki ver",
+    "reply": "Yanıtla",
+    "copy": "Kopyala",
+    "replyingTo": "{{name}} kişisine yanıt",
+    "cancelReply": "Yanıtı iptal et",
+    "memberRemoved": "{{name}} sohbetten ayrıldı",
+    "agentError": "Bir sorunla karşılaştım!",
+    "taskAck1": "Anlaşıldı!",
+    "taskAck2": "Hemen başlıyorum!",
+    "taskAck3": "Hallediyorum!"
   },
   "warmup": {
     "title": "Waking up the team…",

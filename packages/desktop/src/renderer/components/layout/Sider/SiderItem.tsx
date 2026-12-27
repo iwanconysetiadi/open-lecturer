@@ -27,6 +27,8 @@ export type SiderItemProps = {
   onMenuAction?: (key: string) => void;
   onClick?: () => void;
   onContextMenu?: (e: React.MouseEvent) => void;
+  /** Taller row with a wider icon slot, for rows marked by avatars instead of a glyph. */
+  avatarIcon?: boolean;
 };
 
 const SiderItem: React.FC<SiderItemProps> = ({
@@ -38,6 +40,7 @@ const SiderItem: React.FC<SiderItemProps> = ({
   onMenuAction,
   onClick,
   onContextMenu,
+  avatarIcon = false,
 }) => {
   const [menuVisible, setMenuVisible] = useState(false);
   const layout = useLayoutContext();
@@ -50,19 +53,27 @@ const SiderItem: React.FC<SiderItemProps> = ({
       content={name}
       disabled={!name}
       trigger='hover'
-      popupVisible={name ? undefined : false}
+      {...(name ? {} : { popupVisible: false })}
       unmountOnExit
       popupHoverStay={false}
       position='top'
     >
       <div
         data-current={selected}
-        className='sider-team-item h-34px rd-8px flex items-center gap-8px ps-10px pe-8px cursor-pointer relative overflow-hidden shrink-0 group min-w-0'
+        className={classNames(
+          'sider-team-item rd-8px flex items-center gap-8px ps-10px pe-8px cursor-pointer relative overflow-hidden shrink-0 group min-w-0',
+          avatarIcon ? 'h-42px' : 'h-34px'
+        )}
         onClick={onClick}
         onContextMenu={onContextMenu}
       >
         {/* Leading icon — pushpin overlays this slot on hover when row is pinned */}
-        <span className='size-22px flex items-center justify-center shrink-0 line-height-0 text-t-primary relative'>
+        <span
+          className={classNames(
+            'flex items-center justify-center shrink-0 line-height-0 text-t-primary relative',
+            avatarIcon ? 'h-32px w-46px' : 'size-22px'
+          )}
+        >
           <span
             className={classNames('flex items-center justify-center', {
               'group-hover:opacity-0 transition-opacity': hasMenu && pinned,

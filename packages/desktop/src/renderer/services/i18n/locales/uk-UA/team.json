@@ -38,6 +38,9 @@
     "placeholder": "Повідомлення для диспетчера..."
   },
   "create": {
+    "patternLabel": "Шаблон завдання",
+    "patternNone": "Без шаблону",
+    "patternSkipped": "Пропущено як недоступні: {{names}}",
     "title": "New Team",
     "namePlaceholder": "Назва команди",
     "dispatchAgentPlaceholder": "Виберіть лідера команди",
@@ -82,6 +85,7 @@
     "confirmContentActive": "This member is working. Remove it anyway? Its current work will be interrupted."
   },
   "emptyState": {
+    "usePattern": "Використати порядок роботи «{{activity}}»",
     "subtitle": "Опишіть вашу ціль, і я залучу команду до її виконання",
     "suggestions": {
       "debate": "Організувати дебати між асистентами з різними точками зору",
@@ -104,9 +108,29 @@
   },
   "view": {
     "label": "View",
+    "chat": "Чат",
     "parallel": "Parallel",
     "single": "Single",
     "board": "Дошка"
+  },
+  "chat": {
+    "empty": "Ще немає розмов. Повідомлення між учасниками з’являться тут.",
+    "loadEarlier": "Завантажити раніші повідомлення",
+    "typing": "{{names}} друкує…",
+    "jumpLatest": "До останнього",
+    "placeholder": "Напишіть команді… введіть @, щоб згадати учасника",
+    "sendFailed": "Не вдалося надіслати повідомлення.",
+    "everyone": "Усі",
+    "react": "Реакція",
+    "reply": "Відповісти",
+    "copy": "Копіювати",
+    "replyingTo": "Відповідь для {{name}}",
+    "cancelReply": "Скасувати відповідь",
+    "memberRemoved": "{{name}} покинув чат",
+    "agentError": "У мене виникла проблема!",
+    "taskAck1": "Прийнято!",
+    "taskAck2": "Беруся до роботи!",
+    "taskAck3": "Зроблю!"
   },
   "warmup": {
     "title": "Waking up the team…",

@@ -1,10 +1,11 @@
 import React from 'react';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const useSWRMock = vi.fn();
 const usePresetAssistantInfoMock = vi.fn();
 const getConversationOrNullMock = vi.fn();
+const draftMutateMock = vi.fn();
 
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({
@@ -31,6 +32,10 @@ vi.mock('@renderer/utils/model/agentLogo', () => ({
   resolveAgentAvatar: () => ({ kind: 'fallback' }),
 }));
 
+vi.mock('@renderer/hooks/chat/useSendBoxDraft', () => ({
+  getSendBoxDraftHook: () => () => ({ mutate: draftMutateMock }),
+}));
+
 vi.mock('@renderer/utils/platform', () => ({
   resolveBackendAssetUrl: (value: string | undefined) => value,
 }));
@@ -42,6 +47,8 @@ describe('TeamChatEmptyState', () => {
     useSWRMock.mockReset();
     usePresetAssistantInfoMock.mockReset();
     getConversationOrNullMock.mockReset();
+    draftMutateMock.mockReset();
+    localStorage.clear();
   });
 
   it('prefers assistant props over legacy runtime extra metadata when preset info is unavailable', () => {
@@ -110,6 +117,44 @@ describe('TeamChatEmptyState', () => {
     expect(screen.getByText('Organize a debate with assistants taking different sides')).toBeInTheDocument();
     // Middle suggestion is now the "ask the Leader to add a member" prompt.
     expect(screen.getByText('Help me add a member good at ___ to the team')).toBeInTheDocument();
+  });
+
+  const patternCard = 'team-chat-empty-state-suggestion-pattern';
+  const showTeamChat = (isLeader: boolean) => {
+    useSWRMock.mockReturnValue({
+      data: { id: 'conv-1', type: 'acp', name: 'Team - Leader', extra: { team_id: 'team-1', backend: 'claude' } },
+    });
+    usePresetAssistantInfoMock.mockReturnValue({ info: null });
+    render(<TeamChatEmptyState conversation_id='conv-1' isLeader={isLeader} />);
+  };
+  const storePattern = () =>
+    localStorage.setItem(
+      'team-activity-pattern-team-1',
+      JSON.stringify({ activityId: 'writeBook', memberIds: ['open-lecturer-assistant', 'word-creator'] })
+    );
+
+  it('offers the work order of the team pattern and fills the draft on click', () => {
+    storePattern();
+    showTeamChat(true);
+
+    expect(draftMutateMock).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByTestId(patternCard));
+
+    const update = draftMutateMock.mock.calls[0][0] as (draft: { content: string }) => { content: string };
+    expect(update({ content: '' }).content).toContain('settings.skillsHub.activityMap.activities.writeBook');
+  });
+
+  it('offers no work order without a pattern', () => {
+    showTeamChat(true);
+
+    expect(screen.queryByTestId(patternCard)).not.toBeInTheDocument();
+  });
+
+  it('offers no work order to a non-leader member', () => {
+    storePattern();
+    showTeamChat(false);
+
+    expect(screen.queryByTestId(patternCard)).not.toBeInTheDocument();
   });
 
   it('shows a member greeting for non-leader members', () => {

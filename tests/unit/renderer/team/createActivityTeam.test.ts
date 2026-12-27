@@ -40,6 +40,39 @@ const assistant = (id: string, name: string, backend = 'open-lecturer') =>
     agent: { type: backend },
   }) as unknown as Assistant;
 
+describe('core activity deliverables', () => {
+  const briefFor = async (lng: 'id-ID' | 'en-US', id: string) => {
+    const i18n = createInstance();
+    await i18n.init({
+      lng,
+      fallbackLng: 'en-US',
+      // Same as the app: file paths must reach Nora unescaped.
+      interpolation: { escapeValue: false },
+      resources: {
+        'en-US': { translation: { settings: enSettings } },
+        'id-ID': { translation: { settings: idSettings } },
+      },
+    });
+    return buildActivityBrief(academicActivities.find((item) => item.id === id)!, i18n.t);
+  };
+
+  it('names the final files in the Indonesian results folder', async () => {
+    const brief = await briefFor('id-ID', 'writeManuscript');
+    expect(brief).toContain('Hasil/naskah.docx, Hasil/pustaka.bib');
+    expect(brief).not.toContain('Results/');
+  });
+
+  it('names the final files in the English results folder', async () => {
+    expect(await briefFor('en-US', 'writeBook')).toContain('Results/book.docx');
+  });
+
+  it('marks the checking step and tells the leader it must not rewrite', async () => {
+    const brief = await briefFor('en-US', 'statisticalAnalysis');
+    expect(brief).toContain('[check only] research-methodology');
+    expect(brief).toContain('report findings without rewriting');
+  });
+});
+
 describe('activity output discovery', () => {
   it('preserves explicit format and template choices alongside suggested outputs', async () => {
     const i18n = createInstance();

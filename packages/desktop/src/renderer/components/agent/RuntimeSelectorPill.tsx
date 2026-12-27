@@ -58,7 +58,8 @@ const RuntimeSelectorPill = React.forwardRef<React.ElementRef<typeof Button>, Ru
     >
       <span className='flex items-center gap-6px min-w-0 leading-none'>
         {leading}
-        {label && <span className='block min-w-0 truncate'>{label}</span>}
+        {/* `truncate` clips overflow, so the line must be tall enough for descenders such as "y". */}
+        {label && <span className='block min-w-0 truncate leading-18px'>{label}</span>}
         {loading ? <RuntimeSelectorLoadingIndicator /> : trailing}
       </span>
     </Button>

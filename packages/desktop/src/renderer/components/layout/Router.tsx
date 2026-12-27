@@ -6,9 +6,11 @@ import { useCrossSessionRateLimitNotice } from '@/renderer/hooks/system/useCross
 import { useAuth } from '@renderer/hooks/context/AuthContext';
 import { TEAM_MODE_ENABLED } from '@/common/config/constants';
 import { DEFAULT_LANDING_PATH, ROUTE_PATHS } from '@renderer/config';
+import { needsGettingStarted } from '@renderer/pages/gettingStarted/useGettingStartedState';
 import ProjectsRedirect from '@renderer/pages/projects/ProjectsRedirect';
 const Conversation = React.lazy(() => import('@renderer/pages/conversation'));
 const Guid = React.lazy(() => import('@renderer/pages/guid'));
+const GettingStarted = React.lazy(() => import('@renderer/pages/gettingStarted'));
 const ProjectDetail = React.lazy(() => import('@renderer/pages/projects/ProjectDetail'));
 const ResearchPage = React.lazy(() => import('@renderer/pages/workspaces/ResearchPage'));
 const TeachingPage = React.lazy(() => import('@renderer/pages/workspaces/TeachingPage'));
@@ -27,6 +29,7 @@ const AppearanceSettings = React.lazy(() => import('@renderer/pages/settings/App
 const ModeSettings = React.lazy(() => import('@renderer/pages/settings/ModeSettings'));
 const SystemSettings = React.lazy(() => import('@renderer/pages/settings/SystemSettings'));
 const HelpSettings = React.lazy(() => import('@renderer/pages/settings/HelpSettings'));
+const UserSettings = React.lazy(() => import('@renderer/pages/settings/UserSettings'));
 const WebuiSettings = React.lazy(() => import('@renderer/pages/settings/WebuiSettings'));
 const PetSettings = React.lazy(() => import('@renderer/pages/settings/PetSettings'));
 const ArchivedSettings = React.lazy(() => import('@renderer/pages/settings/ArchivedSettings'));
@@ -86,7 +89,11 @@ const PanelRoute: React.FC<{ layout: React.ReactElement }> = ({ layout }) => {
           }
         />
         <Route element={<ProtectedLayout layout={layout} />}>
-          <Route index element={<Navigate to={DEFAULT_LANDING_PATH} replace />} />
+          <Route
+            index
+            element={<Navigate to={needsGettingStarted() ? '/getting-started' : DEFAULT_LANDING_PATH} replace />}
+          />
+          <Route path='/getting-started' element={withRouteFallback(GettingStarted)} />
           <Route path={ROUTE_PATHS.home} element={<Navigate to={DEFAULT_LANDING_PATH} replace />} />
           <Route path={ROUTE_PATHS.projects} element={<ProjectsRedirect />} />
           <Route path={ROUTE_PATHS.projectDetail} element={withRouteFallback(ProjectDetail)} />
@@ -135,6 +142,7 @@ const PanelRoute: React.FC<{ layout: React.ReactElement }> = ({ layout }) => {
           <Route path='/settings/pet' element={withRouteFallback(PetSettings)} />
           <Route path='/settings/archived' element={withRouteFallback(ArchivedSettings)} />
           <Route path='/settings/system' element={withRouteFallback(SystemSettings)} />
+          <Route path='/settings/user' element={withRouteFallback(UserSettings)} />
           <Route path='/settings/help' element={withRouteFallback(HelpSettings)} />
           <Route path='/settings/help/:articleId' element={withRouteFallback(HelpSettings)} />
           <Route path='/settings/about' element={withRouteFallback(SystemSettings)} />

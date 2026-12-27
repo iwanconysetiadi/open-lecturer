@@ -7,7 +7,6 @@ import {
   diagnosticFile,
   documentStructure,
 } from '@renderer/components/studio/documentModel';
-import { buildPaperOrchestraBrief } from '@/renderer/pages/team/workflows/paperOrchestra';
 import {
   DEFAULT_TEMPLATE_PREFERENCES,
   migrateTemplatePreferences,
@@ -81,33 +80,6 @@ describe('LaTeX source navigation', () => {
   });
 });
 
-describe('native Paper Orchestra brief', () => {
-  const options = {
-    brief: 'Write a paper from measured results',
-    materials: 'data/results.csv',
-    guidelines: 'Use the project template',
-    plotting: false,
-    reviewRounds: 1,
-  };
-
-  it('keeps visuals optional and bounds excessive review rounds', () => {
-    const prompt = buildPaperOrchestraBrief({ ...options, reviewRounds: 99 });
-    expect(prompt).toContain('at most 3 review/revision round(s)');
-    expect(prompt).toContain('Do not commission new plots');
-    expect(prompt).toContain('data/results.csv');
-  });
-
-  it('enables visual work from real project evidence when configured', () => {
-    const prompt = buildPaperOrchestraBrief({ ...options, plotting: true, reviewRounds: Number.NaN });
-    expect(prompt).toContain('at most 1 review/revision round(s)');
-    expect(prompt).toContain('explicitly labeled conceptual diagrams');
-  });
-
-  it('rejects an empty research objective', () => {
-    expect(() => buildPaperOrchestraBrief({ ...options, brief: '  ' })).toThrow();
-  });
-});
-
 describe('template preferences', () => {
   const preferences: AuthoringTemplatePreferences = {
     version: 1,
@@ -172,7 +144,7 @@ describe('Bundled template registry', () => {
 
   it('ships both slide formats and both palettes, with one slides default', () => {
     const templates = DEFAULT_TEMPLATE_PREFERENCES.templates.filter((template) => template.category === 'slides');
-    expect(templates.map((template) => template.entrypoint).sort()).toEqual([
+    expect(templates.map((template) => template.entrypoint).toSorted()).toEqual([
       'academic-seminar.pptx',
       'academic-seminar.tex',
       'lecture.pptx',
@@ -187,7 +159,7 @@ describe('Bundled template registry', () => {
     const papers = DEFAULT_TEMPLATE_PREFERENCES.templates.filter((template) => template.category === 'paper');
     const latex = papers.filter((template) => template.entrypoint.endsWith('.tex'));
     const word = papers.filter((template) => template.entrypoint.endsWith('.docx'));
-    expect(latex.map((template) => template.entrypoint).sort()).toEqual([
+    expect(latex.map((template) => template.entrypoint).toSorted()).toEqual([
       'artikel.tex',
       'cas-dc.tex',
       'main.tex',

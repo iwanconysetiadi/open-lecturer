@@ -20,6 +20,10 @@
     "skillsMarketDetails": "詳細 >>"
   },
   "history": {
+    "deleteFilesTitle": "ファイルも削除しますか？",
+    "deleteFilesContent": "このチャットには {{folder}} にファイルがあります。",
+    "deleteFilesToo": "ファイルも削除",
+    "keepFiles": "ファイルを残す",
     "recents": "最近",
     "today": "今日",
     "yesterday": "昨日",

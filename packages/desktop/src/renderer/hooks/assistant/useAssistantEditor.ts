@@ -84,6 +84,8 @@ export const useAssistantEditor = ({
   const [editName, setEditName] = useState('');
   const [editDescription, setEditDescription] = useState('');
   const [editContext, setEditContext] = useState('');
+  // Avatar as last loaded. A built-in assistant sends it only when the user picked another one.
+  const loadedAvatarRef = useRef('');
   const [editAvatar, setEditAvatar] = useState('');
   const [editAvatarPreview, setEditAvatarPreview] = useState<string | undefined>(undefined);
   const [editAgent, setEditAgentState] = useState<string>('');
@@ -234,6 +236,7 @@ export const useAssistantEditor = ({
     setEditName(assistant.name || '');
     setEditDescription(assistant.description || '');
     setEditAvatar(assistant.avatar || '');
+    loadedAvatarRef.current = assistant.avatar || '';
     setEditAvatarPreview(undefined);
     setEditAgent(assistant.agent_id || '');
     resetDefaultConfigState();
@@ -253,6 +256,7 @@ export const useAssistantEditor = ({
         )
       );
       setEditAvatar(detail.profile.avatar || '');
+      loadedAvatarRef.current = detail.profile.avatar || '';
       setEditAvatarPreview(undefined);
       setEditAgent(detail.engine.agent_id || assistant.agent_id || '');
       setEditContext(detail.rules.content || '');
@@ -477,6 +481,7 @@ export const useAssistantEditor = ({
           updateRequest = {
             id: activeAssistant.id,
             agent_id: editAgent || undefined,
+            ...(editAvatar !== loadedAvatarRef.current ? { avatar: editAvatar } : {}),
             defaults: {
               model:
                 defaultModelMode === 'fixed'

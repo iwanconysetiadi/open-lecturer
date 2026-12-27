@@ -1,4 +1,6 @@
 {
+  "chatsDir": "Chat folder",
+  "changeChatsDir": "Change chat folder",
   "addModelProvider": "Add provider",
   "removeModelProviderConfirm": "Remove this provider and all its models?",
   "webui.featureRemoteTitle": "Browser access",
@@ -167,7 +169,7 @@
       "planningOnly": "Planning guide, not execution status. Use only the stages and outputs needed for your request. Review, teaching, and analysis paths may branch by task.",
       "approval": "Human checkpoint before the next stage",
       "stage": "Stage {{number}}",
-      "outputs": "Possible outputs ? create only what is needed",
+      "outputs": "Possible outputs · create only what is needed",
       "enableAssistant": "This assistant is currently disabled. Enable it in assistant settings before use.",
       "assistantUnavailable": "This assistant is not available in the current catalog.",
       "notAssigned": "Suggested for this stage; not currently assigned to this assistant.",
@@ -234,7 +236,8 @@
         "innovationIp": "Innovation & IP",
         "configureOpenLecturer": "Configure Open Lecturer",
         "configureAssistants": "Configure Assistants & Skills",
-        "troubleshootIntegration": "Troubleshoot Integration"
+        "troubleshootIntegration": "Troubleshoot Integration",
+        "writeBook": "Write a Book"
       },
       "examples": {
         "teach": "Course planning, RPS, learning outcomes, materials, slides, handouts, examples, practicals, discussion, remediation",
@@ -299,7 +302,17 @@
         "innovationIp": "Document inventions, patents, and technology roadmaps.",
         "configureOpenLecturer": "Configure providers, models, and workspace settings.",
         "configureAssistants": "Configure assistants, skills, and team defaults.",
-        "troubleshootIntegration": "Diagnose integration, MCP, and runtime issues."
+        "troubleshootIntegration": "Diagnose integration, MCP, and runtime issues.",
+        "writeBook": "Outline, write chapters, add figures, and check a textbook."
+      },
+      "review": "Check step: reports findings, does not rewrite",
+      "reviewBrief": "Steps marked {{marker}} only check the earlier work and report findings without rewriting it.",
+      "deliverables": {
+        "writeBook": "Results/book.docx",
+        "writeManuscript": "Results/manuscript.docx, Results/references.bib",
+        "reviseManuscript": "Results/revised-manuscript.docx, Results/response-letter.docx",
+        "statisticalAnalysis": "Results/analysis-report.docx, Results/results.xlsx",
+        "lectureSlides": "Results/slides.pptx, Results/speaker-notes.docx"
       }
     }
   },
@@ -439,7 +452,7 @@
   "assistantNoDefaultMcpsSelected": "No default MCP selected",
   "assistantRecommendedPromptsLabel": "Recommended Prompts",
   "assistantRecommendedPromptsPlaceholder": "Enter one suggested prompt per line",
-  "assistantBuiltinReadonlyTip": "This is an official assistant. You can adjust its skills and engine defaults. Its identity and built-in instructions stay managed by Open Lecturer. To customize other fields, ",
+  "assistantBuiltinReadonlyTip": "This is an official assistant. You can change its avatar, skills, and engine defaults. Its name and built-in instructions stay managed by Open Lecturer. To customize other fields, ",
   "assistantBuiltinReadonlyDuplicateLink": "duplicate it as \"My Assistant\"",
   "assistantBuiltinReadonlyTipSuffix": ".",
   "assistantCliReadonlyTip": "This assistant uses a fixed name, avatar, and agent. You can edit its description and conversation settings.",
@@ -477,6 +490,17 @@
   "rule_content": "Rule Content / Instructions",
   "delete_preset_confirm": "Are you sure you want to delete this preset?",
   "cssTheme": {
+    "templateHint": "Change the colour codes (#rrggbb) below to suit your taste. Leave the rest as it is.",
+    "presetNames": {
+      "arang": "Rembulan Kelabu",
+      "kobalt": "Biru Tengah Malam",
+      "gagak": "Bara Redup",
+      "lempung": "Embun Pagi",
+      "rimba": "Night Forest",
+      "merapi": "Merapi Lava",
+      "pasir": "Beach Sand",
+      "kabut": "Mountain Mist"
+    },
     "selectOrCustomize": "Select or customize a theme",
     "followSystem": "Follow System",
     "addManually": "Add Theme",
@@ -1637,6 +1661,24 @@
     "entrypoint": "Main file or style file",
     "existingHint": "Register existing templates rather than uploading them again. Includes, styles, assets and licenses are preserved. Teams check file access and dependencies before using a template; removing a registration does not delete its files."
   },
+  "user": {
+    "anonymous": "Anonymous",
+    "title": "User",
+    "description": "Your name and avatar, used only on this device to introduce you in Open Lecturer.",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "firstNamePlaceholder": "e.g. Budi",
+    "lastNamePlaceholder": "e.g. Santoso",
+    "namePlaceholder": "Your name",
+    "gender": "Gender",
+    "male": "Male",
+    "female": "Female",
+    "chooseAvatar": "Choose an avatar",
+    "pickGenderFirst": "Choose a gender to see the matching avatars.",
+    "avatarOption": "Avatar {{number}}",
+    "save": "Save",
+    "saved": "Profile saved"
+  },
   "help": {
     "title": "Help",
     "description": "Guides for every page and feature in Open Lecturer. Search, browse by area, or open the page you are reading about.",
@@ -1711,5 +1753,17 @@
   "statProviders": "Providers",
   "statModels": "Models in chat",
   "statHealthy": "Healthy models",
-  "statFailing": "Failing models"
+  "modelProblem": "Problem",
+  "statFailing": "Failing models",
+  "modelPicker": {
+    "title": "Assistant models",
+    "provider": "Provider",
+    "modelProviders": "Model providers",
+    "status": "Status",
+    "untested": "Not tested",
+    "engineOnly": "Checks that the engine connects, not the chosen model.",
+    "connected": "Connected",
+    "test": "Test",
+    "subtitle": "Pick where each assistant gets its model. Saved as you choose."
+  }
 }

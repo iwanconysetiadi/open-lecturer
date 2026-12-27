@@ -39,7 +39,7 @@ const rehypeStreamCaret = () => (tree: HastNode) => {
   let node: HastNode = tree;
   for (;;) {
     const last = [...(node.children ?? [])]
-      .reverse()
+      .toReversed()
       .find((child) => child.type === 'element' || (child.type === 'text' && child.value?.trim()));
     if (!last || last.type !== 'element' || !last.tagName) break;
     if (CARET_TEXT_BLOCKS.has(last.tagName)) {

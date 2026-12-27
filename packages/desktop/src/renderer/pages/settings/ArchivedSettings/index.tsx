@@ -19,6 +19,10 @@ import useSWR from 'swr';
 import SettingsPageHeader from '../components/SettingsPageHeader';
 import SettingsPageWrapper from '../components/SettingsPageWrapper';
 import { resolveConversationLeadingMark } from '@/renderer/pages/conversation/utils/conversationAssistantIdentity';
+import {
+  findFilesAtRisk,
+  removeConversationWithFiles,
+} from '@renderer/pages/conversation/GroupedHistory/utils/removeConversationWithFiles';
 
 const ARCHIVED_SWR_KEY = 'sidebar-archived';
 
@@ -324,6 +328,25 @@ const ArchivedSettings: React.FC = () => {
     [t]
   );
 
+  const deleteRow = React.useCallback(
+    async (row: ArchivedRow) => {
+      try {
+        const folder = row.item_type === 'conversation' ? await findFilesAtRisk(row.item_id) : null;
+        if (folder) {
+          await removeConversationWithFiles(row.item_id, t, folder);
+        } else {
+          await ipcBridge.sidebar.deleteArchivedItem.invoke({ item_type: row.item_type, item_id: row.item_id });
+        }
+        await refresh();
+        Message.success(t('settings.archived.deleteSuccess'));
+      } catch (error) {
+        console.error('Failed to delete archived item:', error);
+        Message.error(t('settings.archived.deleteFailed'));
+      }
+    },
+    [refresh, t]
+  );
+
   const handleDelete = React.useCallback(
     (row: ArchivedRow) => {
       Modal.confirm({
@@ -332,22 +355,16 @@ const ArchivedSettings: React.FC = () => {
         okText: t('settings.archived.delete'),
         cancelText: t('common.cancel'),
         okButtonProps: { status: 'danger' },
-        onOk: async () => {
-          try {
-            await ipcBridge.sidebar.deleteArchivedItem.invoke({ item_type: row.item_type, item_id: row.item_id });
-            await refresh();
-            Message.success(t('settings.archived.deleteSuccess'));
-          } catch (error) {
-            console.error('Failed to delete archived item:', error);
-            Message.error(t('settings.archived.deleteFailed'));
-          }
+        // Not awaited, so this dialog closes before the question about files opens.
+        onOk: () => {
+          void deleteRow(row);
         },
         style: { borderRadius: '12px' },
         alignCenter: true,
         getPopupContainer: () => document.body,
       });
     },
-    [refresh, t]
+    [deleteRow, t]
   );
 
   const handleDeleteSelected = React.useCallback(() => {

@@ -112,7 +112,7 @@ const LatexStudio: React.FC = () => {
         if (name === 'paper.tex') return 4;
         return path.includes('/') ? 6 : 5;
       };
-      const candidates = [...projectTexFiles].sort(
+      const candidates = [...projectTexFiles].toSorted(
         (left, right) => priority(left) - priority(right) || left.relativePath.localeCompare(right.relativePath)
       );
       for (let offset = 0; offset < candidates.length; offset += 24) {

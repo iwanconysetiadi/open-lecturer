@@ -864,6 +864,41 @@ describe('AssistantEditorSections', () => {
     expect(promptScope.queryByRole('button', { name: 'Add' })).not.toBeInTheDocument();
   });
 
+  it('lets users change only the avatar in a builtin identity card', () => {
+    renderWithProviders(
+      <AssistantEditorSections
+        editor={createEditor({
+          isCreating: false,
+          profile: {
+            name: 'Cowork',
+            setName: vi.fn(),
+            description: 'Builtin desc',
+            setDescription: vi.fn(),
+            avatar: '🤝',
+            setAvatar: vi.fn(),
+            setAvatarPreview: vi.fn(),
+          },
+        })}
+        activeAssistant={{
+          id: 'cowork',
+          name: 'Cowork',
+          sort_order: 1,
+          source: 'builtin',
+          enabled: true,
+          agent_id: 'agent-claude',
+          agent: { type: 'acp', source: 'builtin', acp_backend: 'claude' },
+        }}
+      />
+    );
+
+    expect(screen.getByTestId('btn-assistant-avatar-emoji')).toBeEnabled();
+    expect(screen.getByTestId('btn-assistant-avatar-upload')).toBeEnabled();
+    expect(screen.getByTestId('assistant-profile-name')).toHaveTextContent('Cowork');
+    expect(screen.queryByTestId('input-assistant-name')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('input-assistant-desc')).not.toBeInTheDocument();
+    expect(screen.getByTestId('assistant-builtin-readonly-banner')).toBeInTheDocument();
+  });
+
   it('renders generated assistants with locked identity and editable local configuration', () => {
     const { container } = renderWithProviders(
       <AssistantEditorSections

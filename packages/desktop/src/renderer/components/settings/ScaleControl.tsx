@@ -8,6 +8,7 @@
 import React, { useMemo, useState } from 'react';
 import { Button, Slider } from '@arco-design/web-react';
 import { useTranslation } from 'react-i18next';
+import styles from './SettingsControls.module.css';
 import { useThemeContext } from '@renderer/hooks/context/ThemeContext';
 import {
   FONT_SCALE_DEFAULT,
@@ -35,7 +36,7 @@ const clamp = (value: number) => Math.min(FONT_SCALE_MAX, Math.max(FONT_SCALE_MI
  */
 const ScaleControl: React.FC = () => {
   const { t } = useTranslation();
-  const { fontScale, setFontScale, theme } = useThemeContext();
+  const { fontScale, setFontScale } = useThemeContext();
 
   // 拖动中的临时值，仅用于驱动滑块和百分比显示，松手前不应用缩放
   // Transient value while dragging — drives the slider/label only, scale is applied on release
@@ -96,20 +97,20 @@ const ScaleControl: React.FC = () => {
   return (
     <div className='flex flex-col gap-2 w-full md:max-w-620px'>
       <div className='flex items-center flex-wrap gap-x-12px gap-y-10px w-full'>
-        <div className='flex items-center gap-8px flex-1 min-w-240px'>
+        <div className={styles.capsuleFill}>
           <Button
             size='mini'
             type='secondary'
             shape='circle'
-            className='w-28px h-28px !min-w-28px flex items-center justify-center p-0'
+            className={styles.step}
             onClick={() => handleStep(-FONT_SCALE_STEP)}
             disabled={fontScale <= FONT_SCALE_MIN + EPSILON}
           >
-            -
+            −
           </Button>
-          {/* 滑杆覆盖 80%-150% 区间，随值写入配置 / Slider covers 80%-150% range and persists value */}
+          {/* Slider covers the 80%-150% range and persists the value on release */}
           <Slider
-            className='flex-1 min-w-180px font-scale-slider p-0 m-0'
+            className='flex-1 min-w-140px font-scale-slider p-0 m-0'
             showTicks
             min={FONT_SCALE_MIN}
             max={FONT_SCALE_MAX}
@@ -123,7 +124,7 @@ const ScaleControl: React.FC = () => {
             size='mini'
             type='secondary'
             shape='circle'
-            className='w-28px h-28px !min-w-28px flex items-center justify-center p-0'
+            className={styles.step}
             onClick={() => handleStep(FONT_SCALE_STEP)}
             disabled={fontScale >= FONT_SCALE_MAX - EPSILON}
           >
@@ -131,24 +132,8 @@ const ScaleControl: React.FC = () => {
           </Button>
         </div>
         <div className='flex items-center gap-10px ms-auto'>
-          <span className='text-13px text-t-primary text-end min-w-56px' style={{ fontVariantNumeric: 'tabular-nums' }}>
-            {formattedValue}
-          </span>
-          <Button
-            size='small'
-            type='text'
-            className='px-4px h-28px'
-            onClick={handleReset}
-            disabled={isResetDisabled}
-            style={{
-              color: isResetDisabled
-                ? theme === 'dark'
-                  ? 'rgba(230, 232, 236, 0.62)'
-                  : 'rgba(78, 89, 105, 0.72)'
-                : 'rgb(var(--primary-6))',
-              opacity: 1,
-            }}
-          >
+          <span className={`${styles.value} ${styles.valueWide}`}>{formattedValue}</span>
+          <Button size='small' type='text' className={styles.reset} onClick={handleReset} disabled={isResetDisabled}>
             {t('settings.scaleReset')}
           </Button>
         </div>

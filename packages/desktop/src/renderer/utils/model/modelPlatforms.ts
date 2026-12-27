@@ -132,6 +132,13 @@ export const MODEL_PLATFORMS: PlatformConfig[] = [
     base_url: 'https://openrouter.ai/api/v1',
   },
   {
+    name: 'Vercel AI Gateway',
+    value: 'Vercel AI Gateway',
+    logo: "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3 23 21H1z' fill='%23000'/%3E%3C/svg%3E",
+    platform: 'custom',
+    base_url: 'https://ai-gateway.vercel.sh/v1',
+  },
+  {
     name: 'Dashscope',
     value: 'Dashscope',
     logo: buildLogoAssetUrl('ai-china/qwen.svg'),

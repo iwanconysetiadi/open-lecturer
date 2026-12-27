@@ -5,7 +5,7 @@ import { Alert, Button, Empty, Select, Spin, Tag } from '@arco-design/web-react'
 import { Right } from '@icon-park/react';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { academicActivities } from './academicActivities';
+import { academicActivities, activityOutputs } from './academicActivities';
 import { resolveAssistantSkills, type SkillSummary } from './assistantSkillMapping';
 
 type ActivityMapPaneProps = {
@@ -100,6 +100,11 @@ const ActivityMapPane: React.FC<ActivityMapPaneProps> = ({
                   {stage.approvalBefore && (
                     <div className='my-8px border-0 border-l-2 border-solid border-warning-5 px-10px py-4px text-11px leading-relaxed text-t-secondary'>
                       {t('settings.skillsHub.activityMap.approval')}
+                    </div>
+                  )}
+                  {stage.review && (
+                    <div className='my-8px border-0 border-l-2 border-solid border-primary-5 px-10px py-4px text-11px leading-relaxed text-t-secondary'>
+                      {t('settings.skillsHub.activityMap.review')}
                     </div>
                   )}
                   <Button
@@ -208,7 +213,7 @@ const ActivityMapPane: React.FC<ActivityMapPaneProps> = ({
             {t('settings.skillsHub.activityMap.outputs')}
           </h3>
           <div className='flex flex-wrap gap-6px'>
-            {activity.outputs.map((output) => (
+            {activityOutputs(activity, t).map((output) => (
               <span
                 key={output}
                 className='break-all rounded-6px bg-fill-1 px-8px py-4px font-mono text-11px text-t-secondary'

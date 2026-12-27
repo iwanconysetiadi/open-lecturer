@@ -9,24 +9,33 @@ import type { TChatConversation } from '@/common/config/storage';
 import OlModal from '@/renderer/components/base/OlModal';
 import { useCronJobsMap } from '@/renderer/pages/cron';
 import { restrictToVerticalAxis } from '@/renderer/utils/ui/dndModifiers';
-import { flattenTimelineSections } from './utils/groupingHelpers';
+import { belongsToProject, flattenTimelineSections } from './utils/groupingHelpers';
 import { DndContext, closestCenter } from '@dnd-kit/core';
 import { SortableContext, verticalListSortingStrategy } from '@dnd-kit/sortable';
 import { Button, Dropdown, Empty, Input, Menu, Modal, Tooltip } from '@arco-design/web-react';
-import { FolderClose, MoreOne, Plus, Right } from '@icon-park/react';
+import { ArrowLeft, FolderClose, ListCheckbox, MoreOne, Plus, Right } from '@icon-park/react';
 import classNames from 'classnames';
-import React, { useCallback, useEffect, useMemo } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router-dom';
 
 import WorkspaceCollapse from '../components/WorkspaceCollapse';
+import MoreChip from './MoreChip';
+import { getSiderTooltipProps } from '@renderer/utils/ui/siderTooltip';
+import { limitSectionItems } from './utils/limitSectionItems';
 import ConversationRow from './ConversationRow';
 import SortableConversationRow from './SortableConversationRow';
+import siderStyles from '@/renderer/components/layout/Sider/Sider.module.css';
 import { useBatchSelection } from './hooks/useBatchSelection';
 import { useConversationActions } from './hooks/useConversationActions';
 import { useConversations } from './hooks/useConversations';
 import { useDragAndDrop } from './hooks/useDragAndDrop';
 import type { ConversationRowProps, WorkspaceGroupedHistoryProps } from './types';
+
+/** How many chats the sidebar lists before the "more" chip. */
+const CHAT_LIMIT = 5;
+/** How many projects the wide sidebar lists before the chip. */
+const PROJECT_LIMIT = 3;
 
 const WorkspaceGroupedHistory: React.FC<WorkspaceGroupedHistoryProps> = ({
   onSessionClick,
@@ -40,6 +49,7 @@ const WorkspaceGroupedHistory: React.FC<WorkspaceGroupedHistoryProps> = ({
   const { id } = useParams();
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const [railProjectPath, setRailProjectPath] = useState<string | null>(null);
   const { getJobStatus, markAsRead, setActiveConversation } = useCronJobsMap();
 
   const {
@@ -85,6 +95,31 @@ const WorkspaceGroupedHistory: React.FC<WorkspaceGroupedHistoryProps> = ({
     [collapsedSections, toggleSection]
   );
 
+  /** Header button that starts or ends picking several chats at once. */
+  const renderBatchButton = () => {
+    const label = batchMode ? t('conversation.history.batchModeExit') : t('conversation.history.batchManage');
+    return (
+      <Tooltip {...getSiderTooltipProps(true)} content={label} position='right'>
+        <Button
+          type='text'
+          size='mini'
+          aria-label={label}
+          aria-pressed={batchMode}
+          className={classNames(
+            '!size-22px !min-w-0 !p-0 !rounded-6px',
+            batchMode ? '!bg-primary-1 !text-primary-6' : '!text-t-secondary hover:!text-primary-6'
+          )}
+          icon={<ListCheckbox theme='outline' size='14' />}
+          onClick={() => {
+            // Picking needs rows on screen.
+            if (!batchMode && collapsedSections.has('conversations')) toggleSection('conversations');
+            onBatchModeChange?.(!batchMode);
+          }}
+        />
+      </Tooltip>
+    );
+  };
+
   // Sync active conversation ref when route changes (for URL navigation)
   // This doesn't trigger state update, avoiding double render
   useEffect(() => {
@@ -93,6 +128,12 @@ const WorkspaceGroupedHistory: React.FC<WorkspaceGroupedHistoryProps> = ({
     }
   }, [id, setActiveConversation]);
 
+  // Picking several at once covers loose chats only; project chats stay as they are.
+  const selectableConversations = useMemo(
+    () => conversations.filter((conversation) => !belongsToProject(conversation)),
+    [conversations]
+  );
+
   const {
     selectedConversationIds,
     setSelectedConversationIds,
@@ -100,7 +141,7 @@ const WorkspaceGroupedHistory: React.FC<WorkspaceGroupedHistoryProps> = ({
     allSelected,
     toggleSelectedConversation,
     handleToggleSelectAll,
-  } = useBatchSelection(batchMode, conversations);
+  } = useBatchSelection(batchMode, selectableConversations);
 
   const {
     renameModalVisible,
@@ -167,7 +208,7 @@ const WorkspaceGroupedHistory: React.FC<WorkspaceGroupedHistoryProps> = ({
       isManualUnread: isManualUnread(conversation.id),
       collapsed,
       tooltipEnabled,
-      batchMode,
+      batchMode: batchMode && !belongsToProject(conversation),
       checked: selectedConversationIds.has(conversation.id),
       selected: id === conversation.id,
       menuVisible: dropdownVisibleId !== null && dropdownVisibleId === conversation.id,
@@ -241,6 +282,8 @@ const WorkspaceGroupedHistory: React.FC<WorkspaceGroupedHistoryProps> = ({
     return groups;
   }, [timelineSections]);
 
+  const railProject = projectGroups.find((group) => group.workspace === railProjectPath);
+
   // Conversations section: keep timeline grouping (today/yesterday/...) but only show non-workspace conversations.
   const conversationOnlySections = useMemo(
     () =>
@@ -252,6 +295,14 @@ const WorkspaceGroupedHistory: React.FC<WorkspaceGroupedHistoryProps> = ({
         .filter((section) => section.items.length > 0),
     [timelineSections]
   );
+
+  // The sidebar stays short: the newest chats and projects, the rest behind a chip.
+  // Batch selection needs every row, so it lifts the limit.
+  const [showAllChats, setShowAllChats] = useState(false);
+  const [showAllProjects, setShowAllProjects] = useState(false);
+  const limitedChats = limitSectionItems(conversationOnlySections, CHAT_LIMIT);
+  const chatSections = showAllChats || batchMode ? conversationOnlySections : limitedChats.sections;
+  const listedProjects = showAllProjects ? projectGroups : projectGroups.slice(0, PROJECT_LIMIT);
 
   if (timelineSections.length === 0 && pinnedConversations.length === 0) {
     return (
@@ -290,34 +341,6 @@ const WorkspaceGroupedHistory: React.FC<WorkspaceGroupedHistoryProps> = ({
           allowClear
         />
       </Modal>
-
-      {batchMode && !collapsed && (
-        <div className='px-12px pb-8px pt-2px sticky top-0 z-20 bg-[var(--bg-2)]'>
-          <div className='rd-8px bg-fill-1 p-10px flex flex-col gap-8px border border-solid border-[rgba(var(--primary-6),0.08)]'>
-            <div className='text-12px leading-18px text-t-secondary'>
-              {t('conversation.history.selectedCount', { count: selectedCount })}
-            </div>
-            <div className='grid grid-cols-2 gap-6px'>
-              <Button
-                className='!w-full !justify-center !min-w-0 !h-30px !px-8px !text-12px whitespace-nowrap'
-                size='mini'
-                type='secondary'
-                onClick={handleToggleSelectAll}
-              >
-                {allSelected ? t('common.cancel') : t('conversation.history.selectAll')}
-              </Button>
-              <Button
-                className='!w-full !justify-center !min-w-0 !h-30px !px-8px !text-12px whitespace-nowrap'
-                size='mini'
-                type='primary'
-                onClick={handleBatchArchive}
-              >
-                {t('conversation.history.batchArchive')}
-              </Button>
-            </div>
-          </div>
-        </div>
-      )}
 
       {/* 归档项目确认弹窗 — 使用项目自家 OlModal + 圆角线框按钮（归档为非危险态，用主色） */}
       <OlModal
@@ -419,11 +442,91 @@ const WorkspaceGroupedHistory: React.FC<WorkspaceGroupedHistoryProps> = ({
         {afterPinnedContent}
 
         {/* L1: Projects section — workspace folders, peer to conversations */}
-        {projectGroups.length > 0 && (
+        {projectGroups.length > 0 && collapsed && (
+          <Tooltip {...getSiderTooltipProps(tooltipEnabled)} content={t('common.navigation.projects')} position='right'>
+            <span className='flex shrink-0 justify-center'>
+              <Dropdown
+                trigger='click'
+                triggerProps={{ position: 'rt' }}
+                onVisibleChange={(visible) => {
+                  if (!visible) setRailProjectPath(null);
+                }}
+                droplist={
+                  <Menu
+                    className='sidebar-rail-menu'
+                    selectedKeys={id ? [`chat:${id}`] : []}
+                    onClickMenuItem={(key) => {
+                      if (key === 'back') {
+                        setRailProjectPath(null);
+                        return false;
+                      }
+                      if (railProject) {
+                        const conversation = railProject.conversations.find((item) => `chat:${item.id}` === key);
+                        if (conversation) handleConversationClick(conversation);
+                        return;
+                      }
+                      const group = projectGroups.find((item) => `project:${item.workspace}` === key);
+                      if (group) setRailProjectPath(group.workspace);
+                      return false;
+                    }}
+                  >
+                    <Menu.ItemGroup title={railProject?.displayName ?? t('common.navigation.projects')}>
+                      {railProject ? (
+                        <>
+                          <Menu.Item key='back'>
+                            <span className='flex items-center gap-8px text-t-secondary'>
+                              <ArrowLeft theme='outline' size={14} className='rtl:rotate-180' />
+                              {t('common.navigation.projects')}
+                            </span>
+                          </Menu.Item>
+                          {railProject.conversations.map((conversation) => (
+                            <Menu.Item key={`chat:${conversation.id}`}>
+                              <span className='block truncate' title={conversation.name}>
+                                {conversation.name}
+                              </span>
+                            </Menu.Item>
+                          ))}
+                        </>
+                      ) : (
+                        projectGroups.map((group) => (
+                          <Menu.Item key={`project:${group.workspace}`}>
+                            <span className='flex min-w-0 items-center gap-10px'>
+                              <span className='flex size-24px shrink-0 items-center justify-center rounded-7px bg-primary-1 text-primary-6 line-height-0'>
+                                <FolderClose theme='outline' size={14} />
+                              </span>
+                              <span className='flex-1 truncate' title={group.displayName}>
+                                {group.displayName}
+                              </span>
+                              <span className='shrink-0 rounded-full bg-2 px-6px text-11px leading-16px text-t-secondary'>
+                                {group.conversations.length}
+                              </span>
+                              <Right size={12} className='shrink-0 text-t-secondary rtl:rotate-180' />
+                            </span>
+                          </Menu.Item>
+                        ))
+                      )}
+                    </Menu.ItemGroup>
+                  </Menu>
+                }
+              >
+                <Button
+                  type='text'
+                  aria-label={t('common.navigation.projects')}
+                  data-current={projectGroups.some((group) =>
+                    group.conversations.some((conversation) => conversation.id === id)
+                  )}
+                  className='sider-team-item mx-auto flex !h-36px !w-40px !min-w-40px !justify-center !rounded-8px !p-0 !text-t-secondary'
+                  icon={<FolderClose theme='outline' size={18} />}
+                />
+              </Dropdown>
+            </span>
+          </Tooltip>
+        )}
+        {projectGroups.length > 0 && !collapsed && (
           <div className='min-w-0'>
-            {!collapsed && <SectionLabel sectionKey='projects' label={t('common.navigation.projects')} />}
-            {(collapsed || !collapsedSections.has('projects')) &&
-              projectGroups.map((group) => {
+            <SectionLabel sectionKey='projects' label={t('common.navigation.projects')} />
+            {!collapsedSections.has('projects') &&
+              listedProjects.map((group) => {
                 const projectMenu = (
                   <Menu
                     onClickMenuItem={(key) => {
@@ -499,14 +602,58 @@ const WorkspaceGroupedHistory: React.FC<WorkspaceGroupedHistoryProps> = ({
           </div>
         )}
 
+        {projectGroups.length > 0 && !collapsed && !collapsedSections.has('projects') && (
+          <MoreChip
+            hidden={projectGroups.length - PROJECT_LIMIT}
+            expanded={showAllProjects}
+            onToggle={() => setShowAllProjects((value) => !value)}
+          />
+        )}
+
         {/* L1: Conversations section — peer to projects, internally split by timeline */}
         {conversationOnlySections.length > 0 && (
           <div className='min-w-0'>
+            {collapsed && <div className={siderStyles.railDivider} aria-hidden='true' />}
             {!collapsed && !flat && (
-              <SectionLabel sectionKey='conversations' label={t('conversation.history.conversationsSection')} />
+              <SectionLabel
+                sectionKey='conversations'
+                label={t('conversation.history.conversationsSection')}
+                trailing={renderBatchButton()}
+              />
+            )}
+            {batchMode && !collapsed && (
+              <div className='sticky top-26px z-10 px-8px pb-8px pt-2px bg-[var(--chrome-surface,var(--bg-2))]'>
+                <div className='flex flex-col gap-8px rounded-12px border border-solid border-[var(--workspace-line)] bg-base p-10px shadow-[var(--workspace-shadow)]'>
+                  <div className='flex items-center justify-between gap-8px'>
+                    <span className='min-w-0 truncate text-12px font-600 text-t-primary'>
+                      {t('conversation.history.selectedCount', { count: selectedCount })}
+                    </span>
+                    <Button
+                      type='text'
+                      size='mini'
+                      className='!h-auto shrink-0 !px-4px !text-12px !text-primary-6'
+                      onClick={handleToggleSelectAll}
+                    >
+                      {allSelected ? t('common.cancel') : t('conversation.history.selectAll')}
+                    </Button>
+                  </div>
+                  {/* Full width: beside a second button the label was cut off. */}
+                  <Button
+                    long
+                    shape='round'
+                    size='small'
+                    type='primary'
+                    className='!text-12px'
+                    disabled={selectedCount === 0}
+                    onClick={handleBatchArchive}
+                  >
+                    {t('conversation.history.batchArchive')}
+                  </Button>
+                </div>
+              </div>
             )}
             {(collapsed || flat || !collapsedSections.has('conversations')) &&
-              conversationOnlySections.map((section) => (
+              chatSections.map((section) => (
                 <div key={section.timeline} className='min-w-0'>
                   {!collapsed && (flat || conversationOnlySections.length > 1) && (
                     <div className='flex items-center px-16px h-24px select-none'>
@@ -518,6 +665,14 @@ const WorkspaceGroupedHistory: React.FC<WorkspaceGroupedHistoryProps> = ({
                   )}
                 </div>
               ))}
+            {(collapsed || flat || !collapsedSections.has('conversations')) && !batchMode && (
+              <MoreChip
+                compact={collapsed}
+                hidden={limitedChats.hidden}
+                expanded={showAllChats}
+                onToggle={() => setShowAllChats((value) => !value)}
+              />
+            )}
           </div>
         )}
       </div>

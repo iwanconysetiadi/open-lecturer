@@ -17,7 +17,11 @@ import ConversationSearchPopover from '@renderer/pages/conversation/GroupedHisto
 import { getConversationCreateErrorMessage } from '@renderer/pages/conversation/utils/conversationCreateError';
 import GuidComposer from '@renderer/pages/guid/components/GuidComposer';
 import { useGuidComposer } from '@renderer/pages/guid/hooks/useGuidComposer';
-import { academicActivities, buildActivityBrief } from '@renderer/pages/settings/SkillsSettings/academicActivities';
+import {
+  academicActivities,
+  activityOutputs,
+  buildActivityBrief,
+} from '@renderer/pages/settings/SkillsSettings/academicActivities';
 import {
   getSelectedStudioProjectId,
   setSelectedStudioProjectId,
@@ -262,9 +266,9 @@ const QuickStartRow: React.FC<QuickStartRowProps> = ({ item, assistants, tone, c
         <span className={styles.quickStartDesc}>{t(item.descKey)}</span>
         <span
           className={styles.quickStartDesc}
-          title={t('settings.skillsHub.activityMap.outputExamples', { outputs: item.outputs.join(', ') })}
+          title={t('settings.skillsHub.activityMap.outputExamples', { outputs: activityOutputs(item, t).join(', ') })}
         >
-          {t('settings.skillsHub.activityMap.outputExamples', { outputs: item.outputs.join(', ') })}
+          {t('settings.skillsHub.activityMap.outputExamples', { outputs: activityOutputs(item, t).join(', ') })}
         </span>
       </span>
       {involvedAssistants.length > 0 ? (

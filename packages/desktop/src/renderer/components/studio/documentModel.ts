@@ -54,7 +54,7 @@ export function buildFileTree(files: ProjectSourceFile[]): FileTreeNode[] {
   }
   const sort = (nodes: FileTreeNode[]): FileTreeNode[] =>
     nodes
-      .sort((a, b) => Number(Boolean(b.children)) - Number(Boolean(a.children)) || a.title.localeCompare(b.title))
+      .toSorted((a, b) => Number(Boolean(b.children)) - Number(Boolean(a.children)) || a.title.localeCompare(b.title))
       .map((node) => ({ ...node, children: node.children ? sort(node.children) : undefined }));
   return sort(roots);
 }

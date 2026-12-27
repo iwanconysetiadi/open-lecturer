@@ -349,7 +349,11 @@ const SystemModalContent: React.FC = () => {
   useEffect(() => {
     if (systemInfo) {
       initializingRef.current = true;
-      form.setFieldsValue({ workDir: systemInfo.workDir, logDir: systemInfo.logDir });
+      form.setFieldsValue({
+        workDir: systemInfo.workDir,
+        logDir: systemInfo.logDir,
+        chatsDir: systemInfo.chatsDir,
+      });
       requestAnimationFrame(() => {
         initializingRef.current = false;
       });
@@ -453,7 +457,7 @@ const SystemModalContent: React.FC = () => {
     },
   ];
 
-  const saveDirConfigValidate = (_values: { workDir: string; logDir: string }): Promise<unknown> => {
+  const saveDirConfigValidate = (_values: Record<string, string>): Promise<unknown> => {
     return new Promise((resolve, reject) => {
       modal.confirm({
         title: t('settings.updateConfirm'),
@@ -469,22 +473,34 @@ const SystemModalContent: React.FC = () => {
   const handleValuesChange = useCallback(
     async (_changedValue: unknown, allValues: Record<string, string>) => {
       if (initializingRef.current || savingRef.current || !systemInfo) return;
-      const { workDir, logDir } = allValues;
-      const needsRestart = workDir !== systemInfo.workDir || logDir !== systemInfo.logDir;
+      const { workDir, logDir, chatsDir } = allValues;
+      const needsRestart =
+        workDir !== systemInfo.workDir ||
+        logDir !== systemInfo.logDir ||
+        (Boolean(systemInfo.chatsDir) && chatsDir !== systemInfo.chatsDir);
       if (!needsRestart) return;
 
       savingRef.current = true;
       setError(null);
       try {
-        await saveDirConfigValidate({ workDir, logDir });
+        await saveDirConfigValidate(allValues);
         // Pass systemInfo.cacheDir as-is: cacheDir is no longer user-editable
         // (removed from UI), but the backend IPC interface still expects it.
         // Passing the current value ensures existing custom paths are preserved.
-        await ipcBridge.application.updateSystemInfo.invoke({ cacheDir: systemInfo.cacheDir, workDir, logDir });
+        await ipcBridge.application.updateSystemInfo.invoke({
+          cacheDir: systemInfo.cacheDir,
+          workDir,
+          logDir,
+          ...(systemInfo.chatsDir ? { chatsDir } : {}),
+        });
         const restartResult = await ipcBridge.application.restart.invoke();
         notifyManualRestartRequired(restartResult, t);
       } catch (caughtError: unknown) {
-        form.setFieldsValue({ workDir: systemInfo.workDir, logDir: systemInfo.logDir });
+        form.setFieldsValue({
+          workDir: systemInfo.workDir,
+          logDir: systemInfo.logDir,
+          chatsDir: systemInfo.chatsDir,
+        });
         if (caughtError) {
           setError(caughtError instanceof Error ? caughtError.message : String(caughtError));
         }
@@ -501,7 +517,7 @@ const SystemModalContent: React.FC = () => {
 
       <OlScrollArea className='flex-1 min-h-0 pb-16px' disableOverflow={isPageMode}>
         <div className='space-y-16px'>
-          <div className='px-[12px] md:px-[32px] py-16px bg-2 rd-16px space-y-12px'>
+          <div className='px-[12px] md:px-[32px] py-16px space-y-12px rounded-12px border border-solid border-[var(--workspace-line)] bg-base shadow-[var(--workspace-shadow)]'>
             <div className='w-full flex flex-col divide-y divide-border-2'>
               {preferenceItems.map((item) => (
                 <PreferenceRow key={item.key} label={item.label} description={item.description}>
@@ -521,14 +537,14 @@ const SystemModalContent: React.FC = () => {
                   handleNotificationEnabledChange(false);
                 }
               }}
-              className='[&_.arco-collapse-item]:!border-none [&_.arco-collapse-item-header]:!px-0 [&_.arco-collapse-item-header-title]:!flex-1 [&_.arco-collapse-item-content-box]:!px-0 [&_.arco-collapse-item-content-box]:!pb-0'
+              className='[&_.arco-collapse-item]:!border-none [&_.arco-collapse-item-header]:!px-0 [&_.arco-collapse-item-header-title]:!flex-1 [&_.arco-collapse-item-content-box]:!px-0 [&_.arco-collapse-item-content-box]:!pb-0 [&_.arco-collapse-item-header]:!bg-transparent [&_.arco-collapse-item-content]:!bg-transparent'
             >
               <Collapse.Item
                 name='notification'
                 showExpandIcon={false}
                 header={
                   <div className='flex flex-1 items-center justify-between w-full'>
-                    <span className='text-14px text-2 ms-12px'>{t('settings.notification')}</span>
+                    <span className='text-14px font-400 text-2'>{t('settings.notification')}</span>
                     <Switch
                       checked={notificationEnabled}
                       onClick={(e) => e.stopPropagation()}
@@ -552,9 +568,15 @@ const SystemModalContent: React.FC = () => {
                 )}
               </Collapse.Item>
             </Collapse>
-            <Form form={form} layout='vertical' className='!mt-32px space-y-16px' onValuesChange={handleValuesChange}>
+            <Form
+              form={form}
+              layout='vertical'
+              className='!mt-32px space-y-16px [&_.arco-form-label-item>label]:!text-14px [&_.arco-form-label-item>label]:!text-t-secondary'
+              onValuesChange={handleValuesChange}
+            >
               <DirInputItem label={t('settings.workDir')} field='workDir' />
               <DirInputItem label={t('settings.logDir')} field='logDir' />
+              {systemInfo?.chatsDir && <DirInputItem label={t('settings.chatsDir')} field='chatsDir' />}
               {error && (
                 <Alert
                   className='mt-16px'

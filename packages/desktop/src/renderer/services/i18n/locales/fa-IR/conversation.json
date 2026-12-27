@@ -20,6 +20,10 @@
     "skillsMarketDetails": "مشاهده بیشتر >>"
   },
   "history": {
+    "deleteFilesTitle": "فایل‌ها هم حذف شوند؟",
+    "deleteFilesContent": "این گفتگو در {{folder}} فایل دارد.",
+    "deleteFilesToo": "حذف فایل‌ها هم",
+    "keepFiles": "نگه داشتن فایل‌ها",
     "recents": "اخیر",
     "noHistory": "تاریخچه چتی وجود ندارد",
     "deleteTitle": "حذف",

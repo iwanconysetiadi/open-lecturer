@@ -25,7 +25,12 @@ const DirInputItem: React.FC<{
     <Form.Item label={label} field={field}>
       {(value, form) => {
         const current_value = form.getFieldValue(field) || '';
-        const actionTooltip = field === 'workDir' ? t('settings.changeWorkDir') : t('settings.changeLogDir');
+        const actionTooltip =
+          field === 'workDir'
+            ? t('settings.changeWorkDir')
+            : field === 'chatsDir'
+              ? t('settings.changeChatsDir')
+              : t('settings.changeLogDir');
 
         const handlePick = () => {
           ipcBridge.dialog.showOpen
@@ -51,7 +56,7 @@ const DirInputItem: React.FC<{
 
         return (
           <div
-            className='ol-dir-input h-[32px] flex items-center rounded-8px border border-solid border-transparent ps-14px bg-[var(--fill-0)] cursor-pointer'
+            className='ol-dir-input h-[32px] flex items-center rounded-8px border border-solid border-[var(--color-border-2)] ps-14px bg-[var(--fill-0)] cursor-pointer'
             tabIndex={0}
             onClick={handlePick}
             onKeyDown={handleKeyDown}

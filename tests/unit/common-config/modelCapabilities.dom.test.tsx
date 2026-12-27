@@ -61,9 +61,11 @@ vi.mock('@/renderer/components/base/OlModal', () => ({
 }));
 
 vi.mock('@icon-park/react', () => ({
+  Attention: () => <span aria-hidden='true'>attention</span>,
   CheckOne: () => <span aria-hidden='true'>ok</span>,
   CloseOne: () => <span aria-hidden='true'>fail</span>,
   DeleteFour: () => <span>delete</span>,
+  Down: () => <span aria-hidden='true'>down</span>,
   Heartbeat: () => <span>health</span>,
   Info: () => <span>info</span>,
   LinkCloud: () => <span aria-hidden='true'>link</span>,
@@ -73,6 +75,7 @@ vi.mock('@icon-park/react', () => ({
   PreviewClose: () => <span aria-label='vision-disabled'>vision-disabled</span>,
   PreviewOpen: () => <span aria-hidden='true'>vision</span>,
   Refresh: () => <span aria-hidden='true'>refresh</span>,
+  Right: () => <span aria-hidden='true'>right</span>,
   Search: () => <span aria-hidden='true'>search</span>,
   SettingTwo: () => <span>configure</span>,
   Write: () => <span>edit-provider</span>,
@@ -605,8 +608,14 @@ describe('configured model list', () => {
     mocks.updateProvider.mockResolvedValue(configuredProvider);
   });
 
-  it('shows explicit and automatic Vision and API mode states', () => {
+  /** Providers start closed; the model rows render only after opening one. */
+  const renderWithProviderOpen = () => {
     render(<ModelModalContent />);
+    fireEvent.click(screen.getByRole('button', { name: /OpenAI compatible/ }));
+  };
+
+  it('shows explicit and automatic Vision and API mode states', () => {
+    renderWithProviderOpen();
 
     expect(screen.getAllByTitle('settings.imageInputSupported')).toHaveLength(2);
     expect(screen.getByTitle('settings.imageInputUnsupported')).toBeInTheDocument();
@@ -617,7 +626,7 @@ describe('configured model list', () => {
   });
 
   it('opens the selected model in the configuration dialog', async () => {
-    render(<ModelModalContent />);
+    renderWithProviderOpen();
 
     fireEvent.click(screen.getAllByRole('button', { name: 'configure' })[1]);
 
@@ -629,7 +638,7 @@ describe('configured model list', () => {
   });
 
   it('removes all per-model state when deleting a model', async () => {
-    render(<ModelModalContent />);
+    renderWithProviderOpen();
 
     fireEvent.click(screen.getAllByRole('button', { name: 'delete' })[0]);
 

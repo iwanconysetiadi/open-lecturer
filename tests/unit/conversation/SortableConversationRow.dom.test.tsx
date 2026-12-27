@@ -87,4 +87,18 @@ describe('SortableConversationRow', () => {
     fireEvent.click(screen.getByTestId('conversation-drag-handle-conv-1'));
     expect(onConversationClick).not.toHaveBeenCalled();
   });
+
+  // In the icon rail the avatar is all that is shown, so hovering it has to name the chat.
+  it('names the chat when its avatar is hovered in the collapsed sidebar', async () => {
+    render(
+      <DndContext>
+        <SortableContext items={[pinnedConversation.id]} strategy={verticalListSortingStrategy}>
+          <SortableConversationRow {...rowProps} collapsed tooltipEnabled />
+        </SortableContext>
+      </DndContext>
+    );
+
+    fireEvent.mouseEnter(document.getElementById('c-conv-1') as HTMLElement);
+    expect(await screen.findByRole('tooltip')).toHaveTextContent('Pinned chat');
+  });
 });

@@ -27,7 +27,11 @@ import { useAuth } from '@renderer/hooks/context/AuthContext';
 import { useSidebarProjects } from '@renderer/hooks/workspace/useSidebarProjects';
 import { createActivityTeam, NORA_ASSISTANT_ID } from '@renderer/pages/home/createActivityTeam';
 import AssistantAvatar from '@renderer/pages/settings/AssistantSettings/AssistantAvatar';
-import { academicActivities, buildActivityBrief } from '@renderer/pages/settings/SkillsSettings/academicActivities';
+import {
+  academicActivities,
+  activityOutputs,
+  buildActivityBrief,
+} from '@renderer/pages/settings/SkillsSettings/academicActivities';
 import chipStyles from '@renderer/components/studio/StudioTopBar.module.css';
 import { getConversationCreateErrorMessage } from '@renderer/pages/conversation/utils/conversationCreateError';
 import styles from './AcademicRoom.module.css';
@@ -472,6 +476,7 @@ const AcademicRoom: React.FC<AcademicRoomProps> = ({ kind, actions }) => {
                               {step.approvalBefore && (
                                 <Tag size='small'>{t('settings.skillsHub.activityMap.approval')}</Tag>
                               )}
+                              {step.review && <Tag size='small'>{t('settings.skillsHub.activityMap.review')}</Tag>}
                               {status && (
                                 <Tag size='small' color={statusColor(status)}>
                                   {t(`workspace.room.status.${status}`)}
@@ -497,7 +502,7 @@ const AcademicRoom: React.FC<AcademicRoomProps> = ({ kind, actions }) => {
                     <p>{t('settings.skillsHub.activityMap.outputHint')}</p>
                   </div>
                   <div className={styles.outputItems}>
-                    {activity.outputs.map((output) => (
+                    {activityOutputs(activity, t).map((output) => (
                       <span key={output}>{output}</span>
                     ))}
                   </div>

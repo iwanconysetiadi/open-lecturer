@@ -18,10 +18,9 @@ import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import {
   composeRuntimeSelectorLabel,
-  getCurrentThoughtLevelLabel,
   RUNTIME_SUBMENU_TRIGGER_PROPS,
-  RuntimeSelectorCheckedItem,
   RuntimeSelectorModelList,
+  RuntimeSelectorThoughtBar,
   type RuntimeSelectorModelGroup,
   RuntimeSelectorSubMenuTitle,
 } from '@/renderer/components/agent/runtimeSelectorOptions';
@@ -143,9 +142,9 @@ const GuidModelSelector: React.FC<GuidModelSelectorProps> = ({
 
     return (
       <Dropdown
-        trigger='hover'
+        trigger='click'
         droplist={
-          <Menu selectedKeys={currentProviderModelId ? [currentProviderModelId] : []}>
+          <Menu className='runtime-picker-menu' selectedKeys={currentProviderModelId ? [currentProviderModelId] : []}>
             {providerModelGroups.length === 0
               ? [
                   <Menu.Item
@@ -208,7 +207,7 @@ const GuidModelSelector: React.FC<GuidModelSelectorProps> = ({
         <Dropdown
           trigger='click'
           droplist={
-            <Menu selectedKeys={selectedAcpModel ? [selectedAcpModel] : []}>
+            <Menu className='runtime-picker-menu' selectedKeys={selectedAcpModel ? [selectedAcpModel] : []}>
               {normalizedThoughtLevelOption ? (
                 <>
                   {/* Two-level layout: model row on top, thought-level row below;
@@ -225,31 +224,12 @@ const GuidModelSelector: React.FC<GuidModelSelectorProps> = ({
                   >
                     {modelListNode}
                   </Menu.SubMenu>
-                  <Menu.SubMenu
-                    key='thought-level'
-                    triggerProps={RUNTIME_SUBMENU_TRIGGER_PROPS}
-                    title={
-                      <RuntimeSelectorSubMenuTitle
-                        label={t('agent.thoughtLevel.label')}
-                        value={getCurrentThoughtLevelLabel(normalizedThoughtLevelOption)}
-                      />
-                    }
-                  >
-                    {normalizedThoughtLevelOption.options.map((item) => (
-                      <Menu.Item
-                        key={item.value}
-                        className={item.value === normalizedThoughtLevelOption.currentValue ? '!bg-2' : ''}
-                        onClick={() => onThoughtLevelSelect?.(item.value)}
-                      >
-                        <RuntimeSelectorCheckedItem
-                          selected={item.value === normalizedThoughtLevelOption.currentValue}
-                          description={item.description}
-                        >
-                          {item.label}
-                        </RuntimeSelectorCheckedItem>
-                      </Menu.Item>
-                    ))}
-                  </Menu.SubMenu>
+                  <RuntimeSelectorThoughtBar
+                    label={t('agent.thoughtLevel.label')}
+                    options={normalizedThoughtLevelOption.options}
+                    currentValue={normalizedThoughtLevelOption.currentValue}
+                    onSelect={(value) => onThoughtLevelSelect?.(value)}
+                  />
                 </>
               ) : (
                 modelListNode

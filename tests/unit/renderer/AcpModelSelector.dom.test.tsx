@@ -254,15 +254,17 @@ describe('AcpModelSelector runtime options', () => {
     expect(messageSuccessMock).toHaveBeenCalledWith('agent.model.switchSuccess');
   });
 
-  it('shows the model submenu before the thought level submenu, each with its current value', () => {
+  it('shows the model submenu followed by the thought level slider, each with its current value', () => {
     render(<AcpModelSelector conversation_id='conversation-1' backend='codex' />);
 
     const titles = screen.getAllByTestId('submenu-title');
-    // Model row first, thought-level row second (matches pill order).
+    // Model submenu row first; thought level is a slider bar below it.
+    expect(titles).toHaveLength(1);
     expect(titles[0]).toHaveTextContent('Model');
     expect(titles[0]).toHaveTextContent('GPT-5.2');
-    expect(titles[1]).toHaveTextContent('Thinking Level');
-    expect(titles[1]).toHaveTextContent('High');
+    const bar = screen.getByTestId('runtime-thought-bar');
+    expect(bar).toHaveTextContent('Thinking Level');
+    expect(bar).toHaveTextContent('High');
   });
 
   it('marks the current model with the leading check indicator', () => {
@@ -302,18 +304,6 @@ describe('AcpModelSelector runtime options', () => {
     expect(within(modelBody).getByText('Opus').closest('[data-tooltip-content]')).toHaveAttribute(
       'data-tooltip-content',
       'Opus 4.8 · Most capable for complex work'
-    );
-  });
-
-  it('shows thought level descriptions in option tooltips', () => {
-    render(<AcpModelSelector conversation_id='conversation-1' backend='codex' />);
-
-    // Thought submenu is the second one; scope to its body to avoid the title-row "High".
-    const thoughtBody = screen.getAllByTestId('submenu-body')[1];
-    expect(screen.queryByText('More reasoning for complex work')).not.toBeInTheDocument();
-    expect(within(thoughtBody).getByText('High').closest('[data-tooltip-content]')).toHaveAttribute(
-      'data-tooltip-content',
-      'More reasoning for complex work'
     );
   });
 
@@ -388,7 +378,7 @@ describe('AcpModelSelector runtime options', () => {
 
     render(<AcpModelSelector conversation_id='conversation-1' backend='codex' />);
 
-    fireEvent.click(screen.getByText('Low'));
+    fireEvent.keyDown(screen.getByTestId('runtime-thought-slider'), { key: 'ArrowLeft' });
 
     await waitFor(() => {
       expect(setConfigOption).toHaveBeenCalledWith('thought_level', 'low');
@@ -402,7 +392,7 @@ describe('AcpModelSelector runtime options', () => {
 
     render(<AcpModelSelector conversation_id='conversation-1' backend='codex' />);
 
-    fireEvent.click(screen.getByText('Low'));
+    fireEvent.keyDown(screen.getByTestId('runtime-thought-slider'), { key: 'ArrowLeft' });
 
     await waitFor(() => {
       expect(messageErrorMock).toHaveBeenCalledWith('agent.config.commandAck');

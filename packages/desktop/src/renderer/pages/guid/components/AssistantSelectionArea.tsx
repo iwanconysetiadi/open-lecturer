@@ -233,7 +233,7 @@ const AssistantSelectionArea: React.FC<AssistantSelectionAreaProps> = ({
     const label = assistant.name_i18n?.[localeKey] || assistant.name;
     const description = assistant.description_i18n?.[localeKey] || assistant.description || '';
     const role = group === 'assistants' ? description.split(':', 1)[0].trim() : '';
-    const avatarSize = group === 'assistants' ? 40 : 20;
+    const avatarSize = group === 'assistants' ? 30 : 20;
 
     return (
       <Button
@@ -243,14 +243,14 @@ const AssistantSelectionArea: React.FC<AssistantSelectionAreaProps> = ({
         data-assistant-backend={assistantRuntimeKey(assistant)}
         data-assistant-selected={isSelected ? 'true' : 'false'}
         type='text'
-        className={`!inline-flex !min-w-0 !h-auto !items-center ${group === 'assistants' ? '!gap-10px !text-14px' : '!gap-6px !text-13px'} !rounded-999px !border-none !px-12px !py-8px transition-all ${
+        className={`!inline-flex !min-w-0 !h-auto !items-center ${group === 'assistants' ? styles.assistantPickerButton : '!gap-6px !text-13px'} !rounded-999px !border-none !px-12px !py-8px transition-all ${
           fullWidth ? '!w-full !justify-start' : ''
         } ${
           isSelected
             ? 'font-600 text-t-primary shadow-sm'
             : `text-t-secondary ${group === 'providers' ? 'opacity-75 hover:opacity-100' : ''} ${styles.assistantSelectorInactive}`
         }`}
-        style={isSelected ? { background: 'var(--bg-base, #fff)' } : { background: 'transparent' }}
+        aria-pressed={isSelected}
         onClick={() => {
           onSelectAssistant(assistant.id);
           setMoreVisible(false);
@@ -272,7 +272,7 @@ const AssistantSelectionArea: React.FC<AssistantSelectionAreaProps> = ({
               {avatar.value}
             </span>
           ) : (
-            <Robot theme='outline' size={group === 'assistants' ? 28 : 14} />
+            <Robot theme='outline' size={group === 'assistants' ? 18 : 14} />
           )}
         </span>
         <span className='flex min-w-0 max-w-180px flex-col items-start leading-tight'>
@@ -280,7 +280,7 @@ const AssistantSelectionArea: React.FC<AssistantSelectionAreaProps> = ({
             {label}
           </span>
           {role ? (
-            <span className='max-w-full truncate whitespace-nowrap text-12px text-t-tertiary' title={role}>
+            <span className='max-w-full truncate whitespace-nowrap text-11px text-t-secondary' title={role}>
               {role}
             </span>
           ) : null}
@@ -322,19 +322,22 @@ const AssistantSelectionArea: React.FC<AssistantSelectionAreaProps> = ({
   return (
     <div ref={containerRef} className={`${group === 'providers' ? 'mt-18px mb-16px' : 'mt-14px mb-12px'} w-full`}>
       {group === 'assistants' ? (
-        <div className='mb-8px text-center text-12px font-500 text-t-secondary'>
+        <div className={styles.assistantPickerTitle}>
           {t('settings.assistantPickerGroup', { defaultValue: 'Choose an assistant' })}
         </div>
       ) : null}
       <div className='flex w-full justify-center'>
         <div
           ref={barRef}
-          className='relative inline-flex max-w-full items-center rounded-999px px-6px py-6px'
-          style={{ background: 'var(--color-guid-agent-bar, var(--aou-2))' }}
+          className={group === 'assistants' ? styles.assistantPicker : styles.providerPicker}
           onMouseEnter={hasOverflow ? handleBarMouseEnter : undefined}
           onMouseLeave={hasOverflow ? handleBarMouseLeave : undefined}
         >
-          <div className='flex min-w-0 max-w-full items-center gap-6px'>
+          <div
+            className={
+              group === 'assistants' ? styles.assistantPickerItems : 'flex min-w-0 max-w-full items-center gap-6px'
+            }
+          >
             {visibleAssistants.map((assistant) => renderAssistantPill(assistant, `preset-pill-${assistant.id}`))}
             {hasOverflow ? (
               <Button

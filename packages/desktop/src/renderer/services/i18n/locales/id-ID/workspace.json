@@ -153,7 +153,7 @@
     "savedLocally": "Brief tersimpan di perangkat ini",
     "responsibility": "Spesialis terpilih",
     "crew": "Tim Anda",
-    "additionalMember": "Spesialis tambahan ? tanggung jawab akan disepakati",
+    "additionalMember": "Spesialis tambahan · tanggung jawab akan disepakati",
     "expectedOutputs": "Rencana keluaran",
     "outputsHint": "Saran dari Activity Map. File ini belum dihasilkan.",
     "sessionHint": "Tanggung jawab tercantum di atas. Buka sesi tim untuk memberikan brief dan mengikuti pekerjaan secara langsung.",
@@ -189,7 +189,7 @@
     "monitorError": "Gagal memperbarui sesi",
     "connecting": "Menghubungkan sesi",
     "runStatus": {
-      "accepted": "Brief diterima ? Dalam antrean",
+      "accepted": "Brief diterima · Dalam antrean",
       "running": "Sesi sedang berjalan",
       "cancelling": "Menghentikan",
       "completed": "Run selesai",

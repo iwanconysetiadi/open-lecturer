@@ -2,24 +2,24 @@
  * Help workspace styles.
  *
  * Everything here is scoped under `.workspace` (a CSS-module class) so the
- * Help redesign cannot leak into the rest of Open Lecturer. The palette is
- * resolved from Help-local variables: light mode follows the requested
- * documentation palette, dark mode falls back to the app's semantic tokens.
+ * Help redesign cannot leak into the rest of Open Lecturer. The Help-local
+ * variables resolve to the theme's semantic tokens, so every theme and both
+ * appearances carry over.
  */
 
 .workspace {
-  --help-bg: var(--color-bg-1);
-  --help-surface: var(--color-bg-1);
-  --help-panel: var(--color-bg-2);
-  --help-hover: var(--fill-0);
-  --help-selected: rgba(var(--primary-6), 0.12);
-  --help-divider: var(--color-border-2);
-  --help-text: var(--color-text-1);
-  --help-text-secondary: var(--color-text-2);
-  --help-text-muted: var(--color-text-3);
-  --help-accent: rgb(var(--primary-6));
-  --help-code-bg: var(--fill-1);
-  --help-mark: rgba(var(--primary-6), 0.14);
+  --help-bg: var(--bg-1);
+  --help-surface: var(--bg-base);
+  --help-panel: var(--bg-base);
+  --help-hover: var(--bg-hover);
+  --help-selected: color-mix(in srgb, var(--primary) 12%, var(--bg-base));
+  --help-divider: var(--workspace-line);
+  --help-text: var(--text-primary);
+  --help-text-secondary: var(--text-secondary);
+  --help-text-muted: var(--bg-6);
+  --help-accent: var(--primary);
+  --help-code-bg: var(--bg-2);
+  --help-mark: color-mix(in srgb, var(--primary) 16%, var(--bg-base));
 
   margin: -14px -12px 0;
   padding: 0 16px 32px;
@@ -28,33 +28,6 @@
   /* The app-wide font weight can be medium. Help reading text is normal;
      headings, labels, and active states keep their explicit weights. */
   font-weight: 400;
-}
-
-:global(html[data-theme='light']) .workspace {
-  --help-bg: #f8f9fb;
-  --help-surface: #ffffff;
-  --help-panel: #fcfcfd;
-  --help-hover: #f5f7fa;
-  --help-selected: #edf4ff;
-  --help-divider: #eaecf0;
-  --help-text: #171a1f;
-  --help-text-secondary: #667085;
-  --help-text-muted: #98a2b3;
-  --help-code-bg: #f2f4f7;
-  --help-mark: #e8f1ff;
-}
-
-:global(html[data-theme='dark']) .workspace {
-  --help-bg: var(--color-bg-1);
-  --help-surface: var(--color-bg-1);
-  --help-panel: var(--color-bg-2);
-  --help-hover: var(--fill-0);
-  --help-selected: rgba(var(--primary-6), 0.16);
-  --help-divider: var(--color-border-2);
-  --help-text: var(--color-text-1);
-  --help-text-secondary: var(--color-text-2);
-  --help-text-muted: var(--color-text-3);
-  --help-code-bg: var(--fill-1);
 }
 
 @media (min-width: 768px) {

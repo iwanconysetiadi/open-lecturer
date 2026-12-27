@@ -20,6 +20,10 @@
     "skillsMarketDetails": "詳情 >>"
   },
   "history": {
+    "deleteFilesTitle": "同時刪除檔案嗎？",
+    "deleteFilesContent": "此對話在 {{folder}} 中有檔案。",
+    "deleteFilesToo": "同時刪除檔案",
+    "keepFiles": "保留檔案",
     "recents": "最近",
     "today": "今天",
     "yesterday": "昨天",

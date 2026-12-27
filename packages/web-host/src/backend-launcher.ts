@@ -81,6 +81,8 @@ export type BackendDirConfig = {
   cacheDir: string;
   workDir: string;
   logDir: string;
+  /** User-visible folder for chats without a project; unset keeps them in workDir. */
+  chatsDir?: string;
 };
 
 export type BackendLaunchOptions = {
@@ -234,6 +236,7 @@ export function buildSpawnEnv(dirs?: BackendDirConfig): NodeJS.ProcessEnv {
     OPEN_LECTURER_CACHE_DIR: dirs.cacheDir,
     OPEN_LECTURER_WORK_DIR: dirs.workDir,
     OPEN_LECTURER_LOG_DIR: dirs.logDir,
+    ...(dirs.chatsDir ? { OPEN_LECTURER_CHATS_DIR: dirs.chatsDir } : {}),
   };
 }
 

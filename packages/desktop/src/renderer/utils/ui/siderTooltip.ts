@@ -30,7 +30,9 @@ export const getSiderTooltipProps = (enabled = false): SiderTooltipProps => {
     disabled: !enabled,
     unmountOnExit: true,
     popupHoverStay: false,
-    popupVisible: enabled ? undefined : false,
+    // Arco treats the mere presence of `popupVisible` as "controlled", even when it is
+    // undefined, and then never opens the popup on hover. Leave the key out when enabled.
+    ...(enabled ? {} : { popupVisible: false }),
     getPopupContainer: getSiderPopupContainer,
   };
 };

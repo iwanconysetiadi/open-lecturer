@@ -187,6 +187,15 @@ describe('GuidActionRow skill/MCP submenu search', () => {
     environment.isDesktop = true;
   });
 
+  it('keeps the project picker on the same row, right after the attach button', () => {
+    renderActionRow({ workspaceNode: <div data-testid='workspace-node' /> });
+
+    const attach = screen.getByTestId('file-upload-btn');
+    const workspace = screen.getByTestId('workspace-node');
+    expect(workspace.parentElement?.contains(attach)).toBe(true);
+    expect(attach.compareDocumentPosition(workspace) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
   it('offers both host files and device upload in the mobile WebUI action sheet', () => {
     environment.isMobile = true;
     environment.isDesktop = false;

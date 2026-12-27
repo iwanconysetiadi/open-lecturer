@@ -241,10 +241,10 @@ const AgentModeSelector: React.FC<AgentModeSelectorProps> = ({
 
   // Dropdown menu (shared between compact and full mode)
   const dropdownMenu = (
-    <Menu onClickMenuItem={(key) => void handleModeChange(key)}>
+    <Menu className='runtime-picker-menu' onClickMenuItem={(key) => void handleModeChange(key)}>
       <Menu.ItemGroup title={t('agentMode.switchMode', { defaultValue: 'Switch Mode' })}>
         {modes.map((mode: AgentModeOption) => (
-          <Menu.Item key={mode.value} className={current_mode === mode.value ? '!bg-2' : ''}>
+          <Menu.Item key={mode.value} className={current_mode === mode.value ? 'bg-2!' : ''}>
             <div
               className='flex items-center gap-8px'
               data-mode-value={mode.value}

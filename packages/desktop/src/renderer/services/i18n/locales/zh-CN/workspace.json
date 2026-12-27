@@ -153,7 +153,7 @@
     "savedLocally": "Brief saved on this device",
     "responsibility": "Selected specialist",
     "crew": "Your team",
-    "additionalMember": "Additional specialist ? responsibility to be agreed",
+    "additionalMember": "Additional specialist · responsibility to be agreed",
     "expectedOutputs": "Planned outputs",
     "outputsHint": "Suggested by the activity map. These files have not been generated yet.",
     "sessionHint": "Responsibilities are shown above. Open the team session to give the team your brief and follow live work.",
@@ -189,7 +189,7 @@
     "monitorError": "Unable to refresh session",
     "connecting": "Connecting to session",
     "runStatus": {
-      "accepted": "Brief received ? Queued",
+      "accepted": "Brief received · Queued",
       "running": "Session in progress",
       "cancelling": "Stopping",
       "completed": "Run completed",

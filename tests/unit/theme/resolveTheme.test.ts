@@ -31,14 +31,41 @@ describe('resolveActiveTheme', () => {
       LIGHT_THEME_ID,
       DARK_THEME_ID,
       'tropika',
-      'teratai',
+      'jeruk',
+      'anggrek',
+      'permen',
+      'icecream',
       'kertas',
-      'senja',
-      'samudra',
+      'pasarmalam',
       'terakota',
       'kontras',
+      'arang',
+      'kobalt',
+      'gagak',
+      'lempung',
+      'rimba',
+      'merapi',
+      'pasir',
+      'kabut',
     ]);
     expect(BUILTIN_THEMES.every((theme) => theme.cover === undefined)).toBe(true);
+  });
+  it.each([
+    ['arang', 'Rembulan Kelabu', 'dark'],
+    ['kobalt', 'Biru Tengah Malam', 'dark'],
+    ['gagak', 'Bara Redup', 'dark'],
+    ['lempung', 'Embun Pagi', 'light'],
+    ['rimba', 'Rimba Malam', 'dark'],
+    ['merapi', 'Lava Merapi', 'dark'],
+    ['pasir', 'Pasir Pantai', 'light'],
+    ['kabut', 'Kabut Gunung', 'light'],
+  ] as const)('resolves the %s palette with its own surface and accent', (id, name, appearance) => {
+    const theme = resolveActiveTheme(id, BUILTIN_THEMES);
+    expect(theme).toMatchObject({ id, name, appearance });
+    expect(theme.tokens?.[appearance]).toMatchObject({
+      '--bg-base': expect.stringMatching(/^#[0-9a-f]{6}$/),
+      '--primary': expect.stringMatching(/^#[0-9a-f]{6}$/),
+    });
   });
   it('returns a theme by id', () => {
     expect(resolveActiveTheme(DARK_THEME_ID, themes).id).toBe(DARK_THEME_ID);

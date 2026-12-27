@@ -36,7 +36,7 @@ export type GuidInputResult = {
 };
 
 type UseGuidInputOptions = {
-  locationState: { workspace?: string } | null;
+  locationState: { workspace?: string; prompt?: string } | null;
 };
 
 /**
@@ -53,6 +53,9 @@ export const useGuidInput = ({ locationState }: UseGuidInputOptions): GuidInputR
   useEffect(() => {
     if (locationState?.workspace) {
       setDir(locationState.workspace);
+    }
+    if (locationState?.prompt) {
+      setInput(locationState.prompt);
     }
   }, [locationState]);
 

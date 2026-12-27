@@ -14,10 +14,22 @@
   margin-bottom: 24px;
 }
 
-.assistantPromptHint {
-  color: var(--color-text-3);
-  font-size: 13px;
-  line-height: 20px;
+/* The white brand mark on a tile of the theme's own colour. */
+.heroMark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 16px;
+  border-radius: 20px;
+  background: var(--primary);
+  box-shadow: 0 12px 28px -12px color-mix(in srgb, var(--primary) 65%, transparent);
+}
+
+.heroMark img {
+  width: 34px;
+  height: 34px;
 }
 
 .guidInputCard {
@@ -32,28 +44,61 @@
 }
 
 .guidInputInner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 14px 12px 18px;
   background: var(--bg-base);
-  border: 1px solid var(--workspace-line, var(--border-base));
-  border-radius: 16px;
+  border: 1px solid color-mix(in srgb, var(--text-primary) 7%, var(--bg-base));
+  border-radius: 22px;
   box-sizing: border-box;
-  box-shadow: var(--workspace-shadow);
+  box-shadow:
+    0 1px 2px color-mix(in srgb, var(--text-primary) 4%, transparent),
+    0 8px 28px -8px color-mix(in srgb, var(--text-primary) 10%, transparent);
   transition:
-    border-color 160ms ease,
-    box-shadow 160ms ease;
+    border-color 200ms ease,
+    box-shadow 200ms ease;
 }
 
-.guidInputInner:focus-within {
-  border-color: color-mix(in srgb, var(--primary) 48%, var(--border-base));
-  box-shadow: var(--workspace-focus);
+.guidInputInner:hover {
+  border-color: color-mix(in srgb, var(--text-primary) 12%, var(--bg-base));
+}
+
+.guidInputInner[data-focused='true'] {
+  border-color: color-mix(in srgb, var(--primary) 40%, var(--bg-base));
+  box-shadow:
+    0 1px 2px color-mix(in srgb, var(--text-primary) 4%, transparent),
+    0 10px 32px -8px color-mix(in srgb, var(--text-primary) 12%, transparent),
+    0 0 0 4px color-mix(in srgb, var(--primary) 10%, transparent);
+}
+
+.guidInputInner[data-dragging='true'] {
+  border-color: var(--primary);
+}
+
+.guidInputInner .composerTextarea:global(.arco-textarea) {
+  padding: 0 4px 10px 0;
+  min-height: 56px;
+  resize: none;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  font-size: 15px;
+  line-height: 1.6;
+  letter-spacing: -0.005em;
+}
+
+.guidInputInner .composerTextarea::placeholder {
+  color: color-mix(in srgb, var(--text-primary) 38%, var(--bg-base));
 }
 
 .actionRow {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
   width: 100%;
   gap: 8px;
-  margin-top: auto;
+  margin-top: 6px;
 }
 
 .actionTools {
@@ -92,11 +137,47 @@
   color: var(--text-secondary) !important;
 }
 
+.actionSubmit :global(.sendbox-model-btn) {
+  border-radius: 999px !important;
+  height: 32px !important;
+  font-size: 14px !important;
+  padding-inline: 12px !important;
+  transition:
+    background 140ms ease,
+    color 140ms ease;
+}
+
 .actionSubmit :global(.sendbox-model-btn:hover),
 .actionSubmit :global(.sendbox-model-btn:active),
 .actionSubmit :global(.sendbox-model-btn:focus),
 .actionSubmit :global(.sendbox-model-btn:focus-visible) {
   color: var(--text-primary) !important;
+  background: color-mix(in srgb, var(--text-primary) 5%, transparent) !important;
+}
+
+/* "+" attach button: quiet hairline circle instead of a grey filled blob */
+.actionEntry :global(.arco-btn-secondary.arco-btn-shape-circle) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  background: transparent !important;
+  border: 1px solid color-mix(in srgb, var(--text-primary) 12%, var(--bg-base)) !important;
+  transition:
+    background 140ms ease,
+    border-color 140ms ease;
+}
+
+/* The icon's inline line box would push the glyph below the middle of the circle. */
+.actionEntry :global(.arco-btn-secondary.arco-btn-shape-circle .i-icon) {
+  display: flex;
+}
+
+.actionEntry :global(.arco-btn-secondary.arco-btn-shape-circle:hover) {
+  background: color-mix(in srgb, var(--text-primary) 5%, transparent) !important;
+  border-color: color-mix(in srgb, var(--text-primary) 20%, var(--bg-base)) !important;
 }
 
 .actionConfigGroup :global(.sendbox-model-btn .arco-btn-content) {
@@ -131,33 +212,152 @@
 .actionSubmit {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
   flex-shrink: 0;
   margin-inline-start: auto;
   min-width: 0;
+}
+
+.actionSubmit .composerSend:global(.arco-btn) {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  margin-inline-start: 4px;
+  transition:
+    transform 140ms ease,
+    opacity 140ms ease;
+}
+
+.actionSubmit .composerSend:global(.arco-btn:not(.arco-btn-disabled):hover) {
+  transform: translateY(-1px);
+}
+
+.actionSubmit .composerSend:global(.arco-btn-disabled) {
+  opacity: 0.35;
+}
+
+.providerPicker,
+.assistantPicker {
+  position: relative;
+  /* The backdrop-filter makes this its own stacking context; without a z-index
+     the "More" panel (which opens downward) slides under the composer card. */
+  z-index: 5;
+  max-width: 100%;
+  padding: 5px;
+  border: 1px solid color-mix(in srgb, var(--text-primary) 7%, var(--bg-base));
+  background: color-mix(in srgb, var(--bg-base) 88%, transparent);
+  backdrop-filter: blur(12px);
+  box-shadow:
+    0 1px 2px color-mix(in srgb, var(--text-primary) 4%, transparent),
+    0 8px 24px -10px color-mix(in srgb, var(--text-primary) 14%, transparent);
+}
+
+.providerPicker {
+  display: inline-flex;
+  border-radius: 999px;
+}
+
+.assistantPicker {
+  width: 100%;
+  border-radius: 22px;
+}
+
+/* "Choose an assistant": quiet caption flanked by hairlines. */
+.assistantPickerTitle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.assistantPickerTitle::before,
+.assistantPickerTitle::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--text-primary) 14%, transparent));
+}
+
+.assistantPickerTitle::after {
+  transform: scaleX(-1);
+}
+
+.assistantPickerItems {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.assistantPickerItems .assistantPickerButton {
+  flex: 1 1 0;
+}
+
+.assistantPickerButton:global(.arco-btn) {
+  justify-content: flex-start;
+  gap: 9px;
+  font-size: 13px !important;
+  padding: 7px 10px !important;
+  border-radius: 16px !important;
+  transition:
+    background-color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
+}
+
+.assistantPickerButton:global(.arco-btn) > span:first-child {
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--bg-base) 90%, transparent);
+  transition: box-shadow 160ms ease;
+}
+
+.assistantPickerButton:global(.arco-btn):hover {
+  background: color-mix(in srgb, var(--text-primary) 5%, transparent);
+  transform: translateY(-1px);
+}
+
+.providerPicker :global(.arco-btn)[aria-pressed='true'],
+.assistantPickerButton:global(.arco-btn)[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--primary) 9%, var(--bg-base));
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--primary) 28%, transparent),
+    0 4px 12px -4px color-mix(in srgb, var(--primary) 30%, transparent);
+}
+
+.assistantPickerButton:global(.arco-btn)[aria-pressed='true'] > span:first-child {
+  box-shadow:
+    0 0 0 2px var(--bg-base),
+    0 0 0 3.5px color-mix(in srgb, var(--primary) 45%, transparent);
+}
+
+.providerPicker :global(.arco-btn):hover {
+  background: var(--workspace-selection);
 }
 
 .workspaceFootnote {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding-block: 6px 10px;
-  padding-inline-start: 14px;
-  padding-inline-end: 6px;
+  min-width: 0;
   background: transparent;
 }
 
 .workspaceEmptyBtn {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
+  /* Same size, weight and colour as the model and permission buttons beside it */
+  height: 32px;
   font-size: 14px;
-  font-weight: 500;
-  color: var(--color-text-3);
+  font-weight: 400;
+  color: var(--text-secondary);
   background: transparent;
   border: none;
-  padding: 4px 6px;
-  border-radius: 6px;
+  padding: 0 12px;
+  border-radius: 999px;
   cursor: pointer;
   font-family: inherit;
   transition:
@@ -167,7 +367,7 @@
 }
 
 .workspaceEmptyBtn:hover {
-  color: var(--color-text-2);
+  color: var(--text-primary);
   background: var(--color-fill-3);
 }
 
@@ -319,11 +519,6 @@
   height: 1px;
   background: var(--color-border-2);
   margin: 4px 0;
-}
-
-.lightPlaceholder::placeholder {
-  color: #b4b5bc;
-  opacity: 1;
 }
 
 .plusButtonRotate {
@@ -510,11 +705,6 @@
 }
 
 /* 浅色占位符 */
-.lightPlaceholder :global(textarea::placeholder) {
-  color: #b4b5bc !important;
-  opacity: 1 !important;
-}
-
 /* 助手卡片网格（首页 list view） */
 .assistantCardScrollWrap {
   position: relative;
@@ -679,24 +869,4 @@
   .presetAgentTagName {
     max-width: 100px;
   }
-}
-
-.brandLogo {
-  display: block;
-  width: 380px;
-  max-width: 80%;
-  height: auto;
-  margin: 0 auto 16px;
-}
-
-.brandLogoDark {
-  display: none;
-}
-
-:global(html[data-theme='dark']) .brandLogoLight {
-  display: none;
-}
-
-:global(html[data-theme='dark']) .brandLogoDark {
-  display: block;
 }

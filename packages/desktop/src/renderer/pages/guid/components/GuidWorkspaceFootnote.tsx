@@ -21,6 +21,10 @@ type GuidWorkspaceFootnoteProps = {
   onClearWorkspace: () => void;
 };
 
+const DROPDOWN_GAP = 6;
+const DROPDOWN_MIN_HEIGHT = 200;
+const DROPDOWN_MAX_HEIGHT = 360;
+
 const FolderIcon = ({ size = 12 }: { size?: number }) => (
   <svg
     width={size}
@@ -92,11 +96,15 @@ const GuidWorkspaceFootnote: React.FC<GuidWorkspaceFootnoteProps> = ({
     const el = triggerRef.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
-    // position above the trigger, aligned to left edge
+    // Below the trigger like the other composer menus; above only when it would not fit.
+    const below = window.innerHeight - rect.bottom - DROPDOWN_GAP * 2;
+    const above = rect.top - DROPDOWN_GAP * 2;
+    const flip = below < DROPDOWN_MIN_HEIGHT && above > below;
     setDropdownStyle({
       position: 'fixed',
       left: rect.left,
-      bottom: window.innerHeight - rect.top + 6,
+      ...(flip ? { bottom: window.innerHeight - rect.top + DROPDOWN_GAP } : { top: rect.bottom + DROPDOWN_GAP }),
+      maxHeight: Math.min(DROPDOWN_MAX_HEIGHT, flip ? above : below),
       minWidth: 230,
       zIndex: 9999,
     });
@@ -262,7 +270,7 @@ const GuidWorkspaceFootnote: React.FC<GuidWorkspaceFootnoteProps> = ({
             data-testid='workspace-selector-btn'
             onClick={recentWorkspaces.length > 0 ? toggleOpen : handleBrowseWorkspace}
           >
-            <FolderIcon size={14} />
+            <FolderIcon size={16} />
             <span>{t('guid.workspace.workInProject')}</span>
             {recentWorkspaces.length > 0 && (
               <Down

@@ -349,6 +349,15 @@ describe('GuidPage', () => {
     ];
   });
 
+  it('shows the brand mark above the greeting', () => {
+    render(<GuidPage />);
+
+    const mark = screen.getByTestId('guid-brand-mark');
+    const greeting = screen.getByText('conversation.welcome.title');
+    expect(mark.querySelector('img')).not.toBeNull();
+    expect(mark.compareDocumentPosition(greeting) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
   it('keeps the existing replace contract for ordinary Guid prefills', () => {
     locationMock.state = { prefillPrompt: 'Replace with this prompt' };
     guidInputMock.setInput.mockClear();
@@ -468,7 +477,7 @@ describe('GuidPage', () => {
     );
   });
 
-  it('renders example prompts with wrapping text for long assistant suggestions', () => {
+  it('omits example prompts even when the selected assistant has recommendations', () => {
     agentSelectionMock.assistants = [
       {
         id: 'bare-lecturer',
@@ -507,20 +516,15 @@ describe('GuidPage', () => {
 
     render(<GuidPage />);
 
-    const promptButton = screen.getByRole('button', {
-      name: /Create a three-page financial dashboard with profit/i,
-    });
-
-    expect(promptButton.className).toContain('!whitespace-normal');
-    expect(promptButton.className).toContain('!break-words');
+    expect(screen.queryByText(/Create a three-page financial dashboard with profit/i)).not.toBeInTheDocument();
   });
 
-  it('falls back to default instruction prompts when the selected assistant has no recommendations', () => {
+  it('keeps New Chat free of the large logo and default instructions', () => {
     render(<GuidPage />);
 
-    expect(screen.getByRole('button', { name: 'guid.defaultPrompts.understand' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'guid.defaultPrompts.cleanup' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'guid.defaultPrompts.create' })).toBeInTheDocument();
+    expect(screen.queryByRole('img', { name: 'Open Lecturer' })).not.toBeInTheDocument();
+    expect(screen.queryByText('guid.promptExamplesHint')).not.toBeInTheDocument();
+    expect(screen.queryByText('guid.defaultPrompts.understand')).not.toBeInTheDocument();
   });
 
   it('does not seed skill defaults from the assistant list while detail is loading', async () => {

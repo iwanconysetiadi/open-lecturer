@@ -5,9 +5,10 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { app } from 'electron';
+import { app, dialog, type BrowserWindow, type WebContents } from 'electron';
 import * as fs from 'fs';
 import * as path from 'path';
+import { RENDERER_CRASH_LOG_PREFIX } from '@/common/config/constants';
 
 // 持久化文件：userData/renderer-recovery.json
 const STATE_FILE = 'renderer-recovery.json';
@@ -93,4 +94,52 @@ export function createRendererRecoveryPolicy(now: () => number = Date.now): Rend
       return { kind: 'reload', delayMs };
     },
   };
+}
+
+/**
+ * Copy the renderer's crash report into the app log, so a blank or broken page
+ * can be traced later. Other renderer console output is not forwarded, as it may
+ * carry user data.
+ */
+export function logRendererCrashReports(webContents: WebContents): void {
+  webContents.on('console-message', (event) => {
+    if (event.message.startsWith(RENDERER_CRASH_LOG_PREFIX)) {
+      console.error(event.message.slice(0, 4000));
+    }
+  });
+}
+
+/**
+ * A frozen renderer cannot draw its own message, so ask from the main process
+ * whether to reload or keep waiting. Reloading goes through the crash recovery,
+ * because a hung page ignores an ordinary reload.
+ */
+export function offerReloadWhenUnresponsive(window: BrowserWindow, translate: (key: string) => string): void {
+  let pending: AbortController | null = null;
+
+  window.webContents.on('unresponsive', () => {
+    console.warn('[Open Lecturer] Renderer became unresponsive');
+    if (pending) return;
+    const controller = new AbortController();
+    pending = controller;
+
+    void dialog
+      .showMessageBox(window, {
+        type: 'warning',
+        title: translate('common.appError.hangTitle'),
+        message: translate('common.appError.hangTitle'),
+        detail: translate('common.appError.hangDetail'),
+        buttons: [translate('common.reload'), translate('common.appError.wait')],
+        defaultId: 1,
+        cancelId: 1,
+        signal: controller.signal,
+      })
+      .then(({ response }) => {
+        pending = null;
+        if (response === 0 && !window.isDestroyed()) window.webContents.forcefullyCrashRenderer();
+      });
+  });
+
+  // The page came back on its own: take the question down.
+  window.webContents.on('responsive', () => pending?.abort());
 }

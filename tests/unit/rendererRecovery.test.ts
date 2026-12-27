@@ -15,8 +15,10 @@ import * as os from 'os';
 import { vi } from 'vitest';
 
 let userDataDir: string;
+const showMessageBox = vi.fn();
 
 vi.mock('electron', () => ({
+  dialog: { showMessageBox: (...args: unknown[]) => showMessageBox(...args) },
   app: {
     getPath: (name: string) => {
       if (name === 'userData') return userDataDir;
@@ -113,5 +115,66 @@ describe('rendererRecovery', () => {
     const { createRendererRecoveryPolicy } = await loadPolicy();
     const policy = createRendererRecoveryPolicy(now);
     expect(policy.onCrash('launch-failed')).toEqual({ kind: 'relaunch' });
+  });
+});
+
+/** A window stand-in that lets a test raise the events Electron would. */
+const fakeWindow = () => {
+  const handlers = new Map<string, (event?: unknown) => void>();
+  const webContents = {
+    on: (name: string, handler: (event?: unknown) => void) => handlers.set(name, handler),
+    forcefullyCrashRenderer: vi.fn(),
+  };
+  return {
+    window: { webContents, isDestroyed: () => false },
+    emit: (name: string, event?: unknown) => handlers.get(name)?.(event),
+  };
+};
+
+describe('renderer crash reports and hangs', () => {
+  beforeEach(() => {
+    showMessageBox.mockReset();
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it('copies only the crash report of the renderer into the app log', async () => {
+    const { logRendererCrashReports } = await loadPolicy();
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const { window, emit } = fakeWindow();
+    logRendererCrashReports(window.webContents as never);
+
+    emit('console-message', { message: 'token=secret from some request' });
+    emit('console-message', { message: '[renderer-crash] #/guid Error: boom' });
+
+    expect(error.mock.calls).toEqual([['[renderer-crash] #/guid Error: boom']]);
+  });
+
+  it('offers to reload a frozen window and reloads it when asked', async () => {
+    const { offerReloadWhenUnresponsive } = await loadPolicy();
+    showMessageBox.mockResolvedValue({ response: 0 });
+    const { window, emit } = fakeWindow();
+    offerReloadWhenUnresponsive(window as never, (key) => key);
+
+    emit('unresponsive');
+    await vi.waitFor(() => expect(window.webContents.forcefullyCrashRenderer).toHaveBeenCalled());
+
+    expect(showMessageBox.mock.calls[0][1]).toMatchObject({ buttons: ['common.reload', 'common.appError.wait'] });
+  });
+
+  it('leaves the window alone when the user chooses to wait', async () => {
+    const { offerReloadWhenUnresponsive } = await loadPolicy();
+    showMessageBox.mockResolvedValue({ response: 1 });
+    const { window, emit } = fakeWindow();
+    offerReloadWhenUnresponsive(window as never, (key) => key);
+
+    emit('unresponsive');
+    await vi.waitFor(() => expect(showMessageBox).toHaveBeenCalled());
+    await Promise.resolve();
+
+    expect(window.webContents.forcefullyCrashRenderer).not.toHaveBeenCalled();
   });
 });

@@ -5,13 +5,17 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { EditOne, FolderClose, Peoples, Plus, Pushpin, Right } from '@icon-park/react';
-import { Input, Message, Modal, Spin, Tooltip } from '@arco-design/web-react';
+import { Down, EditOne, FolderClose, Peoples, Plus, Pushpin, Right } from '@icon-park/react';
+import { Button, Input, Message, Modal, Spin, Tooltip } from '@arco-design/web-react';
 import classNames from 'classnames';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { useSWRConfig } from 'swr';
+import type { Assistant } from '@/common/types/agent/assistantTypes';
+import type { TTeam } from '@/common/types/team/teamTypes';
+import { useAssistantList } from '@renderer/hooks/assistant/useAssistantList';
+import { resolveAssistantAvatar } from '@renderer/utils/model/assistantAvatar';
 import { iconColors } from '@renderer/styles/colors';
 import { cleanupSiderTooltips } from '@renderer/utils/ui/siderTooltip';
 import { blurActiveElement } from '@renderer/utils/ui/focus';
@@ -35,6 +39,55 @@ interface TeamSiderSectionProps {
   onSessionClick?: () => void;
 }
 
+type TeamAvatarsProps = {
+  team: TTeam;
+  assistants: Assistant[];
+  /** Diameter of each circle in pixels. */
+  size: number;
+};
+
+/** Two overlapping member avatars, leader in front: what tells a team apart from a single chat. */
+const TeamAvatars: React.FC<TeamAvatarsProps> = ({ team, assistants, size }) => {
+  const leader =
+    team.assistants.find((member) => member.assistant_id === team.leader_assistant_id) ??
+    team.assistants.find((member) => member.role === 'leader') ??
+    team.assistants[0];
+  const mate = team.assistants.find((member) => member !== leader);
+
+  return (
+    <span data-testid={`team-avatars-${team.id}`} className='flex shrink-0 items-center line-height-0'>
+      {[leader, mate].map((member, position) => {
+        const avatar = resolveAssistantAvatar(
+          assistants.find((assistant) => assistant.id === member?.assistant_id)?.avatar ?? member?.icon
+        );
+        return (
+          <span
+            key={member?.slot_id ?? position}
+            className='box-border flex shrink-0 items-center justify-center overflow-hidden rounded-full border border-solid border-[var(--bg-base)] bg-primary-1 font-600 text-primary-6'
+            style={{
+              width: size,
+              height: size,
+              fontSize: Math.round(size * 0.55),
+              marginInlineStart: position === 0 ? 0 : -Math.round(size * 0.4),
+              zIndex: position === 0 ? 1 : 0,
+            }}
+          >
+            {avatar.kind === 'image' ? (
+              <img src={avatar.value} alt={member?.assistant_name ?? ''} className='size-full object-cover' />
+            ) : avatar.kind === 'emoji' ? (
+              avatar.value
+            ) : member ? (
+              member.assistant_name.slice(0, 1).toUpperCase()
+            ) : (
+              <Peoples theme='outline' size={Math.round(size * 0.6)} />
+            )}
+          </span>
+        );
+      })}
+    </span>
+  );
+};
+
 const TeamSiderSection: React.FC<TeamSiderSectionProps> = ({
   collapsed,
   pathname,
@@ -47,6 +100,7 @@ const TeamSiderSection: React.FC<TeamSiderSectionProps> = ({
   const teamBadgeCounts = useSiderTeamBadges(teams);
   const isTeamRunning = useSiderTeamRunning(teams);
   const { mutate: globalMutate } = useSWRConfig();
+  const { assistants } = useAssistantList();
 
   const [createTeamVisible, setCreateTeamVisible] = useState(false);
   const [expanded, setExpanded] = useState<boolean>(() => localStorage.getItem('team-section-expanded') === 'true');
@@ -133,50 +187,43 @@ const TeamSiderSection: React.FC<TeamSiderSectionProps> = ({
   return (
     <>
       {collapsed ? (
-        sortedTeams.length > 0 && (
-          <div className='shrink-0 flex flex-col gap-2px'>
-            {sortedTeams.map((team) => {
-              const isActive = pathname.startsWith(`/team/${team.id}`);
-              const isRunning = isTeamRunning(team.id);
-              return (
-                <Tooltip key={team.id} {...siderTooltipProps} content={team.name} position='right'>
-                  <div
-                    data-testid={`collapsed-team-item-${team.id}`}
-                    data-current={isActive}
-                    className='sider-team-item relative mx-auto h-36px w-40px flex items-center justify-center cursor-pointer transition-colors rd-8px'
-                    onClick={() => handleTeamClick(team.id)}
-                  >
-                    {isRunning ? (
-                      <span
-                        data-testid={`collapsed-team-spinner-${team.id}`}
-                        className='flex items-center justify-center'
-                      >
-                        <Spin size={16} />
-                      </span>
-                    ) : (
-                      <Peoples
-                        data-testid={`collapsed-team-icon-${team.id}`}
-                        data-icon-fill={iconColors.primary}
-                        theme='outline'
-                        size='16'
-                        fill={iconColors.primary}
-                        style={{ lineHeight: 0 }}
-                      />
-                    )}
-                    {(teamBadgeCounts.get(team.id) ?? 0) > 0 && (
-                      <span
-                        className='absolute top-4px end-4px w-18px h-18px rounded-full text-10px font-bold flex items-center justify-center leading-none bg-danger-6 text-white'
-                        style={{ lineHeight: 1 }}
-                      >
-                        {(teamBadgeCounts.get(team.id) ?? 0) > 99 ? '99+' : teamBadgeCounts.get(team.id)}
-                      </span>
-                    )}
-                  </div>
-                </Tooltip>
-              );
-            })}
-          </div>
-        )
+        <div className='flex shrink-0 flex-col items-center gap-4px'>
+          <Tooltip {...siderTooltipProps} content={t('team.sider.title')} position='right'>
+            <Button
+              type='text'
+              aria-label={t('team.sider.title')}
+              aria-expanded={expanded}
+              data-current={!expanded && sortedTeams.some((team) => pathname === `/team/${team.id}`)}
+              className='sider-team-item !flex !h-30px !w-44px !min-w-44px items-center !justify-center !gap-2px !rounded-8px !p-0 !text-t-secondary'
+              onClick={() => setExpanded((v) => !v)}
+            >
+              <Peoples theme='outline' size={18} />
+              {expanded ? (
+                <Down theme='outline' size={11} />
+              ) : (
+                <Right theme='outline' size={11} className='rtl:rotate-180' />
+              )}
+            </Button>
+          </Tooltip>
+          {expanded &&
+            sortedTeams.map((team) => (
+              <Tooltip key={team.id} {...siderTooltipProps} content={team.name} position='right'>
+                <Button
+                  type='text'
+                  aria-label={team.name}
+                  data-current={pathname === `/team/${team.id}`}
+                  className='sider-team-item !flex !h-32px !w-44px !min-w-44px items-center !justify-center !rounded-8px !p-0'
+                  onClick={() => handleTeamClick(team.id)}
+                >
+                  {isTeamRunning(team.id) ? (
+                    <Spin size={16} />
+                  ) : (
+                    <TeamAvatars team={team} assistants={assistants} size={22} />
+                  )}
+                </Button>
+              </Tooltip>
+            ))}
+        </div>
       ) : (
         <div className='shrink-0 flex flex-col gap-2px'>
           <div
@@ -253,15 +300,10 @@ const TeamSiderSection: React.FC<TeamSiderSectionProps> = ({
                           <Spin size={16} />
                         </span>
                       ) : (
-                        <Peoples
-                          data-testid={`team-icon-${team.id}`}
-                          theme='outline'
-                          size='16'
-                          fill='currentColor'
-                          style={{ lineHeight: 0 }}
-                        />
+                        <TeamAvatars team={team} assistants={assistants} size={28} />
                       )
                     }
+                    avatarIcon
                     name={team.name}
                     selected={pathname.startsWith(`/team/${team.id}`)}
                     pinned={isPinned && !isRunning}

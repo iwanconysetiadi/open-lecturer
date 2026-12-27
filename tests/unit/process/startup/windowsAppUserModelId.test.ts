@@ -8,7 +8,11 @@
 import { describe, expect, it, vi } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
-import { registerWindowsAppUserModelId, WINDOWS_APP_USER_MODEL_ID } from '@/process/startup/windowsAppUserModelId';
+import {
+  describeDevTaskbarEntry,
+  registerWindowsAppUserModelId,
+  WINDOWS_APP_USER_MODEL_ID,
+} from '@/process/startup/windowsAppUserModelId';
 
 const makeApp = (isPackaged: boolean) => ({
   isPackaged,
@@ -41,5 +45,30 @@ describe('registerWindowsAppUserModelId', () => {
     const yml = fs.readFileSync(ymlPath, 'utf8');
     const match = yml.match(/^appId:\s*(\S+)\s*$/m);
     expect(match?.[1]).toBe(WINDOWS_APP_USER_MODEL_ID);
+  });
+});
+
+describe('describeDevTaskbarEntry', () => {
+  const base = {
+    platform: 'win32' as NodeJS.Platform,
+    isPackaged: false,
+    execPath: 'C:\\dev\\electron.exe',
+    appPath: 'D:\\work\\desktop',
+    iconPath: 'D:\\work\\resources\\app.ico',
+  };
+
+  it('names a development window and gives it the app icon instead of the Electron one', () => {
+    expect(describeDevTaskbarEntry(base)).toEqual({
+      appId: `${WINDOWS_APP_USER_MODEL_ID}.dev`,
+      appIconPath: base.iconPath,
+      appIconIndex: 0,
+      relaunchCommand: '"C:\\dev\\electron.exe" "D:\\work\\desktop"',
+      relaunchDisplayName: 'Open Lecturer (Dev)',
+    });
+  });
+
+  it('leaves installed builds and other platforms alone', () => {
+    expect(describeDevTaskbarEntry({ ...base, isPackaged: true })).toBeNull();
+    expect(describeDevTaskbarEntry({ ...base, platform: 'linux' })).toBeNull();
   });
 });

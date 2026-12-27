@@ -149,6 +149,8 @@ const AssistantEditorSections: React.FC<AssistantEditorSectionsProps> = ({
   const isReadOnlyAssistant = isBuiltin;
   const isIdentityLocked = isBuiltin || isGenerated;
   const isDescriptionReadOnly = isBuiltin;
+  // The avatar is the one identity field a user may change on a built-in assistant.
+  const isAvatarLocked = isGenerated;
   const showSkills = isCreating || activeAssistant !== null;
   const currentBackend = availableBackends.find((option) => option.id === editAgent);
   const editAgentRuntimeKey = currentBackend?.runtimeKey || '';
@@ -363,7 +365,7 @@ const AssistantEditorSections: React.FC<AssistantEditorSectionsProps> = ({
               <span>
                 {t('settings.assistantBuiltinReadonlyTip', {
                   defaultValue:
-                    'This is an official assistant. You can adjust its skills, Main Agent, and default engine settings. Its identity and built-in instructions stay managed by Open Lecturer. To customize other fields, ',
+                    'This is an official assistant. You can change its avatar, skills, and engine defaults. Its name and built-in instructions stay managed by Open Lecturer. To customize other fields, ',
                 })}
               </span>
               <span
@@ -414,6 +416,7 @@ const AssistantEditorSections: React.FC<AssistantEditorSectionsProps> = ({
       <div hidden={activeSection !== undefined && activeSection !== 'identity'}>
         <IdentitySection
           isIdentityLocked={isIdentityLocked}
+          isAvatarLocked={isAvatarLocked}
           isDescriptionReadOnly={isDescriptionReadOnly}
           editAvatar={editAvatar}
           editName={editName}

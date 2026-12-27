@@ -20,6 +20,10 @@
     "skillsMarketDetails": "详情 >>"
   },
   "history": {
+    "deleteFilesTitle": "同时删除文件吗？",
+    "deleteFilesContent": "此对话在 {{folder}} 中有文件。",
+    "deleteFilesToo": "同时删除文件",
+    "keepFiles": "保留文件",
     "recents": "最近",
     "noHistory": "暂无对话历史",
     "deleteTitle": "删除",

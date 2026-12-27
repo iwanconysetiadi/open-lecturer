@@ -116,6 +116,8 @@ type GuidActionRowProps = {
   isButtonDisabled: boolean;
   speechInputNode?: React.ReactNode;
   onSend: () => void;
+  /** Project picker, shown beside the attach button. */
+  workspaceNode?: React.ReactNode;
 };
 
 const GuidActionRow: React.FC<GuidActionRowProps> = ({
@@ -146,6 +148,7 @@ const GuidActionRow: React.FC<GuidActionRowProps> = ({
   loading,
   isButtonDisabled,
   speechInputNode,
+  workspaceNode,
   onSend,
 }) => {
   const { t } = useTranslation();
@@ -432,7 +435,7 @@ const GuidActionRow: React.FC<GuidActionRowProps> = ({
 
   const menuContent = (
     <Menu
-      className='min-w-200px'
+      className='runtime-picker-menu min-w-200px'
       onClickMenuItem={(key) => {
         if (key === 'file') {
           ipcBridge.dialog.showOpen
@@ -484,7 +487,7 @@ const GuidActionRow: React.FC<GuidActionRowProps> = ({
               </span>
             </div>
           }
-          triggerProps={{ popupStyle: { overflowX: 'hidden' } }}
+          triggerProps={{ className: 'runtime-picker-popup', popupStyle: { overflowX: 'hidden' } }}
         >
           <SubmenuSearchList
             showSearch={showSkillSearch}
@@ -508,7 +511,7 @@ const GuidActionRow: React.FC<GuidActionRowProps> = ({
                   onClick={(e: React.MouseEvent) => e.stopPropagation()}
                   onChange={() => onToggleSkill(skill.name, skill.isAuto)}
                 >
-                  <span className='text-13px'>{skill.name}</span>
+                  <span className='text-12px'>{skill.name}</span>
                 </Checkbox>
               </Menu.Item>
             ))}
@@ -526,7 +529,7 @@ const GuidActionRow: React.FC<GuidActionRowProps> = ({
               </span>
             </div>
           }
-          triggerProps={{ popupStyle: { overflowX: 'hidden' } }}
+          triggerProps={{ className: 'runtime-picker-popup', popupStyle: { overflowX: 'hidden' } }}
         >
           <SubmenuSearchList
             showSearch={showMcpSearch}
@@ -550,7 +553,7 @@ const GuidActionRow: React.FC<GuidActionRowProps> = ({
                   onClick={(e: React.MouseEvent) => e.stopPropagation()}
                   onChange={() => onToggleMcpServer(server.id)}
                 >
-                  <span className='text-13px'>
+                  <span className='text-12px'>
                     {server.name}
                     {server.tools?.length ? ` (${server.tools.length} ${t('mcp.tools')})` : ''}
                   </span>
@@ -621,6 +624,7 @@ const GuidActionRow: React.FC<GuidActionRowProps> = ({
             />
           )}
         </div>
+        {workspaceNode}
       </div>
       {isMobile && (
         <MobileActionSheet
@@ -656,12 +660,8 @@ const GuidActionRow: React.FC<GuidActionRowProps> = ({
           type='primary'
           loading={loading}
           disabled={isButtonDisabled}
-          className='send-button-custom'
-          style={{
-            backgroundColor: isButtonDisabled ? undefined : '#000000',
-            borderColor: isButtonDisabled ? undefined : '#000000',
-          }}
-          icon={<ArrowUp theme='filled' size='14' fill='white' strokeWidth={5} />}
+          className={styles.composerSend}
+          icon={<ArrowUp theme='outline' size='16' strokeWidth={4} />}
           onClick={onSend}
           data-testid='guid-send-btn'
         />

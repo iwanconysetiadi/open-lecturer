@@ -27,4 +27,15 @@ describe('resolveTeamWorkspaceView', () => {
     const view = resolveTeamWorkspaceView('/tmp/lecturer/conversations/acp-temp-conv123', '');
     expect(view.isTemporaryWorkspace).toBe(true);
   });
+
+  it.each([
+    'C:\\Users\\a\\Documents\\Open Lecturer\\Chat\\2026-12-26 Tim (1bc7781d)',
+    '/home/a/Chat/2026-12-26 Lita (0a1b2c3d)',
+  ])('marks a chat folder as temporary: %s', (path) => {
+    expect(resolveTeamWorkspaceView(path, '').isTemporaryWorkspace).toBe(true);
+  });
+
+  it('keeps an ordinary dated folder as a chosen workspace', () => {
+    expect(resolveTeamWorkspaceView('/home/a/2026-12-26 Rapat (final)', '').isTemporaryWorkspace).toBe(false);
+  });
 });

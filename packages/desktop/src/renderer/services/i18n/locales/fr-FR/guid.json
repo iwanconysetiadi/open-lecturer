@@ -13,5 +13,124 @@
     "specifyWorkspace": "Sélectionnez le dossier du projet",
     "searchPlaceholder": "Rechercher des projets…",
     "noProject": "Aucun projet"
+  },
+  "gettingStarted": {
+    "skip": "Skip",
+    "back": "Back",
+    "next": "Continue",
+    "start": "Start",
+    "steps": {
+      "profile": {
+        "nora": "Hi, I'm Nora",
+        "title": "What should I call you?",
+        "subtitle": "Nora will greet you by this name. You can leave it empty and change it any time in Settings."
+      },
+      "connect": {
+        "nora": "Nice to meet you",
+        "title": "Connect your AI",
+        "subtitle": "Pick one to get started. One is enough, you can add more later."
+      },
+      "assistant": {
+        "nora": "Nice, that worked",
+        "title": "Meet your assistant",
+        "subtitle": "Your assistant is ready. It works with the AI you just connected."
+      },
+      "folder": {
+        "nora": "Almost there",
+        "title": "Where are your files?",
+        "subtitle": "Your assistant works inside this folder. You stay in control."
+      },
+      "chat": {
+        "nora": "All set!",
+        "title": "Try your first chat",
+        "subtitle": "I filled in an example. Press send and watch it work."
+      }
+    },
+    "providers": {
+      "google": "Google",
+      "anthropic": "Anthropic",
+      "openai": "OpenAI",
+      "github": "GitHub",
+      "opencode": "Terminal",
+      "vercel": "Vercel AI"
+    },
+    "connect": {
+      "ready": "Ready to use",
+      "install": "Set up",
+      "comingSoon": "Coming soon",
+      "addModel": "Add model",
+      "addModelHint": "Have an API key?",
+      "noneReady": "No AI tool was found on this computer yet. Set one up, or add a model with your API key.",
+      "help": {
+        "toggle": "What does this mean?",
+        "cliTitle": "AI tool (CLI)",
+        "cliBody": "A small program installed on your computer that talks to an AI such as Claude or Gemini. \"CLI\" only means it is used by typing commands instead of clicking. Open Lecturer does the typing for you.",
+        "apiTitle": "API key",
+        "apiBody": "A private password that lets Open Lecturer use an AI service directly, without installing anything. You get it from the AI company's website, and it usually bills by how much you use. Keep it secret.",
+        "whyTitle": "Why connect one?",
+        "whyBody": "Open Lecturer is your workspace, but the AI does the thinking. Without at least one connected, your assistants have nothing to think with. One is enough, and you can add more later.",
+        "status": "\"Ready to use\" means it is already installed on this computer. \"Set up\" opens the guide to install it."
+      }
+    },
+    "profile": {
+      "suggested": "Suggested for you",
+      "shuffle": "Other suggestions",
+      "upload": "Upload a photo",
+      "replace": "Change photo",
+      "remove": "Remove photo",
+      "failed": "That photo could not be read. Try another image."
+    },
+    "assistant": {
+      "quote": "\"Tell me what you're working on and I'll get going.\"",
+      "role": "Workspace Assistant and Team Leader",
+      "noEngine": "No AI connected yet",
+      "engines": "Powered by {{names}}"
+    },
+    "folder": {
+      "empty": "No folder chosen yet",
+      "pick": "Choose folder",
+      "change": "Change folder"
+    },
+    "chat": {
+      "send": "Send",
+      "prompts": {
+        "outline": "Help me outline a chapter for a course I teach",
+        "questions": "Help me write five practice questions with an answer key for my course",
+        "review": "Review my draft and list the three most important things to fix"
+      },
+      "labels": {
+        "outline": "Chapter outline",
+        "questions": "Practice questions",
+        "review": "Review a draft"
+      }
+    },
+    "welcome": {
+      "eyebrow": "Welcome to",
+      "subtitle": "Your AI assistant for research, teaching and academic writing. Everything stays on your computer.",
+      "languageTitle": "Choose your language",
+      "languageHint": "You can change this any time in Settings.",
+      "credits": "Open Lecturer is developed by"
+    },
+    "setup": {
+      "title": "Set up {{name}}",
+      "intro": "Open Lecturer needs {{name}} to think. Follow these steps, then come back.",
+      "stepOpenTitle": "Open PowerShell",
+      "stepOpenBody": "Press the Start button, type PowerShell and open it.",
+      "stepInstallTitle": "Install {{name}}",
+      "stepInstallCommand": "Copy this command, paste it into PowerShell (right-click) and press Enter.",
+      "stepInstallPage": "Open the official page below and follow its install steps.",
+      "stepSignInTitle": "Sign in",
+      "stepSignInBody": "Start {{name}} once and sign in when it asks. The official page shows how.",
+      "stepBackTitle": "Come back here",
+      "stepBackBody": "This screen checks by itself and the card turns Ready to use.",
+      "copy": "Copy",
+      "copied": "Command copied",
+      "openPage": "Open the {{name}} page",
+      "check": "I have installed it",
+      "or": "or",
+      "useApiKey": "Use an API key instead",
+      "apiKeyHint": "No installation needed. Paste the key from the AI company's website.",
+      "support": "Stuck? Reach us on"
+    }
   }
 }

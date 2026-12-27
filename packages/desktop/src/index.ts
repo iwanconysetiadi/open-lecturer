@@ -11,7 +11,11 @@ import './process/utils/configureChromium';
 import { installGpuCrashHandler } from './process/utils/gpuRecovery';
 import { describeUncaughtError } from './process/utils/describeUncaughtError';
 import type { UncaughtErrorDiagnostics } from './process/utils/describeUncaughtError';
-import { createRendererRecoveryPolicy } from './process/utils/rendererRecovery';
+import {
+  createRendererRecoveryPolicy,
+  logRendererCrashReports,
+  offerReloadWhenUnresponsive,
+} from './process/utils/rendererRecovery';
 import { captureBackendStartupFailure, initSentry, scheduleStartupLogReport, setSentryDeviceId } from './sentry';
 
 initSentry();
@@ -37,12 +41,12 @@ import { resolveBinaryPath } from '@process/backend';
 import './process/bridge/feedbackBridge';
 import { wasLaunchedAtLogin } from '@process/bridge/applicationBridge';
 import { onLanguageChanged } from './process/bridge/systemSettingsBridge';
-import { setInitialLanguage } from '@process/services/i18n';
+import i18n, { setInitialLanguage } from '@process/services/i18n';
 import { setupApplicationMenu } from './process/utils/appMenu';
 import { startWebHost } from '@open-lecturer/web-host';
 import { initializeZoomFactor, setupZoomForWindow } from './process/utils/zoom';
 import { hydrateWindowsProcessPath } from './process/startup/windowsPath';
-import { registerWindowsAppUserModelId } from './process/startup/windowsAppUserModelId';
+import { describeDevTaskbarEntry, registerWindowsAppUserModelId } from './process/startup/windowsAppUserModelId';
 import {
   MIN_WINDOW_WIDTH,
   MIN_WINDOW_HEIGHT,
@@ -394,6 +398,7 @@ ipcMain.handle('backend:recover-corrupted-database', async () => {
           {
             cacheDir: sysDir.cacheDir,
             workDir: sysDir.workDir,
+            chatsDir: sysDir.chatsDir,
             logDir: sysDir.logDir,
           },
           {
@@ -637,6 +642,14 @@ const createWindow = ({ showOnReady = true }: { showOnReady?: boolean } = {}): v
   });
   console.log(`[Open Lecturer] Main window created (id=${mainWindow.id})`);
 
+  const taskbarEntry = describeDevTaskbarEntry({
+    isPackaged: app.isPackaged,
+    execPath: process.execPath,
+    appPath: app.getAppPath(),
+    iconPath: path.join(process.cwd(), 'resources', 'app.ico'),
+  });
+  if (taskbarEntry) mainWindow.setAppDetails(taskbarEntry);
+
   scheduleStartupLogReport(mainWindow);
 
   // Keep the startup splash up until the renderer reports that the application shell has
@@ -793,9 +806,8 @@ const createWindow = ({ showOnReady = true }: { showOnReady?: boolean } = {}): v
     }
   });
 
-  mainWindow.webContents.on('unresponsive', () => {
-    console.warn('[Open Lecturer] Renderer became unresponsive');
-  });
+  logRendererCrashReports(mainWindow.webContents);
+  offerReloadWhenUnresponsive(mainWindow, (key) => i18n.t(key));
 
   mainWindow.on('closed', () => {
     console.log('[Open Lecturer] Main window closed');
@@ -996,6 +1008,7 @@ const handleAppReady = async (): Promise<void> => {
           {
             cacheDir: sysDir.cacheDir,
             workDir: sysDir.workDir,
+            chatsDir: sysDir.chatsDir,
             logDir: sysDir.logDir,
           },
           {

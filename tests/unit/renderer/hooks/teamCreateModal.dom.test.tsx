@@ -7,12 +7,14 @@
 
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import React from 'react';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Assistant } from '@/common/types/agent/assistantTypes';
 
 const createTeamInvokeMock = vi.fn();
 const resolveDefaultTeamAgentModelMock = vi.fn();
 const messageErrorMock = vi.fn();
+const messageWarningMock = vi.fn();
+let extraAssistants: Assistant[] = [];
 
 Object.defineProperty(window, 'matchMedia', {
   writable: true,
@@ -52,6 +54,7 @@ vi.mock('@arco-design/web-react', async () => {
     Message: {
       ...actual.Message,
       error: (...args: unknown[]) => messageErrorMock(...args),
+      warning: (...args: unknown[]) => messageWarningMock(...args),
     },
   };
 });
@@ -434,6 +437,112 @@ describe('TeamCreateModal · mobile (narrow screen)', () => {
   });
 });
 
+describe('TeamCreateModal \u00b7 Nora and activity patterns', () => {
+  const nora = 'open-lecturer-assistant';
+  const member = (id: string, overrides: Partial<Assistant> = {}) =>
+    assistant({ id, name: id, source: 'builtin', agent_id: `agent-${id}`, ...overrides });
+  const memberNames = () =>
+    screen
+      .queryAllByTestId(/team-create-member-draft-/)
+      .map((row) => within(row).getByTestId('assistant-option-name').textContent);
+  const choosePattern = async (activityId: string) => {
+    fireEvent.click(screen.getByTestId('team-create-pattern'));
+    fireEvent.click(await screen.findByText(`settings.skillsHub.activityMap.activities.${activityId}`));
+  };
+  const create = async () => {
+    fireEvent.change(screen.getByTestId('team-create-name-input'), { target: { value: 'Book Team' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Confirm Create' }));
+    await waitFor(() => expect(createTeamInvokeMock).toHaveBeenCalledTimes(1));
+    return createTeamInvokeMock.mock.calls[0][0];
+  };
+
+  beforeEach(() => {
+    localStorage.clear();
+    createTeamInvokeMock.mockReset();
+    createTeamInvokeMock.mockResolvedValue({ id: 'team-1', assistants: [], agents: [] });
+    resolveDefaultTeamAgentModelMock.mockReset();
+    resolveDefaultTeamAgentModelMock.mockResolvedValue(undefined);
+    messageWarningMock.mockReset();
+    extraAssistants = [
+      member(nora, { name: 'Nora' }),
+      member('word-creator'),
+      member('scientific-plotting'),
+      member('zotero-references', { team_selectable: false }),
+    ];
+  });
+
+  afterEach(() => {
+    extraAssistants = [];
+  });
+
+  it('starts with Nora as the leader', async () => {
+    render(<TeamCreateModal visible onClose={vi.fn()} onCreated={vi.fn()} />);
+
+    expect(memberNames()).toEqual(['Nora']);
+    expect((await create()).agents).toEqual([expect.objectContaining({ role: 'leader', assistant_id: nora })]);
+  });
+
+  it('adds Nora when the assistants arrive after the dialog opened', () => {
+    const loaded = extraAssistants;
+    extraAssistants = [];
+    const view = render(<TeamCreateModal visible onClose={vi.fn()} onCreated={vi.fn()} />);
+    expect(memberNames()).toEqual([]);
+
+    extraAssistants = loaded;
+    view.rerender(<TeamCreateModal visible onClose={vi.fn()} onCreated={vi.fn()} />);
+
+    expect(memberNames()).toEqual(['Nora']);
+  });
+
+  it('does not bring back a removed Nora', () => {
+    const view = render(<TeamCreateModal visible onClose={vi.fn()} onCreated={vi.fn()} />);
+
+    fireEvent.click(screen.getByTestId(/team-create-member-remove-/));
+    view.rerender(<TeamCreateModal visible onClose={vi.fn()} onCreated={vi.fn()} />);
+
+    expect(memberNames()).toEqual([]);
+  });
+
+  it('replaces the members with the pattern and skips unavailable assistants', async () => {
+    render(<TeamCreateModal visible onClose={vi.fn()} onCreated={vi.fn()} />);
+    fireEvent.click(screen.getByTestId('team-create-agent-option-bare-lecturer'));
+
+    await choosePattern('writeBook');
+
+    expect(memberNames()).toEqual(['Nora', 'word-creator', 'scientific-plotting']);
+    expect(String(messageWarningMock.mock.calls[0][0])).toContain('zotero-references, research-reader');
+    expect((await create()).agents.map((agent: { role: string }) => agent.role)).toEqual([
+      'leader',
+      'teammate',
+      'teammate',
+    ]);
+    expect(JSON.parse(localStorage.getItem('team-activity-pattern-team-1') ?? 'null')).toEqual({
+      activityId: 'writeBook',
+      memberIds: [nora, 'word-creator', 'scientific-plotting'],
+    });
+  });
+
+  it('saves no pattern for a team built by hand', async () => {
+    render(<TeamCreateModal visible onClose={vi.fn()} onCreated={vi.fn()} />);
+
+    await create();
+
+    expect(localStorage.getItem('team-activity-pattern-team-1')).toBeNull();
+  });
+
+  it('reopens with only Nora after cancel', async () => {
+    const view = render(<TeamCreateModal visible onClose={vi.fn()} onCreated={vi.fn()} />);
+    await choosePattern('writeBook');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+    view.rerender(<TeamCreateModal visible={false} onClose={vi.fn()} onCreated={vi.fn()} />);
+    view.rerender(<TeamCreateModal visible onClose={vi.fn()} onCreated={vi.fn()} />);
+
+    expect(memberNames()).toEqual(['Nora']);
+    expect(screen.getByTestId('team-create-pattern')).toHaveTextContent('No pattern');
+  });
+});
+
 function assistants(): Assistant[] {
   return [
     assistant({
@@ -463,6 +572,7 @@ function assistants(): Assistant[] {
       agent: { type: 'remote', source: 'custom' },
       team_selectable: true,
     }),
+    ...extraAssistants,
   ];
 }
 

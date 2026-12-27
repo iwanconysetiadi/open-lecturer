@@ -187,9 +187,11 @@ html body .arco-popconfirm-arrow.arco-trigger-arrow {
   }
 }
 
+/* A faded accent that still reads; the fixed grey it replaces hid the white label. */
 .arco-btn-primary.arco-btn-disabled {
-  background-color: var(--aou-2) !important;
-  border-color: var(--aou-2) !important;
+  background-color: color-mix(in srgb, var(--primary) 14%, var(--bg-base)) !important;
+  border-color: color-mix(in srgb, var(--primary) 14%, var(--bg-base)) !important;
+  color: color-mix(in srgb, var(--primary) 62%, var(--bg-base)) !important;
 }
 
 .arco-collapse {
@@ -661,6 +663,207 @@ body[arco-theme='dark'] .arco-message-error {
   background-color: var(--color-bg-popup);
 }
 
+/* Model / runtime picker popups: floating card with soft shadow, small type,
+ * rounded rows, quiet group labels and a tinted selected row. */
+:is(
+  .arco-dropdown-menu:has(.dropdown-search-scroll),
+  .runtime-picker-menu.arco-dropdown-menu,
+  .runtime-picker-popup .arco-dropdown-menu
+) {
+  min-width: 220px;
+  padding: 6px;
+  border: 1px solid color-mix(in srgb, var(--text-primary) 8%, var(--bg-base));
+  border-radius: 16px;
+  background: var(--color-bg-popup, var(--bg-base));
+  box-shadow:
+    0 2px 6px color-mix(in srgb, var(--text-primary) 5%, transparent),
+    0 16px 40px -8px color-mix(in srgb, var(--text-primary) 18%, transparent);
+  font-size: 12px;
+}
+
+:is(
+    .arco-dropdown-menu:has(.dropdown-search-scroll),
+    .runtime-picker-menu.arco-dropdown-menu,
+    .runtime-picker-popup .arco-dropdown-menu
+  )
+  .dropdown-search-scroll {
+  scrollbar-width: thin;
+}
+
+:is(
+    .arco-dropdown-menu:has(.dropdown-search-scroll),
+    .runtime-picker-menu.arco-dropdown-menu,
+    .runtime-picker-popup .arco-dropdown-menu
+  )
+  .arco-dropdown-menu-group-title {
+  padding: 8px 10px 4px;
+  color: var(--text-secondary);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 16px;
+  text-transform: uppercase;
+}
+
+:is(
+    .arco-dropdown-menu:has(.dropdown-search-scroll),
+    .runtime-picker-menu.arco-dropdown-menu,
+    .runtime-picker-popup .arco-dropdown-menu
+  )
+  .arco-dropdown-menu-item {
+  margin-bottom: 1px;
+  padding-inline: 10px;
+  border-radius: 10px;
+  color: var(--text-primary);
+  font-size: 12px;
+  /* Arco fixes the row at 36px; a shorter line would sit above the middle */
+  line-height: 36px;
+  transition: background-color 120ms ease;
+}
+
+:is(
+    .arco-dropdown-menu:has(.dropdown-search-scroll),
+    .runtime-picker-menu.arco-dropdown-menu,
+    .runtime-picker-popup .arco-dropdown-menu
+  )
+  .arco-dropdown-menu-item:hover {
+  background-color: color-mix(in srgb, var(--text-primary) 5%, transparent);
+}
+
+:is(
+    .arco-dropdown-menu:has(.dropdown-search-scroll),
+    .runtime-picker-menu.arco-dropdown-menu,
+    .runtime-picker-popup .arco-dropdown-menu
+  )
+  .arco-dropdown-menu-item.arco-dropdown-menu-selected,
+:is(
+    .arco-dropdown-menu:has(.dropdown-search-scroll),
+    .runtime-picker-menu.arco-dropdown-menu,
+    .runtime-picker-popup .arco-dropdown-menu
+  )
+  .arco-dropdown-menu-item.bg-2\! {
+  background-color: color-mix(in srgb, var(--primary) 9%, transparent) !important;
+  font-weight: 500;
+}
+
+.runtime-picker-menu.arco-dropdown-menu :is(.arco-dropdown-menu-pop-header, .arco-dropdown-menu-inline-header) {
+  padding-inline: 10px;
+  border-radius: 10px;
+  color: var(--text-primary);
+  font-size: 12px;
+  line-height: 36px;
+}
+
+.runtime-picker-menu.arco-dropdown-menu :is(.arco-dropdown-menu-pop-header, .arco-dropdown-menu-inline-header):hover {
+  background-color: color-mix(in srgb, var(--text-primary) 5%, transparent);
+}
+
+/* Thought-level slider inside the runtime picker: a chunky pill track filled
+ * up to a large white thumb, with a quiet dot at every level. */
+.runtime-thought-bar {
+  margin: 4px 2px 0;
+  padding: 9px 12px 10px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--text-primary) 4%, transparent);
+  user-select: none;
+}
+
+.runtime-thought-bar__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  margin-bottom: 8px;
+}
+
+.runtime-thought-bar__label {
+  color: var(--text-secondary);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 12px;
+  text-transform: uppercase;
+}
+
+.runtime-thought-bar__value {
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 18px;
+}
+
+.runtime-thought-bar__track {
+  position: relative;
+  height: 18px;
+  margin-block: 2px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--text-primary) 9%, transparent);
+  box-shadow: inset 0 1px 2px color-mix(in srgb, var(--text-primary) 8%, transparent);
+  cursor: pointer;
+  touch-action: none;
+  outline: none;
+}
+
+.runtime-thought-bar__track:focus-visible {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 28%, transparent);
+}
+
+.runtime-thought-bar__fill {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--primary) 78%, #fff), var(--primary));
+  transition: width 200ms cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+
+.runtime-thought-bar__dot {
+  position: absolute;
+  top: 50%;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--text-primary) 26%, transparent);
+  transform: translate(-50%, -50%);
+  transition: background-color 200ms ease;
+}
+
+.runtime-thought-bar__dot[data-reached] {
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.runtime-thought-bar__thumb {
+  position: absolute;
+  top: 50%;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow:
+    0 0 0 0.5px rgba(0, 0, 0, 0.06),
+    0 1px 2px rgba(0, 0, 0, 0.14),
+    0 3px 7px rgba(0, 0, 0, 0.14);
+  transform: translate(-50%, -50%);
+  transition:
+    left 200ms cubic-bezier(0.3, 0.9, 0.3, 1),
+    transform 140ms ease;
+}
+
+.runtime-thought-bar__track[data-dragging] .runtime-thought-bar__thumb {
+  transform: translate(-50%, -50%) scale(1.06);
+  transition: transform 140ms ease;
+}
+
+.runtime-thought-bar__track[data-dragging] .runtime-thought-bar__fill {
+  transition: none;
+}
+
+.runtime-thought-bar[data-disabled] {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
 /* Compact select options across workspace pickers. */
 .arco-select-popup .arco-select-option {
   font-size: 12px;
@@ -690,4 +893,45 @@ body[arco-theme='dark'] .arco-message-error {
 
 .sider-tooltip-popup .arco-tooltip-arrow {
   display: none;
+}
+
+/* Light themes: Arco's own neutral fills and borders are a fixed cool grey that ignores the theme, so a
+   coloured sidebar ends up next to silver or gold panels. Point them at the active theme's palette. */
+body:not([arco-theme='dark']) {
+  --color-bg-1: var(--bg-base);
+  --color-bg-2: var(--bg-base);
+  --color-bg-3: var(--bg-base);
+  --color-bg-4: var(--bg-base);
+  --color-bg-5: var(--bg-base);
+  --color-bg-popup: var(--bg-base);
+  --color-text-1: var(--text-primary);
+  --color-text-2: var(--text-secondary);
+  --color-text-3: color-mix(in srgb, var(--text-secondary) 78%, var(--bg-base));
+  --color-text-4: var(--text-disabled);
+  --color-secondary: var(--bg-2);
+  --color-secondary-hover: var(--bg-3);
+  --color-secondary-active: var(--bg-3);
+  --color-fill-1: var(--bg-1);
+  --color-fill-2: var(--bg-2);
+  --color-fill-3: var(--bg-3);
+  --color-fill-4: color-mix(in srgb, var(--bg-3) 55%, var(--bg-6));
+  --color-border-1: var(--border-light, var(--bg-2));
+  --color-border-2: var(--border-base, var(--bg-3));
+  --color-border-3: var(--border-special, var(--bg-3));
+  --color-border-4: color-mix(in srgb, var(--bg-3) 40%, var(--bg-6));
+}
+
+/* Dark themes: popups and field outlines follow the palette too, instead of Arco's neutral grey. */
+body[arco-theme='dark'] {
+  --color-bg-popup: var(--bg-2);
+  --color-border-2: var(--border-base, var(--bg-3));
+}
+
+/* Settings pages sit fields on the same surface as their card, so an idle field needs an outline to read as one. */
+.settings-page-wrapper
+  .arco-input-inner-wrapper:not(.arco-input-inner-wrapper-focus):not(.arco-input-inner-wrapper-error),
+.settings-page-wrapper .arco-input:not(.arco-input-focus):not(.arco-input-error):not(:focus),
+.settings-page-wrapper .arco-textarea:not(.arco-textarea-focus):not(.arco-textarea-error):not(:focus),
+.settings-page-wrapper .arco-select:not(.arco-select-focused):not(.arco-select-error) .arco-select-view {
+  border-color: var(--color-border-2);
 }

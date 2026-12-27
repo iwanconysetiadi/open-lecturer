@@ -17,11 +17,10 @@ import { useTranslation } from 'react-i18next';
 import RuntimeSelectorPill, { RuntimeSelectorLoadingIndicator } from './RuntimeSelectorPill';
 import {
   composeRuntimeSelectorLabel,
-  getCurrentThoughtLevelLabel,
   isConfigSetting,
   RUNTIME_SUBMENU_TRIGGER_PROPS,
-  RuntimeSelectorCheckedItem,
   RuntimeSelectorModelList,
+  RuntimeSelectorThoughtBar,
   RuntimeSelectorSubMenuTitle,
 } from './runtimeSelectorOptions';
 
@@ -224,7 +223,7 @@ const AcpModelSelector: React.FC<{
       // Desktop: leave default container so click events reach Menu.Item normally.
       {...(isMobileHeaderCompact ? { getPopupContainer: () => document.body } : {})}
       droplist={
-        <Menu>
+        <Menu className='runtime-picker-menu'>
           {thoughtLevel ? (
             <>
               {/* Two-level layout: first level shows model + thought-level rows;
@@ -246,35 +245,13 @@ const AcpModelSelector: React.FC<{
                   onSelect={selectModel}
                 />
               </Menu.SubMenu>
-              <Menu.SubMenu
-                key='thought-level'
-                triggerProps={RUNTIME_SUBMENU_TRIGGER_PROPS}
-                title={
-                  <RuntimeSelectorSubMenuTitle
-                    label={t('agent.thoughtLevel.label')}
-                    value={getCurrentThoughtLevelLabel(thoughtLevel)}
-                  />
-                }
-              >
-                {thoughtLevel.options.map((item) => (
-                  <Menu.Item
-                    key={item.value}
-                    className={item.value === thoughtLevel.currentValue ? 'bg-2!' : ''}
-                    onClick={() => {
-                      if (!isRuntimeSetting && !isConfigOptionBlocked(thoughtLevel.id)) {
-                        void handleThoughtLevelSelect(item.value);
-                      }
-                    }}
-                  >
-                    <RuntimeSelectorCheckedItem
-                      selected={item.value === thoughtLevel.currentValue}
-                      description={item.description}
-                    >
-                      {item.label}
-                    </RuntimeSelectorCheckedItem>
-                  </Menu.Item>
-                ))}
-              </Menu.SubMenu>
+              <RuntimeSelectorThoughtBar
+                label={t('agent.thoughtLevel.label')}
+                options={thoughtLevel.options}
+                currentValue={thoughtLevel.currentValue}
+                disabled={isRuntimeSetting || isConfigOptionBlocked(thoughtLevel.id)}
+                onSelect={(value) => void handleThoughtLevelSelect(value)}
+              />
             </>
           ) : (
             /* No thought level: the dropdown is the model list directly. */

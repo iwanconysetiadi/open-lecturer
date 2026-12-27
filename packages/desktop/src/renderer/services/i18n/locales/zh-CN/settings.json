@@ -1,4 +1,6 @@
 {
+  "chatsDir": "对话文件夹",
+  "changeChatsDir": "更改对话文件夹",
   "addModelProvider": "添加服务商",
   "removeModelProviderConfirm": "移除此服务商及其所有模型？",
   "webui.featureRemoteTitle": "浏览器访问",
@@ -167,7 +169,7 @@
       "planningOnly": "Planning guide, not execution status. Use only the stages and outputs needed for your request. Review, teaching, and analysis paths may branch by task.",
       "approval": "Human checkpoint before the next stage",
       "stage": "Stage {{number}}",
-      "outputs": "Possible outputs ? create only what is needed",
+      "outputs": "Possible outputs · create only what is needed",
       "enableAssistant": "This assistant is currently disabled. Enable it in assistant settings before use.",
       "assistantUnavailable": "This assistant is not available in the current catalog.",
       "notAssigned": "Suggested for this stage; not currently assigned to this assistant.",
@@ -438,7 +440,7 @@
   "assistantNoDefaultMcpsSelected": "未选择默认 MCP",
   "assistantRecommendedPromptsLabel": "推荐提示词",
   "assistantRecommendedPromptsPlaceholder": "每行输入一条建议提示词",
-  "assistantBuiltinReadonlyTip": "这是官方助手，仅支持修改引擎相关的配置。如需自定义其他内容，请",
+  "assistantBuiltinReadonlyTip": "这是官方助手。你可以更换头像、技能和引擎默认设置；名称和内置指令由 Open Lecturer 管理。如需自定义其他内容，请",
   "assistantBuiltinReadonlyDuplicateLink": "复制为「我的助手」",
   "assistantBuiltinReadonlyTipSuffix": "。",
   "assistantCliReadonlyTip": "该助手由 Agent 自动生成，与对应 CLI 一对一关联。名称、头像、Agent 不可修改，其余配置可自由编辑。",
@@ -475,6 +477,17 @@
   "rule_content": "规则内容 / 指令",
   "delete_preset_confirm": "确定要删除该预设吗？",
   "cssTheme": {
+    "templateHint": "Change the colour codes (#rrggbb) below to suit your taste. Leave the rest as it is.",
+    "presetNames": {
+      "arang": "Rembulan Kelabu",
+      "kobalt": "Biru Tengah Malam",
+      "gagak": "Bara Redup",
+      "lempung": "Embun Pagi",
+      "rimba": "夜之森林",
+      "merapi": "默拉皮熔岩",
+      "pasir": "海滩细沙",
+      "kabut": "山间云雾"
+    },
     "selectOrCustomize": "选择或自定义主题",
     "followSystem": "跟随系统",
     "addManually": "添加主题",
@@ -1636,6 +1649,24 @@
     "entrypoint": "Main file or style file",
     "existingHint": "Register existing templates rather than uploading them again. Includes, styles, assets and licenses are preserved. Teams check file access and dependencies before using a template; removing a registration does not delete its files."
   },
+  "user": {
+    "anonymous": "Anonymous",
+    "title": "User",
+    "description": "Your name and avatar, used only on this device to introduce you in Open Lecturer.",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "firstNamePlaceholder": "e.g. Budi",
+    "lastNamePlaceholder": "e.g. Santoso",
+    "namePlaceholder": "Your name",
+    "gender": "Gender",
+    "male": "Male",
+    "female": "Female",
+    "chooseAvatar": "Choose an avatar",
+    "pickGenderFirst": "Choose a gender to see the matching avatars.",
+    "avatarOption": "Avatar {{number}}",
+    "save": "Save",
+    "saved": "Profile saved"
+  },
   "help": {
     "title": "帮助",
     "description": "Open Lecturer 中每个页面和功能的指南。搜索、按区域浏览，或打开你正在阅读的页面。",
@@ -1704,5 +1735,17 @@
   "statProviders": "服务商",
   "statModels": "聊天可用模型",
   "statHealthy": "正常模型",
-  "statFailing": "异常模型"
+  "modelProblem": "Problem",
+  "statFailing": "异常模型",
+  "modelPicker": {
+    "title": "助手模型",
+    "provider": "提供商",
+    "modelProviders": "模型提供商",
+    "status": "状态",
+    "untested": "未测试",
+    "engineOnly": "仅检查引擎能否连接，不检查所选模型。",
+    "connected": "已连接",
+    "test": "测试",
+    "subtitle": "为每个助手选择模型来源，选择后立即保存。"
+  }
 }

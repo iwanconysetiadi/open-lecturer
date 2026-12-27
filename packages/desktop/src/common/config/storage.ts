@@ -119,6 +119,7 @@ export interface IEnvStorageRefer {
     workDir: string;
     cacheDir: string;
     logDir?: string;
+    chatsDir?: string;
   };
 }
 

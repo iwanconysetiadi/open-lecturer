@@ -7,6 +7,7 @@ import { useAuth } from '@renderer/hooks/context/AuthContext';
 import { useLayoutContext } from '@renderer/hooks/context/LayoutContext';
 import { blurActiveElement } from '@renderer/utils/ui/focus';
 import { SiderSearchEntry, SiderToolbar } from './SiderNav';
+import { NORA_ASSISTANT_ID } from '@renderer/pages/home/createActivityTeam';
 import { DEFAULT_LANDING_PATH } from '@renderer/config';
 import SiderFooter from './SiderFooter';
 import TeamSiderSection from './TeamSiderSection';
@@ -47,6 +48,31 @@ const Sider: React.FC<SiderProps> = ({ onSessionClick, collapsed = false }) => {
     closePreview();
     setIsBatchMode(false);
     Promise.resolve(navigate('/guid', { state: { resetAssistant: true } })).catch((error) => {
+      console.error('Navigation failed:', error);
+    });
+    if (onSessionClick) {
+      onSessionClick();
+    }
+  };
+
+  /** A new chat with Nora already chosen. */
+  const handleAskNora = () => {
+    cleanupSiderTooltips();
+    blurActiveElement();
+    closePreview();
+    setIsBatchMode(false);
+    Promise.resolve(navigate('/guid', { state: { selectedAssistantId: NORA_ASSISTANT_ID } })).catch((error) => {
+      console.error('Navigation failed:', error);
+    });
+    if (onSessionClick) {
+      onSessionClick();
+    }
+  };
+
+  const handleOpenUser = () => {
+    cleanupSiderTooltips();
+    blurActiveElement();
+    Promise.resolve(navigate('/settings/user')).catch((error) => {
       console.error('Navigation failed:', error);
     });
     if (onSessionClick) {
@@ -152,12 +178,11 @@ const Sider: React.FC<SiderProps> = ({ onSessionClick, collapsed = false }) => {
           <div className='size-full flex flex-col gap-2px'>
             <SiderToolbar
               isMobile={isMobile}
-              isBatchMode={isBatchMode}
               collapsed={collapsed}
               siderTooltipProps={siderTooltipProps}
-              showBatchAction
               onNewChat={handleNewChat}
-              onToggleBatchMode={() => setIsBatchMode((prev) => !prev)}
+              onAskNora={handleAskNora}
+              onOpenUser={handleOpenUser}
             />
             {/* Search entry — desktop moves this into the titlebar toolbar;
                 mobile keeps it here in the sidebar. */}
@@ -177,14 +202,12 @@ const Sider: React.FC<SiderProps> = ({ onSessionClick, collapsed = false }) => {
                     <WorkspaceGroupedHistory
                       {...workspaceHistoryProps}
                       afterPinnedContent={
-                        !collapsed && (
-                          <TeamSiderSection
-                            collapsed={false}
-                            pathname={pathname}
-                            siderTooltipProps={siderTooltipProps}
-                            onSessionClick={onSessionClick}
-                          />
-                        )
+                        <TeamSiderSection
+                          collapsed={collapsed}
+                          pathname={pathname}
+                          siderTooltipProps={siderTooltipProps}
+                          onSessionClick={onSessionClick}
+                        />
                       }
                     />
                   </Suspense>

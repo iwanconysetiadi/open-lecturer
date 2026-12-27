@@ -38,6 +38,9 @@
     "placeholder": "팀 리더 어시스턴트에게 메시지 보내기..."
   },
   "create": {
+    "patternLabel": "활동 패턴",
+    "patternNone": "패턴 없음",
+    "patternSkipped": "사용할 수 없어 제외됨: {{names}}",
     "title": "New Team",
     "namePlaceholder": "Team name",
     "dispatchAgentPlaceholder": "팀 리더 선택",
@@ -82,6 +85,7 @@
     "confirmContentActive": "This member is working. Remove it anyway? Its current work will be interrupted."
   },
   "emptyState": {
+    "usePattern": "\"{{activity}}\" 작업 순서 사용",
     "subtitle": "목표를 알려주세요. 팀을 조율해서 완료하겠습니다",
     "suggestions": {
       "debate": "서로 다른 입장을 가진 어시스턴트들로 토론 진행",
@@ -104,9 +108,29 @@
   },
   "view": {
     "label": "View",
+    "chat": "채팅",
     "parallel": "Parallel",
     "single": "Single",
     "board": "보드"
+  },
+  "chat": {
+    "empty": "아직 대화가 없습니다. 멤버 간 메시지가 여기에 표시됩니다.",
+    "loadEarlier": "이전 메시지 불러오기",
+    "typing": "{{names}} 입력 중…",
+    "jumpLatest": "최신으로 이동",
+    "placeholder": "팀에 메시지 보내기… @ 로 멤버 멘션",
+    "sendFailed": "메시지를 보내지 못했습니다.",
+    "everyone": "모두",
+    "react": "반응",
+    "reply": "답장",
+    "copy": "복사",
+    "replyingTo": "{{name}}에게 답장 중",
+    "cancelReply": "답장 취소",
+    "memberRemoved": "{{name}} 님이 채팅에서 나갔습니다",
+    "agentError": "문제가 생겼어요!",
+    "taskAck1": "알겠습니다!",
+    "taskAck2": "바로 시작할게요!",
+    "taskAck3": "맡겨 주세요!"
   },
   "warmup": {
     "title": "Waking up the team…",

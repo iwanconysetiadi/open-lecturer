@@ -10,10 +10,26 @@ import { SWRConfig } from 'swr';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 
-const { getMock, itemsMock } = vi.hoisted(() => ({
+const { getMock, itemsMock, deleteItemMock, filesAtRiskMock, removeMock } = vi.hoisted(() => ({
   getMock: vi.fn(),
   itemsMock: vi.fn(),
+  deleteItemMock: vi.fn(() => Promise.resolve()),
+  filesAtRiskMock: vi.fn(),
+  removeMock: vi.fn(() => Promise.resolve(true)),
 }));
+
+type Dialog = { title: string; okText: string; cancelText: string; onOk?: () => void; onCancel?: () => void };
+const { confirmMock } = vi.hoisted(() => ({ confirmMock: vi.fn() }));
+
+// Static dialogs are captured so a test can read them and press their buttons.
+vi.mock('@arco-design/web-react', async () => {
+  const actual = await vi.importActual<typeof import('@arco-design/web-react')>('@arco-design/web-react');
+  return {
+    ...actual,
+    Modal: Object.assign(actual.Modal, { confirm: confirmMock }),
+    Message: { ...actual.Message, success: vi.fn(), error: vi.fn() },
+  };
+});
 
 // The component reads `ipcBridge` from `@/common`. Only the sidebar surface is
 // exercised here; the mutation endpoints are stubbed so per-row buttons render.
@@ -23,8 +39,12 @@ vi.mock('@/common', () => ({
       get: { invoke: getMock },
       items: { invoke: itemsMock },
       unarchive: { invoke: vi.fn(() => Promise.resolve()) },
-      deleteArchivedItem: { invoke: vi.fn(() => Promise.resolve()) },
+      deleteArchivedItem: { invoke: deleteItemMock },
       deleteArchivedProject: { invoke: vi.fn(() => Promise.resolve()) },
+    },
+    conversation: {
+      filesAtRisk: { invoke: filesAtRiskMock },
+      remove: { invoke: removeMock },
     },
   },
 }));
@@ -163,5 +183,53 @@ describe('ArchivedSettings paging', () => {
     await waitFor(() =>
       expect(itemsMock).toHaveBeenLastCalledWith({ scope: 'project:P1', cursor: 'cursor-2', limit: 10, archived: true })
     );
+  });
+});
+
+describe('ArchivedSettings deleting a chat', () => {
+  beforeEach(() => {
+    getMock.mockReset();
+    getMock.mockResolvedValue({
+      groups: [projectGroup('P1', 'Alpha', [conv('c1', 'Chat One')], false)],
+      has_more_groups: false,
+    });
+    filesAtRiskMock.mockReset();
+    removeMock.mockClear();
+    deleteItemMock.mockClear();
+    confirmMock.mockReset();
+  });
+
+  afterEach(() => {
+    cleanup();
+  });
+
+  const confirmDelete = async () => {
+    const { container } = renderPage();
+    await screen.findByText('Chat One');
+    fireEvent.click(container.querySelector('button.arco-btn-status-danger') as HTMLElement);
+    (confirmMock.mock.calls[0][0] as Dialog).onOk?.();
+  };
+
+  it('asks about the chat files and keeps them when the user says so', async () => {
+    filesAtRiskMock.mockResolvedValue('/docs/Chat/2026-12-26 Lita (1bc7781d)');
+
+    await confirmDelete();
+    await waitFor(() => expect(confirmMock).toHaveBeenCalledTimes(2));
+    const question = confirmMock.mock.calls[1][0] as Dialog;
+    expect(question.title).toBe('conversation.history.deleteFilesTitle');
+    expect(question.cancelText).toBe('conversation.history.keepFiles');
+    question.onCancel?.();
+
+    await waitFor(() => expect(removeMock).toHaveBeenCalledWith({ id: 'c1', delete_files: false }));
+    expect(deleteItemMock).not.toHaveBeenCalled();
+  });
+
+  it('deletes through the archive when the chat has no files at risk', async () => {
+    filesAtRiskMock.mockResolvedValue(null);
+
+    await confirmDelete();
+
+    await waitFor(() => expect(deleteItemMock).toHaveBeenCalledWith({ item_type: 'conversation', item_id: 'c1' }));
+    expect(removeMock).not.toHaveBeenCalled();
   });
 });

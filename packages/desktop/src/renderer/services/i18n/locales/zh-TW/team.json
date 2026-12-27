@@ -38,6 +38,9 @@
     "placeholder": "向團隊 Leader 助手發訊息..."
   },
   "create": {
+    "patternLabel": "活動範本",
+    "patternNone": "不使用範本",
+    "patternSkipped": "因無法使用已略過：{{names}}",
     "title": "新建團隊",
     "namePlaceholder": "Team name",
     "dispatchAgentPlaceholder": "選擇團隊 Leader 助手",
@@ -82,6 +85,7 @@
     "confirmContentActive": "該成員正在工作中，確定要強制移除嗎？其目前工作會被中斷。"
   },
   "emptyState": {
+    "usePattern": "使用「{{activity}}」的工作順序",
     "subtitle": "描述你的目標，我來協調團隊搞定它",
     "suggestions": {
       "debate": "組織一場辯論賽，讓不同助手各持立場",
@@ -104,9 +108,29 @@
   },
   "view": {
     "label": "檢視",
+    "chat": "群聊",
     "parallel": "並行",
     "single": "單聊",
     "board": "看板"
+  },
+  "chat": {
+    "empty": "尚無對話。成員之間的訊息會顯示在這裡。",
+    "loadEarlier": "載入更早的訊息",
+    "typing": "{{names}} 正在輸入…",
+    "jumpLatest": "跳到最新",
+    "placeholder": "傳訊息給團隊… 輸入 @ 提及成員",
+    "sendFailed": "訊息傳送失敗。",
+    "everyone": "所有人",
+    "react": "回應",
+    "reply": "回覆",
+    "copy": "複製",
+    "replyingTo": "回覆 {{name}}",
+    "cancelReply": "取消回覆",
+    "memberRemoved": "{{name}} 已退出聊天",
+    "agentError": "我遇到問題了！",
+    "taskAck1": "收到！",
+    "taskAck2": "馬上開始！",
+    "taskAck3": "交給我吧！"
   },
   "warmup": {
     "title": "正在喚醒團隊…",

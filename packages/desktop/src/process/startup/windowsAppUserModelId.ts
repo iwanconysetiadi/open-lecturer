@@ -43,3 +43,28 @@ export function registerWindowsAppUserModelId(options: RegisterWindowsAppUserMod
   }
   app.setAppUserModelId(app.isPackaged ? WINDOWS_APP_USER_MODEL_ID : execPath);
 }
+
+type DevTaskbarEntryOptions = {
+  isPackaged: boolean;
+  execPath: string;
+  appPath: string;
+  iconPath: string;
+  platform?: NodeJS.Platform;
+};
+
+/**
+ * Taskbar identity for a development window on Windows. Unpackaged, the right-click
+ * menu of the taskbar button describes `electron.exe`, with the Electron name and logo.
+ * Returns null where the executable already carries the app's own identity.
+ */
+export function describeDevTaskbarEntry(options: DevTaskbarEntryOptions): Electron.AppDetailsOptions | null {
+  const { isPackaged, execPath, appPath, iconPath, platform = process.platform } = options;
+  if (platform !== 'win32' || isPackaged) return null;
+  return {
+    appId: `${WINDOWS_APP_USER_MODEL_ID}.dev`,
+    appIconPath: iconPath,
+    appIconIndex: 0,
+    relaunchCommand: `"${execPath}" "${appPath}"`,
+    relaunchDisplayName: 'Open Lecturer (Dev)',
+  };
+}

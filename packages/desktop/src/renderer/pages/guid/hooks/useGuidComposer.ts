@@ -28,7 +28,7 @@ export type GuidComposerOptions = {
   preselectAssistantId?: string;
   resetAssistant?: boolean;
   locationKey?: string;
-  locationState?: { workspace?: string } | null;
+  locationState?: { workspace?: string; prompt?: string } | null;
 };
 
 export type GuidComposerResult = {
@@ -39,7 +39,6 @@ export type GuidComposerResult = {
   send: GuidSendResult;
   selectedAssistantDetail?: AssistantDetail | null;
   resolvedAssistantDefaults: ReturnType<typeof resolveGuidAssistantDefaults>;
-  selectedAssistantPrompts: string[];
   displayFilePaths: string[];
   allSkills: Array<{ name: string; description: string; isAuto: boolean }>;
   guidDisabledBuiltinSkills?: string[];
@@ -452,32 +451,6 @@ export const useGuidComposer = (options: GuidComposerOptions = {}): GuidComposer
     [hasSelectedAssistant, modelSelection, selectedAssistantId]
   );
 
-  const selectedAssistantRecord = useMemo(() => {
-    if (!selectedAssistantId) return undefined;
-    const selectedId = agentSelection.selectedAssistantId;
-    const strippedId = selectedId.replace(/^builtin-/, '');
-    const candidates = new Set([selectedId, `builtin-${strippedId}`, strippedId]);
-    return agentSelection.assistants.find((item) => candidates.has(item.id));
-  }, [agentSelection.assistants, selectedAssistantId, agentSelection.selectedAssistantId]);
-
-  const selectedAssistantPrompts = useMemo(() => {
-    if (!selectedAssistantId) return [];
-    const resolvedPrompts =
-      selectedAssistantDetail?.prompts.recommended_i18n?.[localeKey] ||
-      selectedAssistantDetail?.prompts.recommended_i18n?.['en-US'] ||
-      selectedAssistantDetail?.prompts.recommended ||
-      selectedAssistantRecord?.prompts_i18n?.[localeKey] ||
-      selectedAssistantRecord?.prompts_i18n?.['en-US'] ||
-      selectedAssistantRecord?.prompts ||
-      [];
-
-    if (resolvedPrompts.length > 0) {
-      return resolvedPrompts;
-    }
-
-    return [t('guid.defaultPrompts.understand'), t('guid.defaultPrompts.cleanup'), t('guid.defaultPrompts.create')];
-  }, [localeKey, selectedAssistantDetail, selectedAssistantRecord, selectedAssistantId, t]);
-
   return {
     localeKey,
     agentSelection,
@@ -486,7 +459,6 @@ export const useGuidComposer = (options: GuidComposerOptions = {}): GuidComposer
     send,
     selectedAssistantDetail,
     resolvedAssistantDefaults,
-    selectedAssistantPrompts,
     displayFilePaths,
     allSkills,
     guidDisabledBuiltinSkills,

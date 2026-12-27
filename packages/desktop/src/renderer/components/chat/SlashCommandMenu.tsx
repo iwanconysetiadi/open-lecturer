@@ -70,7 +70,9 @@ const SlashCommandMenu: React.FC<SlashCommandMenuProps> = ({
       <span
         key={`${part.start}-${part.text}`}
         data-slash-highlight={part.highlighted ? 'true' : undefined}
-        className={part.highlighted ? 'rounded-3px bg-aou-2 px-1px text-aou-7 font-semibold' : undefined}
+        className={
+          part.highlighted ? 'rounded-3px bg-[var(--workspace-selection)] px-1px text-primary font-semibold' : undefined
+        }
       >
         {part.text}
       </span>
@@ -104,7 +106,7 @@ const SlashCommandMenu: React.FC<SlashCommandMenuProps> = ({
             )}
             style={{
               minHeight: '38px',
-              background: index === activeIndex ? 'color-mix(in srgb, var(--aou-2) 88%, transparent)' : 'transparent',
+              background: index === activeIndex ? 'var(--workspace-selection)' : 'transparent',
               boxShadow: undefined,
             }}
             onMouseEnter={() => onHoverItem(index)}
@@ -114,7 +116,7 @@ const SlashCommandMenu: React.FC<SlashCommandMenuProps> = ({
               <div className='min-w-0 flex items-baseline gap-10px'>
                 <div
                   className={classNames(
-                    'text-14px whitespace-nowrap',
+                    'text-13px whitespace-nowrap',
                     index === activeIndex ? 'text-t-primary font-semibold' : 'text-t-primary font-medium'
                   )}
                 >

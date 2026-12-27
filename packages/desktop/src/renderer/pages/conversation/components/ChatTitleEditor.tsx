@@ -44,7 +44,12 @@ const ChatTitleEditor: React.FC<ChatTitleEditorProps> = ({
   const hasIdentity = Boolean(identity?.trim());
 
   return (
-    <div className={classNames('chat-workspace-header', styles.content, hideTitle && styles.withoutTitle)}>
+    <div
+      className={classNames('chat-workspace-header', styles.content, {
+        [styles.withoutTitle]: hideTitle,
+        [styles.titleBesideIcon]: !hideTitle && !hasIdentity,
+      })}
+    >
       <div
         className={classNames('chat-workspace-header__identity', styles.identity)}
         data-testid='chat-header-identity'

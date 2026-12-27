@@ -409,7 +409,7 @@ const MessageText: React.FC<{
             of the turn shows this row (showCopyRow); user messages always do. */}
         {!isMobile && showCopyRow && (
           <div
-            className={classNames('h-32px flex items-center mt-4px gap-8px', {
+            className={classNames('h-24px flex items-center mt-2px gap-8px', {
               'flex-row-reverse': isUserMessage,
             })}
           >

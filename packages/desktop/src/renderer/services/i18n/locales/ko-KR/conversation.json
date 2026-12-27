@@ -20,6 +20,10 @@
     "skillsMarketDetails": "자세히 >>"
   },
   "history": {
+    "deleteFilesTitle": "파일도 삭제할까요?",
+    "deleteFilesContent": "이 채팅의 파일이 {{folder}}에 있습니다.",
+    "deleteFilesToo": "파일도 삭제",
+    "keepFiles": "파일 유지",
     "recents": "최근",
     "today": "오늘",
     "yesterday": "어제",

@@ -1,5 +1,5 @@
-import React, { useMemo, useRef, useState } from 'react';
-import { Button, Input, Message } from '@arco-design/web-react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { Button, Input, Message, Select } from '@arco-design/web-react';
 import type { RefInputType } from '@arco-design/web-react/es/Input/interface';
 import { Plus } from '@icon-park/react';
 import { useTranslation } from 'react-i18next';
@@ -11,9 +11,12 @@ import { useLayoutContext } from '@/renderer/hooks/context/LayoutContext';
 import OlModal from '@renderer/components/base/OlModal';
 import { WorkspaceFolderSelect } from '@renderer/components/workspace';
 import { getConversationCreateErrorMessage } from '@renderer/pages/conversation/utils/conversationCreateError';
+import { NORA_ASSISTANT_ID } from '@renderer/pages/home/createActivityTeam';
+import { ACADEMIC_ACTIVITY_CATEGORIES } from '@renderer/pages/settings/SkillsSettings/academicActivities';
 import { useTeamAssistantOptions } from '../hooks/useTeamAssistantOptions';
-import type { TeamAssistantOption } from './assistantSelectUtils';
+import { assistantFromId, type TeamAssistantOption } from './assistantSelectUtils';
 import { resolveDefaultTeamAgentModel } from './teamCreateModelResolver';
+import { patternMemberIds, saveTeamPattern, TEAM_PATTERN_ACTIVITIES } from '../utils/teamActivityPattern';
 import TeamAssistantPicker from './memberPicker/TeamAssistantPicker';
 import TeamAssistantPickerDropdown from './memberPicker/TeamAssistantPickerDropdown';
 import TeamMemberDraftList, { type TeamMemberDraft } from './memberPicker/TeamMemberDraftList';
@@ -26,6 +29,13 @@ import TeamMemberDraftList, { type TeamMemberDraft } from './memberPicker/TeamMe
 // 窄屏（layout.isMobile，<768px）改为单栏：布局根为 team-create-layout-mobile，
 // 助手选择器是锚在 team-create-add-member-btn 上的下拉（选中即关，助手随即出现在下方列表）；
 // 桌面双栏为 team-create-layout。
+const NO_PATTERN = 'none';
+
+const createDraft = (assistant: TeamAssistantOption): TeamMemberDraft => ({
+  selectionId: `${assistant.id}-${Date.now()}-${Math.random().toString(36).slice(2)}`,
+  assistant,
+});
+
 type Props = {
   visible: boolean;
   onClose: () => void;
@@ -45,7 +55,20 @@ const TeamCreateModal: React.FC<Props> = ({ visible, onClose, onCreated }) => {
   const [loading, setLoading] = useState(false);
   // 窄屏专用：助手选择器以下拉列表形式，锚在“添加成员”按钮上按需唤出。
   const [assistantDropdownOpen, setAssistantDropdownOpen] = useState(false);
+  const [patternId, setPatternId] = useState(NO_PATTERN);
   const nameInputRef = useRef<RefInputType | null>(null);
+  // Nora is added once per opening, so removing Nora sticks.
+  const noraAddedRef = useRef(false);
+
+  useEffect(() => {
+    if (!visible || noraAddedRef.current) return;
+    const nora = assistantFromId(NORA_ASSISTANT_ID, allAssistants);
+    if (!nora || nora.team_selectable === false) return;
+    noraAddedRef.current = true;
+    const draft = createDraft(nora);
+    setSelectedMembers((members) => [draft, ...members]);
+    setLeaderSelectionId(draft.selectionId);
+  }, [visible, allAssistants]);
 
   const hasOneLeader = useMemo(
     () => Boolean(leaderSelectionId && selectedMembers.some((member) => member.selectionId === leaderSelectionId)),
@@ -58,14 +81,13 @@ const TeamCreateModal: React.FC<Props> = ({ visible, onClose, onCreated }) => {
     setLeaderSelectionId(undefined);
     setWorkspace('');
     setAssistantDropdownOpen(false);
+    setPatternId(NO_PATTERN);
+    noraAddedRef.current = false;
     onClose();
   };
 
   const handleSelectAssistant = (assistant: TeamAssistantOption) => {
-    const draft = {
-      selectionId: `${assistant.id}-${Date.now()}-${Math.random().toString(36).slice(2)}`,
-      assistant,
-    };
+    const draft = createDraft(assistant);
     setSelectedMembers((members) => [...members, draft]);
     setLeaderSelectionId((current) => current ?? draft.selectionId);
   };
@@ -75,6 +97,25 @@ const TeamCreateModal: React.FC<Props> = ({ visible, onClose, onCreated }) => {
     setSelectedMembers(nextMembers);
     if (leaderSelectionId === selectionId) {
       setLeaderSelectionId(nextMembers[0]?.selectionId);
+    }
+  };
+
+  const handleSelectPattern = (value: string) => {
+    setPatternId(value);
+    const drafts: TeamMemberDraft[] = [];
+    const skipped: string[] = [];
+    for (const id of patternMemberIds(value)) {
+      const assistant = assistantFromId(id, allAssistants);
+      if (assistant && assistant.team_selectable !== false) drafts.push(createDraft(assistant));
+      else skipped.push(assistant?.name ?? id);
+    }
+    setSelectedMembers(drafts);
+    setLeaderSelectionId(drafts[0]?.selectionId);
+    if (value !== NO_PATTERN && skipped.length > 0) {
+      const names = skipped.join(', ');
+      Message.warning(
+        t('team.create.patternSkipped', { names, defaultValue: `Skipped because unavailable: ${names}` })
+      );
     }
   };
 
@@ -133,6 +174,10 @@ const TeamCreateModal: React.FC<Props> = ({ visible, onClose, onCreated }) => {
         return;
       }
 
+      if (patternId !== NO_PATTERN) {
+        const memberIds = selectedMembers.map((member) => member.assistant.id);
+        saveTeamPattern(team.id, { activityId: patternId, memberIds });
+      }
       onCreated(team);
       handleClose();
     } catch (error) {
@@ -157,6 +202,35 @@ const TeamCreateModal: React.FC<Props> = ({ visible, onClose, onCreated }) => {
         />
       )}
     </>
+  );
+
+  // Optional starting point: an activity from the activity map fills the member list.
+  const patternField = (
+    <div className='mb-12px flex shrink-0 items-center gap-12px'>
+      <span className='shrink-0 text-14px font-500 leading-21px text-t-secondary'>
+        {t('team.create.patternLabel', { defaultValue: 'Activity pattern' })}
+      </span>
+      <Select
+        className='min-w-0 flex-1'
+        value={patternId}
+        onChange={handleSelectPattern}
+        virtualListProps={{ threshold: null }}
+        getPopupContainer={() => document.body}
+        triggerProps={{ style: { zIndex: 10060 } }}
+        data-testid='team-create-pattern'
+      >
+        <Select.Option value={NO_PATTERN}>{t('team.create.patternNone', { defaultValue: 'No pattern' })}</Select.Option>
+        {ACADEMIC_ACTIVITY_CATEGORIES.map((category) => (
+          <Select.OptGroup key={category.id} label={t(category.labelKey)}>
+            {TEAM_PATTERN_ACTIVITIES.filter((activity) => activity.category === category.id).map((activity) => (
+              <Select.Option key={activity.id} value={activity.id}>
+                {t(`settings.skillsHub.activityMap.activities.${activity.id}`)}
+              </Select.Option>
+            ))}
+          </Select.OptGroup>
+        ))}
+      </Select>
+    </div>
   );
 
   // 团队名 + 工作空间：桌面端与窄屏端共用同一份字段（文案、testId、交互一致）。
@@ -217,6 +291,7 @@ const TeamCreateModal: React.FC<Props> = ({ visible, onClose, onCreated }) => {
       </section>
 
       <section className='flex min-h-0 flex-col px-20px pb-14px pt-12px' data-testid='team-create-details-pane'>
+        {patternField}
         <TeamMemberDraftList
           members={selectedMembers}
           leaderSelectionId={leaderSelectionId}
@@ -260,6 +335,7 @@ const TeamCreateModal: React.FC<Props> = ({ visible, onClose, onCreated }) => {
       {/* 窄屏无固定高度的父级：给成员列表框一个固定 max-height（同桌面思路），成员变多时框内滚动，
           团队字段区始终留在下方可见。 */}
       <section className='flex min-h-0 flex-col' data-testid='team-create-details-pane'>
+        {patternField}
         <TeamMemberDraftList
           members={selectedMembers}
           leaderSelectionId={leaderSelectionId}

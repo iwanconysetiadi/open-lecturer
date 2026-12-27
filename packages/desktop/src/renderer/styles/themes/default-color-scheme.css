@@ -89,10 +89,10 @@
   --aou-10: #eff0f6;
 
   /* Background Colors - Dark Mode */
-  --bg-base: #0e0e0e; /* 主背景 */
-  --bg-1: #1a1a1a; /* 次级背景 */
-  --bg-2: #262626; /* 三级背景 */
-  --bg-3: #333333; /* 边框/分隔 */
+  --bg-base: #15181d; /* 主背景 */
+  --bg-1: #1a1e25; /* 次级背景 */
+  --bg-2: #222731; /* 三级背景 */
+  --bg-3: #303640; /* 边框/分隔 */
   --bg-4: #404040;
   --bg-5: #4d4d4d;
   --bg-6: #5a5a5a; /* 禁用/次要文字 */
@@ -101,8 +101,8 @@
   --bg-10: #d9d9d9;
 
   /* Interactive State Colors - Dark Mode */
-  --bg-hover: #1f1f1f; /* 悬停背景 */
-  --bg-active: #2d2d2d; /* 激活/按下背景 */
+  --bg-hover: #242b35; /* 悬停背景 */
+  --bg-active: #2c3543; /* 激活/按下背景 */
 
   /* Text Colors - Dark Mode */
   --text-primary: #ffffff; /* 主要文字 */
@@ -118,8 +118,8 @@
   --info: #4d9fff;
 
   /* Border Colors - Dark Mode */
-  --border-base: #333333; /* 基础边框 */
-  --border-light: #262626; /* 浅色边框 */
+  --border-base: #303640; /* 基础边框 */
+  --border-light: #222731; /* 浅色边框 */
 
   /* Brand Colors - Dark Mode */
   --brand: #a1aacb; /* 品牌色 */
@@ -129,15 +129,15 @@
   /* Message & UI Component Colors - Dark Mode */
   --message-user-bg: #1e2a3a; /* 用户消息背景（深蓝灰） */
   --message-tips-bg: #1a2333; /* 提示信息背景（深蓝灰） */
-  --workspace-btn-bg: #1f1f1f; /* 工作区按钮背景 */
+  --workspace-btn-bg: #242b35; /* 工作区按钮背景 */
   --thought-gradient: linear-gradient(135deg, #464767 0%, #323232 100%); /* 思考面板背景渐变 */
 
   /* Special Colors - Dark Mode */
-  --fill: #1a1a1a; /* 填充色 */
+  --fill: #1a1e25; /* 填充色 */
   --inverse: #ffffff; /* 反色（黑白切换）*/
 
   /* Custom Colors - Dark Mode */
-  --dialog-fill-0: #333333; /* 对话框填充色 */
+  --dialog-fill-0: #303640; /* 对话框填充色 */
   --text-0: #ffffff; /* 纯黑文字色（暗色模式下为白色） */
   --text-white: #ffffff; /* 纯白文字色 */
   --fill-0: rgba(255, 255, 255, 0.08); /* 填充色 0 - 暗色模式下为半透明白色 */

@@ -10,11 +10,11 @@
 
 <p align="center">
   <b>A free, open-source academic workspace with specialist AI assistants</b><br />
-  <i>20 Assistants | 97 Built-in Skills | Bring Your Own API Key | Real Project Files | Zotero References | Cross-Platform</i>
+  <i>20 Assistants | 107 Built-in Skills | Bring Your Own API Key | Real Project Files | Zotero References | Cross-Platform</i>
 </p>
 
 <p align="center">
-  <a href="https://github.com/iwanconysetiadi/open-lecturer/releases/latest"><img src="https://img.shields.io/badge/DOWNLOAD-v1.0.0-245bed?style=for-the-badge&logo=github&logoColor=white" alt="Download Open Lecturer v1.0.0" /></a>
+  <a href="https://github.com/iwanconysetiadi/open-lecturer/releases/latest"><img src="https://img.shields.io/badge/DOWNLOAD-Windows%201.1.0-245bed?style=for-the-badge&logo=github&logoColor=white" alt="Download Open Lecturer 1.1.0 for Windows" /></a>
 </p>
 
 <p align="center">
@@ -34,6 +34,19 @@ Each assistant has a specialised role, such as reading a paper, drafting a secti
 
 AI supports the work. You remain in control of it: the changes are listed for your review, and the decisions stay with you.
 
+## New in 1.1.0
+
+|                                      |                                                                                         |
+| :----------------------------------- | :-------------------------------------------------------------------------------------- |
+| **A guided first start**             | Tell Nora your name, connect one AI, meet your assistant and choose your folder.        |
+| **Team group chat**                  | Follow a team working together in one conversation and mention the specialist you need. |
+| **Choose models from the title bar** | Click Nora to set the provider and model for every assistant, and test the connection.  |
+| **Twenty appearance choices**        | Nineteen themes plus Follow System, light and dark.                                     |
+| **Faces for your academic team**     | All 20 assistants now have their own portrait.                                          |
+| **A folder for every chat**          | A chat without a project keeps its files in its own folder.                             |
+
+The 1.1.0 installer is available for Windows. macOS and Linux downloads are still 1.0.0.
+
 ## What you can do
 
 <picture>
@@ -45,7 +58,7 @@ AI supports the work. You remain in control of it: the changes are listed for yo
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="packages/website/public/readme/primary-dark.svg" />
-  <img src="packages/website/public/readme/primary-light.svg" alt="The Open Lecturer home screen with a task box, quick-start academic jobs and recent projects." width="100%" />
+  <img src="packages/website/public/readme/primary-light.svg" alt="The Open Lecturer start screen with a task box, a choice of engines and Nora, the team leader." width="100%" />
 </picture>
 
 <picture>
@@ -118,38 +131,38 @@ AI supports the work. You remain in control of it: the changes are listed for yo
 
 ## Academic skills
 
-**97 built-in skills** carry the procedures behind the assistants. You can add your own.
+**107 built-in skills** carry the procedures behind the assistants. You can add your own.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="packages/website/public/readme/skills-dark.svg" />
-  <img src="packages/website/public/readme/skills-light.svg" alt="56 research and writing skills, 21 teaching and documents, 11 data and analysis, 9 coordination and system." width="100%" />
+  <img src="packages/website/public/readme/skills-light.svg" alt="59 research and writing skills, 24 teaching and documents, 14 data and analysis, 10 coordination and system." width="100%" />
 </picture>
 
 <details>
-<summary><strong>Coordination & system</strong> · 9 skills</summary>
+<summary><strong>Coordination & system</strong> · 10 skills</summary>
 
-`Conversation Create` · `Cron` · `OfficeCLI` · `Open Lecturer Config` · `Open Lecturer Troubleshooting` · `Open Lecturer WebUI Public` · `Open Lecturer WebUI Setup` · `Session Message` · `Skill Creator`
-
-</details>
-
-<details>
-<summary><strong>Research & writing</strong> · 56 skills</summary>
-
-`Academic Integrity Check` · `Academic Style` · `Academic Writing` · `Analysis Plan` · `Bahasa Indonesia Akademik` · `Beamer Presentation` · `Budget Rationale` · `Claim Evidence Alignment` · `Concise Scientific Writing` · `Data Extraction` · `Deep Research` · `Document Continuity` · `Document Export` · `Evidence Check` · `Evidence Synthesis` · `Experimental Design` · `Grant Proposal Design` · `Hypothesis Design` · `Journal Submission Pack` · `Limitation Analysis` · `Literature Mapping` · `Methodology Audit` · `Methodology Design` · `Novelty Claim Review` · `Paper Reading` · `PDF` · `Project Retrospective` · `Proposal Architecture` · `Proposal Review` · `Q1 Scopus Paper Review` · `Qualitative Analysis` · `Recommendation Design` · `Reference Management` · `Research Ethics Compliance` · `Research Framing` · `Research Gap Analysis` · `Research Question Design` · `Result Interpretation` · `Results To Findings` · `Revision` · `Risk Of Bias Appraisal` · `Scientific Argumentation` · `Scientific Plotting` · `Scientific Review` · `Scientific Validation` · `Screening` · `Search Strategy` · `Section Structure` · `Slide Architecture` · `Survey Instrument Design` · `Systematic Review Protocol` · `Systematic Review Reporting` · `Textbook Chapter Writing` · `Textbook Scientific Writing` · `Timeline Design` · `Work Package Design`
+`Conversation Create` · `Cron` · `OfficeCLI` · `Open Lecturer Config` · `Open Lecturer Troubleshooting` · `Open Lecturer WebUI Public` · `Open Lecturer WebUI Setup` · `Session Message` · `Skill Creator` · `Verification Before Completion`
 
 </details>
 
 <details>
-<summary><strong>Teaching & documents</strong> · 21 skills</summary>
+<summary><strong>Research & writing</strong> · 59 skills</summary>
 
-`Assessment Blueprint` · `Assessment Review` · `Chapter Continuity` · `Chapter Outline` · `Concept Sequencing` · `Content Map` · `Data Validation` · `Exercise Design` · `Learning Objectives` · `Lecture Notes Writing` · `Lesson Outline` · `Material Architecture` · `Measurement Uncertainty` · `Misconception Check` · `Module Writing` · `Pedagogical Review` · `Question Bank` · `Question Design` · `Rubric Design` · `Solution Check` · `Worked Example`
+`Academic Integrity Check` · `Academic Style` · `Academic Writing` · `Analysis Plan` · `Bahasa Indonesia Akademik` · `Beamer Presentation` · `Budget Rationale` · `Citation Source Discovery` · `Claim Evidence Alignment` · `Concise Scientific Writing` · `Data Extraction` · `Deep Research` · `Document Continuity` · `Document Export` · `Evidence Check` · `Evidence Synthesis` · `Experimental Design` · `Grant Proposal Design` · `Hypothesis Design` · `Journal Submission Pack` · `Limitation Analysis` · `Literature Mapping` · `Methodology Audit` · `Methodology Design` · `Morph PPT` · `Novelty Claim Review` · `OfficeCLI Academic Paper` · `Paper Reading` · `PDF` · `Project Retrospective` · `Proposal Architecture` · `Proposal Review` · `Q1 Scopus Paper Review` · `Qualitative Analysis` · `Recommendation Design` · `Reference Management` · `Research Ethics Compliance` · `Research Framing` · `Research Gap Analysis` · `Research Question Design` · `Result Interpretation` · `Results To Findings` · `Revision` · `Risk Of Bias Appraisal` · `Scientific Argumentation` · `Scientific Plotting` · `Scientific Review` · `Scientific Validation` · `Screening` · `Search Strategy` · `Section Structure` · `Slide Architecture` · `Survey Instrument Design` · `Systematic Review Protocol` · `Systematic Review Reporting` · `Textbook Chapter Writing` · `Textbook Scientific Writing` · `Timeline Design` · `Work Package Design`
 
 </details>
 
 <details>
-<summary><strong>Data & analysis</strong> · 11 skills</summary>
+<summary><strong>Teaching & documents</strong> · 24 skills</summary>
 
-`Analysis Diagnostics` · `Bibliometric Analysis` · `Curve Fitting` · `Data Inspection` · `GRADE Certainty` · `Mermaid` · `Meta Analysis` · `Numerical Modeling` · `Reproducibility Data Management` · `Scientific Python` · `Statistical Analysis`
+`Assessment Blueprint` · `Assessment Review` · `Chapter Continuity` · `Chapter Outline` · `Concept Sequencing` · `Content Map` · `Data Validation` · `Exercise Design` · `Learning Objectives` · `Lecture Notes Writing` · `Lesson Outline` · `Material Architecture` · `Measurement Uncertainty` · `Misconception Check` · `Module Writing` · `OfficeCLI DOCX` · `OfficeCLI PPTX` · `OfficeCLI Word Form` · `Pedagogical Review` · `Question Bank` · `Question Design` · `Rubric Design` · `Solution Check` · `Worked Example`
+
+</details>
+
+<details>
+<summary><strong>Data & analysis</strong> · 14 skills</summary>
+
+`Analysis Diagnostics` · `Bibliometric Analysis` · `Curve Fitting` · `Data Inspection` · `Figure Authoring` · `GRADE Certainty` · `Mermaid` · `Meta Analysis` · `Numerical Modeling` · `OfficeCLI Data Dashboard` · `OfficeCLI XLSX` · `Reproducibility Data Management` · `Scientific Python` · `Statistical Analysis`
 
 </details>
 
@@ -175,6 +188,7 @@ Open Lecturer is built so that academic workflows do not depend permanently on o
 The companion publication to the software: design rationale, the academic workspace model, the assistant, agent and skill system, the architecture, and the limits of AI-assisted academic work. Written in Indonesian.
 
 <a href="docs/technical-brief/Open-Lecturer-Tech-Brief-v1.pdf"><picture>
+
 <source media="(prefers-color-scheme: dark)" srcset="packages/website/public/readme/brief-dark.svg" />
 <img src="packages/website/public/readme/brief-light.svg" alt="Open Lecturer: Technical Brief, Release v.1, by Iwan C. Setiadi. PDF, 114 pages, in Bahasa Indonesia." width="100%" />
 </picture></a>
@@ -190,14 +204,20 @@ The companion publication to the software: design rationale, the academic worksp
 
 ## Get started
 
-**Download Open Lecturer 1.0.0** (free, [all releases](https://github.com/iwanconysetiadi/open-lecturer/releases/latest)):
+**Download Open Lecturer** (free, [all releases](https://github.com/iwanconysetiadi/open-lecturer/releases/latest)):
 
-| Platform | Download |
-| --- | --- |
-| Windows (x64) | [OpenLecturer-1.0.0-windows-x64.exe](https://github.com/iwanconysetiadi/open-lecturer/releases/download/v1.0.0/OpenLecturer-1.0.0-windows-x64.exe) |
-| macOS (Apple Silicon) | [OpenLecturer-1.0.0-macos-arm64.dmg](https://github.com/iwanconysetiadi/open-lecturer/releases/download/v1.0.0/OpenLecturer-1.0.0-macos-arm64.dmg) |
-| macOS (Intel) | [OpenLecturer-1.0.0-macos-x64.dmg](https://github.com/iwanconysetiadi/open-lecturer/releases/download/v1.0.0/OpenLecturer-1.0.0-macos-x64.dmg) |
+| Platform                   | Download                                                                                                                                           |
+| -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Windows (x64)              | [OpenLecturer-1.1.0-windows-x64.exe](https://github.com/iwanconysetiadi/open-lecturer/releases/download/v1.1.0/OpenLecturer-1.1.0-windows-x64.exe) |
+| macOS (Apple Silicon)      | [OpenLecturer-1.0.0-macos-arm64.dmg](https://github.com/iwanconysetiadi/open-lecturer/releases/download/v1.0.0/OpenLecturer-1.0.0-macos-arm64.dmg) |
+| macOS (Intel)              | [OpenLecturer-1.0.0-macos-x64.dmg](https://github.com/iwanconysetiadi/open-lecturer/releases/download/v1.0.0/OpenLecturer-1.0.0-macos-x64.dmg)     |
 | Linux (x64, Debian/Ubuntu) | [OpenLecturer-1.0.0-linux-amd64.deb](https://github.com/iwanconysetiadi/open-lecturer/releases/download/v1.0.0/OpenLecturer-1.0.0-linux-amd64.deb) |
+
+Windows is version **1.1.0**; macOS and Linux are version **1.0.0**.
+
+On first launch, a short guided setup walks you through your name, your AI connection, your assistant and your files:
+
+<img src="packages/website/public/readme/first-run.webp" alt="The Open Lecturer first-run setup: choose your language, tell Nora your name, connect your AI and choose your folder." width="100%" />
 
 The installers are not code-signed yet. Windows SmartScreen may show a warning, and on macOS you may need to right-click the app and choose **Open** the first time. The macOS and Linux packages have not been tested on real machines yet. You can also run Open Lecturer from source (below).
 

@@ -289,23 +289,47 @@
 }
 
 [data-theme='dark'] {
-  --chrome-surface: color-mix(in srgb, var(--primary) 20%, var(--bg-base));
+  --chrome-surface: color-mix(in srgb, var(--primary) 4%, var(--bg-base));
+}
+
+:root {
+  --chrome-hover: color-mix(in srgb, var(--primary) 4%, var(--chrome-surface, var(--bg-2)));
+  --chrome-active: color-mix(in srgb, var(--primary) 9%, var(--chrome-surface, var(--bg-2)));
+  --chrome-active-line: color-mix(in srgb, var(--primary) 32%, transparent);
+}
+
+.app-shell {
+  background: var(--chrome-surface, var(--bg-2));
 }
 
 .app-shell .app-titlebar:not(.app-titlebar--mobile-conversation) {
   background: var(--chrome-surface, var(--bg-2));
+  border-bottom: 0;
 }
 
 .app-shell .layout-sider {
   background: var(--chrome-surface, var(--bg-2)) !important;
-}
-
-[data-theme='light'] .app-titlebar {
-  border-bottom-color: transparent !important;
-}
-
-[data-theme='light'] .layout-sider {
   border-inline-end-color: transparent;
+}
+
+.app-shell > .layout {
+  background: var(--chrome-surface, var(--bg-2));
+}
+
+.app-shell .layout-sider .sider-resize-handle {
+  inset-block: 16px;
+  justify-content: center;
+}
+
+.app-shell .layout-sider .sider-resize-indicator {
+  width: 1px;
+  opacity: 0;
+  background-color: var(--primary);
+  transition: opacity 150ms ease;
+}
+
+.sider-resize-handle:is(:hover, :active) .sider-resize-indicator {
+  opacity: 0.45;
 }
 
 .app-shell .layout-sider .sider-action-btn,
@@ -334,7 +358,7 @@
     .sider-footer-link
   ):hover {
   border-radius: 8px;
-  background-color: color-mix(in srgb, var(--primary) 4%, var(--chrome-surface, var(--bg-2)));
+  background-color: var(--chrome-hover);
 }
 
 .app-shell
@@ -344,25 +368,76 @@
     .conversation-item[data-highlighted='true'],
     .settings-sider__item[aria-current='page']
   ) {
-  background-color: color-mix(in srgb, var(--primary) 9%, var(--chrome-surface, var(--bg-2)));
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--primary) 32%, transparent);
+  background-color: var(--chrome-active);
+  box-shadow: inset 0 0 0 1px var(--chrome-active-line);
 }
 
-/* The content panel curves into the chrome at the top-left corner. */
-[data-theme='light'] .layout-content {
+/* Let the surrounding chrome show through all four corners. */
+.app-shell .layout-main-row {
   position: relative;
   overflow: hidden;
-  border-top-left-radius: 16px;
+  border-radius: 16px;
+  margin-inline-end: 8px;
+  margin-block-end: 8px;
+}
+
+[data-theme='light'] .layout-main-row {
   box-shadow:
     0 0 0 1px rgba(var(--primary-6), 0.08),
     0 4px 24px rgba(var(--primary-6), 0.06);
 }
 
 @media (max-width: 767px) {
-  [data-theme='light'] .layout-content {
-    border-top-left-radius: 0;
+  .app-shell .layout-main-row {
+    margin: 0;
+    border-radius: 0;
+  }
+
+  [data-theme='light'] .layout-main-row {
     box-shadow: none;
   }
+}
+
+.sidebar-rail-menu.arco-dropdown-menu {
+  width: min(260px, calc(100vw - 80px));
+  max-height: min(420px, 60vh);
+  overflow: auto;
+  padding: 4px;
+  border: 1px solid var(--workspace-line, var(--border-base));
+  border-radius: 14px;
+  background: var(--color-bg-popup, var(--bg-base));
+  box-shadow: 0 10px 30px color-mix(in srgb, var(--text-primary) 14%, transparent);
+  font-size: 13px;
+  overscroll-behavior: contain;
+}
+
+.sidebar-rail-menu.arco-dropdown-menu .arco-dropdown-menu-group-title {
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--workspace-line, var(--border-base));
+  border-radius: 0;
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 30px;
+  text-transform: uppercase;
+}
+
+.sidebar-rail-menu.arco-dropdown-menu :is(.arco-dropdown-menu-inline-header, .arco-dropdown-menu-item) {
+  margin-bottom: 2px;
+  border-radius: 7px;
+  background-color: transparent;
+  color: var(--text-primary);
+  line-height: 32px;
+}
+
+.sidebar-rail-menu.arco-dropdown-menu :is(.arco-dropdown-menu-inline-header, .arco-dropdown-menu-item):hover {
+  background-color: color-mix(in srgb, var(--primary) 6%, transparent);
+}
+
+.sidebar-rail-menu.arco-dropdown-menu .arco-dropdown-menu-item.arco-dropdown-menu-selected {
+  background-color: var(--workspace-selection, var(--bg-1));
+  color: var(--text-primary);
 }
 
 .team-model-picker {

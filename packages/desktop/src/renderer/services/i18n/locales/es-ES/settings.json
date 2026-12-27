@@ -1,4 +1,6 @@
 {
+  "chatsDir": "Carpeta de chats",
+  "changeChatsDir": "Cambiar carpeta de chats",
   "addModelProvider": "Añadir proveedor",
   "removeModelProviderConfirm": "¿Quitar este proveedor y todos sus modelos?",
   "webui.featureRemoteTitle": "Acceso desde el navegador",
@@ -167,7 +169,7 @@
       "planningOnly": "Planning guide, not execution status. Use only the stages and outputs needed for your request. Review, teaching, and analysis paths may branch by task.",
       "approval": "Human checkpoint before the next stage",
       "stage": "Stage {{number}}",
-      "outputs": "Possible outputs ? create only what is needed",
+      "outputs": "Possible outputs · create only what is needed",
       "enableAssistant": "This assistant is currently disabled. Enable it in assistant settings before use.",
       "assistantUnavailable": "This assistant is not available in the current catalog.",
       "notAssigned": "Suggested for this stage; not currently assigned to this assistant.",
@@ -437,7 +439,7 @@
   "assistantNoDefaultMcpsSelected": "No hay MCP predeterminado seleccionado",
   "assistantRecommendedPromptsLabel": "Prompts recomendados",
   "assistantRecommendedPromptsPlaceholder": "Ingresa un prompt sugerido por línea",
-  "assistantBuiltinReadonlyTip": "Este es un asistente integrado. Puedes cambiar el Agente principal, el Modelo predeterminado y el Permiso predeterminado. Para personalizar otros campos, ",
+  "assistantBuiltinReadonlyTip": "Este es un asistente integrado. Puedes cambiar su avatar, sus habilidades y los valores predeterminados del motor. Open Lecturer gestiona su nombre y sus instrucciones. Para personalizar otros campos, ",
   "assistantBuiltinReadonlyDuplicateLink": "duplícalo",
   "assistantBuiltinReadonlyTipSuffix": ".",
   "addSkills": "Agregar habilidades",
@@ -473,6 +475,17 @@
   "rule_content": "Contenido de regla / Instrucciones",
   "delete_preset_confirm": "¿Estás seguro de que deseas eliminar este preset?",
   "cssTheme": {
+    "templateHint": "Change the colour codes (#rrggbb) below to suit your taste. Leave the rest as it is.",
+    "presetNames": {
+      "arang": "Rembulan Kelabu",
+      "kobalt": "Biru Tengah Malam",
+      "gagak": "Bara Redup",
+      "lempung": "Embun Pagi",
+      "rimba": "Selva nocturna",
+      "merapi": "Lava del Merapi",
+      "pasir": "Arena de playa",
+      "kabut": "Niebla de montaña"
+    },
     "selectOrCustomize": "Seleccionar o personalizar un tema",
     "followSystem": "Seguir al sistema",
     "addManually": "Agregar tema",
@@ -1635,6 +1648,24 @@
     "entrypoint": "Main file or style file",
     "existingHint": "Register existing templates rather than uploading them again. Includes, styles, assets and licenses are preserved. Teams check file access and dependencies before using a template; removing a registration does not delete its files."
   },
+  "user": {
+    "anonymous": "Anonymous",
+    "title": "User",
+    "description": "Your name and avatar, used only on this device to introduce you in Open Lecturer.",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "firstNamePlaceholder": "e.g. Budi",
+    "lastNamePlaceholder": "e.g. Santoso",
+    "namePlaceholder": "Your name",
+    "gender": "Gender",
+    "male": "Male",
+    "female": "Female",
+    "chooseAvatar": "Choose an avatar",
+    "pickGenderFirst": "Choose a gender to see the matching avatars.",
+    "avatarOption": "Avatar {{number}}",
+    "save": "Save",
+    "saved": "Profile saved"
+  },
   "help": {
     "title": "Ayuda",
     "description": "Guías para cada página y función de Open Lecturer. Busca, explora por área o abre la página que estás leyendo.",
@@ -1703,5 +1734,17 @@
   "statProviders": "Proveedores",
   "statModels": "Modelos en el chat",
   "statHealthy": "Modelos sanos",
-  "statFailing": "Modelos con error"
+  "modelProblem": "Problem",
+  "statFailing": "Modelos con error",
+  "modelPicker": {
+    "title": "Modelos de los asistentes",
+    "provider": "Proveedor",
+    "modelProviders": "Proveedores de modelos",
+    "status": "Estado",
+    "untested": "Sin probar",
+    "engineOnly": "Comprueba que el motor se conecta, no el modelo elegido.",
+    "connected": "Conectado",
+    "test": "Probar",
+    "subtitle": "Elige el modelo de cada asistente. Se guarda al elegir."
+  }
 }

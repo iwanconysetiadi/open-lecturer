@@ -58,6 +58,6 @@ describe('SlashCommandMenu highlights', () => {
     const highlighted = Array.from(container.querySelectorAll('[data-slash-highlight="true"]'));
     expect(highlighted).toHaveLength(1);
     expect(highlighted.map((node) => node.textContent).join('')).toBe('ev');
-    expect(highlighted.every((node) => node.classList.contains('bg-aou-2'))).toBe(true);
+    expect(highlighted.every((node) => node.classList.contains('bg-[var(--workspace-selection)]'))).toBe(true);
   });
 });

@@ -38,6 +38,9 @@
     "placeholder": "Envoyer un message à l'agent coordinateur..."
   },
   "create": {
+    "patternLabel": "Modèle d'activité",
+    "patternNone": "Aucun modèle",
+    "patternSkipped": "Ignorés car indisponibles : {{names}}",
     "title": "Créer une équipe",
     "namePlaceholder": "Nom de l'équipe",
     "dispatchAgentPlaceholder": "Sélectionner le chef d'équipe",
@@ -82,6 +85,7 @@
     "confirmContentActive": "Ce membre est en train de travailler. Le retirer quand même ? Son travail en cours sera interrompu."
   },
   "emptyState": {
+    "usePattern": "Utiliser l'ordre de travail de « {{activity}} »",
     "subtitle": "Décrivez votre objectif et je mettrai l'équipe au travail",
     "suggestions": {
       "debate": "Organiser un débat avec des agents prenant des positions différentes",
@@ -137,9 +141,29 @@
   },
   "view": {
     "label": "Vue",
+    "chat": "Chat",
     "parallel": "Parallèle",
     "single": "Simple",
     "board": "Tableau"
+  },
+  "chat": {
+    "empty": "Aucune conversation pour l’instant. Les messages entre membres apparaissent ici.",
+    "loadEarlier": "Charger les messages précédents",
+    "typing": "{{names}} écrit…",
+    "jumpLatest": "Aller au dernier message",
+    "placeholder": "Écrire à l’équipe… tapez @ pour mentionner un membre",
+    "sendFailed": "Impossible d’envoyer le message.",
+    "everyone": "Tous",
+    "react": "Réagir",
+    "reply": "Répondre",
+    "copy": "Copier",
+    "replyingTo": "Réponse à {{name}}",
+    "cancelReply": "Annuler la réponse",
+    "memberRemoved": "{{name}} a quitté la discussion",
+    "agentError": "J’ai un problème !",
+    "taskAck1": "Compris !",
+    "taskAck2": "Je m’y mets !",
+    "taskAck3": "C’est parti !"
   },
   "warmup": {
     "title": "Réveil de l'équipe…",

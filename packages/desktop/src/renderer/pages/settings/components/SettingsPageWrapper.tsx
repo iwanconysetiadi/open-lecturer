@@ -26,6 +26,7 @@ import {
   System,
   Toolkit,
   FileText,
+  User,
 } from '@icon-park/react';
 import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -97,6 +98,12 @@ export function getBuiltinSettingsNavItems(isDesktop: boolean, t: TranslateFn): 
       path: 'archived',
     },
     about: { id: 'about', label: t('settings.about'), icon: <Info theme='outline' size='16' />, path: 'about' },
+    user: {
+      id: 'user',
+      label: t('settings.user.title'),
+      icon: <User theme='outline' size='16' />,
+      path: 'user',
+    },
     help: {
       id: 'help',
       label: t('settings.help.title'),

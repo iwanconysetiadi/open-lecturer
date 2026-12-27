@@ -19,10 +19,6 @@
   -webkit-app-region: drag;
 }
 
-[data-theme='dark'] .app-shell .app-titlebar--desktop:not(.app-titlebar--mobile) {
-  border-bottom-color: color-mix(in srgb, var(--primary) 58%, var(--workspace-line, var(--border-base)));
-}
-
 .app-titlebar--mobile {
   height: 48px;
   min-height: 48px;
@@ -184,20 +180,12 @@
   outline-offset: -2px;
 }
 
-.app-titlebar__button:hover {
-  background-color: rgba(0, 0, 0, 0.08);
+.app-titlebar .app-titlebar__button:hover {
+  background-color: var(--chrome-hover);
 }
 
-.app-titlebar__button:active {
-  background-color: rgba(0, 0, 0, 0.14);
-}
-
-[data-theme='dark'] .app-titlebar__button:hover {
-  background-color: rgba(255, 255, 255, 0.1);
-}
-
-[data-theme='dark'] .app-titlebar__button:active {
-  background-color: rgba(255, 255, 255, 0.16);
+.app-titlebar .app-titlebar__button:active {
+  background-color: var(--chrome-active);
 }
 
 .app-titlebar__button:disabled,
@@ -320,7 +308,10 @@
   color: #fff;
 }
 
-/* Top navigation menu bar: quiet text menu, refined hover, hairline active marker */
+/* Top navigation and its dropdowns share the sidebar interaction colors. */
+:root {
+  --topmenu-font-size: clamp(11px, calc(var(--app-font-size, 14px) - 1px), 13px);
+}
 .app-titlebar__topmenu {
   display: flex;
   align-items: center;
@@ -339,7 +330,7 @@
   padding: 0 11px;
   border-radius: 8px;
   font-family: inherit;
-  font-size: 13px;
+  font-size: var(--topmenu-font-size);
   font-weight: 400;
   letter-spacing: 0;
   color: var(--color-text-2);
@@ -350,15 +341,17 @@
   -webkit-app-region: no-drag;
 }
 
-.app-titlebar__topmenu-button.arco-btn:hover,
-.app-titlebar__topmenu-button.arco-btn.arco-dropdown-open {
-  color: var(--primary);
-  background: transparent;
+.app-shell .app-titlebar__topmenu .app-titlebar__topmenu-button.arco-btn:hover {
+  color: var(--text-secondary);
+  background: var(--chrome-hover);
 }
 
-.app-titlebar__topmenu-button--active.arco-btn {
-  color: var(--color-text-1);
-  font-weight: 500;
+.app-shell
+  .app-titlebar__topmenu
+  .app-titlebar__topmenu-button.arco-btn:is([data-active='true'], .arco-dropdown-popup-visible, :active) {
+  color: var(--text-secondary);
+  background: var(--chrome-active);
+  box-shadow: inset 0 0 0 1px var(--chrome-active-line);
 }
 
 .app-titlebar--desktop:not(.app-titlebar--mobile) .app-titlebar__topmenu {
@@ -371,69 +364,46 @@
   border-radius: 7px;
 }
 
-.app-titlebar--desktop:not(.app-titlebar--mobile) .app-titlebar__topmenu-button--active.arco-btn {
-  background: transparent;
-  color: var(--primary);
-  font-weight: 600;
-}
-
-/* Hairline marker under the active group */
-.app-titlebar__topmenu-button--active.arco-btn::after {
-  content: '';
-  position: absolute;
-  left: 11px;
-  right: 11px;
-  bottom: 1px;
-  height: 2px;
-  border-radius: 2px;
-  background: rgb(var(--primary-6));
-  opacity: 0.85;
-}
-
-[data-theme='dark'] .app-titlebar--desktop .app-titlebar__topmenu-button--active.arco-btn::after {
-  background: var(--primary);
-  opacity: 1;
-}
-
-/* Dropdown panel */
-.app-topmenu-droplist.arco-menu {
+/* Dropdowns are portaled outside the titlebar. */
+.app-topmenu-droplist.arco-dropdown-menu {
   min-width: 176px;
-  padding: 6px;
-  border: 1px solid var(--color-border-2);
+  padding: 5px;
+  border: 1px solid var(--workspace-line);
   border-radius: 12px;
-  background: var(--color-bg-popup);
-  box-shadow:
-    0 12px 32px rgba(0, 0, 0, 0.12),
-    0 2px 6px rgba(0, 0, 0, 0.06);
+  background: var(--bg-base);
+  box-shadow: var(--workspace-shadow);
 }
 
-.app-topmenu-droplist.arco-menu .arco-menu-item {
-  height: 30px;
-  line-height: 30px;
-  margin: 1px 0;
-  padding: 0 10px;
-  border-radius: 8px;
-  font-size: 12.5px;
-  font-weight: 400;
-  transition: background-color 0.15s ease;
-}
-
-.app-topmenu-droplist .arco-menu-item:hover {
-  background: var(--color-fill-2);
-}
-
-.app-topmenu-droplist .arco-menu-item.arco-menu-selected {
-  color: rgb(var(--primary-6));
-  background: rgba(var(--primary-6), 0.1);
-  font-weight: 500;
-}
-
-.app-topmenu-droplist .arco-menu-item-group-title {
-  padding: 6px 10px 2px;
+.app-topmenu-droplist .arco-dropdown-menu-item {
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+  padding-inline: 10px;
+  border-radius: 7px;
   font-family: inherit;
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--color-text-3);
+  font-size: var(--topmenu-font-size);
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+.app-topmenu-droplist.arco-dropdown-menu .arco-dropdown-menu-item:is(:hover, :focus-visible) {
+  background: var(--chrome-hover);
+  color: var(--text-primary);
+}
+
+.app-topmenu-droplist.arco-dropdown-menu .arco-dropdown-menu-item.arco-dropdown-menu-selected {
+  background: var(--chrome-active);
+  color: var(--text-primary);
+  font-weight: 400;
+}
+
+.app-topmenu-droplist .arco-dropdown-menu-group-title {
+  font-size: var(--sidebar-group-font-size);
+  color: var(--text-secondary);
+}
+
+[data-theme='dark'] .app-titlebar__logo {
+  filter: brightness(0) invert(1);
 }
 
 .app-titlebar__logo {
@@ -459,13 +429,4 @@
 .app-titlebar--desktop:not(.app-titlebar--mobile) :is(.app-titlebar__logo, .app-titlebar__sider-icon) {
   width: var(--titlebar-leading-icon-size);
   height: var(--titlebar-leading-icon-size);
-}
-
-.app-topmenu-droplist.arco-menu .arco-menu-item,
-.app-topmenu-droplist.arco-menu .arco-menu-item .arco-menu-item-inner {
-  font-size: 12.5px;
-}
-
-.app-topmenu-droplist.arco-menu .arco-menu-item .i-icon {
-  font-size: 14px;
 }

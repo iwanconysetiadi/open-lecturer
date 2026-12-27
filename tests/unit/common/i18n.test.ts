@@ -74,11 +74,17 @@ describe('Indonesian locale modules', () => {
   });
 
   it('keeps the English fallback for an untranslated existing key', async () => {
+    // Indonesian is fully translated now, so simulate a key that has not been translated yet.
+    const { title: _omitted, ...untranslatedWelcome } = indonesian.conversation.welcome;
+    const partialIndonesian = {
+      ...indonesian,
+      conversation: { ...indonesian.conversation, welcome: untranslatedWelcome },
+    };
     const instance = createInstance();
     await instance.init({
       lng: 'id-ID',
       fallbackLng: 'en-US',
-      resources: { 'id-ID': { translation: indonesian }, 'en-US': { translation: english } },
+      resources: { 'id-ID': { translation: partialIndonesian }, 'en-US': { translation: english } },
     });
     expect(instance.t('conversation.welcome.title')).toBe(english.conversation.welcome.title);
   });

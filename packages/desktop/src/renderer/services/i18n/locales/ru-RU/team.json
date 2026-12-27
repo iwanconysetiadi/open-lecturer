@@ -38,6 +38,9 @@
     "placeholder": "Сообщение ассистенту-лидеру команды..."
   },
   "create": {
+    "patternLabel": "Шаблон задачи",
+    "patternNone": "Без шаблона",
+    "patternSkipped": "Пропущены как недоступные: {{names}}",
     "title": "New Team",
     "namePlaceholder": "Название команды",
     "dispatchAgentPlaceholder": "Выбрать лидера команды",
@@ -82,6 +85,7 @@
     "confirmContentActive": "This member is working. Remove it anyway? Its current work will be interrupted."
   },
   "emptyState": {
+    "usePattern": "Использовать порядок работы «{{activity}}»",
     "subtitle": "Расскажите о своей цели — я скоординирую команду для её достижения",
     "suggestions": {
       "debate": "Организовать дебаты между ассистентами с разными позициями",
@@ -104,9 +108,29 @@
   },
   "view": {
     "label": "View",
+    "chat": "Чат",
     "parallel": "Parallel",
     "single": "Single",
     "board": "Доска"
+  },
+  "chat": {
+    "empty": "Пока нет бесед. Сообщения между участниками появятся здесь.",
+    "loadEarlier": "Загрузить более ранние сообщения",
+    "typing": "{{names}} печатает…",
+    "jumpLatest": "К последнему",
+    "placeholder": "Напишите команде… введите @, чтобы упомянуть участника",
+    "sendFailed": "Не удалось отправить сообщение.",
+    "everyone": "Все",
+    "react": "Реакция",
+    "reply": "Ответить",
+    "copy": "Копировать",
+    "replyingTo": "Ответ для {{name}}",
+    "cancelReply": "Отменить ответ",
+    "memberRemoved": "{{name}} покинул чат",
+    "agentError": "У меня возникла проблема!",
+    "taskAck1": "Принято!",
+    "taskAck2": "Приступаю!",
+    "taskAck3": "Сделаю!"
   },
   "warmup": {
     "title": "Waking up the team…",

@@ -20,6 +20,10 @@
     "skillsMarketDetails": "Подробнее >>"
   },
   "history": {
+    "deleteFilesTitle": "Удалить и файлы?",
+    "deleteFilesContent": "У этого чата есть файлы в {{folder}}.",
+    "deleteFilesToo": "Удалить и файлы",
+    "keepFiles": "Оставить файлы",
     "recents": "Недавние",
     "noHistory": "Нет истории чатов",
     "deleteTitle": "Удалить",

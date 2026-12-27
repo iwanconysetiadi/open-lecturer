@@ -556,7 +556,7 @@ const WebuiModalContent: React.FC = () => {
 
   const webuiPanel = (
     <OlScrollArea className='flex-1 min-h-0 pb-16px' disableOverflow={isPageMode}>
-      <div className='mx-auto flex w-full max-w-760px flex-col gap-16px'>
+      <div className='flex w-full flex-col gap-16px'>
         <section className='rounded-16px border border-solid border-[var(--workspace-line)] bg-base shadow-[var(--workspace-shadow)] px-16px py-12px md:px-24px'>
           <div className='flex items-start gap-12px pb-12px pt-6px'>
             <span className='flex size-40px shrink-0 items-center justify-center rounded-10px bg-primary-1 text-primary-6'>
@@ -770,7 +770,7 @@ const WebuiModalContent: React.FC = () => {
         activeTab={activeTab}
         onChange={(key) => setActiveTab((key as 'webui' | 'channels') || 'webui')}
         type='line'
-        className='mx-auto mb-16px w-full max-w-760px settings-remote-tabs'
+        className='mb-16px w-full settings-remote-tabs'
       >
         <Tabs.TabPane
           key='webui'

@@ -1,4 +1,6 @@
 {
+  "chatsDir": "Dossier des discussions",
+  "changeChatsDir": "Changer le dossier des discussions",
   "addModelProvider": "Ajouter un fournisseur",
   "removeModelProviderConfirm": "Supprimer ce fournisseur et tous ses modèles ?",
   "webui.featureRemoteTitle": "Accès depuis le navigateur",
@@ -167,7 +169,7 @@
       "planningOnly": "Planning guide, not execution status. Use only the stages and outputs needed for your request. Review, teaching, and analysis paths may branch by task.",
       "approval": "Human checkpoint before the next stage",
       "stage": "Stage {{number}}",
-      "outputs": "Possible outputs ? create only what is needed",
+      "outputs": "Possible outputs · create only what is needed",
       "enableAssistant": "This assistant is currently disabled. Enable it in assistant settings before use.",
       "assistantUnavailable": "This assistant is not available in the current catalog.",
       "notAssigned": "Suggested for this stage; not currently assigned to this assistant.",
@@ -438,7 +440,7 @@
   "assistantNoDefaultMcpsSelected": "Aucun MCP par défaut sélectionné",
   "assistantRecommendedPromptsLabel": "Invites recommandées",
   "assistantRecommendedPromptsPlaceholder": "Saisissez une invite suggérée par ligne",
-  "assistantBuiltinReadonlyTip": "Il s'agit d'un assistant officiel : seuls les paramètres liés au moteur peuvent être modifiés. Pour personnaliser autre chose,",
+  "assistantBuiltinReadonlyTip": "Il s'agit d'un assistant officiel. Vous pouvez modifier son avatar, ses compétences et les réglages par défaut du moteur. Son nom et ses instructions sont gérés par Open Lecturer. Pour personnaliser autre chose, ",
   "assistantBuiltinReadonlyDuplicateLink": "dupliquez-le en tant que \"Mon Assistant\"",
   "assistantBuiltinReadonlyTipSuffix": ".",
   "assistantCliReadonlyTip": "Cet assistant est généré automatiquement par un agent et lié individuellement à sa CLI. Le nom, l'avatar et l'agent ne peuvent pas être modifiés ; tout le reste est librement modifiable.",
@@ -475,6 +477,17 @@
   "rule_content": "Contenu de la règle / Instructions",
   "delete_preset_confirm": "Êtes-vous sûr de vouloir supprimer ce préréglage ?",
   "cssTheme": {
+    "templateHint": "Change the colour codes (#rrggbb) below to suit your taste. Leave the rest as it is.",
+    "presetNames": {
+      "arang": "Rembulan Kelabu",
+      "kobalt": "Biru Tengah Malam",
+      "gagak": "Bara Redup",
+      "lempung": "Embun Pagi",
+      "rimba": "Forêt nocturne",
+      "merapi": "Lave du Merapi",
+      "pasir": "Sable de plage",
+      "kabut": "Brume de montagne"
+    },
     "selectOrCustomize": "Sélectionner un thème prédéfini ou CSS personnalisé",
     "followSystem": "Suivre le système",
     "addManually": "Ajouter manuellement",
@@ -1635,6 +1648,24 @@
     "entrypoint": "Main file or style file",
     "existingHint": "Register existing templates rather than uploading them again. Includes, styles, assets and licenses are preserved. Teams check file access and dependencies before using a template; removing a registration does not delete its files."
   },
+  "user": {
+    "anonymous": "Anonymous",
+    "title": "User",
+    "description": "Your name and avatar, used only on this device to introduce you in Open Lecturer.",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "firstNamePlaceholder": "e.g. Budi",
+    "lastNamePlaceholder": "e.g. Santoso",
+    "namePlaceholder": "Your name",
+    "gender": "Gender",
+    "male": "Male",
+    "female": "Female",
+    "chooseAvatar": "Choose an avatar",
+    "pickGenderFirst": "Choose a gender to see the matching avatars.",
+    "avatarOption": "Avatar {{number}}",
+    "save": "Save",
+    "saved": "Profile saved"
+  },
   "help": {
     "title": "Aide",
     "description": "Guides pour chaque page et fonction d'Open Lecturer. Recherchez, parcourez par domaine ou ouvrez la page que vous lisez.",
@@ -1703,5 +1734,17 @@
   "statProviders": "Fournisseurs",
   "statModels": "Modèles dans le chat",
   "statHealthy": "Modèles opérationnels",
-  "statFailing": "Modèles en échec"
+  "modelProblem": "Problem",
+  "statFailing": "Modèles en échec",
+  "modelPicker": {
+    "title": "Modèles des assistants",
+    "provider": "Fournisseur",
+    "modelProviders": "Fournisseurs de modèles",
+    "status": "État",
+    "untested": "Non testé",
+    "engineOnly": "Vérifie la connexion du moteur, pas le modèle choisi.",
+    "connected": "Connecté",
+    "test": "Tester",
+    "subtitle": "Choisissez le modèle de chaque assistant. Enregistré aussitôt."
+  }
 }

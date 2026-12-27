@@ -12,6 +12,19 @@ export type AcademicActivityCategory = 'research' | 'teaching' | 'analysis' | 'w
 /** Marker placed before a step that needs the user's approval before it starts. */
 export const APPROVAL_STEP_MARKER = '[approval first]';
 
+/** Marker placed before a step that only checks earlier work. */
+export const REVIEW_STEP_MARKER = '[check only]';
+
+/**
+ * File names shown for an activity. Activities with agreed final files have a
+ * localized list; the rest fall back to the examples in the catalog.
+ */
+export function activityOutputs(activity: Pick<AcademicActivity, 'id' | 'outputs'>, t: TFunction): string[] {
+  return t(`settings.skillsHub.activityMap.deliverables.${activity.id}`, {
+    defaultValue: activity.outputs.join(', '),
+  }).split(', ');
+}
+
 /**
  * Describe the suggested specialists, order and skills for the leader. Nora is
  * the lead, so the list starts at the first specialist. Assistant IDs are used
@@ -23,12 +36,17 @@ function buildStepsBrief(activity: AcademicActivity, t: TFunction): string {
   const steps = specialists
     .map((step) => {
       const skills = step.skills.length > 0 ? ` (${step.skills.join(', ')})` : '';
-      return `${step.approvalBefore ? `${APPROVAL_STEP_MARKER} ` : ''}${step.assistantId}${skills}`;
+      const approval = step.approvalBefore ? `${APPROVAL_STEP_MARKER} ` : '';
+      const review = step.review ? `${REVIEW_STEP_MARKER} ` : '';
+      return `${approval}${review}${step.assistantId}${skills}`;
     })
     .join(' \u2192 ');
   const parts = [t('settings.skillsHub.activityMap.stepsBrief', { steps })];
   if (specialists.some((step) => step.approvalBefore)) {
     parts.push(t('settings.skillsHub.activityMap.approvalBrief', { marker: APPROVAL_STEP_MARKER }));
+  }
+  if (specialists.some((step) => step.review)) {
+    parts.push(t('settings.skillsHub.activityMap.reviewBrief', { marker: REVIEW_STEP_MARKER }));
   }
   return parts.join(' ');
 }
@@ -37,7 +55,7 @@ function buildStepsBrief(activity: AcademicActivity, t: TFunction): string {
 export function buildActivityBrief(activity: AcademicActivity, t: TFunction, brief = ''): string {
   return [
     t(`settings.skillsHub.activityMap.activities.${activity.id}`),
-    t('settings.skillsHub.activityMap.outputBrief', { outputs: activity.outputs.join(', ') }),
+    t('settings.skillsHub.activityMap.outputBrief', { outputs: activityOutputs(activity, t).join(', ') }),
     buildStepsBrief(activity, t),
     brief.trim(),
   ]
@@ -49,6 +67,8 @@ export type ActivityStep = {
   assistantId: string;
   skills: string[];
   approvalBefore?: boolean;
+  /** The step reports findings on earlier work instead of producing it. */
+  review?: boolean;
 };
 
 export type AcademicActivity = {
@@ -185,11 +205,12 @@ export const academicActivities: AcademicActivity[] = [
     category: 'teaching',
     steps: [
       { assistantId: 'open-lecturer-assistant', skills: [] },
+      { assistantId: 'ppt-creator', skills: ['slide-architecture', 'concept-sequencing'] },
+      { assistantId: 'beautiful-mermaid', skills: ['mermaid', 'content-map'], approvalBefore: true },
       { assistantId: 'ppt-creator', skills: ['slide-architecture', 'officecli-pptx'] },
-      { assistantId: 'word-creator', skills: ['lecture-notes-writing', 'chapter-outline'] },
-      { assistantId: 'beautiful-mermaid', skills: ['mermaid', 'content-map'] },
+      { assistantId: 'learning-design', skills: ['pedagogical-review'], review: true },
     ],
-    outputs: ['lecture-deck.pptx', 'speaker-notes.md'],
+    outputs: ['Results/slides.pptx', 'Results/speaker-notes.docx'],
   },
   {
     id: 'designAssessment',
@@ -269,11 +290,11 @@ export const academicActivities: AcademicActivity[] = [
     category: 'analysis',
     steps: [
       { assistantId: 'open-lecturer-assistant', skills: [] },
-      { assistantId: 'statistical-analysis', skills: ['statistical-analysis', 'analysis-plan'] },
       { assistantId: 'excel-creator', skills: ['data-inspection', 'data-validation'] },
-      { assistantId: 'research-methodology', skills: ['methodology-design', 'research-gap-analysis'] },
+      { assistantId: 'statistical-analysis', skills: ['analysis-plan', 'statistical-analysis'], approvalBefore: true },
+      { assistantId: 'research-methodology', skills: ['methodology-audit'], review: true },
     ],
-    outputs: ['statistics.md', 'analysis.py'],
+    outputs: ['Results/analysis-report.docx', 'Results/results.xlsx'],
   },
   {
     id: 'analyzeExperiment',
@@ -344,22 +365,37 @@ export const academicActivities: AcademicActivity[] = [
     category: 'writing',
     steps: [
       { assistantId: 'open-lecturer-assistant', skills: [] },
-      { assistantId: 'academic-paper', skills: ['academic-writing', 'section-structure'], approvalBefore: true },
-      { assistantId: 'zotero-references', skills: ['reference-management', 'literature-mapping'] },
-      { assistantId: 'latex-author', skills: ['document-export', 'reference-management'] },
+      { assistantId: 'academic-paper', skills: ['section-structure', 'academic-writing'], approvalBefore: true },
+      { assistantId: 'zotero-references', skills: ['reference-management', 'citation-source-discovery'] },
+      { assistantId: 'latex-author', skills: ['document-export'] },
+      { assistantId: 'research-reader', skills: ['scientific-review', 'evidence-check'], review: true },
     ],
-    outputs: ['manuscript.md', 'references.bib'],
+    outputs: ['Results/manuscript.docx', 'Results/references.bib'],
   },
   {
     id: 'reviseManuscript',
     category: 'writing',
     steps: [
       { assistantId: 'open-lecturer-assistant', skills: [] },
-      { assistantId: 'academic-paper', skills: ['academic-writing', 'section-structure'], approvalBefore: true },
-      { assistantId: 'reviewer-response', skills: ['revision', 'scientific-review'] },
-      { assistantId: 'zotero-references', skills: ['reference-management', 'literature-mapping'] },
+      { assistantId: 'reviewer-response', skills: ['revision'] },
+      { assistantId: 'academic-paper', skills: ['academic-writing', 'claim-evidence-alignment'], approvalBefore: true },
+      { assistantId: 'zotero-references', skills: ['reference-management'] },
+      { assistantId: 'reviewer-response', skills: ['scientific-review', 'document-continuity'], review: true },
     ],
-    outputs: ['revised-manuscript.md', 'revision-notes.md'],
+    outputs: ['Results/revised-manuscript.docx', 'Results/response-letter.docx'],
+  },
+  {
+    id: 'writeBook',
+    category: 'writing',
+    steps: [
+      { assistantId: 'open-lecturer-assistant', skills: [] },
+      { assistantId: 'word-creator', skills: ['chapter-outline'] },
+      { assistantId: 'word-creator', skills: ['textbook-chapter-writing'], approvalBefore: true },
+      { assistantId: 'scientific-plotting', skills: ['scientific-plotting', 'figure-authoring'] },
+      { assistantId: 'zotero-references', skills: ['reference-management', 'citation-source-discovery'] },
+      { assistantId: 'research-reader', skills: ['scientific-review', 'evidence-check'], review: true },
+    ],
+    outputs: ['Results/book.docx'],
   },
   {
     id: 'thesisSection',

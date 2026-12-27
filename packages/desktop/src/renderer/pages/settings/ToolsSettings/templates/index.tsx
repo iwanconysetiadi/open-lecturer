@@ -66,7 +66,7 @@ export default function TemplateSettings() {
     }
   };
   return (
-    <SettingsPageWrapper contentClassName='max-w-none'>
+    <SettingsPageWrapper>
       <SettingsPageHeader
         title={t('settings.templates.title')}
         description={t('settings.templates.description')}
@@ -111,92 +111,95 @@ export default function TemplateSettings() {
       ) : isLoading ? (
         <Spin />
       ) : (
-        <Table<AuthoringTemplate>
-          rowKey='id'
-          pagination={false}
-          data={preferences.templates.filter((template) => category === 'all' || template.category === category)}
-          noDataElement={<Empty description={t('settings.templates.empty')} />}
-          columns={[
-            {
-              title: t('settings.templates.name'),
-              dataIndex: 'name',
-              render: (_value, template) => (
-                <div className='flex flex-col gap-5px'>
-                  <span className='font-500'>
-                    {template.name}{' '}
-                    {template.isDefault ? (
-                      <Tag size='small' color='blue'>
-                        {t('settings.templates.default')}
-                      </Tag>
+        <div className='overflow-hidden rounded-12px border border-solid border-[var(--workspace-line)] bg-base shadow-[var(--workspace-shadow)]'>
+          <Table<AuthoringTemplate>
+            rowKey='id'
+            className='[&_.arco-table-th]:!border-[var(--workspace-line)] [&_.arco-table-th]:!bg-2 [&_.arco-table-td]:!border-[var(--workspace-line)] [&_.arco-table-td]:!bg-base'
+            pagination={false}
+            data={preferences.templates.filter((template) => category === 'all' || template.category === category)}
+            noDataElement={<Empty description={t('settings.templates.empty')} />}
+            columns={[
+              {
+                title: t('settings.templates.name'),
+                dataIndex: 'name',
+                render: (_value, template) => (
+                  <div className='flex flex-col gap-5px'>
+                    <span className='font-500'>
+                      {template.name}{' '}
+                      {template.isDefault ? (
+                        <Tag size='small' className='!border-transparent !bg-primary-1 !text-primary-6'>
+                          {t('settings.templates.default')}
+                        </Tag>
+                      ) : null}
+                    </span>
+                    <span className='text-11px text-t-secondary'>
+                      {template.source === 'builtin' ? t('settings.templates.builtin') : t('settings.templates.folder')}
+                    </span>
+                  </div>
+                ),
+              },
+              {
+                title: t('settings.templates.category'),
+                dataIndex: 'category',
+                render: (_value, template) => t(`settings.templates.categories.${template.category}`),
+              },
+              {
+                title: t('settings.templates.location'),
+                dataIndex: 'location',
+                render: (_value, template) => (
+                  <div className='max-w-400px'>
+                    <code className='block break-all text-12px'>{template.location}</code>
+                    <span className='text-11px text-t-secondary'>{template.entrypoint}</span>
+                  </div>
+                ),
+              },
+              {
+                title: t('settings.templates.actions'),
+                width: 210,
+                render: (_value, template) => (
+                  <div className='flex items-center gap-4px'>
+                    {!template.isDefault ? (
+                      <Button
+                        size='mini'
+                        type='text'
+                        disabled={saving}
+                        onClick={() => void persist(setDefaultTemplate(preferences, template.id))}
+                      >
+                        {t('settings.templates.useDefault')}
+                      </Button>
                     ) : null}
-                  </span>
-                  <span className='text-11px text-t-secondary'>
-                    {template.source === 'builtin' ? t('settings.templates.builtin') : t('settings.templates.folder')}
-                  </span>
-                </div>
-              ),
-            },
-            {
-              title: t('settings.templates.category'),
-              dataIndex: 'category',
-              render: (_value, template) => t(`settings.templates.categories.${template.category}`),
-            },
-            {
-              title: t('settings.templates.location'),
-              dataIndex: 'location',
-              render: (_value, template) => (
-                <div className='max-w-400px'>
-                  <code className='block break-all text-12px'>{template.location}</code>
-                  <span className='text-11px text-t-secondary'>{template.entrypoint}</span>
-                </div>
-              ),
-            },
-            {
-              title: t('settings.templates.actions'),
-              width: 210,
-              render: (_value, template) => (
-                <div className='flex items-center gap-4px'>
-                  {!template.isDefault ? (
-                    <Button
-                      size='mini'
-                      type='text'
-                      disabled={saving}
-                      onClick={() => void persist(setDefaultTemplate(preferences, template.id))}
-                    >
-                      {t('settings.templates.useDefault')}
-                    </Button>
-                  ) : null}
-                  {template.source !== 'builtin' ? (
-                    <>
-                      <Button
-                        size='mini'
-                        type='text'
-                        icon={<Edit size={15} />}
-                        disabled={saving}
-                        aria-label={t('settings.templates.edit')}
-                        onClick={() => setEditing({ ...template })}
-                      />
-                      <Button
-                        size='mini'
-                        type='text'
-                        status='danger'
-                        icon={<Delete size={15} />}
-                        disabled={saving}
-                        aria-label={t('settings.templates.remove')}
-                        onClick={() => {
-                          void persist({
-                            ...preferences,
-                            templates: preferences.templates.filter((item) => item.id !== template.id),
-                          });
-                        }}
-                      />
-                    </>
-                  ) : null}
-                </div>
-              ),
-            },
-          ]}
-        />
+                    {template.source !== 'builtin' ? (
+                      <>
+                        <Button
+                          size='mini'
+                          type='text'
+                          icon={<Edit size={15} />}
+                          disabled={saving}
+                          aria-label={t('settings.templates.edit')}
+                          onClick={() => setEditing({ ...template })}
+                        />
+                        <Button
+                          size='mini'
+                          type='text'
+                          status='danger'
+                          icon={<Delete size={15} />}
+                          disabled={saving}
+                          aria-label={t('settings.templates.remove')}
+                          onClick={() => {
+                            void persist({
+                              ...preferences,
+                              templates: preferences.templates.filter((item) => item.id !== template.id),
+                            });
+                          }}
+                        />
+                      </>
+                    ) : null}
+                  </div>
+                ),
+              },
+            ]}
+          />
+        </div>
       )}
       <p className='text-12px text-t-secondary'>{t('settings.templates.existingHint')}</p>
       <Modal

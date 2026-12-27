@@ -20,6 +20,10 @@
     "skillsMarketDetails": "Ayrıntılar >>"
   },
   "history": {
+    "deleteFilesTitle": "Dosyalar da silinsin mi?",
+    "deleteFilesContent": "Bu sohbetin {{folder}} klasöründe dosyaları var.",
+    "deleteFilesToo": "Dosyaları da sil",
+    "keepFiles": "Dosyaları sakla",
     "recents": "Son",
     "today": "Bugün",
     "yesterday": "Dün",

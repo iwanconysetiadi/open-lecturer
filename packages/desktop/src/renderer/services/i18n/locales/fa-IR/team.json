@@ -38,6 +38,9 @@
     "placeholder": "ارسال پیام به عامل ارسال..."
   },
   "create": {
+    "patternLabel": "الگوی فعالیت",
+    "patternNone": "بدون الگو",
+    "patternSkipped": "به دلیل در دسترس نبودن رد شد: {{names}}",
     "title": "New Team",
     "namePlaceholder": "نام تیم",
     "dispatchAgentPlaceholder": "انتخاب سرتیم",
@@ -82,6 +85,7 @@
     "confirmContentActive": "This member is working. Remove it anyway? Its current work will be interrupted."
   },
   "emptyState": {
+    "usePattern": "استفاده از ترتیب کار «{{activity}}»",
     "subtitle": "هدف خود را شرح دهید و من تیم را برای کار روی آن آماده می‌کنم",
     "suggestions": {
       "debate": "برگزاری یک مناظره با عامل‌هایی که طرف‌های مختلف را می‌گیرند",
@@ -104,9 +108,29 @@
   },
   "view": {
     "label": "View",
+    "chat": "گفت‌وگو",
     "parallel": "Parallel",
     "single": "Single",
     "board": "تابلو"
+  },
+  "chat": {
+    "empty": "هنوز گفت‌وگویی وجود ندارد. پیام‌های بین اعضا اینجا نمایش داده می‌شود.",
+    "loadEarlier": "بارگذاری پیام‌های قبلی",
+    "typing": "{{names}} در حال نوشتن…",
+    "jumpLatest": "برو به آخرین پیام",
+    "placeholder": "به تیم پیام بدهید… با @ یک عضو را نام ببرید",
+    "sendFailed": "ارسال پیام ممکن نشد.",
+    "everyone": "همه",
+    "react": "واکنش",
+    "reply": "پاسخ",
+    "copy": "کپی",
+    "replyingTo": "پاسخ به {{name}}",
+    "cancelReply": "لغو پاسخ",
+    "memberRemoved": "{{name}} از چت خارج شد",
+    "agentError": "من به مشکل خوردم!",
+    "taskAck1": "باشه!",
+    "taskAck2": "حتماً، شروع می‌کنم!",
+    "taskAck3": "انجامش می‌دهم!"
   },
   "warmup": {
     "title": "Waking up the team…",

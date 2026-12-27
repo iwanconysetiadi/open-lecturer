@@ -102,7 +102,7 @@ const BrowserDataSection: React.FC = () => {
   }, [t]);
 
   return (
-    <div className='px-[12px] md:px-[32px] py-16px bg-2 rd-16px'>
+    <div className='px-[12px] md:px-[32px] py-16px rounded-12px border border-solid border-[var(--workspace-line)] bg-base shadow-[var(--workspace-shadow)]'>
       <div className='text-14px font-medium text-t-primary mb-8px'>{t('settings.browserData.title')}</div>
 
       <PreferenceRow

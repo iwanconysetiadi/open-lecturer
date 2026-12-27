@@ -44,12 +44,46 @@
   flex-shrink: 0;
 }
 
-.railNewChat {
-  border: 1px solid var(--workspace-line, var(--border-base));
+/* The one filled control in the sidebar: accent surface with the page color on top, so it flips with the theme. */
+.newChatPill {
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--bg-base);
 }
 
-.railNewChat:hover {
-  background: color-mix(in srgb, var(--primary) 7%, var(--chrome-surface, var(--bg-2)));
+.newChatPill:hover {
+  background: color-mix(in srgb, var(--primary) 86%, var(--text-primary));
+}
+
+/* You and Nora share one capsule, the quiet counterpart of the New Chat pill. */
+.faces {
+  box-sizing: border-box;
+  height: 34px;
+  padding: 2px;
+  border: 1px solid color-mix(in srgb, var(--primary) 18%, transparent);
+  border-radius: 999px;
+  background: var(--bg-base);
+  box-shadow: 0 2px 8px -3px color-mix(in srgb, var(--primary) 35%, transparent);
+}
+
+.facesDivider {
+  width: 1px;
+  height: 16px;
+  background: color-mix(in srgb, var(--text-primary) 12%, transparent);
+}
+
+/* Softened so two different backdrops sit calmly together; full colour on approach. */
+.face > span {
+  filter: saturate(0.82);
+  transition:
+    filter 140ms ease,
+    box-shadow 140ms ease;
+}
+
+.face:hover > span,
+.face:focus-visible > span {
+  filter: none;
+  box-shadow: 0 0 0 1.5px var(--primary);
 }
 
 .railPillHost {

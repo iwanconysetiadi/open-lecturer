@@ -309,7 +309,11 @@ export const conversation = {
     httpGet<TChatConversation[], { cron_job_id: string }>((p) => `/api/cron/jobs/${p.cron_job_id}/conversations`),
     (list) => list.map(fromApiConversation)
   ),
-  remove: httpDelete<boolean, { id: string }>((p) => `/api/conversations/${p.id}`),
+  // `delete_files` is the user's answer about the chat folder; absent keeps its files.
+  remove: httpDelete<boolean, { id: string; delete_files?: boolean }>(
+    (p) => `/api/conversations/${p.id}${p.delete_files === undefined ? '' : `?delete_files=${String(p.delete_files)}`}`
+  ),
+  filesAtRisk: httpGet<string | null, { id: string }>((p) => `/api/conversations/${p.id}/files-at-risk`),
   // `name_source` qualifies a `name` change: 'user' = explicit rename (backend
   // locks the name against agent-generated titles; also the default when absent),
   // 'auto' = frontend-derived default title (stays agent-overwritable).
@@ -683,12 +687,14 @@ export const application = {
   openDevTools: bridge.buildProvider<boolean, void>('open-dev-tools'),
   isDevToolsOpened: bridge.buildProvider<boolean, void>('is-dev-tools-opened'),
   systemInfo: withResponseMap(
-    httpGet<{ cache_dir: string; work_dir: string; log_dir: string; platform: string; arch: string }, void>(
-      '/api/system/info'
-    ),
+    httpGet<
+      { cache_dir: string; work_dir: string; chats_dir?: string; log_dir: string; platform: string; arch: string },
+      void
+    >('/api/system/info'),
     (raw) => ({
       cacheDir: raw.cache_dir,
       workDir: raw.work_dir,
+      chatsDir: raw.chats_dir,
       logDir: raw.log_dir,
       platform: raw.platform,
       arch: raw.arch,
@@ -697,9 +703,10 @@ export const application = {
   getPath: bridge.buildProvider<string, { name: 'desktop' | 'home' | 'downloads' }>('app.get-path'),
   // Electron-local: copies cache dir + persists to ProcessEnv, paired with restart.
   // The backend reads OPEN_LECTURER_*_DIR env vars on boot, so it does not own this config.
-  updateSystemInfo: bridge.buildProvider<void, { cacheDir: string; workDir: string; logDir?: string }>(
-    'update-system-info'
-  ),
+  updateSystemInfo: bridge.buildProvider<
+    void,
+    { cacheDir: string; workDir: string; logDir?: string; chatsDir?: string }
+  >('update-system-info'),
   getZoomFactor: bridge.buildProvider<number, void>('app.get-zoom-factor'),
   setZoomFactor: bridge.buildProvider<number, { factor: number }>('app.set-zoom-factor'),
   getCdpStatus: bridge.buildProvider<IBridgeResponse<ICdpStatus>, void>('app.get-cdp-status'),

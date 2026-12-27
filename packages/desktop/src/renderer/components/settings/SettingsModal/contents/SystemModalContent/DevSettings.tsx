@@ -155,7 +155,7 @@ const DevSettings: React.FC = () => {
   return (
     <div className='space-y-12px'>
       {/* DevTools toggle */}
-      <div className='px-[12px] md:px-[32px] py-16px bg-2 rd-16px'>
+      <div className='px-[12px] md:px-[32px] py-16px rounded-12px border border-solid border-[var(--workspace-line)] bg-base shadow-[var(--workspace-shadow)]'>
         <PreferenceRow label={t('settings.devTools')}>
           <Button
             size='small'
@@ -169,7 +169,7 @@ const DevSettings: React.FC = () => {
       </div>
 
       {/* CDP section */}
-      <div className='px-[12px] md:px-[32px] py-16px bg-2 rd-16px space-y-12px'>
+      <div className='px-[12px] md:px-[32px] py-16px rounded-12px border border-solid border-[var(--workspace-line)] bg-base shadow-[var(--workspace-shadow)] space-y-12px'>
         <div className='text-14px font-medium text-t-primary mb-8px'>{t('settings.cdp.title')}</div>
         <div className='space-y-12px'>
           {/* CDP remote debugging toggle */}

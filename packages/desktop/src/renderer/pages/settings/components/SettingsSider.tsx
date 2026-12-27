@@ -13,6 +13,7 @@ import {
   Info,
   Help,
   Lightning,
+  User,
   LinkCloud,
   Puzzle,
   Speed,
@@ -37,6 +38,7 @@ export const BUILTIN_TAB_IDS = [
   'pet',
   'system',
   'archived',
+  'user',
   'help',
   'about',
 ] as const;
@@ -61,7 +63,7 @@ const GROUP_HEADER_BEFORE: Record<string, string> = {
   agent: 'settings.groupAiCore',
   appearance: 'settings.groupApp',
   archived: 'settings.archived.title',
-  help: 'settings.groupAbout',
+  user: 'settings.groupAbout',
 };
 
 type SiderItem = {
@@ -121,6 +123,7 @@ const SettingsSider: React.FC<{ collapsed?: boolean; tooltipEnabled?: boolean }>
         path: 'archived',
       },
       about: { id: 'about', label: t('settings.about'), icon: <Info />, path: 'about' },
+      user: { id: 'user', label: t('settings.user.title'), icon: <User />, path: 'user' },
       help: { id: 'help', label: t('settings.help.title'), icon: <Help />, path: 'help' },
     };
 

@@ -13,5 +13,124 @@
     "specifyWorkspace": "Pilih folder proyek",
     "searchPlaceholder": "Cari proyek…",
     "noProject": "Tanpa Proyek"
+  },
+  "gettingStarted": {
+    "skip": "Lewati",
+    "back": "Kembali",
+    "next": "Lanjut",
+    "start": "Mulai",
+    "steps": {
+      "profile": {
+        "nora": "Halo, aku Nora",
+        "title": "Siapa nama Anda?",
+        "subtitle": "Nora akan menyapa Anda dengan nama ini. Boleh dikosongkan, bisa diubah kapan saja di Pengaturan."
+      },
+      "connect": {
+        "nora": "Senang berkenalan",
+        "title": "Hubungkan AI Anda",
+        "subtitle": "Pilih satu untuk mulai. Cukup satu, yang lain bisa menyusul."
+      },
+      "assistant": {
+        "nora": "Mantap, berhasil",
+        "title": "Kenalan dengan asisten Anda",
+        "subtitle": "Asisten sudah siap. Ia bekerja dengan AI yang baru Anda hubungkan."
+      },
+      "folder": {
+        "nora": "Tinggal sedikit lagi",
+        "title": "Di mana file Anda disimpan?",
+        "subtitle": "Asisten bekerja di dalam folder ini. Anda tetap pegang kendali."
+      },
+      "chat": {
+        "nora": "Semua siap!",
+        "title": "Coba chat pertama",
+        "subtitle": "Contoh sudah kuisi. Tekan kirim dan lihat caranya bekerja."
+      }
+    },
+    "providers": {
+      "google": "Google",
+      "anthropic": "Anthropic",
+      "openai": "OpenAI",
+      "github": "GitHub",
+      "opencode": "Terminal",
+      "vercel": "Vercel AI"
+    },
+    "connect": {
+      "ready": "Siap dipakai",
+      "install": "Siapkan",
+      "comingSoon": "Segera hadir",
+      "addModel": "Tambah model",
+      "addModelHint": "Punya API key?",
+      "noneReady": "Belum ada alat AI yang terdeteksi di komputer ini. Siapkan satu, atau tambahkan model dengan API key Anda.",
+      "help": {
+        "toggle": "Apa artinya ini?",
+        "cliTitle": "Alat AI (CLI)",
+        "cliBody": "Program kecil yang dipasang di komputer Anda untuk berbicara dengan AI seperti Claude atau Gemini. \"CLI\" hanya berarti program itu dipakai lewat perintah teks, bukan klik. Open Lecturer yang mengetikkannya untuk Anda.",
+        "apiTitle": "API key",
+        "apiBody": "Kata sandi pribadi yang mengizinkan Open Lecturer memakai layanan AI langsung, tanpa memasang apa pun. Kuncinya didapat dari situs perusahaan AI dan biasanya ditagih sesuai pemakaian. Jaga kerahasiaannya.",
+        "whyTitle": "Kenapa harus terhubung?",
+        "whyBody": "Open Lecturer adalah ruang kerjanya, sedangkan AI-lah yang berpikir. Tanpa minimal satu AI yang terhubung, asisten Anda tidak punya \"otak\". Satu saja cukup, yang lain bisa menyusul.",
+        "status": "\"Siap dipakai\" berarti sudah terpasang di komputer ini. \"Siapkan\" membuka panduan untuk memasangnya."
+      }
+    },
+    "profile": {
+      "suggested": "Saran untuk Anda",
+      "shuffle": "Saran lain",
+      "upload": "Unggah foto",
+      "replace": "Ganti foto",
+      "remove": "Hapus foto",
+      "failed": "Foto tidak bisa dibaca. Coba gambar lain."
+    },
+    "assistant": {
+      "quote": "\"Ceritakan yang lagi kamu kerjakan, nanti aku langsung gas.\"",
+      "role": "Asisten Workspace dan Ketua Tim",
+      "noEngine": "Belum ada AI yang terhubung",
+      "engines": "Ditenagai {{names}}"
+    },
+    "folder": {
+      "empty": "Belum ada folder dipilih",
+      "pick": "Pilih folder",
+      "change": "Ganti folder"
+    },
+    "chat": {
+      "send": "Kirim",
+      "prompts": {
+        "outline": "Bantu saya menyusun kerangka bab untuk mata kuliah yang saya ampu",
+        "questions": "Bantu saya membuat lima soal latihan beserta kuncinya untuk mata kuliah saya",
+        "review": "Tinjau naskah saya dan sebutkan tiga hal terpenting yang perlu diperbaiki"
+      },
+      "labels": {
+        "outline": "Kerangka bab",
+        "questions": "Soal latihan",
+        "review": "Tinjau naskah"
+      }
+    },
+    "welcome": {
+      "eyebrow": "Selamat datang di",
+      "subtitle": "Asisten AI untuk riset, pengajaran, dan penulisan akademik. Semua tetap ada di komputer Anda.",
+      "languageTitle": "Pilih bahasa Anda",
+      "languageHint": "Bisa diubah kapan saja di Pengaturan.",
+      "credits": "Open Lecturer dikembangkan oleh"
+    },
+    "setup": {
+      "title": "Siapkan {{name}}",
+      "intro": "Open Lecturer butuh {{name}} untuk berpikir. Ikuti langkah berikut, lalu kembali ke sini.",
+      "stepOpenTitle": "Buka PowerShell",
+      "stepOpenBody": "Tekan tombol Start, ketik PowerShell, lalu buka.",
+      "stepInstallTitle": "Pasang {{name}}",
+      "stepInstallCommand": "Salin perintah ini, tempel di PowerShell (klik kanan), lalu tekan Enter.",
+      "stepInstallPage": "Buka halaman resmi di bawah dan ikuti langkah pemasangannya.",
+      "stepSignInTitle": "Masuk (sign in)",
+      "stepSignInBody": "Jalankan {{name}} sekali dan masuk saat diminta. Halaman resmi menunjukkan caranya.",
+      "stepBackTitle": "Kembali ke sini",
+      "stepBackBody": "Layar ini memeriksa sendiri, lalu kartunya berubah jadi Siap dipakai.",
+      "copy": "Salin",
+      "copied": "Perintah disalin",
+      "openPage": "Buka halaman {{name}}",
+      "check": "Sudah terpasang",
+      "or": "atau",
+      "useApiKey": "Pakai API key saja",
+      "apiKeyHint": "Tanpa pemasangan. Tempel kunci dari situs perusahaan AI.",
+      "support": "Mengalami kesulitan? Hubungi kami di"
+    }
   }
 }

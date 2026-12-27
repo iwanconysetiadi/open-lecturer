@@ -9,13 +9,13 @@ const EXPECTED_COUNTS: Record<AcademicActivityCategory, number> = {
   research: 8,
   teaching: 8,
   analysis: 9,
-  writing: 9,
+  writing: 10,
   others: 9,
 };
 
 describe('academic activity map', () => {
   it('contains the full activity table', () => {
-    expect(academicActivities).toHaveLength(43);
+    expect(academicActivities).toHaveLength(44);
     for (const category of ACADEMIC_ACTIVITY_CATEGORIES) {
       expect(academicActivities.filter((activity) => activity.category === category.id)).toHaveLength(
         EXPECTED_COUNTS[category.id]
@@ -47,13 +47,46 @@ describe('academic activity map', () => {
     expect(gated).toEqual({
       researchProposal: ['academic-paper'],
       designCourse: ['word-creator'],
+      lectureSlides: ['beautiful-mermaid'],
       cleanData: ['excel-creator'],
+      statisticalAnalysis: ['statistical-analysis'],
+      writeBook: ['word-creator'],
       writeManuscript: ['academic-paper'],
       reviseManuscript: ['academic-paper'],
       thesisSection: ['academic-paper'],
       proposalDocument: ['academic-paper'],
       respondReviewers: ['academic-paper'],
     });
+  });
+
+  it('runs the five core activities in the agreed order with one independent check at the end', () => {
+    const shape = (id: string) =>
+      academicActivities
+        .find((activity) => activity.id === id)!
+        .steps.slice(1)
+        .map((step) => `${step.approvalBefore ? '!' : ''}${step.assistantId}${step.review ? '?' : ''}`);
+
+    expect(shape('writeBook')).toEqual([
+      'word-creator',
+      '!word-creator',
+      'scientific-plotting',
+      'zotero-references',
+      'research-reader?',
+    ]);
+    expect(shape('writeManuscript')).toEqual([
+      '!academic-paper',
+      'zotero-references',
+      'latex-author',
+      'research-reader?',
+    ]);
+    expect(shape('reviseManuscript')).toEqual([
+      'reviewer-response',
+      '!academic-paper',
+      'zotero-references',
+      'reviewer-response?',
+    ]);
+    expect(shape('statisticalAnalysis')).toEqual(['excel-creator', '!statistical-analysis', 'research-methodology?']);
+    expect(shape('lectureSlides')).toEqual(['ppt-creator', '!beautiful-mermaid', 'ppt-creator', 'learning-design?']);
   });
 
   it('keeps the configuration activities lead-only', () => {

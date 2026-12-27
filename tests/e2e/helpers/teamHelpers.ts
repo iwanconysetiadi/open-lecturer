@@ -47,6 +47,11 @@ export async function createTeam(page: Page, name: string, leaderType?: string):
     await closeModal(page, modal);
     throw new Error(`No assistant option matched leader type "${leaderType ?? 'any'}" — skip this test`);
   }
+  // The dialog starts with Nora as leader; remove preselected members so the requested one leads.
+  const preselected = modal.locator('[data-testid^="team-create-member-remove-"]');
+  while ((await preselected.count()) > 0) {
+    await preselected.first().click();
+  }
   await option.click();
 
   const confirmBtn = modal.locator('.arco-btn-primary');

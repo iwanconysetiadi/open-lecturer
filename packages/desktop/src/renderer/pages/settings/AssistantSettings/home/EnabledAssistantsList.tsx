@@ -5,6 +5,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import { withFamilyName } from '../assistantFamilyNames';
 import type { AssistantListItem } from '../types';
 import { resolveAssistantSourceTag } from '../assistantUtils';
 import AssistantAvatar from '../AssistantAvatar';
@@ -60,7 +61,7 @@ const EnabledAssistantRow: React.FC<EnabledAssistantRowProps> = ({
     id: assistant.id,
     disabled: !draggable,
   });
-  const name = assistant.name_i18n?.[localeKey] || assistant.name;
+  const name = withFamilyName(assistant.name_i18n?.[localeKey] || assistant.name, assistant.source);
   const description = assistant.description_i18n?.[localeKey] || assistant.description || '';
   const role = description.split(/[:—–]/, 1)[0]?.trim() || description.split(/[.!?]/, 1)[0]?.trim();
   const sourceTag = resolveAssistantSourceTag(assistant.source);

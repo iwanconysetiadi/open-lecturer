@@ -433,6 +433,16 @@ export const ProcessChatMessage = chatMessageFile;
 
 export const ProcessEnv = envFile;
 
+/** Chats without a project live where the user can find them; unset outside the desktop app. */
+const defaultChatsDir = (): string | undefined => {
+  try {
+    const documents = getPlatformServices().paths.getSystemPath('documents');
+    return documents ? path.join(documents, 'Open Lecturer', 'Chat') : undefined;
+  } catch {
+    return undefined;
+  }
+};
+
 export const getSystemDir = () => {
   // electron-log writes to the platform-standard logs directory
   const logDir = dirConfig?.logDir || getPlatformServices().paths.getLogsDir();
@@ -442,6 +452,7 @@ export const getSystemDir = () => {
     // getDataPath() returns CLI-safe path (symlink on macOS) to avoid spaces
     // getDataPath() 返回 CLI 安全路径（macOS 上的符号链接）以避免空格问题
     workDir: dirConfig?.workDir || getDataPath(),
+    chatsDir: dirConfig?.chatsDir || defaultChatsDir(),
     logDir,
     platform: process.platform as PlatformType,
     arch: process.arch as ArchitectureType,

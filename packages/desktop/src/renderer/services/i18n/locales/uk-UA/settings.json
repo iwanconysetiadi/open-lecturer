@@ -1,4 +1,6 @@
 {
+  "chatsDir": "Тека чатів",
+  "changeChatsDir": "Змінити теку чатів",
   "addModelProvider": "Додати провайдера",
   "removeModelProviderConfirm": "Видалити цього провайдера та всі його моделі?",
   "webui.featureRemoteTitle": "Доступ через браузер",
@@ -175,7 +177,7 @@
       "planningOnly": "Planning guide, not execution status. Use only the stages and outputs needed for your request. Review, teaching, and analysis paths may branch by task.",
       "approval": "Human checkpoint before the next stage",
       "stage": "Stage {{number}}",
-      "outputs": "Possible outputs ? create only what is needed",
+      "outputs": "Possible outputs · create only what is needed",
       "enableAssistant": "This assistant is currently disabled. Enable it in assistant settings before use.",
       "assistantUnavailable": "This assistant is not available in the current catalog.",
       "notAssigned": "Suggested for this stage; not currently assigned to this assistant.",
@@ -446,7 +448,7 @@
   "assistantNoDefaultMcpsSelected": "MCP за замовчуванням не вибрано",
   "assistantRecommendedPromptsLabel": "Рекомендовані підказки",
   "assistantRecommendedPromptsPlaceholder": "Введіть по одній рекомендованій підказці в кожному рядку",
-  "assistantBuiltinReadonlyTip": "Це офіційний асистент — можна змінити лише налаштування, пов’язані з рушієм. Щоб налаштувати щось інше, ",
+  "assistantBuiltinReadonlyTip": "Це офіційний асистент. Можна змінити аватар, навички та типові налаштування рушія. Ім’я та вбудовані інструкції керуються Open Lecturer. Щоб налаштувати щось інше, ",
   "assistantBuiltinReadonlyDuplicateLink": "продублюйте його як «Мій асистент»",
   "assistantBuiltinReadonlyTipSuffix": ".",
   "assistantCliReadonlyTip": "Цей асистент автоматично створюється Agent і пов’язаний один до одного з відповідним CLI. Назву, аватар і Agent змінити не можна; усе інше можна вільно редагувати.",
@@ -483,6 +485,17 @@
   "rule_content": "Вміст правила / Інструкції",
   "delete_preset_confirm": "Ви впевнені, що хочете видалити цей пресет?",
   "cssTheme": {
+    "templateHint": "Change the colour codes (#rrggbb) below to suit your taste. Leave the rest as it is.",
+    "presetNames": {
+      "arang": "Rembulan Kelabu",
+      "kobalt": "Biru Tengah Malam",
+      "gagak": "Bara Redup",
+      "lempung": "Embun Pagi",
+      "rimba": "Нічний ліс",
+      "merapi": "Лава Мерапі",
+      "pasir": "Пляжний пісок",
+      "kabut": "Гірський туман"
+    },
     "selectOrCustomize": "Виберіть або налаштуйте тему",
     "followSystem": "Як у системі",
     "addManually": "Додати тему",
@@ -1650,6 +1663,24 @@
     "entrypoint": "Main file or style file",
     "existingHint": "Register existing templates rather than uploading them again. Includes, styles, assets and licenses are preserved. Teams check file access and dependencies before using a template; removing a registration does not delete its files."
   },
+  "user": {
+    "anonymous": "Anonymous",
+    "title": "User",
+    "description": "Your name and avatar, used only on this device to introduce you in Open Lecturer.",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "firstNamePlaceholder": "e.g. Budi",
+    "lastNamePlaceholder": "e.g. Santoso",
+    "namePlaceholder": "Your name",
+    "gender": "Gender",
+    "male": "Male",
+    "female": "Female",
+    "chooseAvatar": "Choose an avatar",
+    "pickGenderFirst": "Choose a gender to see the matching avatars.",
+    "avatarOption": "Avatar {{number}}",
+    "save": "Save",
+    "saved": "Profile saved"
+  },
   "help": {
     "title": "Довідка",
     "description": "Посібники для кожної сторінки й функції Open Lecturer. Шукайте, переглядайте за розділами або відкривайте сторінку, про яку читаєте.",
@@ -1718,5 +1749,17 @@
   "statProviders": "Провайдери",
   "statModels": "Моделей у чаті",
   "statHealthy": "Робочі моделі",
-  "statFailing": "Моделі з помилкою"
+  "modelProblem": "Problem",
+  "statFailing": "Моделі з помилкою",
+  "modelPicker": {
+    "title": "Моделі асистентів",
+    "provider": "Постачальник",
+    "modelProviders": "Постачальники моделей",
+    "status": "Стан",
+    "untested": "Не перевірено",
+    "engineOnly": "Перевіряється підключення рушія, а не вибрана модель.",
+    "connected": "Підключено",
+    "test": "Перевірити",
+    "subtitle": "Виберіть модель для кожного асистента. Зберігається одразу."
+  }
 }

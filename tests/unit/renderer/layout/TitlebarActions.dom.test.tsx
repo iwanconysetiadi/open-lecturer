@@ -6,6 +6,8 @@ const platform = vi.hoisted(() => ({ desktop: true, mac: false }));
 const themeState = vi.hoisted(() => ({ theme: 'light', setTheme: vi.fn() }));
 const navigateMock = vi.hoisted(() => vi.fn());
 
+// The model picker has its own tests
+vi.mock('@/renderer/components/layout/Titlebar/AssistantModels', () => ({ default: () => null }));
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({ t: (key: string) => key }),
 }));
@@ -20,7 +22,9 @@ vi.mock('@/common/config/constants', () => ({ TEAM_MODE_ENABLED: false }));
 vi.mock('@renderer/pages/conversation/GroupedHistory/ConversationSearchPopover', () => ({ default: () => null }));
 vi.mock('@/renderer/components/layout/Titlebar/MobileConversationBrand', () => ({ default: () => null }));
 vi.mock('@/renderer/components/layout/WindowControls', () => ({
-  default: () => <div data-testid='window-controls' />,
+  default: ({ iconSize, strokeWidth }: { iconSize?: number; strokeWidth?: number }) => (
+    <div data-testid='window-controls' data-icon-size={iconSize} data-stroke-width={strokeWidth} />
+  ),
 }));
 vi.mock('@/renderer/hooks/context/LayoutContext', () => ({
   useLayoutContext: () => ({ isMobile: false }),
@@ -98,6 +102,18 @@ describe('Titlebar brand, theme toggle and help', () => {
 
     expect(theme.compareDocumentPosition(help) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(help.nextElementSibling).toBe(controls);
+  });
+
+  it('draws theme, help and window controls at one size and line weight', () => {
+    render(<Titlebar workspaceAvailable={false} />);
+
+    for (const name of ['settings.darkMode', 'settings.help.contextual']) {
+      const icon = screen.getByRole('button', { name }).querySelector('svg');
+      expect(icon).toHaveAttribute('width', '17');
+      expect(icon?.querySelector('[stroke-width]')).toHaveAttribute('stroke-width', '2.5');
+    }
+    expect(screen.getByTestId('window-controls')).toHaveAttribute('data-icon-size', '17');
+    expect(screen.getByTestId('window-controls')).toHaveAttribute('data-stroke-width', '2.5');
   });
 
   it('moves desktop navigation into a menu when the window narrows', () => {

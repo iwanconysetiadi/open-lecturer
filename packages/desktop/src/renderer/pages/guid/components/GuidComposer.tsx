@@ -6,7 +6,6 @@
 
 import SpeechInputButton from '@/renderer/components/chat/SpeechInputButton';
 import SlashCommandMenu, { type SlashCommandMenuItem } from '@/renderer/components/chat/SlashCommandMenu';
-import { useInputFocusRing } from '@/renderer/hooks/chat/useInputFocusRing';
 import { getFuzzyMatchIndices } from '@/renderer/hooks/chat/useSlashCommandController';
 import { appendSpeechTranscript } from '@/renderer/hooks/system/useSpeechInput';
 import { useLiveTranscriptInsertion } from '@/renderer/hooks/system/useLiveTranscriptInsertion';
@@ -14,6 +13,7 @@ import React, { useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import GuidActionRow from './GuidActionRow';
 import GuidInputCard from './GuidInputCard';
+import GuidWorkspaceFootnote from './GuidWorkspaceFootnote';
 import GuidModelSelector from './GuidModelSelector';
 import type { GuidComposerResult } from '../hooks/useGuidComposer';
 import { useTypewriterPlaceholder } from '../hooks/useTypewriterPlaceholder';
@@ -40,7 +40,6 @@ const GuidComposer: React.FC<GuidComposerProps> = ({
   inputId,
 }) => {
   const { t } = useTranslation();
-  const { activeBorderColor, inactiveBorderColor, activeShadow } = useInputFocusRing();
   const { agentSelection, modelSelection, input, send, slashController } = composer;
 
   const typewriterPlaceholder = useTypewriterPlaceholder(t('conversation.welcome.placeholder'));
@@ -100,6 +99,15 @@ const GuidComposer: React.FC<GuidComposerProps> = ({
       loading={input.loading}
       isButtonDisabled={send.isButtonDisabled}
       onSend={send.sendMessageHandler}
+      workspaceNode={
+        showWorkspaceFootnote ? (
+          <GuidWorkspaceFootnote
+            workspaceDir={input.dir}
+            onSelectWorkspace={(dir) => input.setDir(dir)}
+            onClearWorkspace={() => input.setDir('')}
+          />
+        ) : null
+      }
     />
   );
 
@@ -148,18 +156,11 @@ const GuidComposer: React.FC<GuidComposerProps> = ({
         placeholder={placeholder ?? (typewriterPlaceholder || t('conversation.welcome.placeholder'))}
         isInputActive={input.isInputFocused}
         isFileDragging={input.isFileDragging}
-        activeBorderColor={activeBorderColor}
-        inactiveBorderColor={inactiveBorderColor}
-        activeShadow={activeShadow}
         dragHandlers={input.dragHandlers}
         files={composer.displayFilePaths}
         onRemoveFile={input.handleRemoveFile}
         actionRow={actionRowNode}
         slashCommandMenu={slashCommandMenuNode}
-        workspaceDir={input.dir}
-        onSelectWorkspace={(dir) => input.setDir(dir)}
-        onClearWorkspace={() => input.setDir('')}
-        showWorkspaceFootnote={showWorkspaceFootnote}
         inputId={inputId}
       />
     </div>

@@ -72,7 +72,7 @@ const reconstructAbstract = (inverted: unknown): string => {
     }
   }
   return positions
-    .sort((left, right) => left[0] - right[0])
+    .toSorted((left, right) => left[0] - right[0])
     .map(([, word]) => word)
     .join(' ');
 };

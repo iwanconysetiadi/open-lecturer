@@ -7,15 +7,13 @@
 
 import { appendPromptToDraft } from '@/renderer/hooks/chat/useSendBoxDraft';
 import { uploadFileRef } from '@/common/types/chatFile';
-import logoName from '@renderer/assets/logos/brand/logo-name.png';
-import logoNameDark from '@renderer/assets/logos/brand/logo-name-dark.png';
 import { useInputFocusRing } from '@/renderer/hooks/chat/useInputFocusRing';
+import brandMark from '@renderer/assets/logos/brand/mark-white.svg';
 import AssistantSelectionArea from './components/AssistantSelectionArea';
 import GuidComposer from './components/GuidComposer';
 import QuickActionButtons from './components/QuickActionButtons';
 import { useGuidComposer } from './hooks/useGuidComposer';
-import { Button, ConfigProvider } from '@arco-design/web-react';
-import { ArrowRightUp } from '@icon-park/react';
+import { ConfigProvider } from '@arco-design/web-react';
 import React, { useCallback, useEffect, useLayoutEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -47,11 +45,10 @@ const GuidPage: React.FC = () => {
     resetAssistant: resetAssistantRequested,
     preselectAssistantId,
     locationKey: location.key,
-    locationState: location.state as { workspace?: string } | null,
+    locationState: location.state as { workspace?: string; prompt?: string } | null,
   });
-  const { agentSelection, input: guidInput, selectedAssistantPrompts } = composer;
+  const { agentSelection, input: guidInput } = composer;
   const localeKey = composer.localeKey;
-  const selectedAssistantId = agentSelection.selectedAssistantId;
 
   const handleSelectAssistant = useCallback(
     (assistantId: string) => {
@@ -144,13 +141,9 @@ const GuidPage: React.FC = () => {
       <div ref={guidContainerRef} className={styles.guidContainer}>
         <div className={styles.guidLayout}>
           <div className={styles.heroHeader}>
-            <img src={logoName} alt='Open Lecturer' className={`${styles.brandLogo} ${styles.brandLogoLight}`} />
-            <img
-              src={logoNameDark}
-              alt=''
-              aria-hidden='true'
-              className={`${styles.brandLogo} ${styles.brandLogoDark}`}
-            />
+            <span className={styles.heroMark} data-testid='guid-brand-mark' aria-hidden='true'>
+              <img src={brandMark} alt='' draggable={false} />
+            </span>
             <p className='text-2xl font-semibold mb-0 text-t-primary text-center'>{t('conversation.welcome.title')}</p>
           </div>
 
@@ -174,34 +167,6 @@ const GuidPage: React.FC = () => {
             group='assistants'
             onSelectAssistant={handleSelectAssistant}
           />
-
-          {selectedAssistantId && selectedAssistantPrompts.length > 0 ? (
-            <div className='mt-18px w-full animate-fade-in ps-20px'>
-              <div className={`${styles.assistantPromptHint} mb-10px text-start`}>
-                {t('guid.promptExamplesHint', { defaultValue: 'Try these example prompts:' })}
-              </div>
-              <div className='flex flex-col gap-9px'>
-                {selectedAssistantPrompts.map((prompt, index) => (
-                  <Button
-                    key={`${index}-${prompt}`}
-                    type='text'
-                    className='group !h-auto !w-full !border-none !bg-transparent !px-0 !py-6px !text-start !text-12.5px !text-t-secondary !whitespace-normal !break-words transition-colors hover:!bg-transparent hover:!text-t-primary'
-                    onClick={() => {
-                      guidInput.setInput(prompt);
-                      guidInput.handleTextareaFocus();
-                    }}
-                  >
-                    <span>{prompt}</span>
-                    <ArrowRightUp
-                      theme='outline'
-                      size='13'
-                      className='ms-6px inline-flex flex-shrink-0 align-[-1px] text-t-primary opacity-0 transition-opacity group-hover:opacity-100'
-                    />
-                  </Button>
-                ))}
-              </div>
-            </div>
-          ) : null}
         </div>
 
         <QuickActionButtons inactiveBorderColor={inactiveBorderColor} activeShadow={activeShadow} />

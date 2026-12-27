@@ -26,6 +26,10 @@ export const getConversationPinnedAt = (conversation: TChatConversation): number
   return 0;
 };
 
+/** A chat opened in a folder the user chose is listed under Projects, not Chats. */
+export const belongsToProject = (conversation: TChatConversation): boolean =>
+  Boolean(conversation.extra?.custom_workspace && conversation.extra?.workspace);
+
 export const groupConversationsByWorkspace = (
   conversations: TChatConversation[],
   t: (key: string) => string
@@ -35,9 +39,8 @@ export const groupConversationsByWorkspace = (
 
   conversations.forEach((conv) => {
     const workspace = conv.extra?.workspace;
-    const custom_workspace = conv.extra?.custom_workspace;
 
-    if (custom_workspace && workspace) {
+    if (belongsToProject(conv) && workspace) {
       if (!allWorkspaceGroups.has(workspace)) {
         allWorkspaceGroups.set(workspace, []);
       }

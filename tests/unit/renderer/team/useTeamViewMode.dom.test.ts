@@ -21,3 +21,11 @@ test('persists board selection', () => {
   act(() => result.current[1]('board'));
   expect(localStorage.getItem('team-view-mode-t1')).toBe('board');
 });
+
+test('persists and restores the chat view', () => {
+  const { result } = renderHook(() => useTeamViewMode('t2'));
+  act(() => result.current[1]('chat'));
+  expect(localStorage.getItem('team-view-mode-t2')).toBe('chat');
+  const { result: reopened } = renderHook(() => useTeamViewMode('t2'));
+  expect(reopened.current[0]).toBe('chat');
+});

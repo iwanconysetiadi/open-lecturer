@@ -12,6 +12,8 @@ import { useThemeContext } from '@renderer/hooks/context/ThemeContext';
 import { TEAM_MODE_ENABLED } from '@/common/config/constants';
 import PwaPullToRefresh from '@/renderer/components/layout/PwaPullToRefresh';
 import Titlebar from '@/renderer/components/layout/Titlebar';
+import AppErrorBoundary from '@/renderer/components/layout/AppLoader/AppErrorBoundary';
+import { needsGettingStarted } from '@/renderer/pages/gettingStarted/useGettingStartedState';
 import { Button, Layout as ArcoLayout, Tooltip } from '@arco-design/web-react';
 import classNames from 'classnames';
 import React, { Suspense, useCallback, useEffect, useRef, useState } from 'react';
@@ -96,12 +98,10 @@ const useDebug = () => {
 
 const UpdateModal = React.lazy(() => import('@/renderer/components/settings/UpdateModal'));
 
-const DEFAULT_SIDER_WIDTH = 232;
+const DEFAULT_SIDER_WIDTH = 208;
 const DESKTOP_COLLAPSED_WIDTH = 64;
-// 桌面侧栏连续可调：下限 200；低于此值拖拽即吸附收起（消灭旧 130 死区）。
-// 上限 260，避免侧栏宽过内容区。
-const SIDER_MIN_WIDTH = 200;
-const SIDER_MAX_WIDTH = 260;
+const SIDER_MIN_WIDTH = 180;
+const SIDER_MAX_WIDTH = 220;
 const MOBILE_SIDER_WIDTH_RATIO = 0.67;
 const MOBILE_SIDER_MIN_WIDTH = 260;
 const MOBILE_SIDER_MAX_WIDTH = 420;
@@ -380,6 +380,20 @@ const Layout: React.FC<{
   const showSiderBrand = !isElectronDesktop();
   const showSiderClose = isMobile && !collapsed;
 
+  // The Getting Started wizard owns the whole window. Render it without the sidebar and titlebar so the
+  // app shell never flashes while the wizard chunk loads or the index route redirects.
+  const isWizardRoute =
+    location.pathname.startsWith('/getting-started') || (location.pathname === '/' && needsGettingStarted());
+  if (isWizardRoute) {
+    return (
+      <div className='size-full' style={{ background: 'var(--bg-1)' }} data-testid='wizard-shell'>
+        <AppErrorBoundary resetKey={location.pathname}>
+          <Outlet />
+        </AppErrorBoundary>
+      </div>
+    );
+  }
+
   return (
     <LayoutContext.Provider value={{ isMobile, siderCollapsed: collapsed, setSiderCollapsed: setCollapsed }}>
       <NavigationHistoryProvider>
@@ -483,9 +497,9 @@ const Layout: React.FC<{
               </ArcoLayout.Content>
               {!isMobile &&
                 createSiderDragHandle({
-                  className: 'z-20',
-                  style: { right: '-4px', width: '8px' },
-                  linePlacement: 'start',
+                  className: 'sider-resize-handle z-20',
+                  style: { insetInlineEnd: '-4px', width: '8px' },
+                  lineClassName: 'sider-resize-indicator',
                 })}
             </ArcoLayout.Sider>
 
@@ -494,7 +508,7 @@ const Layout: React.FC<{
                 explorer clamp (independent of the split → non-circular). The
                 explorer column is a sibling of the route content, above the
                 per-conversation subtree → persists across same-project switches. */}
-            <div ref={mainRowRef} className='flex flex-1 min-h-0 overflow-hidden'>
+            <div ref={mainRowRef} className='layout-main-row flex flex-1 min-h-0 overflow-hidden'>
               <ArcoLayout.Content
                 className={'bg-1 layout-content flex flex-col min-h-0 flex-1'}
                 onClick={() => {
@@ -512,7 +526,9 @@ const Layout: React.FC<{
                       : undefined
                 }
               >
-                <Outlet />
+                <AppErrorBoundary resetKey={location.pathname}>
+                  <Outlet />
+                </AppErrorBoundary>
                 <PwaPullToRefresh />
                 <Suspense fallback={null}>
                   <UpdateModal />

@@ -13,7 +13,6 @@ import { Input } from '@arco-design/web-react';
 import type { RefTextAreaType } from '@arco-design/web-react/es/Input';
 import React, { useEffect, useRef } from 'react';
 import styles from '../index.module.css';
-import GuidWorkspaceFootnote from './GuidWorkspaceFootnote';
 
 type GuidInputCardProps = {
   focusRequestKey?: string;
@@ -29,9 +28,6 @@ type GuidInputCardProps = {
   // Styling
   isInputActive: boolean;
   isFileDragging: boolean;
-  activeBorderColor: string;
-  inactiveBorderColor: string;
-  activeShadow: string;
   dragHandlers: React.HTMLAttributes<HTMLDivElement>;
 
   // Files
@@ -41,12 +37,6 @@ type GuidInputCardProps = {
   // Action row
   actionRow: React.ReactNode;
   slashCommandMenu?: React.ReactNode;
-
-  // Workspace
-  workspaceDir: string;
-  onSelectWorkspace: (dir: string) => void;
-  onClearWorkspace: () => void;
-  showWorkspaceFootnote?: boolean;
   inputId?: string;
 };
 
@@ -61,18 +51,11 @@ const GuidInputCard: React.FC<GuidInputCardProps> = ({
   placeholder,
   isInputActive,
   isFileDragging,
-  activeBorderColor,
-  inactiveBorderColor,
-  activeShadow,
   dragHandlers,
   files,
   onRemoveFile,
   actionRow,
   slashCommandMenu,
-  workspaceDir,
-  onSelectWorkspace,
-  onClearWorkspace,
-  showWorkspaceFootnote = true,
   inputId,
 }) => {
   const layout = useLayoutContext();
@@ -92,41 +75,20 @@ const GuidInputCard: React.FC<GuidInputCardProps> = ({
     onKeyDown(e);
   };
 
-  const borderColor = isFileDragging
-    ? 'rgb(var(--primary-3))'
-    : isInputActive
-      ? activeBorderColor
-      : inactiveBorderColor;
-
   return (
     <div
-      className={`${styles.guidInputCardWrap} guid-input-card-shell relative rd-24px flex flex-col ${slashCommandMenu ? 'overflow-visible' : 'overflow-hidden'} transition-all duration-200 ${isFileDragging ? 'b b-solid border-dashed guid-input-card-shell--dragging' : ''}`}
+      className={`${styles.guidInputCardWrap} guid-input-card-shell relative flex flex-col`}
       style={{
         zIndex: 1,
-        transition: 'box-shadow 0.25s ease',
         width: isMobile ? 'calc(100% + 28px)' : undefined,
-        marginLeft: isMobile ? -14 : undefined,
-        marginRight: isMobile ? -14 : undefined,
-        ...(isFileDragging
-          ? {
-              backgroundColor: 'var(--color-primary-light-1)',
-              borderColor: 'rgb(var(--primary-3))',
-              borderWidth: '1px',
-            }
-          : {
-              boxShadow: isInputActive ? activeShadow : 'none',
-            }),
+        marginInline: isMobile ? -14 : undefined,
       }}
       {...dragHandlers}
     >
-      {/* inner white card — narrower than outer wrap */}
       <div
-        className={`${styles.guidInputInner} relative p-12px flex flex-col bg-dialog-fill-0`}
-        style={{
-          transition: 'box-shadow 0.25s ease, border-color 0.25s ease',
-          borderColor: isFileDragging ? 'rgb(var(--primary-3))' : borderColor,
-          boxShadow: isInputActive && !isFileDragging ? activeShadow : 'none',
-        }}
+        className={styles.guidInputInner}
+        data-focused={isInputActive || undefined}
+        data-dragging={isFileDragging || undefined}
       >
         <Input.TextArea
           ref={inputRef}
@@ -134,7 +96,7 @@ const GuidInputCard: React.FC<GuidInputCardProps> = ({
           autoSize={textareaAutoSize}
           placeholder={placeholder}
           spellCheck={false}
-          className={`text-14px focus:b-none rounded-xl !bg-transparent !b-none !resize-none !py-0 !pe-0 !ps-7px ${styles.lightPlaceholder}`}
+          className={styles.composerTextarea}
           value={input}
           onChange={onInputChange}
           onPaste={onPaste}
@@ -144,7 +106,6 @@ const GuidInputCard: React.FC<GuidInputCardProps> = ({
           onKeyDown={handleKeyDown}
           data-testid='guid-input'
         />
-        <div style={{ height: 12, flexShrink: 0 }} aria-hidden='true' />
         {files.length > 0 && (
           <div className='flex flex-wrap items-center gap-8px mt-12px mb-12px'>
             {files.map((path) => (
@@ -156,13 +117,6 @@ const GuidInputCard: React.FC<GuidInputCardProps> = ({
         {actionRow}
         {slashCommandMenu && <div className='absolute start-0 end-0 top-[calc(100%+4px)] z-70'>{slashCommandMenu}</div>}
       </div>
-      {showWorkspaceFootnote ? (
-        <GuidWorkspaceFootnote
-          workspaceDir={workspaceDir}
-          onSelectWorkspace={onSelectWorkspace}
-          onClearWorkspace={onClearWorkspace}
-        />
-      ) : null}
     </div>
   );
 };

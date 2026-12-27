@@ -5,6 +5,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import { withFamilyName } from '../assistantFamilyNames';
 import type { AssistantListItem } from '../types';
 import AssistantAvatar from '../AssistantAvatar';
 import styles from './AssistantHome.module.css';
@@ -85,7 +86,7 @@ const MyAssistantCard: React.FC<MyAssistantCardProps> = ({
       </div>
       <div className={`mt-12px flex min-w-0 items-center gap-8px ${enabled ? '' : 'opacity-70'}`}>
         <span className='truncate text-14px font-600 text-t-primary'>
-          {assistant.name_i18n?.[localeKey] || assistant.name}
+          {withFamilyName(assistant.name_i18n?.[localeKey] || assistant.name, assistant.source)}
         </span>
         {assistant.agent_status !== 'online' && (
           <Tooltip

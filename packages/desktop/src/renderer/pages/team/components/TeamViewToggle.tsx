@@ -6,7 +6,7 @@
  */
 
 import React from 'react';
-import { AllApplication, Square, ViewGridList } from '@icon-park/react';
+import { AllApplication, Message, Square, ViewGridList } from '@icon-park/react';
 import { useTranslation } from 'react-i18next';
 import type { TeamViewMode } from '../hooks/useTeamViewMode';
 
@@ -22,6 +22,11 @@ type Props = {
 const TeamViewToggle: React.FC<Props> = ({ value, onChange }) => {
   const { t } = useTranslation();
   const options: Array<{ mode: TeamViewMode; icon: React.ReactNode; label: string }> = [
+    {
+      mode: 'chat',
+      icon: <Message theme='outline' size='15' fill='currentColor' />,
+      label: t('team.view.chat', { defaultValue: 'Chat' }),
+    },
     {
       mode: 'parallel',
       icon: <AllApplication theme='outline' size='15' fill='currentColor' />,

@@ -1,4 +1,6 @@
 {
+  "chatsDir": "채팅 폴더",
+  "changeChatsDir": "채팅 폴더 변경",
   "addModelProvider": "공급자 추가",
   "removeModelProviderConfirm": "이 공급자와 모든 모델을 삭제하시겠습니까?",
   "webui.featureRemoteTitle": "브라우저 접속",
@@ -167,7 +169,7 @@
       "planningOnly": "Planning guide, not execution status. Use only the stages and outputs needed for your request. Review, teaching, and analysis paths may branch by task.",
       "approval": "Human checkpoint before the next stage",
       "stage": "Stage {{number}}",
-      "outputs": "Possible outputs ? create only what is needed",
+      "outputs": "Possible outputs · create only what is needed",
       "enableAssistant": "This assistant is currently disabled. Enable it in assistant settings before use.",
       "assistantUnavailable": "This assistant is not available in the current catalog.",
       "notAssigned": "Suggested for this stage; not currently assigned to this assistant.",
@@ -438,7 +440,7 @@
   "assistantNoDefaultMcpsSelected": "기본 MCP가 선택되지 않았습니다",
   "assistantRecommendedPromptsLabel": "추천 프롬프트",
   "assistantRecommendedPromptsPlaceholder": "한 줄에 하나씩 추천 프롬프트를 입력하세요",
-  "assistantBuiltinReadonlyTip": "이것은 공식 어시스턴트입니다. 엔진 관련 설정만 변경할 수 있습니다. 다른 내용을 사용자 지정하려면 ",
+  "assistantBuiltinReadonlyTip": "이것은 공식 어시스턴트입니다. 아바타, 스킬, 엔진 기본값은 변경할 수 있습니다. 이름과 기본 지침은 Open Lecturer가 관리합니다. 다른 내용을 사용자 지정하려면 ",
   "assistantBuiltinReadonlyDuplicateLink": "\"내 어시스턴트\"로 복제",
   "assistantBuiltinReadonlyTipSuffix": ".",
   "assistantCliReadonlyTip": "이 어시스턴트는 Agent가 자동으로 생성하며 해당 CLI와 일대일로 연결됩니다. 이름, 아바타, Agent는 변경할 수 없지만 나머지 설정은 자유롭게 편집할 수 있습니다.",
@@ -475,6 +477,17 @@
   "rule_content": "규칙 내용 / 지침",
   "delete_preset_confirm": "이 프리셋을 삭제하시겠습니까?",
   "cssTheme": {
+    "templateHint": "Change the colour codes (#rrggbb) below to suit your taste. Leave the rest as it is.",
+    "presetNames": {
+      "arang": "Rembulan Kelabu",
+      "kobalt": "Biru Tengah Malam",
+      "gagak": "Bara Redup",
+      "lempung": "Embun Pagi",
+      "rimba": "밤의 숲",
+      "merapi": "므라피 용암",
+      "pasir": "해변 모래",
+      "kabut": "산안개"
+    },
     "selectOrCustomize": "테마 선택 또는 사용자 지정",
     "followSystem": "시스템 따라가기",
     "addManually": "테마 추가",
@@ -1637,6 +1650,24 @@
     "entrypoint": "Main file or style file",
     "existingHint": "Register existing templates rather than uploading them again. Includes, styles, assets and licenses are preserved. Teams check file access and dependencies before using a template; removing a registration does not delete its files."
   },
+  "user": {
+    "anonymous": "Anonymous",
+    "title": "User",
+    "description": "Your name and avatar, used only on this device to introduce you in Open Lecturer.",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "firstNamePlaceholder": "e.g. Budi",
+    "lastNamePlaceholder": "e.g. Santoso",
+    "namePlaceholder": "Your name",
+    "gender": "Gender",
+    "male": "Male",
+    "female": "Female",
+    "chooseAvatar": "Choose an avatar",
+    "pickGenderFirst": "Choose a gender to see the matching avatars.",
+    "avatarOption": "Avatar {{number}}",
+    "save": "Save",
+    "saved": "Profile saved"
+  },
   "help": {
     "title": "도움말",
     "description": "Open Lecturer의 모든 페이지와 기능에 대한 안내입니다. 검색하거나 영역별로 찾아보거나 읽고 있는 페이지를 열 수 있습니다.",
@@ -1705,5 +1736,17 @@
   "statProviders": "공급자",
   "statModels": "채팅 모델",
   "statHealthy": "정상 모델",
-  "statFailing": "오류 모델"
+  "modelProblem": "Problem",
+  "statFailing": "오류 모델",
+  "modelPicker": {
+    "title": "어시스턴트 모델",
+    "provider": "제공업체",
+    "modelProviders": "모델 제공업체",
+    "status": "상태",
+    "untested": "테스트 안 함",
+    "engineOnly": "선택한 모델이 아니라 엔진 연결만 확인합니다.",
+    "connected": "연결됨",
+    "test": "테스트",
+    "subtitle": "어시스턴트별 모델을 선택하세요. 선택하면 바로 저장됩니다."
+  }
 }

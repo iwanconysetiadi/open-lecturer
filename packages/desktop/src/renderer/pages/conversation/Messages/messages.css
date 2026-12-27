@@ -141,3 +141,9 @@
 .message-item[data-message-position='left'] .markdown-shadow > :last-child {
   margin-bottom: 0;
 }
+
+/* Status notices (e.g. "cleared N tool results") are one-liners; keep them tight
+   to the surrounding messages instead of floating in a wide gap. */
+.message-item.tips {
+  margin-top: 2px !important;
+}

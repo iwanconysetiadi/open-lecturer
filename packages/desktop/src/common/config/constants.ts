@@ -116,3 +116,6 @@ export const TEAM_MODE_ENABLED = true;
 // Stable ID for the Google Auth virtual provider.
 // Shared between frontend (useModelProviderList) and backend (SystemActions).
 export const GOOGLE_AUTH_PROVIDER_ID = 'google-auth-gemini';
+
+/** Marks the renderer's crash report, the one console line the main process copies into the app log. */
+export const RENDERER_CRASH_LOG_PREFIX = '[renderer-crash]';

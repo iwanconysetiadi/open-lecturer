@@ -1,3 +1,4 @@
+import controls from '@renderer/components/settings/SettingsControls.module.css';
 import { Collapse } from '@arco-design/web-react';
 import React from 'react';
 import type { IMcpServer } from '@/common/config/storage';
@@ -38,7 +39,7 @@ const McpServerItem: React.FC<McpServerItemProps> = ({
       key={server.id}
       activeKey={isCollapsed ? ['1'] : []}
       onChange={onToggleCollapse}
-      className='mb-4 [&_div.arco-collapse-item-header-title]:flex-1'
+      className={`mb-4 [&_div.arco-collapse-item-header-title]:flex-1 ${controls.serverItem}`}
     >
       <Collapse.Item
         header={

@@ -286,7 +286,7 @@
       "transformationDisclosure": "Each action is recorded and can be undone. Smoothing uses a trailing three-row window and keeps the original series.",
       "notebookTitle": "Reproducible notebook",
       "notebookHint": "Export a Jupyter notebook with the source data embedded, the current transformation steps, descriptive summary, and the current plot configuration. Run it locally with Python, pandas, and matplotlib.",
-      "notebookDataset": "{{rows}} rows ? {{columns}} columns",
+      "notebookDataset": "{{rows}} rows × {{columns}} columns",
       "notebookSteps": "{{count}} recorded transformation steps",
       "exportNotebook": "Export .ipynb",
       "tabs": {
@@ -871,5 +871,13 @@
     "automation": "自動化",
     "data": "データ",
     "analysis": "分析"
+  },
+  "appError": {
+    "title": "この画面で問題が発生しました",
+    "description": "この画面を表示できませんでした。再読み込みするか、ホームに戻ってください。",
+    "home": "ホームへ戻る",
+    "hangTitle": "Open Lecturer が応答していません",
+    "hangDetail": "ウィンドウを再読み込みするか、もう少しお待ちください。",
+    "wait": "待つ"
   }
 }

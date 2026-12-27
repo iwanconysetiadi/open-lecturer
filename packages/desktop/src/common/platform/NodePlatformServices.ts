@@ -41,7 +41,7 @@ export class NodePlatformServices implements IPlatformServices {
     getLogsDir: () => process.env.LOGS_DIR ?? path.join(os.homedir(), '.open-lecturer-server', 'logs'),
     getAppPath: (): string | null => process.cwd(),
     isPackaged: () => process.env.IS_PACKAGED === 'true',
-    getSystemPath: (_name: 'desktop' | 'home' | 'downloads'): string | null => null,
+    getSystemPath: (_name: 'desktop' | 'documents' | 'home' | 'downloads'): string | null => null,
     getName: () => _pkg.name ?? 'openlecturer',
     getVersion: () => _pkg.version ?? '0.0.0',
     needsCliSafeSymlinks: () => false,

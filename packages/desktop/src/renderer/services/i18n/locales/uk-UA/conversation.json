@@ -20,6 +20,10 @@
     "skillsMarketDetails": "Докладніше >>"
   },
   "history": {
+    "deleteFilesTitle": "Видалити й файли?",
+    "deleteFilesContent": "Цей чат має файли в {{folder}}.",
+    "deleteFilesToo": "Видалити й файли",
+    "keepFiles": "Залишити файли",
     "recents": "Недавні",
     "noHistory": "Немає історії чатів",
     "deleteTitle": "Видалити",

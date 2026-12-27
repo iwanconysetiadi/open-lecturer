@@ -20,6 +20,10 @@
     "skillsMarketDetails": "Mehr anzeigen >>"
   },
   "history": {
+    "deleteFilesTitle": "Dateien auch löschen?",
+    "deleteFilesContent": "Dieser Chat hat Dateien in {{folder}}.",
+    "deleteFilesToo": "Dateien auch löschen",
+    "keepFiles": "Dateien behalten",
     "recents": "Zuletzt",
     "noHistory": "Kein Chatverlauf",
     "deleteTitle": "Löschen",

@@ -9,6 +9,7 @@ import ThemedLogo from '@/renderer/components/agent/ThemedLogo';
 import { usePresetAssistantInfo } from '@renderer/hooks/agent/usePresetAssistantInfo';
 import { resolveConversationBackend } from '@/renderer/pages/conversation/utils/conversationAssistantIdentity';
 import { useTeammateColor } from '../identity/TeamIdentityContext';
+import { buildTeamPatternBrief, readTeamPattern } from '../utils/teamActivityPattern';
 import { Robot } from '@icon-park/react';
 
 const useAcpDraft = getSendBoxDraftHook('acp', { _type: 'acp', atPath: [], content: '', uploadFile: [] });
@@ -108,6 +109,21 @@ const TeamChatEmptyState: React.FC<Props> = ({
   const assistantName = resolveAssistantName(conversation, presetInfo?.name ?? null, assistant_name);
   const agentAvatar = resolveAgentAvatar(logos, { icon, backend: assistantBackend });
 
+  const suggestions = SUGGESTIONS.map((s) => {
+    const label = t(`team.emptyState.suggestions.${s.key}`, { defaultValue: SUGGESTION_DEFAULTS[s.key] });
+    return { key: s.key, icon: s.icon, label, draft: label };
+  });
+  const pattern = isLeader ? readTeamPattern(team_id) : null;
+  if (pattern) {
+    const activity = t(`settings.skillsHub.activityMap.activities.${pattern.activityId}`);
+    suggestions.unshift({
+      key: 'pattern',
+      icon: '📋',
+      label: t('team.emptyState.usePattern', { activity, defaultValue: `Use the work order for "${activity}"` }),
+      draft: buildTeamPatternBrief(pattern, t),
+    });
+  }
+
   const renderAvatar = () => {
     if (presetInfo) {
       if (presetInfo.isFallback) {
@@ -178,20 +194,17 @@ const TeamChatEmptyState: React.FC<Props> = ({
       </div>
       {isLeader && (
         <div className='flex flex-col gap-6px w-full'>
-          {SUGGESTIONS.map((s) => {
-            const label = t(`team.emptyState.suggestions.${s.key}`, { defaultValue: SUGGESTION_DEFAULTS[s.key] });
-            return (
-              <div
-                key={s.key}
-                data-testid={`team-chat-empty-state-suggestion-${s.key}`}
-                onClick={() => fillDraft(label)}
-                className='flex items-center gap-10px px-14px py-10px rd-10px bg-fill-2 hover:bg-fill-3 cursor-pointer transition-colors text-start border border-transparent hover:border-[var(--color-border-2)]'
-              >
-                <span className='text-15px shrink-0'>{s.icon}</span>
-                <span className='text-13px text-t-secondary'>{label}</span>
-              </div>
-            );
-          })}
+          {suggestions.map((s) => (
+            <div
+              key={s.key}
+              data-testid={`team-chat-empty-state-suggestion-${s.key}`}
+              onClick={() => fillDraft(s.draft)}
+              className='flex items-center gap-10px px-14px py-10px rd-10px bg-fill-2 hover:bg-fill-3 cursor-pointer transition-colors text-start border border-transparent hover:border-[var(--color-border-2)]'
+            >
+              <span className='text-15px shrink-0'>{s.icon}</span>
+              <span className='text-13px text-t-secondary'>{s.label}</span>
+            </div>
+          ))}
         </div>
       )}
     </div>

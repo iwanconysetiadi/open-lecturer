@@ -530,6 +530,45 @@ describe('useAssistantEditor', () => {
     });
   });
 
+  it('sends a builtin avatar change but never its name, description, or rules', async () => {
+    (ipcBridge.assistants.get.invoke as any).mockResolvedValue({ ...mockAssistantDetail, source: 'builtin' });
+    (ipcBridge.assistants.update.invoke as any).mockResolvedValue({ id: 'builtin-1' });
+
+    const assistant: AssistantListItem = {
+      id: 'builtin-1',
+      name: 'Builtin',
+      sort_order: 1,
+      source: 'builtin',
+      enabled: true,
+      agent_id: 'agent-claude',
+      agent: { type: 'acp', source: 'builtin', acp_backend: 'claude' },
+    };
+
+    const { result } = renderHook(() => useAssistantEditor({ ...defaultParams, activeAssistant: assistant }));
+
+    await act(async () => {
+      await result.current.handleEdit(assistant);
+    });
+
+    act(() => {
+      result.current.setEditAvatar('🙂');
+      result.current.setEditName('Renamed');
+      result.current.setEditDescription('Changed');
+      result.current.setEditContext('changed rules');
+    });
+
+    await act(async () => {
+      await result.current.handleSave();
+    });
+
+    const sent = (ipcBridge.assistants.update.invoke as any).mock.lastCall[0];
+    expect(sent.avatar).toBe('🙂');
+    expect(sent).not.toHaveProperty('name');
+    expect(sent).not.toHaveProperty('description');
+    expect(sent).not.toHaveProperty('recommended_prompts');
+    expect(ipcBridge.fs.writeAssistantRule.invoke).not.toHaveBeenCalled();
+  });
+
   it('loads builtin auto defaults when no fixed values are configured', async () => {
     const builtinDetail = {
       ...mockAssistantDetail,

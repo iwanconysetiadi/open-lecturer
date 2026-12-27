@@ -27,7 +27,7 @@ export function initApplicationBridgeCore(): void {
   // application.systemInfo is served by the backend via HTTP; updateSystemInfo
   // and getPath below remain buildProvider (true IPC) because they need
   // main-process-only APIs (copyDirectoryRecursively, os.homedir()).
-  ipcBridge.application.updateSystemInfo.provider(async ({ cacheDir, workDir, logDir }) => {
+  ipcBridge.application.updateSystemInfo.provider(async ({ cacheDir, workDir, logDir, chatsDir }) => {
     const oldDir = getSystemDir();
     const safeCacheDir = resolveCliSafePath(cacheDir, getConfigPath());
     const safeWorkDir = resolveCliSafePath(workDir, getDataPath());
@@ -36,7 +36,13 @@ export function initApplicationBridgeCore(): void {
     if (oldDir.cacheDir !== safeCacheDir) {
       await copyDirectoryRecursively(oldDir.cacheDir, safeCacheDir);
     }
-    await ProcessEnv.set('openlecturer.dir', { cacheDir: safeCacheDir, workDir: safeWorkDir, logDir: safeLogDir });
+    // The chat folder is user-visible, so it is stored as chosen (no CLI-safe symlink).
+    await ProcessEnv.set('openlecturer.dir', {
+      cacheDir: safeCacheDir,
+      workDir: safeWorkDir,
+      logDir: safeLogDir,
+      chatsDir: chatsDir || oldDir.chatsDir,
+    });
   });
 
   ipcBridge.application.getPath.provider(({ name }) => {

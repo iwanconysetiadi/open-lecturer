@@ -1,4 +1,4 @@
-import { cleanup, render, screen, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { TTeam } from '@/common/types/team/teamTypes';
@@ -33,11 +33,41 @@ const teams: TTeam[] = [
     workspace: '/tmp/idle',
     workspace_mode: 'shared',
     leader_assistant_id: 'idle-lead',
-    assistants: [],
+    assistants: [
+      {
+        slot_id: 's2',
+        conversation_id: 'c-s2',
+        role: 'teammate',
+        assistant_backend: 'claude',
+        assistant_id: 'idle-mate',
+        assistant_name: 'Lita',
+        status: 'idle',
+        context_reset: { supported: false },
+      },
+      {
+        slot_id: 's1',
+        conversation_id: 'c-s1',
+        role: 'leader',
+        assistant_backend: 'claude',
+        assistant_id: 'idle-lead',
+        assistant_name: 'Nora',
+        status: 'idle',
+        context_reset: { supported: false },
+      },
+    ] as TTeam['assistants'],
     created_at: 1,
     updated_at: 1,
   },
 ];
+
+vi.mock('@renderer/hooks/assistant/useAssistantList', () => ({
+  useAssistantList: () => ({
+    assistants: [
+      { id: 'idle-lead', avatar: 'https://avatars.test/nora.png' },
+      { id: 'idle-mate', avatar: 'https://avatars.test/lita.png' },
+    ],
+  }),
+}));
 
 vi.mock('@renderer/pages/team/hooks/useTeamList', () => ({
   useTeamList: () => ({
@@ -87,17 +117,19 @@ vi.mock('@/common', () => ({
 
 vi.mock('@arco-design/web-react', async () => {
   const ReactModule = await vi.importActual<typeof import('react')>('react');
+  const actual = await vi.importActual<typeof import('@arco-design/web-react')>('@arco-design/web-react');
   const Modal = ({ children }: { children?: React.ReactNode }) => ReactModule.createElement('div', null, children);
   Modal.confirm = vi.fn();
 
   return {
+    ...actual,
     Input: () => null,
     Message: { success: vi.fn(), error: vi.fn() },
     Modal,
     Spin: ({ size }: { size?: number }) =>
       ReactModule.createElement('span', { 'data-testid': 'spin', 'data-size': String(size) }),
-    Tooltip: ({ children }: { children?: React.ReactNode }) =>
-      ReactModule.createElement(ReactModule.Fragment, null, children),
+    Tooltip: ({ children, content }: { children?: React.ReactNode; content?: React.ReactNode }) =>
+      ReactModule.createElement('div', { 'data-tooltip': typeof content === 'string' ? content : '' }, children),
   };
 });
 
@@ -115,6 +147,7 @@ vi.mock('@icon-park/react', async () => {
     Plus: icon('Plus'),
     Pushpin: icon('Pushpin'),
     Right: icon('Right'),
+    Down: icon('Down'),
   };
 });
 
@@ -146,11 +179,15 @@ describe('TeamSiderSection running state', () => {
     expect(screen.getByTestId('sider-item-Running team')).toHaveAttribute('data-pinned', 'false');
   });
 
-  it('keeps the regular team icon for an idle team in the expanded section', () => {
+  it('marks an idle team with two member avatars, leader first', () => {
     localStorage.setItem('team-section-expanded', 'true');
     renderSection(false);
 
-    expect(screen.getByTestId('team-icon-idle-team')).toHaveAttribute('data-mock-icon', 'Peoples');
+    const avatars = within(screen.getByTestId('team-avatars-idle-team')).getAllByRole('img');
+    expect(avatars.map((image) => image.getAttribute('src'))).toEqual([
+      'https://avatars.test/nora.png',
+      'https://avatars.test/lita.png',
+    ]);
     expect(screen.queryByTestId('team-spinner-idle-team')).not.toBeInTheDocument();
     expect(screen.getByTestId('sider-item-Idle team')).toHaveAttribute('data-pinned', 'true');
   });
@@ -163,21 +200,24 @@ describe('TeamSiderSection running state', () => {
     expect(screen.getByTestId('sider-item-Idle team')).toHaveAttribute('data-pinned', 'false');
   });
 
-  it('shows a spinner for a running team in collapsed mode', () => {
-    fixtures.teamBadgeCounts.set('running-team', 2);
+  it('opens and closes the team list in collapsed mode', () => {
     renderSection(true);
 
-    const spinnerSlot = screen.getByTestId('collapsed-team-spinner-running-team');
-    expect(within(spinnerSlot).getByTestId('spin')).toHaveAttribute('data-size', '16');
-    expect(screen.queryByTestId('collapsed-team-icon-running-team')).not.toBeInTheDocument();
-    expect(screen.getByText('2')).toBeInTheDocument();
-  });
+    const header = screen.getByRole('button', { name: 'team.sider.title' });
+    expect(header).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.queryByRole('button', { name: 'Idle team' })).not.toBeInTheDocument();
 
-  it('keeps the regular team icon for an idle team in collapsed mode', () => {
-    renderSection(true);
+    fireEvent.click(header);
+    expect(header).toHaveAttribute('aria-expanded', 'true');
+    const team = screen.getByRole('button', { name: 'Idle team' });
+    // An avatar pair alone does not say which team it is: hovering it names the team.
+    expect(team.closest('[data-tooltip]')).toHaveAttribute('data-tooltip', 'Idle team');
+    expect(within(team).getAllByRole('img')).toHaveLength(2);
+    fireEvent.click(team);
+    expect(fixtures.navigate).toHaveBeenCalledWith('/team/idle-team');
 
-    expect(screen.getByTestId('collapsed-team-icon-idle-team')).toHaveAttribute('data-mock-icon', 'Peoples');
-    expect(screen.queryByTestId('collapsed-team-spinner-idle-team')).not.toBeInTheDocument();
+    fireEvent.click(header);
+    expect(screen.queryByRole('button', { name: 'Idle team' })).not.toBeInTheDocument();
   });
 
   it('keeps the Teams header and shows an empty message when there are no teams', () => {

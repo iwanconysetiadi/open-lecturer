@@ -11,7 +11,7 @@ import { ipcBridge } from '@/common';
 import { uuid } from '@/common/utils';
 import { useThemeContext } from '@renderer/hooks/context/ThemeContext.tsx';
 import { Button, Message, Modal } from '@arco-design/web-react';
-import { EditTwo, CheckOne } from '@icon-park/react';
+import { EditTwo, CheckOne, Plus } from '@icon-park/react';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import CssThemeModal from './CssThemeModal.tsx';
@@ -172,7 +172,7 @@ const extractThemePreviewPalette = (css: string, mode: 'light' | 'dark', tokens?
   };
 };
 
-const ThemeLayoutPreview: React.FC<{ palette: ThemePreviewPalette }> = ({ palette }) => {
+const ThemeLayoutPreview: React.FC<{ palette: ThemePreviewPalette; dark?: boolean }> = ({ palette, dark }) => {
   return (
     <div className='absolute inset-0 pointer-events-none'>
       <div className='absolute inset-0' style={{ background: palette.appBg }} />
@@ -184,7 +184,12 @@ const ThemeLayoutPreview: React.FC<{ palette: ThemePreviewPalette }> = ({ palett
           className='h-14px border-b border-solid flex items-center px-6px gap-4px'
           style={{ borderColor: palette.border, background: palette.headerBg }}
         >
-          <img src={lecturerIcon} alt='' className='block w-10px h-10px object-contain' />
+          <img
+            src={lecturerIcon}
+            alt=''
+            className='block w-10px h-10px object-contain'
+            style={dark ? { filter: 'brightness(0) invert(1)' } : undefined}
+          />
           <span
             className='block w-18px h-4px rounded-full'
             style={{ background: palette.border, opacity: 0.45 }}
@@ -244,7 +249,7 @@ const SystemThemePreview: React.FC = () => (
   <div className='absolute inset-0 pointer-events-none'>
     <ThemeLayoutPreview palette={fallbackThemePreviewPaletteByMode.light} />
     <div className='absolute inset-0' style={{ clipPath: 'polygon(100% 0, 100% 100%, 0 100%)' }}>
-      <ThemeLayoutPreview palette={fallbackThemePreviewPaletteByMode.dark} />
+      <ThemeLayoutPreview palette={fallbackThemePreviewPaletteByMode.dark} dark />
     </div>
   </div>
 );
@@ -266,7 +271,12 @@ const ensureBackgroundCss = <T extends { id?: string; cover?: string; css?: stri
  * CSS 主题设置组件 / CSS Theme Settings Component
  * 用于管理和切换 CSS 皮肤主题 / For managing and switching CSS skin themes
  */
-const CssThemeSettings: React.FC = () => {
+type CssThemeSettingsProps = {
+  /** Section title; the add-theme button sits right next to it. */
+  title?: React.ReactNode;
+};
+
+const CssThemeSettings: React.FC<CssThemeSettingsProps> = ({ title }) => {
   const { t } = useTranslation();
   const { theme: currentTheme, activeTheme, activeId, selectTheme } = useThemeContext();
   const [themes, setThemes] = useState<Theme[]>([]);
@@ -290,6 +300,17 @@ const CssThemeSettings: React.FC = () => {
     });
     return map;
   }, [themes]);
+
+  const presetNames: Record<string, string> = {
+    arang: t('settings.cssTheme.presetNames.arang'),
+    kobalt: t('settings.cssTheme.presetNames.kobalt'),
+    gagak: t('settings.cssTheme.presetNames.gagak'),
+    lempung: t('settings.cssTheme.presetNames.lempung'),
+    rimba: t('settings.cssTheme.presetNames.rimba'),
+    merapi: t('settings.cssTheme.presetNames.merapi'),
+    pasir: t('settings.cssTheme.presetNames.pasir'),
+    kabut: t('settings.cssTheme.presetNames.kabut'),
+  };
 
   // Virtual "Follow System" card, third in the gallery (after Light and Dark).
   // Not part of BUILTIN_THEMES — it must never enter resolution/dedup/persistence.
@@ -473,19 +494,25 @@ const CssThemeSettings: React.FC = () => {
   return (
     <div className='space-y-12px'>
       {/* 标题栏 / Header */}
-      <div className='flex items-start md:items-center justify-between gap-8px flex-wrap'>
-        <span className='text-14px text-t-secondary leading-22px'>{t('settings.cssTheme.selectOrCustomize')}</span>
-        <Button type='primary' size='small' className='!h-32px !rounded-8px !px-14px !m-0' onClick={handleAddTheme}>
+      <div className='flex items-center gap-12px flex-wrap'>
+        {title}
+        <Button
+          type='outline'
+          shape='round'
+          size='small'
+          icon={<Plus theme='outline' size='14' />}
+          className='!h-30px !px-14px !mb-14px'
+          onClick={handleAddTheme}
+          data-testid='theme-add-button'
+        >
           {t('settings.cssTheme.addManually')}
         </Button>
       </div>
 
       {/* 主题卡片列表 / Theme card list.
-          Fixed-width cards that wrap: a full row packs several cards, while a
-          short list (e.g. just Light/Dark/Follow System) stays at its natural
-          size and leaves the trailing space empty instead of stretching each
-          card across the whole row. */}
-      <div className='flex flex-wrap gap-12px'>
+          Five columns on a full-width window, so the 19 built-in themes plus
+          "Follow System" fill four even rows; narrower windows use fewer. */}
+      <div className='grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-12px'>
         {displayThemes.map((theme) => {
           const previewPalette =
             themePreviewPalettes.get(theme.id) ||
@@ -504,7 +531,7 @@ const CssThemeSettings: React.FC = () => {
               key={theme.id}
               data-testid={`theme-card-${theme.id}`}
               data-active={activeThemeId === theme.id}
-              className={`relative cursor-pointer rounded-12px overflow-hidden border-2 transition-all duration-200 h-112px w-200px flex-shrink-0 ${activeThemeId === theme.id ? 'border-[var(--color-primary)]' : 'border-transparent hover:border-border-2'}`}
+              className={`relative cursor-pointer rounded-12px overflow-hidden border-2 transition-all duration-200 h-112px w-full min-w-0 ${activeThemeId === theme.id ? 'border-[var(--color-primary)]' : 'border-transparent hover:border-border-2'}`}
               style={cardStyle}
               onClick={() => handleSelectTheme(theme)}
               onMouseEnter={() => setHoveredThemeId(theme.id)}
@@ -513,12 +540,12 @@ const CssThemeSettings: React.FC = () => {
               {theme.id === SYSTEM_THEME_ID ? (
                 <SystemThemePreview />
               ) : (
-                !theme.cover && <ThemeLayoutPreview palette={previewPalette} />
+                !theme.cover && <ThemeLayoutPreview palette={previewPalette} dark={theme.appearance === 'dark'} />
               )}
 
               {/* 底部渐变遮罩与名称、编辑按钮 / Bottom gradient overlay with name and edit button */}
               <div className='absolute bottom-0 start-0 end-0 h-1/3 bg-gradient-to-t from-black/60 to-transparent flex items-end justify-between p-8px'>
-                <span className='text-13px text-white truncate flex-1'>{theme.name}</span>
+                <span className='text-13px text-white truncate flex-1'>{presetNames[theme.id] ?? theme.name}</span>
                 {/* 编辑按钮（仅用户主题） / Edit button (user themes only) */}
                 {hoveredThemeId === theme.id && !theme.builtin && (
                   <div

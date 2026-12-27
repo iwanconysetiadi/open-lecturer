@@ -27,10 +27,10 @@ export interface IPlatformPaths {
    */
   isPackaged(): boolean;
   /**
-   * Well-known system paths (desktop, home, downloads).
+   * Well-known system paths (desktop, documents, home, downloads).
    * Returns null in non-Electron mode.
    */
-  getSystemPath(name: 'desktop' | 'home' | 'downloads'): string | null;
+  getSystemPath(name: 'desktop' | 'documents' | 'home' | 'downloads'): string | null;
   /** Application name used for MCP client identification. */
   getName(): string;
   /** Application version string used for MCP client identification. */

@@ -158,7 +158,7 @@ childProcess.execSync = function mockedExecSync(command) {
 
     expect(retryFailureBranch).toBeTruthy();
     expect(retryFailureBranch).toContain('copy-failed-using-bundled');
-    expect(retryFailureBranch).toContain('$Open LecturerBundledUninstaller');
+    expect(retryFailureBranch).toContain('$OpenLecturerBundledUninstaller');
     expect(retryFailureBranch).not.toContain('MessageBox');
     expect(retryFailureBranch).not.toContain('OPEN_LECTURER_MSG_UNINSTALLER_LOCKED');
     expect(messages).not.toContain('existing uninstaller is locked');
@@ -195,7 +195,7 @@ childProcess.execSync = function mockedExecSync(command) {
     const files = readdirSync(resourcesDir).filter((file) => file.endsWith('.nsh'));
 
     const allowedMessageBoxes = new Map<string, RegExp[]>([
-      ['installer-errors-sentry.nsh', [/MessageBox MB_YESNO\|MB_ICONSTOP/]],
+      ['installer-errors-sentry.nsh', [/MessageBox MB_OK\|MB_ICONSTOP/]],
       [
         'installer-process-control.nsh',
         [

@@ -1,4 +1,6 @@
 {
+  "chatsDir": "Папка чатов",
+  "changeChatsDir": "Изменить папку чатов",
   "addModelProvider": "Добавить провайдера",
   "removeModelProviderConfirm": "Удалить этого провайдера и все его модели?",
   "webui.featureRemoteTitle": "Доступ через браузер",
@@ -175,7 +177,7 @@
       "planningOnly": "Planning guide, not execution status. Use only the stages and outputs needed for your request. Review, teaching, and analysis paths may branch by task.",
       "approval": "Human checkpoint before the next stage",
       "stage": "Stage {{number}}",
-      "outputs": "Possible outputs ? create only what is needed",
+      "outputs": "Possible outputs · create only what is needed",
       "enableAssistant": "This assistant is currently disabled. Enable it in assistant settings before use.",
       "assistantUnavailable": "This assistant is not available in the current catalog.",
       "notAssigned": "Suggested for this stage; not currently assigned to this assistant.",
@@ -446,7 +448,7 @@
   "assistantNoDefaultMcpsSelected": "MCP по умолчанию не выбран",
   "assistantRecommendedPromptsLabel": "Рекомендуемые подсказки",
   "assistantRecommendedPromptsPlaceholder": "Введите по одной рекомендуемой подсказке в строке",
-  "assistantBuiltinReadonlyTip": "Это официальный ассистент — можно изменить только настройки, связанные с движком. Чтобы настроить что-то ещё, ",
+  "assistantBuiltinReadonlyTip": "Это официальный ассистент. Можно изменить аватар, навыки и настройки движка по умолчанию. Имя и встроенные инструкции управляются Open Lecturer. Чтобы настроить что-то ещё, ",
   "assistantBuiltinReadonlyDuplicateLink": "продублируйте его как «Мой ассистент»",
   "assistantBuiltinReadonlyTipSuffix": ".",
   "assistantCliReadonlyTip": "Этот ассистент автоматически создаётся агентом и связан один к одному с соответствующим CLI. Имя, аватар и агента изменить нельзя; всё остальное можно свободно редактировать.",
@@ -483,6 +485,17 @@
   "rule_content": "Содержание правил / инструкции",
   "delete_preset_confirm": "Вы уверены, что хотите удалить этот пресет?",
   "cssTheme": {
+    "templateHint": "Change the colour codes (#rrggbb) below to suit your taste. Leave the rest as it is.",
+    "presetNames": {
+      "arang": "Rembulan Kelabu",
+      "kobalt": "Biru Tengah Malam",
+      "gagak": "Bara Redup",
+      "lempung": "Embun Pagi",
+      "rimba": "Ночной лес",
+      "merapi": "Лава Мерапи",
+      "pasir": "Пляжный песок",
+      "kabut": "Горный туман"
+    },
     "selectOrCustomize": "Выберите или настройте тему",
     "followSystem": "Как в системе",
     "addManually": "Добавить тему",
@@ -1649,6 +1662,24 @@
     "entrypoint": "Main file or style file",
     "existingHint": "Register existing templates rather than uploading them again. Includes, styles, assets and licenses are preserved. Teams check file access and dependencies before using a template; removing a registration does not delete its files."
   },
+  "user": {
+    "anonymous": "Anonymous",
+    "title": "User",
+    "description": "Your name and avatar, used only on this device to introduce you in Open Lecturer.",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "firstNamePlaceholder": "e.g. Budi",
+    "lastNamePlaceholder": "e.g. Santoso",
+    "namePlaceholder": "Your name",
+    "gender": "Gender",
+    "male": "Male",
+    "female": "Female",
+    "chooseAvatar": "Choose an avatar",
+    "pickGenderFirst": "Choose a gender to see the matching avatars.",
+    "avatarOption": "Avatar {{number}}",
+    "save": "Save",
+    "saved": "Profile saved"
+  },
   "help": {
     "title": "Справка",
     "description": "Руководства по каждой странице и функции Open Lecturer. Ищите, просматривайте по разделам или открывайте страницу, о которой читаете.",
@@ -1717,5 +1748,17 @@
   "statProviders": "Провайдеры",
   "statModels": "Моделей в чате",
   "statHealthy": "Рабочие модели",
-  "statFailing": "Модели с ошибкой"
+  "modelProblem": "Problem",
+  "statFailing": "Модели с ошибкой",
+  "modelPicker": {
+    "title": "Модели ассистентов",
+    "provider": "Поставщик",
+    "modelProviders": "Поставщики моделей",
+    "status": "Статус",
+    "untested": "Не проверено",
+    "engineOnly": "Проверяется подключение движка, а не выбранная модель.",
+    "connected": "Подключено",
+    "test": "Проверить",
+    "subtitle": "Выберите модель для каждого ассистента. Сохраняется сразу."
+  }
 }

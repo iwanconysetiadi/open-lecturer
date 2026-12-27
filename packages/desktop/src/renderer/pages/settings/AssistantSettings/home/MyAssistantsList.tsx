@@ -80,7 +80,7 @@ const MyAssistantsList: React.FC<MyAssistantsListProps> = ({
   );
 
   const renderCardGrid = (list: AssistantListItem[]) => (
-    <div className='grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-12px'>
+    <div className='grid grid-cols-[repeat(auto-fit,minmax(max(300px,calc((100%-24px)/3)),1fr))] gap-12px'>
       {list.map((assistant) => (
         <MyAssistantCard
           key={assistant.id}

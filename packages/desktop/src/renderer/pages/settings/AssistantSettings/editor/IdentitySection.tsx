@@ -7,6 +7,7 @@ import { ConfigRow, SectionCard } from './editorSectionPrimitives';
 
 type IdentitySectionProps = {
   isIdentityLocked: boolean;
+  isAvatarLocked: boolean;
   isDescriptionReadOnly: boolean;
   editAvatar: string;
   editName: string;
@@ -23,6 +24,7 @@ type IdentitySectionProps = {
 
 const IdentitySection: React.FC<IdentitySectionProps> = ({
   isIdentityLocked,
+  isAvatarLocked,
   isDescriptionReadOnly,
   editAvatar,
   editName,
@@ -37,7 +39,8 @@ const IdentitySection: React.FC<IdentitySectionProps> = ({
   readOnlyLabel,
 }) => {
   const { t } = useTranslation();
-  const isIdentityEditable = !isIdentityLocked;
+  const isNameEditable = !isIdentityLocked;
+  const isAvatarEditable = !isAvatarLocked;
   const isDescriptionEditable = !isDescriptionReadOnly;
 
   return (
@@ -47,12 +50,12 @@ const IdentitySection: React.FC<IdentitySectionProps> = ({
         label: t('settings.assistantEffectiveImmediately', { defaultValue: 'Applies immediately' }),
         tone: 'now',
       }}
-      readOnly={isIdentityLocked && isDescriptionReadOnly}
+      readOnly={isIdentityLocked && isAvatarLocked && isDescriptionReadOnly}
       readOnlyLabel={readOnlyLabel}
       testId='assistant-card-identity'
     >
       <div className='flex flex-wrap items-start gap-14px sm:flex-nowrap'>
-        {!isIdentityEditable ? (
+        {!isAvatarEditable ? (
           <Avatar shape='square' size={56} className='!rounded-12px overflow-hidden bg-fill-1'>
             {renderAvatarPreview()}
           </Avatar>
@@ -90,7 +93,7 @@ const IdentitySection: React.FC<IdentitySectionProps> = ({
           </div>
         )}
         <div className='min-w-180px flex-1 space-y-12px'>
-          {isIdentityEditable ? (
+          {isNameEditable ? (
             <ConfigRow label={t('settings.assistantName', { defaultValue: 'Name' })}>
               <Input
                 aria-label={t('settings.assistantName')}

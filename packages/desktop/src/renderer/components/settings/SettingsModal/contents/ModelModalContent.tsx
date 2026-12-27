@@ -10,6 +10,7 @@ import type { IProvider } from '@/common/config/storage';
 import { supportsOpenAiApiMode } from '@/common/utils/modelCapabilities';
 import { Button, Divider, Message, Popconfirm, Tag, Switch, Tooltip } from '@arco-design/web-react';
 import {
+  Attention,
   DeleteFour,
   Heartbeat,
   Info,
@@ -27,6 +28,7 @@ import {
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { formatDateTime } from '@/renderer/services/i18n/format';
+import { countModelHealth } from './modelHealthStats';
 import AddModelModal from '@/renderer/pages/settings/components/AddModelModal';
 import AddPlatformModal from '@/renderer/pages/settings/components/AddPlatformModal';
 import {
@@ -146,10 +148,9 @@ const ModelModalContent: React.FC = () => {
     let failing = 0;
     for (const p of list) {
       if (!getProviderState(p).checked) continue;
-      for (const h of Object.values(p.model_health ?? {})) {
-        if (h?.status === 'healthy') healthy += 1;
-        else if (h?.status === 'unhealthy') failing += 1;
-      }
+      const counts = countModelHealth(p);
+      healthy += counts.healthy;
+      failing += counts.failing;
     }
     return {
       providers: list.length,
@@ -499,9 +500,7 @@ const ModelModalContent: React.FC = () => {
               const isExpanded = collapseKey[platform.id] ?? false;
               const providerEnabled = getProviderState(platform).checked;
               const modelCount = (platform.models ?? []).length;
-              const health = Object.values(platform.model_health ?? {});
-              const failing = health.filter((entry) => entry?.status === 'unhealthy').length;
-              const healthy = health.filter((entry) => entry?.status === 'healthy').length;
+              const { healthy, failing } = countModelHealth(platform);
               const toggleExpanded = () => setCollapseKey((prev) => ({ ...prev, [platform.id]: !isExpanded }));
 
               return (
@@ -648,7 +647,11 @@ const ModelModalContent: React.FC = () => {
 
                         return (
                           <div key={model}>
-                            <div className='flex items-center justify-between gap-8px px-8px py-12px transition-colors hover:bg-[var(--fill-0)]'>
+                            <div
+                              data-testid={`model-row-${model}`}
+                              data-health={healthStatus}
+                              className='flex items-center justify-between gap-8px px-8px py-12px transition-colors hover:bg-[var(--fill-0)]'
+                            >
                               <div className='flex min-w-0 flex-1 items-center gap-8px'>
                                 {/* 健康状态指示器 / Health status indicator */}
                                 {healthStatus !== 'unknown' && (
@@ -684,7 +687,25 @@ const ModelModalContent: React.FC = () => {
                                   </Tooltip>
                                 )}
 
-                                <span className='min-w-0 flex-1 truncate text-14px text-t-primary'>{model}</span>
+                                <span
+                                  className={`min-w-0 flex-1 truncate text-14px ${healthStatus === 'unhealthy' ? 'text-[rgb(var(--danger-6))]' : 'text-t-primary'}`}
+                                >
+                                  {model}
+                                </span>
+
+                                {healthStatus === 'unhealthy' && (
+                                  <Tooltip content={model_health?.error || t('common.failed')}>
+                                    <Tag
+                                      size='small'
+                                      color='red'
+                                      icon={<Attention theme='outline' size='12' />}
+                                      className='shrink-0 !rounded-full'
+                                      data-testid={`model-problem-${model}`}
+                                    >
+                                      {t('settings.modelProblem')}
+                                    </Tag>
+                                  </Tooltip>
+                                )}
 
                                 {/* New API 协议标签（点击循环切换）/ New API protocol badge (click to cycle) */}
                                 {isNewApiProvider && (

@@ -63,8 +63,25 @@
   gap: 6px;
 }
 .header :global(.header-model-btn) {
-  width: clamp(130px, 21cqw, 210px);
-  max-width: 100%;
+  width: auto;
+  min-width: 110px;
+  max-width: min(210px, 100%);
+  height: 28px;
+  padding-inline: 12px;
+  border-radius: 999px !important;
+  border: 1px solid color-mix(in srgb, var(--text-primary) 10%, transparent) !important;
+  background: color-mix(in srgb, var(--text-primary) 4%, transparent) !important;
+  color: var(--text-primary) !important;
+  font-size: 13px;
+  font-weight: 500;
+  transition:
+    background 140ms ease,
+    border-color 140ms ease;
+}
+
+.header :global(.header-model-btn:hover) {
+  background: color-mix(in srgb, var(--text-primary) 8%, transparent) !important;
+  border-color: color-mix(in srgb, var(--text-primary) 18%, transparent) !important;
 }
 .focusControl {
   flex-shrink: 0;
@@ -115,5 +132,20 @@
 
 .withoutTitle .actions {
   grid-column: 2;
+  grid-row: 1;
+}
+
+.content.titleBesideIcon {
+  grid-template-columns: max-content minmax(0, 1fr) auto;
+  column-gap: 8px;
+}
+
+.titleBesideIcon .title {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.titleBesideIcon .actions {
+  grid-column: 3;
   grid-row: 1;
 }

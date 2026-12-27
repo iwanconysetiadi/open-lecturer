@@ -1,4 +1,6 @@
 {
+  "chatsDir": "Chat-Ordner",
+  "changeChatsDir": "Chat-Ordner ändern",
   "addModelProvider": "Anbieter hinzufügen",
   "removeModelProviderConfirm": "Diesen Anbieter und alle seine Modelle entfernen?",
   "webui.featureRemoteTitle": "Browserzugriff",
@@ -167,7 +169,7 @@
       "planningOnly": "Planning guide, not execution status. Use only the stages and outputs needed for your request. Review, teaching, and analysis paths may branch by task.",
       "approval": "Human checkpoint before the next stage",
       "stage": "Stage {{number}}",
-      "outputs": "Possible outputs ? create only what is needed",
+      "outputs": "Possible outputs · create only what is needed",
       "enableAssistant": "This assistant is currently disabled. Enable it in assistant settings before use.",
       "assistantUnavailable": "This assistant is not available in the current catalog.",
       "notAssigned": "Suggested for this stage; not currently assigned to this assistant.",
@@ -438,7 +440,7 @@
   "assistantNoDefaultMcpsSelected": "Kein Standard-MCP ausgewählt",
   "assistantRecommendedPromptsLabel": "Empfohlene Prompts",
   "assistantRecommendedPromptsPlaceholder": "Einen Prompt-Vorschlag pro Zeile eingeben",
-  "assistantBuiltinReadonlyTip": "Dies ist ein offizieller Assistent – nur engine-bezogene Einstellungen können geändert werden. Um etwas anderes anzupassen, ",
+  "assistantBuiltinReadonlyTip": "Dies ist ein offizieller Assistent. Avatar, Skills und Engine-Standardwerte können geändert werden. Name und integrierte Anweisungen verwaltet Open Lecturer. Um etwas anderes anzupassen, ",
   "assistantBuiltinReadonlyDuplicateLink": "dupliziere ihn als „Mein Assistent\"",
   "assistantBuiltinReadonlyTipSuffix": ".",
   "assistantCliReadonlyTip": "Dieser Assistent wird automatisch von einem Agent erzeugt und ist eins zu eins mit seiner CLI verknüpft. Name, Avatar und Agent können nicht geändert werden; alles andere ist frei bearbeitbar.",
@@ -475,6 +477,17 @@
   "rule_content": "Regelinhalt / Anweisungen",
   "delete_preset_confirm": "Bist du sicher, dass du diese Voreinstellung löschen möchtest?",
   "cssTheme": {
+    "templateHint": "Change the colour codes (#rrggbb) below to suit your taste. Leave the rest as it is.",
+    "presetNames": {
+      "arang": "Rembulan Kelabu",
+      "kobalt": "Biru Tengah Malam",
+      "gagak": "Bara Redup",
+      "lempung": "Embun Pagi",
+      "rimba": "Nächtlicher Wald",
+      "merapi": "Merapi-Lava",
+      "pasir": "Sandstrand",
+      "kabut": "Bergnebel"
+    },
     "selectOrCustomize": "Voreingestelltes Theme auswählen oder benutzerdefiniertes CSS",
     "followSystem": "Systemeinstellung folgen",
     "addManually": "Theme hinzufügen",
@@ -1635,6 +1648,24 @@
     "entrypoint": "Main file or style file",
     "existingHint": "Register existing templates rather than uploading them again. Includes, styles, assets and licenses are preserved. Teams check file access and dependencies before using a template; removing a registration does not delete its files."
   },
+  "user": {
+    "anonymous": "Anonymous",
+    "title": "User",
+    "description": "Your name and avatar, used only on this device to introduce you in Open Lecturer.",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "firstNamePlaceholder": "e.g. Budi",
+    "lastNamePlaceholder": "e.g. Santoso",
+    "namePlaceholder": "Your name",
+    "gender": "Gender",
+    "male": "Male",
+    "female": "Female",
+    "chooseAvatar": "Choose an avatar",
+    "pickGenderFirst": "Choose a gender to see the matching avatars.",
+    "avatarOption": "Avatar {{number}}",
+    "save": "Save",
+    "saved": "Profile saved"
+  },
   "help": {
     "title": "Hilfe",
     "description": "Anleitungen für jede Seite und Funktion in Open Lecturer. Suchen, nach Bereich filtern oder die Seite öffnen, die Sie gerade lesen.",
@@ -1703,5 +1734,17 @@
   "statProviders": "Anbieter",
   "statModels": "Modelle im Chat",
   "statHealthy": "Funktionierende Modelle",
-  "statFailing": "Fehlerhafte Modelle"
+  "modelProblem": "Problem",
+  "statFailing": "Fehlerhafte Modelle",
+  "modelPicker": {
+    "title": "Assistentenmodelle",
+    "provider": "Anbieter",
+    "modelProviders": "Modellanbieter",
+    "status": "Status",
+    "untested": "Nicht getestet",
+    "engineOnly": "Prüft die Verbindung der Engine, nicht das gewählte Modell.",
+    "connected": "Verbunden",
+    "test": "Testen",
+    "subtitle": "Modell je Assistent wählen. Wird sofort gespeichert."
+  }
 }

@@ -38,6 +38,9 @@
     "placeholder": "向团队 Leader 助手发消息..."
   },
   "create": {
+    "patternLabel": "活动模板",
+    "patternNone": "不使用模板",
+    "patternSkipped": "因不可用已跳过：{{names}}",
     "title": "新建团队",
     "namePlaceholder": "团队名称",
     "dispatchAgentPlaceholder": "选择团队 Leader 助手",
@@ -82,6 +85,7 @@
     "confirmContentActive": "该成员正在工作中，确定要强制移除吗？其当前工作会被中断。"
   },
   "emptyState": {
+    "usePattern": "使用“{{activity}}”的工作顺序",
     "subtitle": "描述你的目标，我来协调团队搞定它",
     "suggestions": {
       "debate": "组织一场辩论赛，让不同助手各持立场",
@@ -104,9 +108,29 @@
   },
   "view": {
     "label": "视图",
+    "chat": "群聊",
     "parallel": "并行",
     "single": "单聊",
     "board": "看板"
+  },
+  "chat": {
+    "empty": "暂无对话。成员之间的消息会显示在这里。",
+    "loadEarlier": "加载更早的消息",
+    "typing": "{{names}} 正在输入…",
+    "jumpLatest": "跳到最新",
+    "placeholder": "给团队发消息… 输入 @ 提及成员",
+    "sendFailed": "消息发送失败。",
+    "everyone": "所有人",
+    "react": "回应",
+    "reply": "回复",
+    "copy": "复制",
+    "replyingTo": "回复 {{name}}",
+    "cancelReply": "取消回复",
+    "memberRemoved": "{{name}} 已退出聊天",
+    "agentError": "我遇到问题了！",
+    "taskAck1": "收到！",
+    "taskAck2": "马上开始！",
+    "taskAck3": "交给我吧！"
   },
   "warmup": {
     "title": "正在唤醒团队…",

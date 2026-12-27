@@ -180,6 +180,26 @@ describe('SystemModalContent directory settings', () => {
     expect(container).toHaveTextContent('/new-logs');
   });
 
+  it('shows the chat folder when the app has one and saves a new location', async () => {
+    const user = userEvent.setup();
+    systemInfoMock.mockResolvedValue({ ...defaultSystemInfo, chatsDir: '/docs/Chat' });
+    showOpenMock.mockResolvedValueOnce(['/new-chat']);
+    renderContent();
+
+    await screen.findByText('/docs/Chat');
+    const chatsDirItem = screen.getByText('settings.chatsDir').closest('.arco-form-item');
+    await user.click(within(chatsDirItem as HTMLElement).getByRole('button'));
+
+    await waitFor(() => {
+      expect(updateSystemInfoMock).toHaveBeenCalledWith({
+        cacheDir: '/cache',
+        workDir: '/work',
+        logDir: '/logs',
+        chatsDir: '/new-chat',
+      });
+    });
+  });
+
   it('shows the update failure reason when changing a directory fails', async () => {
     const user = userEvent.setup();
     updateSystemInfoMock.mockRejectedValueOnce(new Error('permission denied'));

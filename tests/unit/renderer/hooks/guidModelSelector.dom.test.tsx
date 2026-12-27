@@ -146,7 +146,7 @@ describe('GuidModelSelector', () => {
     ).toHaveAttribute('data-tooltip-content', 'Use the default model currently configured by the CLI');
   });
 
-  it('splits ACP model and thought level into two submenus', () => {
+  it('shows ACP model as a submenu and thought level as a slider', () => {
     const setSelectedAcpModel = vi.fn();
     const onThoughtLevelSelect = vi.fn();
 
@@ -173,17 +173,17 @@ describe('GuidModelSelector', () => {
 
     expect(screen.getByText('gpt-5.3-codex · Medium')).toBeInTheDocument();
 
-    // First level: model submenu on top (shows current model), thought submenu below.
+    // Model submenu on top (shows current model); thought level is a slider bar below.
     const titles = screen.getAllByTestId('submenu-title');
+    expect(titles).toHaveLength(1);
     expect(titles[0]).toHaveTextContent('Model');
     expect(titles[0]).toHaveTextContent('gpt-5.3-codex');
-    expect(titles[1]).toHaveTextContent('Thinking Level');
-    expect(titles[1]).toHaveTextContent('Medium');
+    const bar = screen.getByTestId('runtime-thought-bar');
+    expect(bar).toHaveTextContent('Thinking Level');
+    expect(bar).toHaveTextContent('Medium');
 
-    // Second level: each submenu body holds the full option list.
-    const bodies = screen.getAllByTestId('submenu-body');
-    fireEvent.click(within(bodies[0]).getByText('gpt-5.4-codex'));
-    fireEvent.click(within(bodies[1]).getByText('High'));
+    fireEvent.click(within(screen.getByTestId('submenu-body')).getByText('gpt-5.4-codex'));
+    fireEvent.keyDown(screen.getByTestId('runtime-thought-slider'), { key: 'ArrowRight' });
 
     expect(setSelectedAcpModel).toHaveBeenCalledWith('gpt-5.4-codex');
     expect(onThoughtLevelSelect).toHaveBeenCalledWith('high');

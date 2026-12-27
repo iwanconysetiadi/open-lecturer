@@ -26,6 +26,7 @@ import WindowControls from '../WindowControls';
 import { WORKSPACE_STATE_EVENT, dispatchWorkspaceToggleEvent } from '@renderer/utils/workspace/workspaceEvents';
 import type { WorkspaceStateDetail } from '@renderer/utils/workspace/workspaceEvents';
 import lecturerIcon from '@renderer/assets/logos/brand/app.png';
+import AssistantModels from './AssistantModels';
 import { useThemeContext } from '@renderer/hooks/context/ThemeContext';
 import { findHelpArticleIdForPath } from '@renderer/pages/settings/HelpSettings/helpRoutes';
 import { useLayoutContext } from '@/renderer/hooks/context/LayoutContext';
@@ -344,7 +345,8 @@ const Titlebar: React.FC<TitlebarProps> = ({ workspaceAvailable }) => {
               >
                 <Search
                   theme='outline'
-                  size={iconSize}
+                  // The magnifier is drawn with more inner padding than its neighbours.
+                  size={iconSize + 4}
                   fill='currentColor'
                   strokeWidth={desktopIconStroke}
                   className='block leading-none'
@@ -427,12 +429,16 @@ const Titlebar: React.FC<TitlebarProps> = ({ workspaceAvailable }) => {
             aria-label={workspaceTooltip}
           >
             {workspaceCollapsed ? (
-              <ExpandRight theme='outline' size={iconSize} fill='currentColor' />
+              <ExpandRight theme='outline' size={iconSize} fill='currentColor' strokeWidth={desktopIconStroke} />
             ) : (
-              <ExpandLeft theme='outline' size={iconSize} fill='currentColor' />
+              <ExpandLeft theme='outline' size={iconSize} fill='currentColor' strokeWidth={desktopIconStroke} />
             )}
           </button>
         )}
+        <AssistantModels
+          className={classNames('app-titlebar__button', layout?.isMobile && 'app-titlebar__button--mobile')}
+          iconSize={iconSize}
+        />
         <button
           type='button'
           className={classNames('app-titlebar__button', layout?.isMobile && 'app-titlebar__button--mobile')}
@@ -441,9 +447,9 @@ const Titlebar: React.FC<TitlebarProps> = ({ workspaceAvailable }) => {
           title={themeTooltip}
         >
           {theme === 'dark' ? (
-            <SunOne theme='outline' size={iconSize} fill='currentColor' />
+            <SunOne theme='outline' size={iconSize} fill='currentColor' strokeWidth={desktopIconStroke} />
           ) : (
-            <Moon theme='outline' size={iconSize} fill='currentColor' />
+            <Moon theme='outline' size={iconSize} fill='currentColor' strokeWidth={desktopIconStroke} />
           )}
         </button>
         <button
@@ -453,9 +459,9 @@ const Titlebar: React.FC<TitlebarProps> = ({ workspaceAvailable }) => {
           aria-label={helpTooltip}
           title={helpTooltip}
         >
-          <Help theme='outline' size={iconSize} fill='currentColor' />
+          <Help theme='outline' size={iconSize} fill='currentColor' strokeWidth={desktopIconStroke} />
         </button>
-        {showWindowControls && <WindowControls />}
+        {showWindowControls && <WindowControls iconSize={iconSize} strokeWidth={desktopIconStroke} />}
       </div>
     </div>
   );

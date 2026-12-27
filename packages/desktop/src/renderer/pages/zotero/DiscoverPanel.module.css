@@ -48,7 +48,7 @@
 }
 
 .summaryHint {
-  color: var(--text-tertiary);
+  color: var(--text-secondary);
 }
 
 .results {
@@ -68,7 +68,7 @@
 }
 
 .card:hover {
-  border-color: var(--primary-6);
+  border-color: var(--primary);
   box-shadow: 0 4px 16px rgb(0 0 0 / 6%);
 }
 
@@ -94,7 +94,7 @@
 }
 
 .title:hover {
-  color: var(--primary-6);
+  color: var(--primary);
 }
 
 .badges {
@@ -106,7 +106,7 @@
 
 .year {
   font-size: 12px;
-  color: var(--text-tertiary);
+  color: var(--text-secondary);
 }
 
 .authors {
@@ -148,7 +148,7 @@
   padding: 2px 6px;
   border-radius: 4px;
   background: var(--fill-1);
-  color: var(--text-tertiary);
+  color: var(--text-secondary);
   font-size: 11px;
 }
 
@@ -167,7 +167,7 @@
 
 .noMore {
   font-size: 12px;
-  color: var(--text-tertiary);
+  color: var(--text-secondary);
 }
 
 .emptyState {
@@ -249,7 +249,7 @@
 }
 
 .yearSeparator {
-  color: var(--text-tertiary);
+  color: var(--text-secondary);
 }
 
 .sortSelect {

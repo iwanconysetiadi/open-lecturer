@@ -47,7 +47,6 @@ const ConversationRow: React.FC<ConversationRowProps> = (props) => {
     checked,
     selected,
     menuVisible,
-    dimIcon = false,
     dragHandle,
   } = props;
   const logos = useAgentLogos();
@@ -180,8 +179,8 @@ const ConversationRow: React.FC<ConversationRowProps> = (props) => {
         className={classNames(
           'chat-history__item rd-8px flex items-center group cursor-pointer relative overflow-hidden shrink-0 conversation-item [&.conversation-item+&.conversation-item]:mt-2px min-w-0 transition-colors',
           collapsed ? 'mx-auto h-36px w-40px justify-center px-0' : 'h-42px justify-start gap-8px pe-12px',
-          // dimIcon means this row sits inside a project/cron parent — visually indent the row content while keeping the bg full-width
-          !collapsed && (dimIcon ? 'ps-28px' : 'ps-10px')
+          // Rows inside a project/cron parent share the chat rows' left edge so every avatar sits on one vertical line
+          !collapsed && 'ps-10px'
         )}
         onClick={handleRowClick}
         onContextMenu={handleRowContextMenu}
@@ -245,7 +244,7 @@ const ConversationRow: React.FC<ConversationRowProps> = (props) => {
             content={conversation.name}
             disabled={!inlineNameTooltipEnabled}
             trigger='hover'
-            popupVisible={inlineNameTooltipEnabled ? undefined : false}
+            {...(inlineNameTooltipEnabled ? {} : { popupVisible: false })}
             unmountOnExit
             popupHoverStay={false}
             position='top'

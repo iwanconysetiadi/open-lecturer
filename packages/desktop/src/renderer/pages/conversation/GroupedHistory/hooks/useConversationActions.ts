@@ -18,6 +18,7 @@ import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router-dom';
 
 import { isConversationPinned } from '../utils/groupingHelpers';
+import { belongsToProject } from '../utils/groupingHelpers';
 
 type UseConversationActionsParams = {
   batchMode: boolean;
@@ -63,7 +64,8 @@ export const useConversationActions = ({
   const handleConversationClick = useCallback(
     (conversation: TChatConversation) => {
       setDropdownVisibleId(null);
-      if (batchMode) {
+      // Project chats are not picked in batch mode; a click still opens them.
+      if (batchMode && !belongsToProject(conversation)) {
         toggleSelectedConversation(conversation);
         return;
       }

@@ -56,6 +56,9 @@ import { FeedbackProvider } from './hooks/context/FeedbackContext';
 import { ThemeProvider } from './hooks/context/ThemeContext';
 import { PreviewProvider } from './pages/conversation/Preview/context/PreviewContext';
 
+import AppLoader from './components/layout/AppLoader';
+import AppErrorBoundary from './components/layout/AppLoader/AppErrorBoundary';
+
 // Arco Design
 import { ConfigProvider, Modal, Typography } from '@arco-design/web-react';
 // Configure Arco Design to use React 18's createRoot, fixing Message component's CopyReactDOM.render error
@@ -85,9 +88,13 @@ import './styles/workspace-polish.css';
 // so their startup paths (which await configService.whenReady()) observe the
 // authoritative settings from the backend instead of the empty cache.
 import { configService } from '@/common/config/configService';
-configService.initialize().catch((err) => {
-  console.error('Failed to initialize config:', err);
-});
+import { syncUserProfileToCore } from '@renderer/pages/settings/UserSettings/userProfile';
+configService
+  .initialize()
+  .then(() => syncUserProfileToCore())
+  .catch((err) => {
+    console.error('Failed to initialize config:', err);
+  });
 
 // i18n
 import './services/i18n';
@@ -356,8 +363,9 @@ const Main = () => {
     void repairAllCronJobTimeZonesOnce();
   }, [ready]);
 
+  // Still loading: show that, not an empty window.
   if (!ready || !configReady) {
-    return null;
+    return <AppLoader />;
   }
 
   return (
@@ -505,9 +513,11 @@ root.render(
       </Config>
     )}
     renderApp={() => (
-      <AppProviders>
-        <App />
-      </AppProviders>
+      <AppErrorBoundary fullScreen>
+        <AppProviders>
+          <App />
+        </AppProviders>
+      </AppErrorBoundary>
     )}
   />
 );

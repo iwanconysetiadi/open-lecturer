@@ -20,6 +20,10 @@
     "skillsMarketDetails": "Voir plus >>"
   },
   "history": {
+    "deleteFilesTitle": "Supprimer aussi les fichiers ?",
+    "deleteFilesContent": "Cette discussion contient des fichiers dans {{folder}}.",
+    "deleteFilesToo": "Supprimer aussi les fichiers",
+    "keepFiles": "Conserver les fichiers",
     "recents": "Récents",
     "noHistory": "Aucun historique de chat",
     "deleteTitle": "Supprimer",

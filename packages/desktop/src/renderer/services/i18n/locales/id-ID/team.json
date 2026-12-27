@@ -38,6 +38,9 @@
     "placeholder": "Kirim pesan kepada asisten ketua tim..."
   },
   "create": {
+    "patternLabel": "Pola kegiatan",
+    "patternNone": "Tanpa pola",
+    "patternSkipped": "Dilewati karena tidak tersedia: {{names}}",
     "title": "Tim Baru",
     "namePlaceholder": "Nama tim",
     "dispatchAgentPlaceholder": "Pilih asisten ketua tim",
@@ -82,6 +85,7 @@
     "confirmContentActive": "Anggota ini sedang bekerja. Tetap hapus? Pekerjaan yang sedang berjalan akan terputus."
   },
   "emptyState": {
+    "usePattern": "Pakai urutan kerja \"{{activity}}\"",
     "subtitle": "Jelaskan tujuan Anda dan saya akan menggerakkan tim untuk mengerjakannya",
     "suggestions": {
       "debate": "Adakan debat dengan asisten yang mengambil posisi berbeda",
@@ -104,9 +108,29 @@
   },
   "view": {
     "label": "Tampilan",
+    "chat": "Chat",
     "parallel": "Paralel",
     "single": "Tunggal",
     "board": "Papan"
+  },
+  "chat": {
+    "empty": "Belum ada percakapan. Pesan antar anggota akan muncul di sini.",
+    "loadEarlier": "Muat pesan sebelumnya",
+    "typing": "{{names}} sedang mengetik…",
+    "jumpLatest": "Ke pesan terbaru",
+    "placeholder": "Tulis pesan ke tim… ketik @ untuk menyebut anggota",
+    "sendFailed": "Pesan tidak dapat dikirim.",
+    "everyone": "Semua",
+    "react": "Beri reaksi",
+    "reply": "Balas",
+    "copy": "Salin",
+    "replyingTo": "Membalas {{name}}",
+    "cancelReply": "Batal membalas",
+    "memberRemoved": "{{name}} keluar dari chat",
+    "agentError": "Aku kena masalah!",
+    "taskAck1": "Siap!",
+    "taskAck2": "Siap, laksanakan!",
+    "taskAck3": "Siap, saya kerjakan sekarang!"
   },
   "warmup": {
     "title": "Mengaktifkan tim…",

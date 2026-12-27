@@ -1,4 +1,6 @@
 {
+  "chatsDir": "پوشه گفتگوها",
+  "changeChatsDir": "تغییر پوشه گفتگوها",
   "addModelProvider": "افزودن ارائه‌دهنده",
   "removeModelProviderConfirm": "این ارائه‌دهنده و همه مدل‌های آن حذف شوند؟",
   "webui.featureRemoteTitle": "دسترسی از مرورگر",
@@ -167,7 +169,7 @@
       "planningOnly": "Planning guide, not execution status. Use only the stages and outputs needed for your request. Review, teaching, and analysis paths may branch by task.",
       "approval": "Human checkpoint before the next stage",
       "stage": "Stage {{number}}",
-      "outputs": "Possible outputs ? create only what is needed",
+      "outputs": "Possible outputs · create only what is needed",
       "enableAssistant": "This assistant is currently disabled. Enable it in assistant settings before use.",
       "assistantUnavailable": "This assistant is not available in the current catalog.",
       "notAssigned": "Suggested for this stage; not currently assigned to this assistant.",
@@ -438,7 +440,7 @@
   "assistantNoDefaultMcpsSelected": "MCP پیش‌فرضی انتخاب نشده است",
   "assistantRecommendedPromptsLabel": "پرامپت‌های پیشنهادی",
   "assistantRecommendedPromptsPlaceholder": "هر پرامپت پیشنهادی را در یک خط وارد کنید",
-  "assistantBuiltinReadonlyTip": "این یک دستیار پیش‌فرض است. فقط ایجنت اصلی قابل تغییر است. برای سفارشی‌سازی سایر فیلدها، ",
+  "assistantBuiltinReadonlyTip": "این یک دستیار پیش‌فرض است. می‌توانید آواتار، مهارت‌ها و تنظیمات پیش‌فرض موتور آن را تغییر دهید. نام و دستورالعمل‌های آن را Open Lecturer مدیریت می‌کند. برای سفارشی‌سازی سایر فیلدها، ",
   "assistantBuiltinReadonlyDuplicateLink": "آن را تکثیر کنید",
   "assistantBuiltinReadonlyTipSuffix": ".",
   "assistantCliReadonlyTip": "این دستیار توسط Agents ساخته شده و یک‌به‌یک به CLI خودش متصل است. نام، آواتار و ایجنت اصلی قفل هستند؛ سایر تنظیمات به‌صورت محلی قابل ویرایش‌اند و با به‌روزرسانی‌ها بازنویسی نمی‌شوند.",
@@ -475,6 +477,17 @@
   "rule_content": "محتوای قوانین / دستورالعمل‌ها",
   "delete_preset_confirm": "آیا مطمئن هستید که می‌خواهید این پیش‌تنظیم را حذف کنید؟",
   "cssTheme": {
+    "templateHint": "Change the colour codes (#rrggbb) below to suit your taste. Leave the rest as it is.",
+    "presetNames": {
+      "arang": "Rembulan Kelabu",
+      "kobalt": "Biru Tengah Malam",
+      "gagak": "Bara Redup",
+      "lempung": "Embun Pagi",
+      "rimba": "جنگل شب",
+      "merapi": "گدازه مراپی",
+      "pasir": "ماسه ساحل",
+      "kabut": "مه کوهستان"
+    },
     "selectOrCustomize": "یک تم انتخاب یا سفارشی کنید",
     "followSystem": "سیستم",
     "addManually": "افزودن پوسته",
@@ -1635,6 +1648,24 @@
     "entrypoint": "Main file or style file",
     "existingHint": "Register existing templates rather than uploading them again. Includes, styles, assets and licenses are preserved. Teams check file access and dependencies before using a template; removing a registration does not delete its files."
   },
+  "user": {
+    "anonymous": "Anonymous",
+    "title": "User",
+    "description": "Your name and avatar, used only on this device to introduce you in Open Lecturer.",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "firstNamePlaceholder": "e.g. Budi",
+    "lastNamePlaceholder": "e.g. Santoso",
+    "namePlaceholder": "Your name",
+    "gender": "Gender",
+    "male": "Male",
+    "female": "Female",
+    "chooseAvatar": "Choose an avatar",
+    "pickGenderFirst": "Choose a gender to see the matching avatars.",
+    "avatarOption": "Avatar {{number}}",
+    "save": "Save",
+    "saved": "Profile saved"
+  },
   "help": {
     "title": "راهنما",
     "description": "راهنما برای همه صفحه‌ها و قابلیت‌های Open Lecturer. جستجو کنید، بر اساس بخش مرور کنید یا صفحه‌ای را که می‌خوانید باز کنید.",
@@ -1703,5 +1734,17 @@
   "statProviders": "ارائه‌دهندگان",
   "statModels": "مدل‌ها در گفتگو",
   "statHealthy": "مدل‌های سالم",
-  "statFailing": "مدل‌های ناموفق"
+  "modelProblem": "Problem",
+  "statFailing": "مدل‌های ناموفق",
+  "modelPicker": {
+    "title": "مدل دستیارها",
+    "provider": "ارائه‌دهنده",
+    "modelProviders": "ارائه‌دهندگان مدل",
+    "status": "وضعیت",
+    "untested": "آزمایش نشده",
+    "engineOnly": "اتصال موتور بررسی می‌شود، نه مدل انتخاب‌شده.",
+    "connected": "متصل",
+    "test": "آزمایش",
+    "subtitle": "مدل هر دستیار را انتخاب کنید. بلافاصله ذخیره می‌شود."
+  }
 }

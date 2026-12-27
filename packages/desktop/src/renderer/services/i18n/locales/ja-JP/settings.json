@@ -1,4 +1,6 @@
 {
+  "chatsDir": "チャットフォルダー",
+  "changeChatsDir": "チャットフォルダーを変更",
   "addModelProvider": "プロバイダーを追加",
   "removeModelProviderConfirm": "このプロバイダーとすべてのモデルを削除しますか？",
   "webui.featureRemoteTitle": "ブラウザーアクセス",
@@ -167,7 +169,7 @@
       "planningOnly": "Planning guide, not execution status. Use only the stages and outputs needed for your request. Review, teaching, and analysis paths may branch by task.",
       "approval": "Human checkpoint before the next stage",
       "stage": "Stage {{number}}",
-      "outputs": "Possible outputs ? create only what is needed",
+      "outputs": "Possible outputs · create only what is needed",
       "enableAssistant": "This assistant is currently disabled. Enable it in assistant settings before use.",
       "assistantUnavailable": "This assistant is not available in the current catalog.",
       "notAssigned": "Suggested for this stage; not currently assigned to this assistant.",
@@ -438,7 +440,7 @@
   "assistantNoDefaultMcpsSelected": "デフォルト MCP が選択されていません",
   "assistantRecommendedPromptsLabel": "推奨プロンプト",
   "assistantRecommendedPromptsPlaceholder": "1 行に 1 つずつ推奨プロンプトを入力してください",
-  "assistantBuiltinReadonlyTip": "これは公式アシスタントです。エンジン関連の設定のみ変更できます。その他の内容をカスタマイズするには、",
+  "assistantBuiltinReadonlyTip": "これは公式アシスタントです。アバター、スキル、エンジンの既定値は変更できます。名前と組み込みの指示は Open Lecturer が管理します。その他の内容をカスタマイズするには、",
   "assistantBuiltinReadonlyDuplicateLink": "「マイアシスタント」として複製",
   "assistantBuiltinReadonlyTipSuffix": "。",
   "assistantCliReadonlyTip": "このアシスタントは Agent によって自動生成され、対応する CLI と 1 対 1 で関連付けられています。名前、アバター、Agent は変更できませんが、その他の設定は自由に編集できます。",
@@ -475,6 +477,17 @@
   "rule_content": "Rule Content / Instructions",
   "delete_preset_confirm": "Are you sure you want to delete this preset?",
   "cssTheme": {
+    "templateHint": "Change the colour codes (#rrggbb) below to suit your taste. Leave the rest as it is.",
+    "presetNames": {
+      "arang": "Rembulan Kelabu",
+      "kobalt": "Biru Tengah Malam",
+      "gagak": "Bara Redup",
+      "lempung": "Embun Pagi",
+      "rimba": "夜の森",
+      "merapi": "ムラピ溶岩",
+      "pasir": "砂浜",
+      "kabut": "山霧"
+    },
     "selectOrCustomize": "テーマを選択またはカスタマイズ",
     "followSystem": "システムに従う",
     "addManually": "テーマを追加",
@@ -1637,6 +1650,24 @@
     "entrypoint": "Main file or style file",
     "existingHint": "Register existing templates rather than uploading them again. Includes, styles, assets and licenses are preserved. Teams check file access and dependencies before using a template; removing a registration does not delete its files."
   },
+  "user": {
+    "anonymous": "Anonymous",
+    "title": "User",
+    "description": "Your name and avatar, used only on this device to introduce you in Open Lecturer.",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "firstNamePlaceholder": "e.g. Budi",
+    "lastNamePlaceholder": "e.g. Santoso",
+    "namePlaceholder": "Your name",
+    "gender": "Gender",
+    "male": "Male",
+    "female": "Female",
+    "chooseAvatar": "Choose an avatar",
+    "pickGenderFirst": "Choose a gender to see the matching avatars.",
+    "avatarOption": "Avatar {{number}}",
+    "save": "Save",
+    "saved": "Profile saved"
+  },
   "help": {
     "title": "ヘルプ",
     "description": "Open Lecturer のすべてのページと機能のガイドです。検索、エリア別の閲覧、または読んでいるページを開けます。",
@@ -1705,5 +1736,17 @@
   "statProviders": "プロバイダー",
   "statModels": "チャットのモデル",
   "statHealthy": "正常なモデル",
-  "statFailing": "エラーのモデル"
+  "modelProblem": "Problem",
+  "statFailing": "エラーのモデル",
+  "modelPicker": {
+    "title": "アシスタントのモデル",
+    "provider": "プロバイダー",
+    "modelProviders": "モデルプロバイダー",
+    "status": "状態",
+    "untested": "未テスト",
+    "engineOnly": "エンジンの接続のみを確認し、選択したモデルは確認しません。",
+    "connected": "接続済み",
+    "test": "テスト",
+    "subtitle": "アシスタントごとのモデルを選びます。選択するとすぐ保存されます。"
+  }
 }

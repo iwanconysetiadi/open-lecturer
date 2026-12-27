@@ -5,12 +5,13 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { Typography, Button, Switch, Message } from '@arco-design/web-react';
+import { Button, Switch, Message } from '@arco-design/web-react';
 import { Brain, ChartLine, FileText } from '@icon-park/react';
 import appLogo from '@/renderer/assets/logos/brand/app.png';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import classNames from 'classnames';
+import styles from '../../SettingsControls.module.css';
 import { useSettingsViewMode } from '../settingsViewContext';
 import { isElectronDesktop } from '@/renderer/utils/platform';
 import { ipcBridge } from '@/common';
@@ -104,20 +105,18 @@ const AboutModalContent: React.FC = () => {
         isPageMode ? 'max-w-900px py-24px' : 'max-w-700px p-16px'
       )}
     >
-      <header className='flex items-center flex-wrap gap-20px pb-28px border-b border-solid border-3'>
-        <img src={appLogo} alt='' className='w-80px h-80px object-contain shrink-0' />
-        <div className='flex-1 min-w-180px'>
-          <div className='text-12px text-t-secondary mb-6px'>{t('settings.about')}</div>
-          <Typography.Title heading={3} className='!m-0 !text-15px !font-600'>
-            Open Lecturer
-          </Typography.Title>
-          <p className='text-14px leading-24px text-t-secondary mt-8px mb-0'>
-            {t('settings.aboutWorkspace.description')}
-          </p>
+      <header className={styles.aboutHero}>
+        <span className={styles.aboutLogo}>
+          <img src={appLogo} alt='' />
+        </span>
+        <div className='flex-1 min-w-200px'>
+          <div className={styles.aboutEyebrow}>{t('settings.about')}</div>
+          <h2 className={styles.aboutTitle}>Open Lecturer</h2>
+          <p className={styles.aboutTagline}>{t('settings.aboutWorkspace.description')}</p>
         </div>
-        <span className='text-12px font-500 px-10px py-5px rounded-8px bg-fill-2'>v{__APP_VERSION__}</span>
+        <span className={styles.versionChip}>V{__APP_VERSION__.split('.').slice(0, 2).join('.')}</span>
       </header>
-      <div className='grid grid-cols-1 md:grid-cols-3 gap-20px py-28px'>
+      <div className={styles.featureGrid}>
         {[
           {
             label: t('settings.skillsHub.assistantSkills.categories.research'),
@@ -135,15 +134,17 @@ const AboutModalContent: React.FC = () => {
             icon: ChartLine,
           },
         ].map(({ label, description, icon: Icon }) => (
-          <section key={label} className='min-w-0'>
-            <Icon theme='outline' size='22' className='text-primary mb-12px' />
-            <h3 className='text-15px font-600 m-0 mb-6px'>{label}</h3>
+          <section key={label} className={styles.featureCard}>
+            <span className={styles.featureIcon}>
+              <Icon theme='outline' size='22' />
+            </span>
+            <h3 className='text-15px font-700 m-0 mb-6px'>{label}</h3>
             <p className='text-13px leading-22px text-t-secondary m-0'>{description}</p>
           </section>
         ))}
       </div>
       {isElectron && (
-        <section className='rounded-12px bg-fill-2 p-20px flex flex-wrap items-center gap-20px'>
+        <section className={styles.updateCard}>
           <div className='flex-1 min-w-160px'>
             <h3 className='text-14px font-600 m-0 mb-8px'>{t('settings.checkForUpdates')}</h3>
             <label className='flex items-center gap-12px text-12px text-t-secondary'>
@@ -158,6 +159,7 @@ const AboutModalContent: React.FC = () => {
           </div>
           <Button
             type='primary'
+            className={styles.roundButton}
             loading={checking || updateReadyState.preparing}
             disabled={updateReadyState.preparing}
             onClick={() => void checkUpdate()}
@@ -172,7 +174,7 @@ const AboutModalContent: React.FC = () => {
           </Button>
         </section>
       )}
-      <footer className='flex flex-wrap justify-between gap-8px text-12px text-t-secondary mt-28px pt-16px border-t border-solid border-3'>
+      <footer className={styles.aboutFooter}>
         <span>{t('common.developerCredit', { name: 'Iwan C. Setiadi' })}</span>
         <span>{t('common.copyrightYear', { year: 2026 })}</span>
       </footer>
