@@ -1,7 +1,7 @@
 name: Build macOS installer
 
 permissions:
-  contents: read
+  contents: write # only to attach the installers to a release
 
 on:
   workflow_dispatch:
@@ -10,6 +10,11 @@ on:
         description: 'open-lecturer-core branch, tag or commit to bundle'
         required: false
         default: 'main'
+        type: string
+      release_tag:
+        description: 'existing release to attach the .dmg to, such as v1.1.0 (optional)'
+        required: false
+        default: ''
         type: string
 
 jobs:
@@ -83,3 +88,14 @@ jobs:
             out/*.dmg
             out/*.zip
           if-no-files-found: error
+
+      - name: Attach to release
+        if: ${{ inputs.release_tag != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.release_tag }}
+          ARCH: ${{ matrix.arch }}
+        run: |
+          NAME="OpenLecturer-${TAG#v}-macos-${ARCH}.dmg"
+          cp out/*.dmg "$NAME"
+          gh release upload "$TAG" "$NAME" --clobber --repo "$GITHUB_REPOSITORY"
