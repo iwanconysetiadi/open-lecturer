@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/iwanconysetiadi/open-lecturer/releases/latest"><img src="https://img.shields.io/badge/DOWNLOAD-Windows%201.1.0-245bed?style=for-the-badge&logo=github&logoColor=white" alt="Download Open Lecturer 1.1.0 for Windows" /></a>
+  <a href="https://github.com/iwanconysetiadi/open-lecturer/releases/latest"><img src="https://img.shields.io/badge/DOWNLOAD-Windows%20%7C%20macOS%201.1.0-245bed?style=for-the-badge&logo=github&logoColor=white" alt="Download Open Lecturer 1.1.0 for Windows and macOS" /></a>
 </p>
 
 <p align="center">
@@ -45,7 +45,7 @@ AI supports the work. You remain in control of it: the changes are listed for yo
 | **Faces for your academic team**     | All 20 assistants now have their own portrait.                                          |
 | **A folder for every chat**          | A chat without a project keeps its files in its own folder.                             |
 
-The 1.1.0 installer is available for Windows. macOS and Linux downloads are still 1.0.0.
+Version 1.1.0 is available for Windows and macOS. The Linux download is still 1.0.0.
 
 ## What you can do
 
@@ -209,17 +209,17 @@ The companion publication to the software: design rationale, the academic worksp
 | Platform                   | Download                                                                                                                                           |
 | -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Windows (x64)              | [OpenLecturer-1.1.0-windows-x64.exe](https://github.com/iwanconysetiadi/open-lecturer/releases/download/v1.1.0/OpenLecturer-1.1.0-windows-x64.exe) |
-| macOS (Apple Silicon)      | [OpenLecturer-1.0.0-macos-arm64.dmg](https://github.com/iwanconysetiadi/open-lecturer/releases/download/v1.0.0/OpenLecturer-1.0.0-macos-arm64.dmg) |
-| macOS (Intel)              | [OpenLecturer-1.0.0-macos-x64.dmg](https://github.com/iwanconysetiadi/open-lecturer/releases/download/v1.0.0/OpenLecturer-1.0.0-macos-x64.dmg)     |
+| macOS (Apple Silicon)      | [OpenLecturer-1.1.0-macos-arm64.dmg](https://github.com/iwanconysetiadi/open-lecturer/releases/download/v1.1.0/OpenLecturer-1.1.0-macos-arm64.dmg) |
+| macOS (Intel)              | [OpenLecturer-1.1.0-macos-x64.dmg](https://github.com/iwanconysetiadi/open-lecturer/releases/download/v1.1.0/OpenLecturer-1.1.0-macos-x64.dmg)     |
 | Linux (x64, Debian/Ubuntu) | [OpenLecturer-1.0.0-linux-amd64.deb](https://github.com/iwanconysetiadi/open-lecturer/releases/download/v1.0.0/OpenLecturer-1.0.0-linux-amd64.deb) |
 
-Windows is version **1.1.0**; macOS and Linux are version **1.0.0**.
+Windows and macOS are version **1.1.0**; Linux is version **1.0.0**.
 
 On first launch, a short guided setup walks you through your name, your AI connection, your assistant and your files:
 
 <img src="packages/website/public/readme/first-run.webp" alt="The Open Lecturer first-run setup: choose your language, tell Nora your name, connect your AI and choose your folder." width="100%" />
 
-The installers are not code-signed yet. Windows SmartScreen may show a warning, and on macOS you may need to right-click the app and choose **Open** the first time. The macOS and Linux packages have not been tested on real machines yet. You can also run Open Lecturer from source (below).
+The installers are not code-signed yet. Windows SmartScreen may show a warning, and on macOS you may need to right-click the app and choose **Open** the first time. You can also run Open Lecturer from source (below).
 
 <details>
 <summary><strong>Build from source</strong></summary>
